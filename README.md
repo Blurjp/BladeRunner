@@ -1,6 +1,67 @@
 # The Ebb Line
 
-An English-language investigative RPG prototype for desktop WebGL 2. Take a seat in the CG–29 Petrel with Eli. A concierge calls about an empty seat and a return fare someone paid seven years ago.
+An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
+
+## V27 · Rain Check
+
+“Eli, there's a man taking my mother's front door off. He's got a permit. She's on the other side of it, holding the handle.”
+
+![Rain Check captured from the running WebGL client](docs/Rain_Check_V27.jpg)
+
+### Start
+
+Download The_Ebb_Line_V27.html and open the saved file in desktop Chrome or Edge with WebGL 2 and hardware acceleration. It contains the game data and all spoken dialogue. Initial loading may take a moment. Select **Rain Check** to begin. The first call leads to Pier Six. Take the controls at any time, or let the pilot land and use the numbered shortcuts to approach both witnesses.
+
+For a source build, install Node 22, npm, Python 3.11+ and FFmpeg. From the repository root run these commands.
+
+~~~sh
+npm ci
+python3 apply27.py
+~~~
+
+Open **D09.html**. The compact checkout restores missing assets from eleven local packs on first build. Run **python3 unpack25.py --verify** to confirm the restored files match the index. The portable Git bundle already contains the loose assets and the earlier development history. The scripts use source files in the current directory.
+
+### Controls
+
+| Context | Controls |
+| --- | --- |
+| City | W / S thrust or reverse, A / D steering, E / Q altitude. G selects a route or returns control. V changes camera. B opens the cabin. P pauses. |
+| Parking | L stops on a clear street. The pilot brings the aircraft down at the next shelter. Enter skips the landing camera. M opens the route log, vehicle switcher and discovered addresses. |
+| On foot | WASD to walk, Shift to run, mouse drag or Z / C to turn. E uses a nearby object. H hides controls. N toggles rain and R toggles the reflected view on wet streets. |
+| Navigation | 1 and 2 approach witnesses. 3 goes to the tide gauge, 4 to the public call box. 5 or L walks back to the vehicle. 6 reviews the decision. After filing, 7 walks to the next shelter. Movement cancels automatic walking. |
+| Interviews | Enter advances a line. Esc skips the exchange. A follow-up question reveals a private account. Use J at the shelter to compare what you heard with the evidence. |
+| Call box | The gauge gives the band. Use left and right to adjust the band and up and down to shift phase. Overlay the two traces, then press Enter. The retrieved channel record appears as text. |
+
+The six addresses can be reached in a vehicle or on foot. A ride to a known stop relocates the vehicle. Walking to a new shelter keeps it parked where you left it. The route log offers instant return if you have walked a long way. The story begins on a different save record from The Window Seat, so investigating one case leaves the other case's route intact. The older open city also supports short walks with L on dry streets. The hydrofoil stays on the water.
+
+### Saves and art
+
+Use **Export save** before changing browser or file path and **Load save** to import the JSON. Each version writes its own key. Rain Check saves the parked craft, hulls, route, location on foot, dial settings, evidence, conversations and decisions. The current spoken sentence, animation, temporary camera and crowd state restart on load.
+
+Twelve established characters appear in this case with 55 new synthetic English voice clips and timed facial motion. The existing Higgsfield plates and portrait material are reused. Six custom shelter sets include weather equipment and animated signs. [Weather stop assets](shelter27_notes.md) describes their Blender and GLB exports. Nearby pedestrians use a pool of up to five fully rigged characters. Distant walkers are instanced figures with luggage and umbrellas. Background walkers and cabs are ambient. The report interactions are confined to the authored stops. The city grid continues past the last stop. The separate Unreal subtree is unchanged.
+
+### Reproduction and checks
+
+After building, install Python Playwright and set CHROME_BIN to a Chromium executable if it is not at /tmp/chromium. Browser checks use separate processes. Run the first suite against a freshly built review page, then reuse that page only if the game source is unchanged.
+
+~~~sh
+node promenade27_test.mjs
+node signals27.mjs
+WIDTH=756 SUITE='verifyRain27 verifyWindow26 verifyBetween25' python3 review27.py
+python3 smoke27.py
+~~~
+
+The first test exercises the walker paths, street props and passing distances. The signal test checks all 216 dial settings across the six call boxes and 128 story combinations. The review script uses a controlled clock for full investigations and decisions. The smoke test uses public controls in the production page. For a cross-version smoke test, append the production HTML path and a V26 JSON save with The Window Seat in progress.
+
+## Prior releases
+
+
+To reproduce the board, render the following views from the review page. The capture step writes its intermediates to /tmp.
+
+~~~sh
+SAME27=1 WIDTH=1112 CAP='_flight4 hud0 _face0 signal2 _other1 _walk1 _rover0 _rain0 _crowd3 _corner3' python3 review27.py
+python3 board27.py
+~~~
 
 ## V26 · The Window Seat
 
@@ -19,7 +80,7 @@ npm ci
 python3 apply26.py
 ~~~
 
-Open **D09.html**. Allow the offline page to unpack its assets. On the compact GitHub branch the first build restores missing files from ten local groups, including the new voice recordings. Use **python3 unpack25.py --verify** to verify the 1,308 packed files separately. The loose-asset Git bundle needs no unpack step.
+Open **D09.html**. Allow the offline page to unpack its assets. The V26 checkout restored 1,308 files from ten local groups. The loose-asset Git bundle needs no unpack step.
 
 The title screen keeps the previous games and save controls. **All chapters & tools** includes the earlier flight, transit, wardrobe, character and case systems. Use **Export save** before changing browser or local file paths and **Load save** in the new build. The V26 key is separate from V25. The city resumes at rest with the stored craft and hull condition. Inside a venue it resumes at the entrance with dialogue, tags, puzzle selectors and decisions retained. The game does not save a camera angle, walking pose, transient debris or a partly played line.
 

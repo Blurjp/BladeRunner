@@ -73,6 +73,11 @@ audio26.json
 stage26.html
 !board26.html
 
+audio27.json
+stage27.html
+!board27.html
+base27.js
+
 # Unpacked working copies. Keep the index and all segments in packs/.
 /OrbitalDeck.glb
 /Recorder.glb
@@ -1275,3 +1280,4 @@ stage26.html
 /voices19/53_8e36749a97b070.mp3
 /voices19/53_e9d9d7bc9dd2fd.mp3
 /voices26/
+/voices27/

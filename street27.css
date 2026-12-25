@@ -1,0 +1,19 @@
+.lobby26:before{background:linear-gradient(90deg,#020a13f7,#04111fe0 29%,#02122026 78%),linear-gradient(#030f1b4a,transparent 39%,#04102093 89%)}
+.lobby26 .start27 strong{color:#17232a}.lobby26 aside button{font-size:.96em}
+.port24.street24 footer nav{align-items:center}.port24.street24 footer nav button{border-radius:1px;border-color:#b5e6e942}
+.street24 footer nav small{display:inline-block;margin-right:.51em;color:#ffbd7b;font-weight:700}
+.street24 footer button.amber24{background:#ffcc94;color:#071b22}.street24 footer button.amber24 small{color:#713f16}
+.compass27,#near27{display:inline-flex;align-items:center;background:#06141dea;color:#ffdaaa;padding:.45em .82em;gap:.88em;text-transform:uppercase;font:500 clamp(10px,.91vw,20px)/1.24 monospace;letter-spacing:.07em}
+.compass27{position:absolute;top:18%;left:3vw;border-left:2px solid #ffa568;color:#d8f5ea}
+#direction27{color:#ffc18f;font:1.6em/1 system-ui}#near27{margin-bottom:.8em}
+#near27:empty{visibility:hidden}
+.port24.signal24 article{width:min(42vw,760px)}
+.signal24 .dials26 span{display:inline-block;text-align:center;margin:auto}
+.signal24 .dials26 button{padding:.45em .8em}
+#scope27{width:100%;display:block;margin:.7em 0;border:1px solid #86c9c8aa}
+@media(max-width:850px){.street24 footer nav button{font-size:11px}.compass27{top:22%}.port24.signal24 article{width:51vw;font-size:13px;padding:1em}}
+@media(max-height:550px){.street24 footer p{font-size:14px;margin:.4em auto}.street24 h2{font-size:1.42em}.lobby26 main{padding:0}.lobby26 aside button{padding:.43em .12em}.port24.signal24 h2{font-size:1.62em}.port24.signal24 p{margin:.4em 0}}
+.descent24{background:linear-gradient(#020910 0 6%,#0612225e 6%,transparent 27%,transparent 63%,#030c17c7 94%,#020910 94%)}
+.descent24 header{top:7%;background:none}
+.descent24 aside{position:absolute;bottom:11%;left:5%;text-shadow:0 1px 4px #000}
+.descent24 aside h2{margin:.23em 0 0}

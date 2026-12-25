@@ -1,0 +1,94 @@
+{
+  "opening": [31, "Eli, there's a man taking my mother's front door off. He's got a permit. She's on the other side of it, holding the handle."],
+  "stops": [
+    {
+      "title": "Both sides of the door",
+      "cast": [31, 30],
+      "lines": [
+        ["When the water hits the red line they ring every flat. Three rings and no answer, your place goes up for flood housing.", "I made her promise she'd answer. I even put the bell in the kitchen, right over her chair."],
+        ["I answered on the first ring. By the third I'd been given a woman and two boys to put up.", "The little one asked where I'd be going. I told him I was part of the furniture."]
+      ],
+      "echo": ["Mind that door on the curb. He's coming back for the hinges.", "Cora said I could trust you with a family matter. Wait till you see what passes for a family in here."],
+      "gauge": "The tide crossed the red mark at 11:08. A work order for June's door printed one minute later.",
+      "wire": "Three outgoing rings. A kettle whistles on the return channel. The reply went to the clock at Carillon.",
+      "dilemma": "An appeal would secure June's flat and send her guests back into the queue. They could all stay if June gives up her claim tonight.",
+      "actions": ["File June's appeal", "Let the family stay"],
+      "answer": ["I'll walk them to the waiting room. I know what the seats are like.", "I've got two good chairs. Somebody's going to have to sleep in the bath."]
+    },
+    {
+      "title": "A minute for the deaf",
+      "cast": [44, 45],
+      "lines": [
+        ["I heard that kettle under the station clock. Then a man clearing his throat. Then half a street, saying hello.", "My wife lost her hearing last winter. She flicks the light switch three times. You can hear that if you listen."],
+        ["I brought the replies down here on a spare wire. The last time the desk heard a crowd they sent men to count the beds.", "Half those people rent by the hour. The ones working nights and the ones working days have never met."]
+      ],
+      "echo": ["Two boys in the waiting room just asked me if I knew anything fast. They're dancing on the benches.", "June called for blankets. She wants four. That woman can make a bed out of anything."],
+      "gauge": "The first crossing sounded the alarm upstairs. The second triggered a recorder below the platform.",
+      "wire": "The clock holds eleven replies. Three dry clicks are followed by a Glasshouse lift bell.",
+      "dilemma": "The station recording could restore eleven leases. The bed count would also expose tenants sharing a single permit.",
+      "actions": ["Submit the recording", "Keep it under the clock"],
+      "answer": ["Hear those clicks? Put my wife's name next to them. I can spell it for you.", "I'll be down here at the next high tide. Somebody ought to say hello back."]
+    },
+    {
+      "title": "The bed that went downstairs",
+      "cast": [46, 47],
+      "lines": [
+        ["A woman in bed six asked me to ring her flat. She was frightened the new people would put her cat out.", "I used my own address on her admission slip. I thought I'd be taking her home after the operation."],
+        ["I put a line from the lift through to the flats. Hold the door open and a patient can answer from here.", "Joy lets people think I'm her little brother. I'm the one who stood up in court and asked if I could be."]
+      ],
+      "echo": ["That tape bought us a hearing. They want the names of everybody who answered from a hospital bed.", "The desk says nobody at the station heard a thing. I could hear it from surgery."],
+      "gauge": "A strip of ward tape marks the height of the lift sill. The car stopped there for fourteen minutes.",
+      "wire": "Bed six answered through the lift. The desk logged a fault. A kitchen runner signed for the spare key.",
+      "dilemma": "Joy can correct the patient's address under oath. An inspection would shut Ted's line before the other patients get a turn.",
+      "actions": ["Correct the admission slip", "Keep the lift on the line"],
+      "answer": ["She can go home. Would you tell Ted I wrote my own name on the back?", "There's a fellow here with both hands in plaster. I'll hold the button for him."]
+    },
+    {
+      "title": "A key in the flour",
+      "cast": [48, 49],
+      "lines": [
+        ["Somebody pays my runners to fetch keys from the ward. They get a dry room for every three they bring in.", "I found one in my apron. Luis knows what I think about charity. He knows what I think about sleeping in a chair, too."],
+        ["I fed the cat in number six. There's a card on the table, promising the owner a room when the water goes down.", "Dana wore her good dress to dinner last Tuesday. Took me till Thursday to work out she'd lost the rest."]
+      ],
+      "echo": ["Six is back on the books. My runner still has her key. Whose door does it open now?", "A lift full of people just ordered dinner by phone. First time this week I've had a head count."],
+      "gauge": "A floury thumbprint covers a stamped housing receipt. Three keys collected, one room issued.",
+      "wire": "The runner calls it a rain check. A florist on Juniper keeps the matching halves.",
+      "dilemma": "The runners can prove they work for the housing desk. Claiming wages now will cost them the dry rooms they earned tonight.",
+      "actions": ["Sign the runners' claim", "Honor tonight's room slips"],
+      "answer": ["We'll put the first week's pay toward a room with a lock on the inside.", "I'll turn the stove down. It's the only way Dana knows I'm ready to leave."]
+    },
+    {
+      "title": "The forwarding address",
+      "cast": [50, 51],
+      "lines": [
+        ["I wrap the keys in damp paper. Old habit. Sometimes I tell people to trim the ends when they get home.", "I said I'd forward the cards when the owners came back. I keep buying bigger drawers."],
+        ["I took the first bundle to the return address myself. There's a picture house there. A woman in the booth knew every name.", "She asked if Esther still had that rose growing in an ice bucket. I lied. I wanted her to come and see for herself."]
+      ],
+      "echo": ["The runners came for their receipts. One girl wanted hers framed. First piece of paper that says she works here.", "A cook came in for a key with a woman on his arm. They changed their minds twice about taking it."],
+      "gauge": "Water has reached the lowest drawer. The oldest cards were issued four wet seasons ago.",
+      "wire": "Every return address points to the old portrait studio inside Meridian Cinema. The booth still takes calls.",
+      "dilemma": "A clerk could match each owner to a borrowed room. The same index would tell a stranger where to find someone who moved in secret.",
+      "actions": ["Register the matching halves", "Hand the cards to Robin"],
+      "answer": ["I'll go with the clerk. Half these addresses are in my handwriting.", "I'll knock twice and stand well back. People ought to get a look at me first."]
+    },
+    {
+      "title": "Hold still for three rings",
+      "cast": [39, 38],
+      "lines": [
+        ["See those little squares on the wall? We used to put wedding proofs in them. Vivian puts a street in each one now.", "I built her a switch to let an empty home take a family for one night. I never built the other half. We split up that week."],
+        ["I mark the rooms empty. The desk sends a key. At dawn I call the owner myself. You'd be surprised how many people say yes.", "The first key I gave away was ours. I thought if I kept his chair by the phone he'd come back and finish the job."]
+      ],
+      "echo": ["A clerk rang to ask why our studio has so many tenants. I told him it was a group portrait.", "Robin brought a bag of cards and asked for the couple who ran the studio. He waited for both of us."],
+      "gauge": "The float lifts a brass contact at high water. On the way down it passes an empty screw hole.",
+      "wire": "The missing return switch would restore every original lease at low tide. Vivian has kept a pencil ledger of each call instead.",
+      "dilemma": "Noel can fit a return switch tonight. Everyone displaced by the falling water would need a bed by dawn. Vivian wants another night to call them.",
+      "actions": ["Fit the return switch", "Give Vivian the night"],
+      "answer": ["Hold the light for me, Viv. A little to the left. There you are.", "You can take the chair, Noel. Start at the back of the book. We'll meet in the middle."]
+    }
+  ],
+  "endings": [
+    {"title": "The borrowed night", "lines": [[30, "A boy came round to measure my kitchen for a second bed. He drew me in the plan, right by the stove."], [31, "The night crew put the front door back. Had to move eleven pairs of shoes to get it shut."]]},
+    {"title": "An hour each way", "lines": [[38, "We got halfway through the book before the tide turned. Some people wanted their keys. One asked us to stay on the line."], [39, "We took turns listening. When the sun came up she had her feet in my lap, just like the old days."]]},
+    {"title": "The morning edition", "lines": [[31, "They printed two lists this morning. Homes saved and people still waiting. Ran out of room for the weather."], [30, "I went down to the waiting room with my kettle. It took me all morning to get to the back row."]]}
+  ]
+}
