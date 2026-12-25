@@ -2,6 +2,63 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V28 · High Water
+
+In South Port the streets go all the way up. Choose a ship, land off the night route, then follow a pair of amber strips to the public door. At Lantern Garage a meter receipt covers a fare of just six metres. The handwriting under the tip box might explain why.
+
+![Original concept frames and live 3D captures](docs/Skyline_V28.jpg)
+
+### Play offline
+
+Save **The_Ebb_Line_V28.html** locally and open it in desktop Chrome or Edge with WebGL 2 and hardware acceleration. Select **High Water**. Earlier investigations remain on the title screen. Use **Export save** in the previous version and **Load save** in this one when changing file paths, profiles or machines. The same browser origin can also read the previous slot.
+
+For a source build, use Node 22, Python 3.11+ and FFmpeg. The compact GitHub checkout restores the required media from local packs. The standalone Git bundle already includes the originals.
+
+~~~sh
+npm ci
+python3 apply28.py
+~~~
+
+Open **D09.html**. The game runs locally after the build. Use **M → Lantern Garage → Match reference** for the rainy three-ring dock or **M → Hotel Lucent → Match reference** to fly Regent in the evening light. This changes your current aircraft, weather, position and camera. You have control immediately. **G** will take you from the approach to the interior.
+
+| Mode | Controls |
+| --- | --- |
+| Flight | W / S thrust and reverse, A / D yaw, Z / X strafe, E / Q rise and fall, Shift boost, Space brake. Use B to change airframe and R on Isobar to hide or restore the envelope. |
+| Navigation | M opens the atlas. Set a waypoint, start on approach, match the reference view, or request a guided arrival. G follows the selected waypoint. F docks at the closest address. Movement overrides guidance. L descends vertically and disembarks over clear ground. |
+| Street | WASD walk, Shift run, drag or use arrows to turn. E walks to the nearest public door. F walks back to the parked aircraft, with instant recall past 160 m. |
+| Inside | Move freely or press 1–4 to approach and examine an object. E reads a nearby object or closes its detail view. F walks back to the lift. Each landmark records four discoveries. |
+| Camera and system | V changes view. C resets it. Drag to turn and use the wheel to zoom. H hides the HUD. N cycles afterglow, night rain and first light outdoors. Esc cancels an action or opens the pilot log. |
+
+### Models and scope
+
+The [aircraft ledger](airframe28_notes.md) maps the nine original airframes to the existing Higgsfield frames. Six aircraft from earlier chapters also fly in this district. All fifteen share assisted free flight, with individual speed limits, size and turn response. Large aircraft need open ground. The proximity brake handles building contact. High Water has no new fracture or aircraft cabin simulation. Street and air traffic are ambient.
+
+The [exterior ledger](landmark28_notes.md) covers the eighteen landmarks. Each has a distinct exterior and a furnished public level with a central hall and two side rooms. The game switches scenes at the entrance. Door movement, machinery, walkable floors and inspection targets use real geometry. Secondary addresses outside the atlas reuse these layouts. Only the eighteen named addresses count towards the 72 object records. The city streams around the player and repeats architectural elements.
+
+These are visual interpretations of the original plates, built in metres. Partial views required new details and dimensions. The skyline, lighting and props are authored for the WebGL renderer. Distant skies and the views through interior windows use image plates. The runtime generates the meshes directly. The separate GLB and Blender studies export those models for editing. The current playable build uses Three.js.
+
+### Checks and source assets
+
+After building, install Python Playwright and set CHROME_BIN to a compatible Chromium executable. The first browser suite advances the simulation with a controlled clock. The second opens the packaged game with the actual render loop.
+
+~~~sh
+node airframe28_test.mjs
+node landmark28_test.mjs
+TEST28=1 python3 review28.py
+python3 smoke28.py
+WIDTH=1480 CAP='pass.0.0.1.116.6.119 match.16 pass.5.7.2.117.7.108 walk.1.0.1 room.1 room.2' python3 review28.py
+python3 capture28.py
+~~~
+
+The linked ledgers describe exporting the aircraft and buildings. To regenerate and check the interiors, use Blender 4.3.2 and the same browser tooling.
+
+~~~sh
+python3 inside28_export.py
+blender -b -t 2 --factory-startup --python-exit-code 1 -P inside28_blend.py --
+blender -b /tmp/in28/Flight_Levels_V28.blend -t 2 --python-exit-code 1 -P inside28_blend.py -- --check
+~~~
+
+
 ## V27 · Rain Check
 
 “Eli, there's a man taking my mother's front door off. He's got a permit. She's on the other side of it, holding the handle.”

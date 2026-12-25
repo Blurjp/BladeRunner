@@ -1,0 +1,45 @@
+.sky28{position:fixed;inset:0;color:#f6f4eb;font:400 clamp(12px,1vw,19px)/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.015em;text-shadow:0 2px 9px #03090f;pointer-events:none;background:linear-gradient(#0615239b,transparent 24%,transparent 69%,#020d16ad);--copper:#ffc488;--line:#bcd4df42}
+.sky28 *{box-sizing:border-box}
+.sky28 label,.sky28 small,.sky28 .data28,.sky28 figure span{font:500 .86em/1.4 ui-monospace,"Courier New",monospace;color:var(--copper);text-transform:uppercase;letter-spacing:.115em}
+.sky28 h2,.sky28 h3{font:400 2.02em/1.08 Georgia,serif;letter-spacing:-.025em;margin:.19em 0 .4em;color:#fff7e9}
+.sky28 h3{font-size:1.68em}
+.sky28 header,.sky28 footer{position:absolute;left:3.1%;right:3.1%}
+.sky28 header{top:4.7%;display:flex;justify-content:space-between;align-items:flex-start;gap:1em}
+.sky28 nav{display:flex;gap:.5em;align-items:center;flex-wrap:wrap}
+.sky28 header nav{justify-content:flex-end}
+.sky28 button{display:inline-block;font:inherit;line-height:1.23;min-height:2.55em;text-align:center;pointer-events:auto;cursor:pointer;background:#091922d9;color:#f1f6f5;border-radius:3px;border:1px solid var(--line);padding:.61em .81em;text-shadow:none;margin:0}
+.sky28 button:hover,.sky28 button:focus-visible{color:var(--copper);background:#162f39;border-color:var(--copper)}
+.sky28 button kbd{display:inline;font:600 .88em/1 monospace;color:var(--copper);margin-right:.33em;padding:0;border:0;background:none}
+.sky28 button.gold28{background:linear-gradient(115deg,#f3ad70,#ffda9e);color:#151c24;font-weight:600}
+.sky28 button.gold28 kbd{color:#6e350e}
+.sky28 button.gold28:hover{background:#ffe5b7}
+.sky28 footer{bottom:4.3%}
+.sky28 .data28{font-size:.95em;white-space:pre;letter-spacing:.08em;color:#ffdfb6;margin-bottom:.84em}
+.sky28 .guide28{margin-top:.87em;color:#dfebed;font-size:.96em}
+.sky28 aside{position:absolute;right:3.1%;top:40%;transform:translateY(-40%);max-width:24em;padding:1.43em 1.6em;background:#081921ee;border-left:2px solid var(--copper)}
+.sky28 p{margin:.7em 0 1em;line-height:1.5;color:#dce3df}
+.sky28.menu28{pointer-events:auto;background:#06111ae8;backdrop-filter:blur(14px);text-shadow:none}
+.menu28 header{border-bottom:1px solid var(--line);align-items:center;top:0;height:12%}
+.menu28 header label{font-size:1em}
+.menu28 main{position:absolute;inset:16% 3.1% 5%;display:grid;grid-template-columns:1fr 1.33fr;gap:4vw}
+.menu28 .list28,.menu28 article,.menu28 section{overflow:auto;scrollbar-color:#ac8761 #0a2028;scrollbar-width:thin}
+.list28{padding-right:.94em}
+.list28 label{display:block;padding:1.5em 0 .38em}
+.list28 label:first-child{padding-top:0}
+.list28 button{width:100%;display:flex;gap:.92em;align-items:center;padding:.93em .78em;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left}
+.list28 button.active28{background:#27424b;color:#ffe2b7}
+.list28 strong{font-size:1.18em;font-weight:400}
+.list28 i{font:400 .86em/1.1 monospace;margin-left:auto;color:#bdd1d6;text-align:right}
+.menu28 h2{font-size:clamp(28px,4vw,70px)}
+.menu28 figure,.speed28{position:relative;width:100%;height:39vh;margin:0;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+.menu28 figure span{position:absolute;bottom:0;left:0;padding:.6em .8em;background:#051019cc;color:#f1f1e8}
+.speed28 b{font:400 7em Georgia;padding-right:.1em;color:#a6c8d5}
+.menu28 section{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:min(90%,46em);max-height:75%;font-size:1.06em}
+.menu28 article button,.menu28 section button{margin:0 .52em .45em 0}
+@media(max-width:760px),(max-height:485px){
+ .sky28{font-size:11px}.sky28 header{top:3%}.menu28 header{top:0}.sky28 nav{gap:.26em}
+ .sky28 h2{font-size:1.65em}.sky28 aside{max-width:36%;font-size:.93em;top:41%;padding:.85em}
+ .sky28 button{padding:.52em .57em}.sky28 .guide28{font-size:.9em}
+ .menu28 main{gap:2vw}.menu28 figure,.speed28{height:32vh}.list28 i{font-size:.78em}
+}
+@media(max-width:560px){.menu28 main{grid-template-columns:1fr;grid-template-rows:32% 1fr}.menu28 figure{height:17vh}.sky28 h2{font-size:1.37em}.sky28 header div{min-width:42%}.sky28 aside{max-width:65%}}
