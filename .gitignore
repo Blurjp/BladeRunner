@@ -69,6 +69,9 @@ audio25.json
 plates25.json
 lines25.json
 !board25.html
+audio26.json
+stage26.html
+!board26.html
 
 # Unpacked working copies. Keep the index and all segments in packs/.
 /OrbitalDeck.glb
@@ -1271,3 +1274,4 @@ lines25.json
 /voices19/53_6f9cdcb0e132ad.mp3
 /voices19/53_8e36749a97b070.mp3
 /voices19/53_e9d9d7bc9dd2fd.mp3
+/voices26/

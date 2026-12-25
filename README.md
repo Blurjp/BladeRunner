@@ -2,6 +2,63 @@
 
 An English-language investigative RPG prototype for desktop WebGL 2. Take a seat in the CG–29 Petrel with Eli. A concierge calls about an empty seat and a return fare someone paid seven years ago.
 
+## V26 · The Window Seat
+
+“Someone keeps paying my mother's fare.”
+
+A conductor hears the same seat being sold every Sunday on the flooded line. Follow her first call to Pier Six. Walk in, ask two people what they remember and find the claim tag hidden in a personal effect. How you handle the recovered record changes the next conversation.
+
+![Live game views from the new route](docs/Window_Seat_V26.jpg)
+
+### Play or build
+
+Open **The_Ebb_Line_V26.html** in desktop Chrome or Edge with hardware acceleration and WebGL 2. For the source checkout, use Python 3.11+, Node 22, npm and FFmpeg on PATH. Run these commands from the repository root.
+
+~~~sh
+npm ci
+python3 apply26.py
+~~~
+
+Open **D09.html**. Allow the offline page to unpack its assets. On the compact GitHub branch the first build restores missing files from ten local groups, including the new voice recordings. Use **python3 unpack25.py --verify** to verify the 1,308 packed files separately. The loose-asset Git bundle needs no unpack step.
+
+The title screen keeps the previous games and save controls. **All chapters & tools** includes the earlier flight, transit, wardrobe, character and case systems. Use **Export save** before changing browser or local file paths and **Load save** in the new build. The V26 key is separate from V25. The city resumes at rest with the stored craft and hull condition. Inside a venue it resumes at the entrance with dialogue, tags, puzzle selectors and decisions retained. The game does not save a camera angle, walking pose, transient debris or a partly played line.
+
+### Night service
+
+| Scene | Controls |
+| --- | --- |
+| City log | Pick a vehicle, travel manually, engage the pilot for one leg or return to any discovered stop |
+| Moving | W / S for speed or reverse, A / D to turn, E / Q for aircraft altitude, G for the pilot, X for hold, B for cabin, V for camera, N for precipitation, P for pause |
+| Signal | Follow the cyan rings. F enters a marked address when nearby. M opens the city log. |
+| Inside | WASD to walk, Shift to run, drag or Z / C to look. Use E nearby, or choose 1–6 for automatic walking. H hides the overlay. J opens notes. M returns to the city log. |
+| Workbench | 1 / 2 / 3 turn the three selectors. Hold Shift to reverse a selector. Press Enter to operate the machine. Each bench has a distinct linkage. |
+| Conversation | Enter advances one line. Esc skips the exchange. A second question records a confidence. |
+| Night calls | After the case, collect six follow-up deliveries. Each cargo depends on a saved decision. Follow the handling request or accept a delayed delivery. Either outcome lets the next call proceed. |
+
+In the motor pool, driving through a marker manually logs the discovery without interrupting the driver. The pilot and the story route still stop for the transmission.
+
+The route crosses Pier Six Tailors, Carillon Fare Office, Glasshouse Clinic, Rooftop Kitchen, Juniper Apartment and Meridian Cinema. The map uses the same absolute coordinates as the navigation system. Vehicles switch at the current location, with a clearance correction if a ground vehicle would appear inside a building.
+
+### Production and checks
+
+The live build adds 108 synthetic English clips, using the established voices and timed jaw animation. Twelve returning characters appear in six new interiors. The images, face references and window plates come from the existing Higgsfield collection. Room geometry, props, controls and lighting are generated in Three.js. Entering an address switches to a separately rendered walkable interior. The six authored addresses sit in a procedurally extended city. Background cabs are decorative. This release targets the WebGL client. The older Unreal subtree is separate.
+
+See [navigation](mobile26_notes.md), [room exports](venues26_notes.md) and [mechanical props](instruments26_notes.md). Run the browser checks with Python Playwright and a Chromium executable. Set CHROME_BIN to its path if outside /tmp. The review build uses a controlled clock. Each suite gets a new browser process.
+
+~~~sh
+node mobile26_manual.mjs
+node mobile26_pilot.mjs
+node mobile26_detour.mjs
+WIDTH=800 SUITE='verifyWindow26 verifyBetween25 verifyPort24 verifyRoom23 verifyCrossing22' python3 review26.py
+python3 smoke26.py
+SAME26=1 WIDTH=1184 CAP='walk0 chart3 _street3 _walk1 machine1 _open4 _face2 _walk3 _other4 _walk5' python3 review26.py
+python3 board26.py
+~~~
+
+## Earlier build notes
+
+The following controls and packaging notes describe earlier releases. Use the V26 instructions above for the current build.
+
 ## V25 · Between Stations
 
 A cream bus turns up in six photographs taken during a missing hour. Eli can interview the people who were there while the ferry, train or aircraft is still moving. Take the controls, step away from the helm, or let the pilot handle a crossing. All dialogue and in-world signage are in English.

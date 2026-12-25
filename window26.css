@@ -1,0 +1,54 @@
+.lobby26,.lobby26 *{box-sizing:border-box}
+.lobby26{position:absolute;inset:0;pointer-events:auto;background-size:cover;background-position:55% 54%;color:#fff1dd;display:flex;flex-direction:column;font:clamp(14px,1.05vw,21px)/1.35 system-ui;isolation:isolate;overflow-y:auto}
+.lobby26:before{content:'';position:fixed;inset:0;background:linear-gradient(90deg,#030b12ed,#05122099 39%,#1123320f 78%),linear-gradient(#00051069,transparent 35%,transparent 70%,#071018c9);z-index:-1}
+.lobby26 header,.lobby26 footer,.lobby26 footer div{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.lobby26 header,.lobby26 footer{margin:0 5.3vw;padding:3.15vh 0}
+.lobby26 header,.lobby26 small,.nav26,.stroll24 small{font:500 clamp(10px,.87vw,18px)/1.35 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:#abe4df}
+.lobby26 header i{display:inline-block;vertical-align:middle;width:3.6vw;height:1px;background:#fea664;margin:0 1em}
+.lobby26 header strong{color:#ffd2a1}
+.lobby26 main{position:relative;margin:auto 5.3vw;width:min(46vw,770px);padding:3vh 0}
+.lobby26 h1{font:400 clamp(56px,min(7.95vw,15vh),176px)/1.08 Georgia;letter-spacing:-.06em;margin:.09em 0 .23em -.04em}
+.lobby26 p{font:italic 400 clamp(17px,1.52vw,33px)/1.45 Georgia;color:#ece1d3;margin:0 0 3.2vh}
+.lobby26 button{box-shadow:none;display:block;cursor:pointer;margin:0;color:inherit;letter-spacing:.02em;text-transform:none;border:0;border-radius:0;background:transparent;padding:.6em .17em;font:500 .98em/1.36 system-ui;text-align:left}
+.lobby26 button:hover,.lobby26 button:focus-visible{color:#ffbf7a;text-decoration:underline;text-underline-offset:.33em}
+.lobby26 button.start26{color:#151f23;background:linear-gradient(115deg,#ffb479,#ffd29a);width:min(100%,505px);font:400 clamp(20px,2.15vw,48px)/1.15 Georgia;padding:.52em .72em;display:flex;justify-content:space-between;align-items:center}
+.lobby26 .start26 small{display:block;color:#593827;margin-bottom:.42em;font-size:.4em}.lobby26 .start26:hover{background:#ffe4c3;text-decoration:none}
+.lobby26 aside{margin-top:1.6vh;display:grid;max-width:505px;grid-template-columns:1fr 1fr;column-gap:1.6em}
+.lobby26 aside button{background:transparent;color:#dbebed;border-bottom:1px solid #a3e2df57}
+.lobby26 aside button:hover{color:#ffbf7a}
+.lobby26 footer{border-top:1px solid #b0d4d665;color:#cef0ec}
+.lobby26 .shelf26{position:absolute;right:5.25vw;top:50%;transform:translateY(-50%);width:min(43vw,725px);padding:1.65em;background:#071722f7;border-top:2px solid #89d6d6;max-height:72vh;overflow:auto;scrollbar-width:thin}
+.shelf26 section{display:grid;grid-template-columns:1fr 1fr;gap:.18em 1em;margin-top:1em}
+.shelf26 button{border-bottom:1px solid #a3e2df36;color:#e1eeed;padding:.63em .2em}
+.lobby26 .all26{color:#ffc790}
+.nav26{position:absolute;z-index:2;left:4vw;top:22%;display:flex;gap:.48em}
+.port24 .nav26 button{background:#0a2632da;font-size:clamp(12px,.95vw,22px)}
+.port24 .nav26 button:hover{background:#236469}
+.port24 .nav26 .x24_land26{background:#ffc487;color:#081d29}
+.chart24,.record24,.landing24{background:linear-gradient(90deg,#060d1555,#020a13a1)}
+.chart24 .chart26{position:absolute;left:4%;width:47vw;height:auto;top:50%;transform:translateY(-50%);border:1px solid #65848a}
+.chart24 article,.record24 article,.machine24 article,.landing24 article{width:min(40vw,690px)}
+.chart24 article nav small{margin:.5em 0}.chart24 .row24 small{color:#cbd5d9;letter-spacing:.04em}
+.chart24 article button,.machine24 article button{padding:.53em .69em}
+.port24 .quote26{font:1.52em/1.35 Georgia;color:#ffcf93}
+.stroll24 header{padding:3vh 3vw;background:linear-gradient(#030d16d9,transparent);text-shadow:0 2px 6px black;align-items:flex-start}
+.stroll24 h2{font-size:1.95em;margin:.35em 0 0}
+.stroll24 footer{position:absolute;left:0;right:0;bottom:0;padding:5vh 1vw 2.4vh;background:linear-gradient(transparent,#010c15dc 43%,#030e18fa);text-align:center}
+.stroll24 footer p{font:clamp(16px,1.45vw,32px)/1.23 Georgia;color:#ffe5bd;letter-spacing:0;text-transform:none;margin:.68em auto .51em}
+.stroll24 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.36em}
+.port24.stroll24 nav button{background:#0f2333e0;border-color:#99d2c76b;padding:.62em .78em}
+.stroll24 footer nav button:hover{background:#316369}
+.stroll24 button small{color:#ffbc82;display:block;margin-bottom:.22em}
+#context26{display:inline-block;background:#0a1822cf;color:#ffdfb6;padding:.54em .77em;margin:.5em}
+#context26:empty{visibility:hidden}
+.entry26{font-size:.89em;display:grid;grid-template-columns:5.75em auto;border-top:1px solid #9cc3c539;gap:.33em;padding:.55em 0}
+.entry26 small{padding-top:.3em;color:#ffcb99}
+.dials26,.dials26>div{display:flex;align-items:center;gap:.36em;justify-content:center}
+.dials26>div{border:1px solid #71939164;flex:1;background:#040d15;margin-top:.45em}
+.dials26 strong{flex:1;text-align:center;color:#ffcf9b;font:500 1.5em monospace}
+.dials26 button{text-align:center;padding:.45em .5em!important}
+#error26.fault26{color:#ffb487}
+@media(max-height:660px){.lobby26 main{padding:1vh 0}.lobby26 header,.lobby26 footer{padding:1.4vh 0}.lobby26 h1{font-size:min(7.8vw,13vh)}.lobby26 p{margin-bottom:1.5vh}.stroll24 article{padding:.67em}.chart24 article,.machine24 article{padding:1em;font-size:13px}.machine24 h2{font-size:1.9em}.entry26{padding:.36em 0}.stroll24 footer nav button{font-size:12px}.nav26{top:25%}.alert25{top:16vh}}
+@media(max-width:960px){.nav26{top:27%}.stroll24 footer nav button{padding:.4em!important}.port24 .nav26 button{font-size:11px}.chart24 article,.record24 article,.machine24 article{width:44%}.entry26{grid-template-columns:4.75em auto}.entry26 small{font-size:9px}.dials26{gap:.14em}.alert25{font-size:11px}}
+@media(max-width:700px){.lobby26 main{width:89vw}.lobby26 header span{display:none}.lobby26 footer{flex-wrap:wrap;gap:.4em}.lobby26 .shelf26{width:90vw}.lobby26 footer div{gap:.5em}.lobby26 button{font-size:13px}.chart24 .chart26{display:none}.port24.chart24 article,.port24.machine24 article,.port24.record24 article{width:92vw}.stroll24 footer nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav26{flex-wrap:wrap}.entry26{grid-template-columns:5.75em auto}}
+.lobby26 .start26 strong{color:#1b3033}.lobby26 aside .primary{font-weight:500}

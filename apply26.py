@@ -1,0 +1,31 @@
+"""Compile both the compact checkout and full-history source, retaining V25 saves."""
+from pathlib import Path
+exec(Path('apply25.py').read_text().split("\nif not os.getenv('SOURCE25')")[0])
+edit("slot='ebb09en25'","slot='ebb09en26'")
+edit("localStorage.getItem(slot)||localStorage.getItem('ebb09en24')","localStorage.getItem(slot)||localStorage.getItem('ebb09en25')||localStorage.getItem('ebb09en24')")
+edit("V25 EN &nbsp;", "V26 EN &nbsp;")
+edit("a.download='EbbLine-V25-'", "a.download='EbbLine-V26-'")
+edit('normalize24(v);normalize25(v);','normalize24(v);normalize25(v);normalize26(v);')
+edit("import spoken19 from './audio25.json'","import spoken19 from './audio26.json'")
+edit("+'</div></article></div>'\n}\nfunction reset()", "+'</div></article></div>'\n title26()\n}\nfunction reset()")
+edit('if(port24)return keys25(e);','if(port24)return keys26(e);')
+edit('if(r.road)transit25(r,dt)', 'if(r.excursion26)tick26(r,dt)\n else if(r.road)transit25(r,dt)')
+edit('function dispose25(r){','function dispose25(r){\n close26(r)')
+edit('function reset25(r){','function reset25(r){\n close26(r)')
+edit('function deckHud25(hide=false){','function deckHud25(hide=false){\n hide=hide===true')
+edit("const contact=id===20||id>=42&&!r.inside25","const contact=r.excursion26?!r.site26&&!r.inside25:id===20||id>=42&&!r.inside25")
+edit("contact?'Shortwave &nbsp; / &nbsp; Night desk':portInfo24(r.k)[1]","contact?(r.excursion26?'Carillon &nbsp; / &nbsp; Radio':'Shortwave &nbsp; / &nbsp; Night desk'):r.site26?stop26(r.site26.i).name:portInfo24(r.k)[1]")
+edit("(id>=42&&!r.inside25?img24(id-18,'callFace24'):'')","(r.excursion26&&!r.site26&&!r.inside25&&id>=30&&id<42?img24(id-30,'callFace24'):id>=42&&!r.inside25&&!r.site26?img24(id-18,'callFace24'):'')")
+edit(Path('city25.js').read_text(),Path('mobile26.js').read_text())
+edit("'Open city &nbsp; / &nbsp; Free navigation',()=>free25(r)","'Open city &nbsp; / &nbsp; Free navigation',()=>launch26(r,false)")
+edit("if(s.between25?.end>=0)notes+", "if(s.window26?.end>=0)notes+='<p><em>The Window Seat</em></p><p>'+windowStory26.endings[s.window26.end].lines[0]+'</p>'\n if(s.between25?.end>=0)notes+")
+edit("r.mode==='cabin'||r.mode==='drive'?0:2.7","r.mode==='cabin'||r.mode==='drive'||r.mode==='stroll'?0:2.7")
+edit("rain.setTargetAtTime((r.d.blinds?.018:.035)*(1-r.z*.104),g,.6)","rain.setTargetAtTime((r.road&&(r.k===5||s.between25?.weather===false)?0:r.d.blinds?.018:.035)*(1-r.z*.104),g,.6)")
+from dialogbank26 import embed26
+embed26()
+s+='\n'+'\n'.join(Path(n+'26.js').read_text() for n in ['venues','instruments','itinerary','rooms','encounters','orders','title'])
+Path('game.js').write_text(s)
+Path('stage26.html').write_text(Path('stage25.html').read_text().replace('</style>',Path('window26.css').read_text()+'\n</style>'))
+if not os.getenv('SOURCE26'):
+    from pack22 import pack
+    pack('game.js','stage26.html','D09.html')

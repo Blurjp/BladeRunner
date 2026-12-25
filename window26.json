@@ -1,0 +1,96 @@
+{
+ "opening":[
+  "Eli, someone keeps paying my mother's fare. The money comes out of a machine at the end of Pier Six. Can you go there before it closes?",
+  "I heard what you did with those photographs. I've got a different problem for you. A machine at Pier Six keeps paying my mother's fare."
+ ],
+ "stops":[
+  {
+   "name":"Pier Six Tailors","title":"A hole in the rain","light":"Thread a needle",
+   "signal":"Someone keeps paying my mother's fare.",
+   "cast":[42,43],"thing":["token",0,"Nell's thimble"],"machine":"Lockstitch machine","code":[3,1,4],
+   "questions":["Who was the coat for?","Did you go back for it?"],
+   "lines":[
+    ["Three stitches on the left cuff. That's how Alice knew which coat to grab when the siren went.","I don't usually do alterations for the dead. Cora comes in every spring and has the sleeves let down another inch.","I put a return fare under the lining. When the city took the machines away, I thought that would be the end of it.","If you give her the cloth, leave a bit of sleeve. She'll want to touch it.","I can mend it by closing. You won't see where the blade went in."],
+    ["There were four coats hanging on the right hook. By morning there was just hers.","The day after the flood I came in here dry. Nell made me stand in the back so nobody would see.","Look at the little holes behind the needle. A fare gets punched through every time a coat goes out.","She's been holding that sleeve like she's got somebody by the hand.","All those years I thought we were doing her a kindness. I'm not so sure anymore."]
+   ],
+   "tag":"The inside rim has one fresh needle track.","reveal":"A piece of yellow thread joins two sets of punch marks. The second impression is dated this morning.",
+   "dilemma":"Cora asked for a sample. Nell needs the whole cuff to keep issuing emergency fares.",
+   "actions":["Cut out the sample for Cora","Leave the cuff on the machine"],"result":["Cora carries the original cloth.","Nell is still printing fares."]
+  },
+  {
+   "name":"Carillon Fare Office","title":"One name too many","light":"Bring up the board",
+   "signal":"She died the night the lower platforms flooded.",
+   "cast":[33,45],"thing":["relic",2,"Cora's punch"],"machine":"Twin ticket press","code":[2,4,1],
+   "questions":["Why keep her tools?","Did you see the passenger?"],
+   "echo":["Cora sent me a piece of her mother's coat. I can see my initials in the needle holes.","Two wet lads just came through on a coat ticket. Glad you left the machine alone."],
+   "lines":[
+    ["Two brass stops under the left roller. Cora put the second one in the night she moved out.","She left me a good kettle and a bad shoulder. I still pour two cups when the early train goes by.","Here. My old account paid for the first seat. Somebody's been buying the next one in cash.","If there's a hearing, tell them I can come any day except Tuesday. I take Cora swimming.","Let me keep my name under it for one more night. It's about the only thing we still share."],
+    ["The man comes through the right gate once a week. One flash on the reader, two tickets in his hand.","I keep a broom in his seat till he gets here. Other passengers think I'm peculiar about dust.","They're charging the flood fund for a passenger who died before it opened. Cancel the name and the whole roll goes dead.","They can look at the book. I'll be outside with the broom.","You can't erase a person with a wet rag. I've tried."]
+   ],
+   "tag":"Four square holes cross the handle.","reveal":"The second seat has no destination. A clinic transfer, numbered in green ink, is stamped across the back.",
+   "dilemma":"A formal challenge could expose the false charge. Keeping the account running gives the next shift time to get home.",
+   "actions":["Open a claim in Owen's name","Let the account run overnight"],"result":["The review office has Owen's signature.","The turnstile accepts the old account."]
+  },
+  {
+   "name":"Glasshouse Clinic","title":"A bed above the baths","light":"Warm the ward",
+   "signal":"I checked the log. My father gets on at Carillon.",
+   "cast":[34,46],"thing":["relic",5,"Pulse cuff"],"machine":"Bedside monitor","code":[4,2,3],
+   "questions":["Whose trace was this?","Who carried the patients?"],
+   "echo":["An investigator came around asking about Owen. First person from the city to use the front stairs in years.","They let the stretcher through the gate without a deposit. I didn't think they still did that."],
+   "lines":[
+    ["Four peaks on the left trace. That's me testing the pads on my own wrist. Alice was already gone.","Her husband kept trying to pay me for the cup of tea. If I took the money we'd be done, he said.","I signed the transfer. It was easier to move a dead woman through the gates than a live stranger.","My signature is clear enough. The rest can stay under the tape.","If you take that roll outside, somebody will come for the people on it."],
+    ["I ran the right lift three times before daybreak. Each time the blanket on the top bunk was still warm.","The last man off the lift was my brother. He still takes the stairs if he thinks I'm watching.","The transfer went upstairs with a different patient on each trip. I've got the receipt from the kitchen.","I'll leave a forwarding address. Let the families come to me.","You should see my brother's handwriting. I'd know his name upside down."]
+   ],
+   "tag":"Two metal contacts carry the same patient number.","reveal":"The same discharge record traveled through the city with several people. Each journey ended at a kitchen, never at a cemetery.",
+   "dilemma":"A redacted record protects the patients. The signed roll could help families prove their relatives survived.",
+   "actions":["Cover the names and copy the trace","Keep the signed transfer roll"],"result":["Names sealed with the clinic.","Original patient roll collected."]
+  },
+  {
+   "name":"Rooftop Kitchen","title":"The empty place","light":"Call the next order",
+   "signal":"He buys the window seat beside him, too.",
+   "cast":[49,48],"thing":["token",7,"Enamel bowl"],"machine":"Order rail","code":[1,3,2],
+   "questions":["Who pays for the soup?","Who gets the other bowl?"],
+   "echo":["Ruth sent over a strip of paper with all the names covered. I could tell who'd been in by the orders alone.","Somebody brought a list into the kitchen. Half the room stood up. The other half walked out."],
+   "lines":[
+    ["One bowl on the left shelf, even when we close. Leon comes by to turn it over.","I put his wife's soup on the menu. First time I made it, he came all the way up here to complain about the salt.","He paid for two and ate standing up. I started saving the change in an old film tin.","Good. Let her spend it on a proper supper with him. I'll do the washing up.","That buys us most of a winter. He'll notice the tin's light."],
+    ["Two spoons in the right drawer. If somebody takes one, Luis goes out and buys another pair.","I used to bring my father here. He had this trick of putting his thumb in my soup to tell if it was hot.","Those coins belong to the people who took the seats. Anybody could borrow them. Only Leon ever paid them back.","It's her money as much as anyone's. Make sure she knows where it came from.","Put the tin back by the onions. The steam keeps the coins clean."]
+   ],
+   "tag":"Three notches have been filed under the lip.","reveal":"A reel label inside the coin tin bears a diver's address. The film is missing. The last payment came from Cora's wages.",
+   "dilemma":"Cora could use the money to travel with her father. The kitchen uses it to keep serving people between paydays.",
+   "actions":["Set the tin aside for Cora","Leave it with the night cooks"],"result":["Two fares and dinner are covered.","The night kitchen stays open."]
+  },
+  {
+   "name":"Juniper Apartment","title":"The lens under water","light":"Unseal the housing",
+   "signal":"I finally asked him who the second ticket was for.",
+   "cast":[52,39],"thing":["token",10,"Gold visor"],"machine":"Diver's pressure rig","code":[2,1,3],
+   "questions":["What did the diver find?","Who filmed the platform?"],
+   "echo":["She counted the coins out twice and put them in an envelope marked Sunday. That's the day he gets back.","The kitchen sent up a bowl with a note under it. Cora says to tell you she'll walk."],
+   "lines":[
+    ["Two taps on the left valve. That means you've found somebody. My father kept tapping till his air ran out.","He came up under a cinema seat. Couldn't swim for a year after that. He still likes the pictures.","The reel was inside the diver's hood. Alice had wrapped it in the bus timetable.","I used to think getting a thing back was the same as getting it fixed.","Noel won't like it. He thinks everything gets better if enough people see it."],
+    ["The right gauge stopped at three. I was holding my breath in sympathy with a piece of machinery.","Alice was the only person I knew who could change a reel in the dark without licking her fingers.","There are two exposures. One shows the rescue. The other is twelve feet of Leon waiting for his daughter.","I can keep both images in register. I can't stop people picking which one to believe.","I'll cut it at the splice. Give me a minute. That's the only bit where she laughs."]
+   ],
+   "tag":"A single star is stamped into the hinge.","reveal":"The exposure shows a conductor holding a gate open beyond the official closing time. A second image overlaps it, filmed through a carriage window.",
+   "dilemma":"Showing the whole reel would put Cora at the gate. Separating it preserves the family scene but loses the time stamp.",
+   "actions":["Keep the exposures together","Separate the family footage"],"result":["The complete reel is ready.","The home movie is on its own spool."]
+  },
+  {
+   "name":"Meridian Cinema","title":"The window seat","light":"Run the reel",
+   "signal":"He said, when you're ready, it's yours.",
+   "cast":[32,41],"thing":["relic",9,"Instant camera"],"machine":"Film projector","code":[4,3,2],
+   "questions":["What happened when you saw him?","Why keep buying the seat?"],
+   "echo":["I know that coat. When my mother moved the camera, I stepped right across myself.","That's how I remember the train. Just the windows and his face looking out."],
+   "lines":[
+    ["Four frames on the left are blank. I stood in front of the lens to keep her from seeing me cry.","I told him I was working nights. Then I took the train behind his, every Sunday for six years.","You can see my reflection. I was sitting on the platform the whole time. I thought he'd get off if he saw me.","I can speak for myself. Let him sit close enough to kick me if I start lying.","Give us the room for a minute. He owes me six years of weather."],
+    ["Two sprockets on the right. Her mother taught me to thread this thing with my eyes shut.","I used to sit on the aisle so she'd have the view. I think she thought I was keeping her out.","I saw her every time. You're allowed to be ready at different times. Nobody tells you that.","I want them to hear the bit where she asks if the gate is still open.","All right, then. I'll start with the year it never stopped raining."]
+   ],
+   "tag":"Three pale scratches run across the lens cover.","reveal":"The film holds a precise record of the last train and an ordinary Sunday. The projection booth feeds both the auditorium and a screen outside.",
+   "dilemma":"The family can speak at the hearing tonight or keep this showing between themselves. Either way, you must decide what happens to the print.",
+   "actions":["Ask them to testify together","Offer them a private screening"],"result":["They agreed to go on the record.","The auditorium is closed to strangers."]
+  }
+ ],
+ "endings":[
+  {"title":"A public print","label":"Lodge a public print","who":[32,41],"lines":["I went to tell them about the gate. Somebody in the back called out my mother's name, and then I couldn't get a word in for the cheering.","The city paid me back for the second seat. First time I've been able to afford a Sunday off."]},
+  {"title":"The late show","label":"Give the only print to the family","who":[41,32],"lines":["We missed our train. I bought the next two tickets and she made me take the window.","He fell asleep before we got to Carillon. I went round the loop again so I wouldn't have to wake him."]},
+  {"title":"One frame at a time","label":"Make an anonymous station print","who":[32,41],"lines":["They put the picture in the ticket hall. All you see is an open gate. Every morning somebody leaves a fresh coat underneath it.","She's teaching me to use the little press. You can fit two names in the space they leave for one."]}
+ ]
+}
