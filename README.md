@@ -2,6 +2,60 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V29 · The Six Metre Fare
+
+The meter at Lantern Garage says the last passenger travelled six metres. Someone has paid the fare twice. Take the receipt to Kai Bennett, then decide whose account to follow across South Port.
+
+![Six in-game frames from the South Port investigation](docs/South_Port_V29.jpg)
+
+### Play High Water
+
+Open **The_Ebb_Line_V29.html** locally in desktop Chrome or Edge with WebGL 2 and hardware acceleration. Select **High Water**. Use **Export save** on an older copy and **Load save** here when changing paths or computers. Local browser storage may be separate for each file.
+
+1. Press **J** in flight and choose **Fly & walk inside** for Lantern Garage. Manual flight is always available. Movement cancels guidance.
+2. Press **2** for **Night rate**, then **T** to walk over to Kai. Select a numbered response. **R** replays a line and **E** leaves the conversation.
+3. Check **J** for new leads. On foot, select one to set its waypoint. Press **F** to leave the building, **F** again outside to board and **G** to fly to the waypoint. At the right address, the notebook can walk Eli directly to an object or contact.
+4. For free exploration, use **M** for all 18 landmarks and **B** for all 15 aircraft. Try **Sump Junction** in night rain. On the ground, walk through the entrance in either direction with **WASD** or approach with **E**. **V** changes camera and **N** cycles the outdoor lighting.
+
+### South Port
+
+- Eli, the camera and the building share one continuous 3D space at the public door. The view back through it includes the street and parked aircraft. The room loads on approach. Some distant views through windows use stills.
+- All 18 landmark public floors have a contact and four examinable objects. The optional case uses six of those addresses. Earlier discoveries count. Choices enter the notebook and affect the last interview and return visit. The 40 newly synthesized English lines total 4 min 22 s. Timing data drives the mouths. Eli's response choices are text.
+- Each of the 18 streets gets its own vendor and fixtures based on six stall layouts. Nearby pedestrians share walking rigs. The [elevated railway](viaduct29_notes.md) runs two opposing four-car sets per station at Sump Junction, Meridian Rail and Cinder Loop. The track and supports affect flight clearance. Trains are ambient.
+- The public floors are the accessible parts of the towers. Outlying buildings reuse plans and residents. The aircraft and landmark models follow the earlier Higgsfield designs. The game uses Three.js and the browser's WebGL renderer. The Blender and GLB studies contain the street sets and elevated railway, with gameplay behaviour implemented in JavaScript.
+
+### Rebuild and check V29
+
+Use Node 22, Python 3.11+ and FFmpeg. The compact GitHub checkout restores missing files from local packs. The full Git bundle includes the source media. Both use the same build.
+
+~~~sh
+npm ci
+python3 apply29.py
+~~~
+
+Open **D09.html**. Tests require Python Playwright and a Chromium executable. Set **CHROME_BIN** if Chromium is elsewhere.
+
+~~~sh
+python3 unpack25.py --verify
+node people29_test.mjs
+node viaduct29_test.mjs
+TEST29=1 python3 review29.py
+PATH29=1 python3 review29.py
+CASE29=1 PACKED29=1 python3 review29.py
+python3 smoke29.py
+~~~
+
+The tests cover continuous manual entry and exit, aircraft and arrival controls, 108 interior routes, evidence, dialogue playback, saves and the packaged menus. To reproduce the six frames, use the camera harness and the contact sheet template.
+
+~~~sh
+WIDTH=1112 CAP='talk.1.1 stand.0.1 street.9.1.27 door.1.1.24 rail.13.0.36.40 fly.4.1' python3 review29.py
+python3 capture29.py
+~~~
+
+The [stall exporter](street29_export.py) and [railway notes](viaduct29_notes.md) include Blender 4.3 export and verification commands. Recorded clips and timing tables are included. Rebuilding them from the script with Kokoro is optional. See [renderlines29.py](renderlines29.py).
+
+## Earlier releases
+
 ## V28 · High Water
 
 In South Port the streets go all the way up. Choose a ship, land off the night route, then follow a pair of amber strips to the public door. At Lantern Garage a meter receipt covers a fare of just six metres. The handwriting under the tip box might explain why.

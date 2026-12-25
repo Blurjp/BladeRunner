@@ -1,0 +1,25 @@
+.sky28 .log29{color:#fcdfaf;border-color:#f6b26e7a}
+.sky28 .talk29{border-color:#6cbbbd;color:#dcfdff}
+.sky28.interview29{background:linear-gradient(#07141caa,transparent 22%,transparent 48%,#031016d7 82%,#050e13f5)}
+.interview29 footer{max-width:85em;left:50%;right:auto;width:94%;text-align:center;transform:translateX(-50%)}
+.interview29 footer p{color:#fffcf0;font:400 clamp(18px,1.43vw,32px)/1.34 Georgia,serif;margin:.46em auto .72em;max-width:53em;text-shadow:0 1px 4px #000,0 1px 9px #000}
+.interview29 footer nav{justify-content:center;gap:.8em}
+.interview29 .hint29{font:500 1em/1.44 monospace;color:#ffd9a9;letter-spacing:.055em}
+.interview29 .answer29{background:#091922f5;color:#f8faf9;padding:.8em 1.18em;border-color:#ecb37696}
+.interview29 .answer29:hover,.interview29 .answer29:focus-visible{background:#ffce8c;color:#1d2226}
+.interview29 .answer29:hover kbd,.interview29 .answer29:focus-visible kbd{color:#553706}
+.menu28.book29 section{width:min(65em,90%);max-height:79%;top:54%;padding-right:1.4em;scrollbar-gutter:stable}
+.book29 h2{margin-top:0}
+.book29 h3{font-size:1.53em;line-height:1.16;margin:.42em auto}
+.book29 article{display:flex;align-items:center;justify-content:space-between;gap:1em;border-top:1px solid #71a5ab63;padding:1.3em .2em}
+.book29 article button{flex-shrink:0;padding:.85em 1.14em}
+.book29 article p,.book29 .leaf29 p{margin:0}
+.book29 article p{color:#a6d6d7}
+.book29 .leaf29{padding:.81em 0;border-top:1px solid #91b8c330}
+.book29 .leaf29 label{font-size:.77em;color:#9bb8bc}
+.book29 .leaf29 p{margin:.35em 0}
+.book29 .leaf29 em{color:#cec1a9;font-family:Georgia,serif}
+.book29 .quiet29{padding-top:.96em;font-size:.84em;color:#aaa89c}
+@media(max-width:980px){.interview29 footer p{font-size:16px}.interview29 footer nav{gap:.36em}.interview29 .answer29{padding:.69em .7em}.sky28 nav{gap:.27em}.sky28 button{padding:.45em .65em}}
+@media(max-height:460px){.interview29 footer p{margin:.3em auto .5em;font-size:15px}.interview29 .hint29{font-size:.91em}}
+@media(max-width:590px){.book29 article{align-items:flex-start;flex-direction:column}.sky28 header div{min-width:36%}.interview29 footer p{font-size:15px}.sky28 header nav{flex-wrap:wrap}}

@@ -1,0 +1,83 @@
+{
+ "title":"The Six Metre Fare",
+ "actors":[7,8,0,5,15,23,4,3,9,14,12,20,16,13,2,17,18,22],
+ "route":[0,2,3,6,11,1],
+ "evidence":[1,1,3,1,3,3],
+ "objects":["Night rate","Flight log","Lunch tins","Water table","Cutting desk","Departure book"],
+ "prompts":[
+  "Who paid for a flight of six metres?",
+  "Why would a medical pilot draw a staircase?",
+  "What fits inside a loaf of bread?",
+  "Who pays water for a flat without a door?",
+  "Who decided which part of the recording to keep?",
+  "Why did two guests sign with the same hand?"
+ ],
+ "visits":[
+  "There is a brass meter by Dispatch. Take a look at the last fare. I have paid it twice already.",
+  "I gave away my good pen to a guest with a tremor. Now I have to borrow it every time I need to sign something.",
+  "I keep a chair on the landing. Once the doors open, everyone is so pleased to see someone sitting up that they forget to ask who did the carrying.",
+  "You can trace our hot water pipes by the little boots people leave out to dry. I can tell you which children have grown just by looking at the gaps.",
+  "If you are waiting for the last train, sit on the left. You will see your own window go by on the other side.",
+  "Every evening someone holds a paper star up to my telescope. I have started putting it in the forecast.",
+  "My first week here I painted all the doors the same green. Took me three nights to find my own flat.",
+  "For a new hand I ask people to bring something they want to hold. Yesterday a man arrived with an egg.",
+  "There is a booth with eleven coffee cups and one chair. I keep it that way for the woman who used to book it.",
+  "When a family leaves, I hang their ribbon over the stall. Makes the place look busy enough for them to come back.",
+  "Listen to the bell when the wind swings east. You can tell which carriage has a window open.",
+  "I can cut ten minutes out of a speech and nobody minds. Take the breath before a name and people start to cry.",
+  "Seventeen people bought one fish this morning. They were all standing here when I put it back in the water.",
+  "A kid asked for a ticket for a swallow. I punched it and left the date blank.",
+  "I used to know every bed here by its squeak. On paper they all sound exactly alike.",
+  "Someone keeps moving a blue container at night. Whoever does it puts the crane seat back at my height.",
+  "You learn a lot about a ship by watching which line they throw to shore first. That one came in with a washing line.",
+  "I left twelve seconds of a gate opening in the relay. It is the only sound on the station that my dog recognises."
+ ],
+ "interviews":[
+  {
+   "start":"My brother Wade hired the cab. He wrote, for the stairs. Three weeks ago they sent me his watch and a letter telling me he had died at work.",
+   "ask":["What did you do with the watch?","Show me the meter history."],
+   "reply":["I wind it at breakfast. It keeps losing six minutes. The pilot took a patient to Kestrel Roof. And Hugo at Holloway still packs Wade a lunch.","Six metres straight up. The pilot signed in at Kestrel Roof. The cab still had a Holloway bread wrapper on the seat."],
+   "log":"Wade Bennett hired a cab after his reported death. Check both the landing desk and the bakehouse."
+  },
+  {
+   "start":"Wade asked me to mark his mother as walking. Then he lifted her out of that cab and carried her all the way to the ward.",
+   "ask":["Why risk your job for him?","Who would see that form?"],
+   "reply":["My father spent his last year on the ground floor of a car park. They called it accessible housing. I signed the form.","Housing gets our forms before the family does. If she cannot manage stairs, they split up the household before supper."],
+   "log":"Nina signed a walking assessment to keep the Bennett household together."
+  },
+  {
+   "start":"That little tin used to be mine. Wade asked me to drill a hole through the lid. I listened once. His mother was teaching him to whistle.",
+   "ask":["Was she on the other end?","Where did the thread go?"],
+   "reply":["Clear as a bell. In the middle of the tune she stopped to scold him for biting his nails. Ask Della about the empty flat.","Right up the water riser at Loft Forty One. I had to leave the joint loose so the thread could move."],
+   "log":"A thread telephone runs up the water riser. Della keeps the accounts at Loft 41."
+  },
+  {
+   "start":"Wade fell six metres fixing our lift. They paid his mother a death benefit before he woke up. If he signs his name, she owes them every penny.",
+   "ask":["Seal the tenants’ names. I only need the repair date.","Let me copy the full list of witnesses."],
+   "reply":["I can give you that. And a recording. Inez at Studio Nine knows which bit to play. Tell her I kept my promise.","There. Three families on that page have no papers. If they come to my door, I will tell them exactly who asked for their names."],
+   "log":"The accident report was signed before Wade woke. A recording survived at Studio Nine."
+  },
+  {
+   "start":"Hear the clicks? That is the lift brake. Somebody held it open during the rescue. The city edited out the whole six seconds.",
+   "ask":["Keep just the sound of the brake.","Keep the names on the original tape."],
+   "reply":["I can put those six seconds on the air without putting a tenant on the stand. Vera keeps the original work order at the Orison.","Then listen to the last voice. That is Kai, telling his brother to let go. Vera at the Orison has the work order he signed."],
+   "log":"The brake was held open. The Orison has the original work order."
+  },
+  {
+   "start":"Two signatures. I held the pen for Wade. Kai held my wrist. Neither of them could stand to see what the other had written.",
+   "ask":["Give the order back to Wade.","File the brake evidence with the union.","Send the signed record to the city."],
+   "reply":["Then he gets to choose his own name in the morning. Will you stay while I make the call?","Put my name on the envelope. I have been watching that lift from this desk for nine years.","I will sit with his mother when the letter comes. Somebody ought to be in the room when a city changes its mind."],
+   "log":"Vera produced the work order and asked who should receive it."
+  }
+ ],
+ "after":[
+  "He took the watch. I got a call this morning asking how to wind the thing. We spoke for nearly an hour.",
+  "They shut down three lifts for inspection. There is a queue of cabs outside and every driver has turned the meter off.",
+  "There was a letter for Wade under the door. First thing he did was pick it up and look at his name through the window in the paper."
+ ],
+ "responses":[
+  "After hours, a cab climbs six metres outside the kitchen. Someone inside opens the window.",
+  "The night shift starts an emergency lift service. A mechanic leaves a watch on the dispatch desk.",
+  "Two letters arrive together. Vera turns off the desk bell and takes a chair upstairs."
+ ]
+}
