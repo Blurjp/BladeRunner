@@ -1,0 +1,202 @@
+[
+  {
+    "index": 56,
+    "name": "November Rain",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "places",
+    "prompt": "A dense old vertical coastal city through a rain-streaked apartment window at 1 am, elevated trains and harborside roof gardens, thousands of amber squares punctuating blue haze, narrow illuminated magenta arc at far right. Distant structures seen across a concrete canyon, heavy rain, exterior view fills screen. No frames, no interior. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "0db53e70-2c72-4834-9652-ee06675afd8b"
+  },
+  {
+    "index": 57,
+    "name": "Kitchen",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "1930s worn rental unit galley kitchen, stained ivory glazed tile backsplash, pale moss green cupboards with burnished nickel pulls, metal rail supporting mismatched copper pans, warm globe lamp. Cabinetry and backsplash only, no stove or counters. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "d1a4e2b5-43a4-447b-9bc4-b31f275a13b5"
+  },
+  {
+    "index": 58,
+    "name": "Distemper",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Seamless tileable worn deep bottle-green painted wall, fine vertical lines of faded embossed damask wallpaper, some patina, small torn edges rubbed to bare ochre plaster, subtle water streaks, no objects, flat diffuse lighting. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "8cd4b17b-7073-4c88-a4be-ea2a5329af28"
+  },
+  {
+    "index": 59,
+    "name": "Bedside",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Vintage walnut built-in bookshelf in sleeping quarters, packed with dogeared notebooks, black vinyl, old ham radios, tape spools, filament lamps and an old mechanical clock. Amber pool of light hits brass details. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "2787d998-43fb-4689-94df-670449e2c535"
+  },
+  {
+    "index": 60,
+    "name": "Lift",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Center parting pair of fully closed industrial apartment elevator sliding steel doors with central seam and inset dark portals. Vertical bands of flaking pale gold paint, tarnish and two indented horizontal reinforcement struts. No wall outside the two door panels. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "ac171897-86f6-4f41-a5c8-0622173e118d"
+  },
+  {
+    "index": 61,
+    "name": "Lines",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Old analog telephone operator switchboard with long violet patch cords, glinting chrome plugs, black bakelite toggle switches, luminous golden bulbs, round switch jacks, orderly matrix of sockets amidst purposeful repairs. Deep teal metal. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "f671390c-ebd9-4eb4-9efd-ca4cc47f12ed"
+  },
+  {
+    "index": 62,
+    "name": "Manifold",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Dense wall of hydraulic machinery in an industrial pump room. Rusting cast iron pipe manifolds, condensate and droplets, huge rough flanges, orange wheels and bronze mechanical pressure gauges. Cool overhead practical lighting. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "ed5cbbd1-ea19-4342-b147-5bae0c2beddc"
+  },
+  {
+    "index": 63,
+    "name": "Archive",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Grand bank of aged audio archives. Steel filing shelves full of hundreds of cinema-sized magnetic tape reels each with five triangular spokes, bruised orange casings, cardboard sleeves and red cloth tags. Tidy ordered rows, mixed metal colors. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "860752e8-8a85-4d15-b135-d9753e7ab62e"
+  },
+  {
+    "index": 64,
+    "name": "Hull",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Seamless tileable industrial sheet metal wall. Scratched rectangular riveted dark gray steel panels, small rust streaks and weld lines. Pump station infrastructure with worn ribbed seams. Flat cold even light, no visible highlights. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "9da61f58-31ea-4c0a-b707-66849ac26fe4"
+  },
+  {
+    "index": 65,
+    "name": "Surge",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "places",
+    "prompt": "Subterranean drainage complex across waist-deep water, huge vaulted concrete tunnel, deep repeating viaduct arches and corroded pillars disappearing into darkness, amber caution lights reflected in black water. Cold blue industrial fog. Wide frameless scenic background. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "a9524af6-3bcf-465f-b26e-d8b8958c352c"
+  },
+  {
+    "index": 66,
+    "name": "Cuttings",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "places",
+    "prompt": "A perfectly perpendicular side view of the long wall of a dark underground train tunnel as seen from a passing car, horizontal pipes and repeating buttresses, regular cold blue lights, textured dark tile and copper wiring, parallel to the picture plane, seamless left and right, no track, no window frame. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "d37b4795-f606-40ef-b6ec-41a4f1ce023d"
+  },
+  {
+    "index": 67,
+    "name": "Platform",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "places",
+    "prompt": "A deserted night train platform seen perpendicular from the tracks as if from a train window. Entire length of platform centered with rows of riveted iron supports, wet black and ivory ceramic tiles, benches, incandescent amber lamps, yellow safety stripes, steam rising. Side view, parallel to picture plane, no trains or people. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "a89d7808-8836-4c8e-bcff-4d392c6a77b6"
+  },
+  {
+    "index": 68,
+    "name": "Train doors",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "A pair of center-parting fully closed subway double doors in worn brushed steel. Two rounded small rectangular windows of smoked black glass, yellow painted vertical striping, thick black rubber central seam and gap. These two doors fill entire frame. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "7e66ddd6-d8a2-476b-956e-0a2083d6b8ca"
+  },
+  {
+    "index": 69,
+    "name": "Validator",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "An antique brass mechanical railway ticket validator faceplate with a single wide horizontal glowing amber slot at its center, cast steel teeth, old bakelite burnt-orange buttons, brass detail, secured with four flathead screws, narrow green diode. Device fills entire square. Material texture for 3D game. Front elevation, camera exactly perpendicular to surface at eye height. Orthographic flat square pattern, edge to edge, no perspective, no surrounding room or floor. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "0bbdc1d1-19fe-440a-8ba8-39238a073e37"
+  },
+  {
+    "index": 70,
+    "name": "Night Tenant",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "film_story",
+    "prompt": "Cinematic establishing shot of the corner of a rundown apartment tower at night, seen across a narrow 70th-floor abyss from another tower. A single rain-lashed apartment opening on the far RIGHT with the silhouette of an empty crooked brass lamp illuminating an old apartment kitchen, and a dangling phone receiver. Window the sole source of inviting amber, the rest of the tower cold petroleum blue in smoky mist, faded concrete geometry, pneumatic conduits. Left half dark negative space. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "a66396f4-d433-4bc8-868d-99bcd74e4817"
+  },
+  {
+    "index": 71,
+    "name": "The hollow",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "prompt": "The dust-free rectangular void left by a missing stove in a small green kitchen. On the right, a tiny brass subway ticket on a dusty tile, three circular imprints from copper pipes on the chipped ceramic, severed gas valve. Narrow warm light and cold reflected rainy city light. Intimate cinematic detail frame. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "c3542c99-2933-4d32-a18b-ee208176e2b4"
+  },
+  {
+    "index": 72,
+    "name": "After the tone",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "prompt": "Cinematic close shot in a dark rented bedroom. On right foreground, a clumsy vintage teal telephone answering machine with two visible cassette reels and one amber blinking bulb, metal numbered wheel, worn walnut shelf next to rain-lashed windows. Left half dark and uncluttered. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "44148036-0b1c-4748-a38d-906b0ef29fdd"
+  },
+  {
+    "index": 73,
+    "name": "Line 09",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "film_story",
+    "prompt": "Cinematic shot on a flooded train platform. A hulking square-faced retrofuturist metro train arrives through fine rain spray with brilliant triple lamps, scratched golden steel train face with a thick black strip, RIGHT third of frame, two dazzling god rays, dusty blue mist, shadowed left side. Original realistic subway system. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "63b36482-c0aa-48a2-963e-c0d0320a5e3e"
+  },
+  {
+    "index": 74,
+    "name": "The subscriber",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "film_story",
+    "prompt": "Extreme close-up of a massive vintage telephone exchange. On the far right black rotary telephone receiver hangs from a fraying red cord above a sea of hundreds of amber switchboard jacks, a single isolated green lamp, an exchange flooded with dim blue haze. Empty left half in deep foreground shadow. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "49995b11-27b1-4598-8633-66bf1ff559d9"
+  },
+  {
+    "index": 75,
+    "name": "Low water",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "film_story",
+    "prompt": "A quiet harbor at predawn. Exposed concrete steps descending to a vanishing tide. A huge concrete coastal floodgate has risen just enough to let a ribbon of copper daylight through on the RIGHT, revealing a dark row of displaced apartment windows below water level. Close foreground out of focus on left, cool blue tones and film grain, eerily still. Original retrofuture coastal noir, practical construction, detailed believable wear and photographic material response. No people, no readable letters, logos, watermarks, UI or captions.",
+    "job_id": "ff4e60e0-0d8b-44c9-a086-268657b47db0"
+  }
+]

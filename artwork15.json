@@ -1,0 +1,262 @@
+[
+  {
+    "index": 30,
+    "job_id": "38a563db-fed2-4999-924b-3f0f81fab4e0",
+    "name": "Rain_Sky",
+    "model": "auto",
+    "use_case": "nature_animals",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "Wide continuous seamless panoramic sky dome sky texture at late twilight, upper third dark navy soft cloud ceiling, thin backlit apricot glow at horizon over hazy calm sea, smooth soft low cloud banks and streaks of distant rain in deep blue grey. Only sky, no buildings, no land. Horizon across lower third, seamless left to right. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 31,
+    "job_id": "f016f844-14a4-4bca-aab7-c431e29f6138",
+    "name": "Apartment_Facade",
+    "model": "auto",
+    "use_case": "other",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "prompt": "Seamlessly tileable high rise wall facade texture, tightly framed full frontal perfectly orthographic elevation cropped to edges. Irregular brutalist balconies, dark metal cast concrete modular mullions, ventilation grilles, diverse lit and unlit tiny windows, dim tungsten and sea green rooms, twelve floors, no roof or ground. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 32,
+    "job_id": "4e8d49f9-405f-4589-bb70-799bc6c368fd",
+    "name": "Central_Entrance",
+    "model": "auto",
+    "use_case": "places",
+    "aspect_ratio": "4:3",
+    "resolution": "2k",
+    "prompt": "Underground train station entrance at night descending escalators brilliant amber wayfinding lights, metallic shutter and brushed steel with yellow chevrons. Architectural game storefront texture. Flat straight-on facade elevation, no angle, edge to edge single storefront shot from across the road, no vehicle, pavement or sky, entrance completely visible. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 33,
+    "job_id": "c6b369ab-98d8-4e8a-9eaa-8438097f11ad",
+    "name": "Low_Tide_Club",
+    "model": "auto",
+    "use_case": "places",
+    "aspect_ratio": "4:3",
+    "resolution": "2k",
+    "prompt": "Velvet underground jazz lounge entrance in heavy rain at night, luminous crimson arch, midnight purple neon, brass revolving door, red ropes, elegant dim lobby. Architectural game storefront texture. Flat straight-on facade elevation, no angle, edge to edge single storefront shot from across the road, no vehicle, pavement or sky, entrance completely visible. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 34,
+    "job_id": "f1906602-ebc9-40a1-b86a-2dd02718453e",
+    "name": "Freight_Shutter",
+    "model": "auto",
+    "use_case": "places",
+    "aspect_ratio": "4:3",
+    "resolution": "2k",
+    "prompt": "Old port warehouse loading dock, rusted rolled-up door, stacks of wet grey and orange freight crates, faded diagonal hazard stripes, industrial pendant lights at night. Architectural game storefront texture. Flat straight-on facade elevation, no angle, edge to edge single storefront shot from across the road, no vehicle, pavement or sky, entrance completely visible. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 35,
+    "job_id": "07018b5e-6a86-4dde-af68-c2d71c9d5f0c",
+    "name": "Residential_Entry",
+    "model": "auto",
+    "use_case": "places",
+    "aspect_ratio": "4:3",
+    "resolution": "2k",
+    "prompt": "Port district residential ground floor entryway, rain drenched brutalist apartment, warm illuminated lobby and rows of small brass mailboxes, blue tiled steps, conduits. Architectural game storefront texture. Flat straight-on facade elevation, no angle, edge to edge single storefront shot from across the road, no vehicle, pavement or sky, entrance completely visible. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 36,
+    "job_id": "608d990d-f6f5-48db-a5a9-f0f21f58eda6",
+    "name": "Rooftops",
+    "model": "auto",
+    "use_case": "other",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "prompt": "Seamlessly tileable orthographic overhead texture of industrial rooftops. Slate grey concrete with grouped HVAC fans, service hatches, vents, metal ducts, worn coatings, edge to edge, neutral lighting, top view. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 37,
+    "job_id": "57a024f2-5045-4a21-a71e-0638e138f95a",
+    "name": "Runway",
+    "model": "auto",
+    "use_case": "other",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "prompt": "Seamlessly tileable runway surface material albedo, tightly framed overhead flat scan of dark charcoal cracked asphalt with subtle parallel vertical rubber skid marks of airliner tires. No stripes or paint, only black asphalt. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 38,
+    "job_id": "1d94f613-e6fc-43b8-8fd0-d75bd9f2b094",
+    "name": "Flight_Instruments",
+    "model": "auto",
+    "use_case": "other",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "Straight-on perfectly front-on isolated instrument panel for a near future passenger shuttle, black glass digital avionics, central blue artificial horizon, green radar screens both sides, grids of amber lighted toggle switches. Fill image edge to edge with one symmetrical control panel, no windows or exterior, no seat or hands. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 39,
+    "job_id": "0c409dc8-0df4-4de4-8a4f-14c884ef6e7e",
+    "name": "Pressure_Hatch",
+    "model": "auto",
+    "use_case": "other",
+    "aspect_ratio": "4:3",
+    "resolution": "2k",
+    "prompt": "Flat orthographic wall texture for a spacecraft interior emergency bulkhead, center sealed split pressure door, thick white rounded panels, red-orange emergency strip lighting and warning chevrons, recessed bolts, central circular locking wheel. Edge to edge full door, no surrounding floor or room. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 40,
+    "job_id": "43c99037-347f-4b75-b830-49a39ea81016",
+    "name": "South_Seawall",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "Establishing shot across the water toward a colossal harbor transfer tower and elevated metro bridge in driving rain, deeply shadowed left half of frame, small silhouette in long dark coat at right watching a single bright orange train, amber harbor floodlights bloom in slate blue fog. Dramatic widescreen composition. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 41,
+    "job_id": "e0561b3f-3ccc-4500-bfa4-2f7e7863821b",
+    "name": "Diner_Receipt",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "Inside an all-night harbor diner. Close shot of a scarred steel counter, one blue ceramic mug and one empty chair beside a bright amber rain-streaked window, a thermal receipt with a split violet semicircular stamp beneath the mug, interior is intimate and lived in. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 42,
+    "job_id": "69d3d540-280f-4965-b334-6632734f471c",
+    "name": "Mercy_Ward",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "Cinematic view through glass into an empty ferry hospital incubator transport bay. A yellow empty transport cradle with wheels and amber beacon stands next to a stainless wall of blue oxygen cylinders, wet tracks on floor. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 43,
+    "job_id": "e30f6962-ed62-4699-a96c-9c857a788f9b",
+    "name": "Central_Switch",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "Cinematic close view of a night shift analog train dispatch console with three bright red lamps and an obsolete open reel tape deck built into it, wired enamel black and brass controls, empty desolate station visible behind. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 44,
+    "job_id": "1cb1cc4e-4893-45ac-8984-0226c64b35e7",
+    "name": "Pier_Lockbox",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "Cinematic forensic photograph of an open dark grey customs evidence box under hard amber work lamp. A pale blue glazed porcelain shard with a purple half circle stamp and a small copper token lie inside on black foam. In a rain dark cargo shed. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 45,
+    "job_id": "1bca6193-e215-48a5-ae28-63091b00c160",
+    "name": "Beacon_FM",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "A tiny radio booth looking out on a storm and dense stacked port skyline in rain, silver studio microphone and glowing amber on-air bulb, foam soundproofing and abandoned headphones, desperate quiet atmosphere. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 46,
+    "job_id": "534ee3b9-c3d8-49c9-ad0d-b58632418539",
+    "name": "Rooftop",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "Cinematic over the shoulder view of the back of one adult investigator in a dark overcoat at a rooftop railing looking toward a rescue ferry with powerful searchlights arriving in blue harbor fog before dawn. Face not visible, no text. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 47,
+    "job_id": "ad9576c7-c644-48a5-84e6-3d4b8ab80b5d",
+    "name": "Ticket",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "Mysterious close-up of a mechanical punched brass ticket with a single crescent hole wedged into a dark steel ferry turnstile at night, cyan backlight, scuffed metal, realistic wet surface and water drops. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 48,
+    "job_id": "25bdd8ae-48a6-4a99-b1f5-747861ea004f",
+    "name": "Last_Cup_Wall",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "prompt": "Late night diner. Behind the counter wall from the Last Cup. Tea-colored tile backsplash, pots, row of blue porcelain cups, vintage industrial Italian espresso machine, shelves with stainless carafes, old amber filament light above. Amber and low teal shadows. Front-on perfectly flat wall texture map, shelf directly facing camera. Fill image completely with this one wall, edge-to-edge. No visible floor, no ceiling, no people. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 49,
+    "job_id": "11a399f2-8e50-4b6d-897c-d55a5737525c",
+    "name": "Mercy_Wall",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "prompt": "Night transfer ward hospital utility wall. A bank of glazed pale steel cabinets with vials of medicines, canister of oxygen attached by pressure regulators and deeply layered pale green tubes, a glowing vital signs monitor. Low teal illumination. Front-on perfectly flat wall texture map, shelf directly facing camera. Fill image completely with this one wall, edge-to-edge. No visible floor, no ceiling, no people. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 50,
+    "job_id": "7ee412fd-9512-457f-b0b7-0c6df2b9a017",
+    "name": "Central_Wall",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "prompt": "Old railway signal station switch wall. Bank of intricately wired electromechanical points hand switches, relays, amber and ivory signal bars dotted with red LEDs, stacked metal analogue dials in faded dark metal panel. Warm glowing incandescent dim light. Front-on perfectly flat wall texture map, shelf directly facing camera. Fill image completely with this one wall, edge-to-edge. No visible floor, no ceiling, no people. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 51,
+    "job_id": "bde3319d-599f-47f4-b6d9-000ba7583e36",
+    "name": "Pier_Wall",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "prompt": "Freight warehouse dim industrial blue steel shelf holding stacked canvas postal parcels, vintage harbour lights, storm lamps, marine compasses, old wooden travel trunks leather and nautical lost luggage. Patches of faint orange reflected light. Front-on perfectly flat wall texture map, shelf directly facing camera. Fill image completely with this one wall, edge-to-edge. No visible floor, no ceiling, no people. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 52,
+    "job_id": "691a3861-a303-4600-a5ab-8a431158c040",
+    "name": "Studio_Wall",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "prompt": "Interior wall of an old professional late-night radio station. A vintage tape machine amid a precisely organized array of reel-to-reel tapes on smoked oak shelves, record spines, soft red and amber practical under-shelf illumination. Glimpses of black acoustic foam. Front-on perfectly flat wall texture map, shelf directly facing camera. Fill image completely with this one wall, edge-to-edge. No visible floor, no ceiling, no people. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 53,
+    "job_id": "fedbc15d-ad18-4139-a7d0-d11ebcc8da5f",
+    "name": "Street_Window",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "From inside a ground floor diner through a perfectly clear frameless window the entire wide view outside, only the exterior. A wet sidewalk at night, close curb and deserted wet city road lined with industrial arcade and closed shopfronts. Glowing red neon puddle reflections on wet street and blue rain falling. No interior or framing. Photographic wide outdoor panorama, projected for a game window, no people. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 54,
+    "job_id": "be11a253-5fb5-4633-9519-964e64aa98ac",
+    "name": "Upper_City",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "From inside an elevated cabin through clear panoramic frameless glass. See only the city outside. Rainy port city at night viewed from a rooftop, distant densely packed dark concrete towers and orange flame stacks, hundreds of tiny blue lit windows, smoke and rain over the ocean, clouded night. No interior. Photographic wide outdoor panorama, projected for a game window, no people. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  },
+  {
+    "index": 55,
+    "job_id": "86a585a1-d900-4fa8-8ae4-bcf0da055fac",
+    "name": "Pier_Window",
+    "model": "auto",
+    "use_case": "film_story",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "Panoramic view across the harbor at midnight looking from an empty dock low down at water level. Wind-whipped dark water with streaks of glowing amber lamplight, ancient iron loading cranes, dark massive rusted freighters, sodium pier lights and looming dim towers. Maritime fog, blue. No window frame or interior. Photographic wide outdoor panorama, projected for a game window, no people. Original gritty retrofuture coastal city, photoreal textures, fine credible detail, restrained film grain, realistic proportions. No legible text, posters, captions, typography, graphic overlays or branding."
+  }
+]

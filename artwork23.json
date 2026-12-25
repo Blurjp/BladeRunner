@@ -1,0 +1,134 @@
+[
+  {
+    "index": 0,
+    "job_id": "544c6a57-9853-4aa5-b266-dc18443ae54f",
+    "file_name": "hf_20261225_190018_544c6a57-9853-4aa5-b266-dc18443ae54f.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "16:9",
+    "prompt": "Night at Lantern Court. Edge-to-edge ultra wide anamorphic photographic panorama, from 70m looking across a wide dark ferry harbor at night toward a staggeringly deep vertical futuristic working-class port skyline. Dense layers of weathered architectural megastructures, isolated amber windows, distant hazy teal light, narrow dashes of vermilion sodium vapor, broken reflections on black harbor water lower quarter. Moody low-key blue hour after rain. Realistic lived-in scale. No foreground, window, frames, text, people, UI or letterboxing.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 1,
+    "job_id": "3be3d1a5-3e05-4fe6-842f-213fce586e5a",
+    "file_name": "hf_20261225_190031_3be3d1a5-3e05-4fe6-842f-213fce586e5a.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "1:1",
+    "prompt": "Seamless tileable albedo of a worn luxurious 1960s deep petrol teal fabric wall covering with a tiny, severely faded brass art deco fan pattern, subtle salt staining, intimate vertical apartment, dark and matte. Straight on, flat even diffuse light, no perspective distortion or objects or directional shadows, photographed material, edge to edge, no words.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 2,
+    "job_id": "e3fb4623-a83d-4495-86c7-a622d369fc83",
+    "file_name": "hf_20261225_190032_e3fb4623-a83d-4495-86c7-a622d369fc83.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "1:1",
+    "prompt": "Seamless tileable albedo of old hand-oiled warm brown walnut veneer, close parallel long horizontal grains, faded edges, fine scratches, sophisticated cabin cabinetry. A single continuous flat wood surface. Straight on, flat even diffuse light, no perspective distortion or objects or directional shadows, photographed material, edge to edge, no words.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 3,
+    "job_id": "a75f6bda-79f2-40cb-88c7-5979b435ab60",
+    "file_name": "hf_20261225_190034_a75f6bda-79f2-40cb-88c7-5979b435ab60.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "1:1",
+    "prompt": "Seamless tileable albedo texture, 8 by 8 evenly spaced small old sea-green zellige ceramic kitchen tiles, dark graphite grouting, varied glaze, chipped edges, desaturated subtle petrol teal. Straight on, flat even diffuse light, no perspective distortion or objects or directional shadows, photographed material, edge to edge, no words.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 4,
+    "job_id": "dd88d56e-9258-4f6a-949c-073a5a510da0",
+    "file_name": "hf_20261225_190034_dd88d56e-9258-4f6a-949c-073a5a510da0.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "1:1",
+    "prompt": "Seamless tileable photoreal albedo of scratched antique golden brass metal surface with slight specks of sea salt patina, warm metallic grain, neutral light and no bright reflections. Straight on, flat even diffuse light, no perspective distortion or objects or directional shadows, photographed material, edge to edge, no words.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 5,
+    "job_id": "d78fc8d2-92ce-4d9b-9840-f510e6308eb2",
+    "file_name": "hf_20261225_190035_d78fc8d2-92ce-4d9b-9840-f510e6308eb2.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "3:2",
+    "prompt": "Direct overhead perfectly flat scan of one whole old faded woven oriental rug from a harbor pilots apartment. Rich rust, ochre and desaturated navy, repeated stylized fish and small diamonds interlocked, detailed wool fibers and fine thin borders. Rug fills the canvas all the way out to edges. No frame or floor.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 6,
+    "job_id": "f13149d3-69e2-4e49-9950-91e765e85931",
+    "file_name": "hf_20261225_190036_f13149d3-69e2-4e49-9950-91e765e85931.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "2:3",
+    "prompt": "Edge-to-edge original vintage hand painted watercolor print on rough parchment, deep midnight lighthouse standing on black rocks with a thin sharp warm vermilion light and a single small ferry, great restraint and negative space, foggy blue wash, late autumn, no lettering no frame.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 7,
+    "job_id": "75455f39-112e-4d03-9bac-a72472a32242",
+    "file_name": "hf_20261225_190134_75455f39-112e-4d03-9bac-a72472a32242.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "3:2",
+    "prompt": "Edge-to-edge vintage lithograph print of a two deck diesel harbor ferry in white and brick red running with a low evening tide along a retrofuturistic city, nostalgic hand colored etching, navy, gold and sunbleached teal on paper, flat front view full bleed no frame no lettering.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 8,
+    "job_id": "6749e201-b04f-4e9b-98b2-0fb1247da248",
+    "file_name": "hf_20261225_190134_6749e201-b04f-4e9b-98b2-0fb1247da248.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "2:3",
+    "prompt": "Full bleed futuristic perfume advertisement for a fictional noir city, huge sculptural ruby glass perfume bottle on black obsidian reflecting ripe glowing pomegranate fruit, dark magenta halo, surreal 35mm commercial photography, no text, no logo, no frame.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 9,
+    "job_id": "09412aa0-dfe3-41f1-b865-2f43c979894f",
+    "file_name": "hf_20261225_190136_09412aa0-dfe3-41f1-b865-2f43c979894f.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "2:3",
+    "prompt": "Full bleed graphic nocturnal jazz club poster, graceful Black woman in her forties in profile with very short hair singing into vintage gold microphone under a warm shaft of light, teal smoke, midnight and gold palette, bold graphic ink lithography, no letters, no typography, no frame.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 10,
+    "job_id": "87e963f8-9fe9-46a7-9e97-867455f01458",
+    "file_name": "hf_20261225_190137_87e963f8-9fe9-46a7-9e97-867455f01458.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "3:2",
+    "prompt": "A faded, tender candid snapshot on grainy black and white film taken long ago in a tiny ferry wheelhouse. Tight crop showing two adult married women’s left hands side by side gently resting on the same horizontal section of a large brass ship’s wheel, each hand wearing a single thin plain wedding band. On the left a pale hand with freckles in a rolled up knitted sleeve, on the right a tan weathered hand in a dark pilot’s coat. Distant harbor windows melting into bokeh. Romantic quiet simplicity, clear focus on two rings. Just the photograph filling frame, no faces or lettering.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  },
+  {
+    "index": 11,
+    "job_id": "d61f34ec-f7ec-4e88-a7fd-2168158ca104",
+    "file_name": "hf_20261225_190137_d61f34ec-f7ec-4e88-a7fd-2168158ca104.png",
+    "model": "seedream_5_5",
+    "aspect_ratio": "1:1",
+    "prompt": "Seamless tileable scan of delicate antique white porcelain with cobalt blue decorative tiny swallows and a spare hand-painted celadon wave motif. Fine glaze crackle, flat surface texture, uniform repeat. Straight on, flat even diffuse light, no perspective distortion or objects or directional shadows, photographed material, edge to edge, no words.",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "use_credits": true
+  }
+]

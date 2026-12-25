@@ -1,0 +1,67 @@
+.dockHUD19,.dockOverlay19{position:absolute;inset:0;color:#f2eee2;font:clamp(14px,1.08vw,18px)/1.48 system-ui,sans-serif;--steel19:#54757b57;--glass19:#04131ce8}
+:is(.dockHUD19,.dockOverlay19) :is(h2,h3){font:400 clamp(26px,2.42vw,43px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:.2em 0;color:#fff1dc}
+:is(.dockHUD19,.dockOverlay19) small{font:500 clamp(11px,.84vw,14px)/1.35 monospace;letter-spacing:.115em;color:var(--port);text-transform:uppercase}
+:is(.dockHUD19,.dockOverlay19) button{font:500 .96em/1.5 system-ui,sans-serif;background:#0e202afa;border-radius:2px;border:1px solid var(--steel19);padding:.63em 1.08em;color:#def0eb}
+:is(.dockHUD19,.dockOverlay19) button:is(:hover,:focus-visible){background:#173947;color:#ffc180;border-color:#dfa676}
+.dockHUD19 aside,.dockHUD19>footer,.dockHUD19 canvas,.dockHUD19>.dockUse19{position:absolute}
+.dockHUD19 aside{left:2.1vw;top:3vh;width:min(345px,32vw);border-left:2px solid var(--port);background:linear-gradient(127deg,#071820fc,#04111cce);padding:1.1em;pointer-events:auto}
+.dockHUD19 aside>p{color:#bfd4d8;margin:.5em 0 1em}
+.dockHUD19 .dockPin19{display:flex;gap:.9em;width:100%;background:transparent;border:none;border-top:1px solid var(--steel19);font-size:.95em;align-items:center;padding:.56em .65em}
+.dockHUD19 .dockPin19 b{font:15px monospace;color:#9ee5df}
+.dockHUD19 button.onDock19{background:#183139;color:var(--port)}
+.dockHUD19 .dockMeet19{margin-top:.68em;background:#102631;color:#c4d7d8;text-align:center;width:100%;font-size:.92em}
+.dockHUD19 canvas{right:2.1vw;top:3vh;width:clamp(145px,17vw,254px);height:auto;filter:none;border:1px solid var(--steel19)}
+.dockHUD19>footer,.dockOverlay19 nav,.dockOverlay19 header,.dockOverlay19 .buttonsDock19,.cargoDock19 footer,.dockOverlay19 .statsDock19{display:flex;flex-wrap:wrap;align-items:center;gap:.55em}
+.dockHUD19>footer{bottom:3vh;left:2.1vw;right:2.1vw}
+.dockHUD19>footer span{order:1;padding:.6em .86em;background:#04111aba;color:#ced4d0;font-size:.9em}
+.dockHUD19 .launchDock19,.dockOverlay19 .hotDock19{background:#ffc98b;color:#0e1c22;border-color:#ffd299;font-weight:650}
+.dockHUD19 .launchDock19{order:2;margin-left:auto}
+.dockHUD19 button.dockUse19{bottom:19vh;left:50%;transform:translateX(-50%);padding:.9em 1.3em;border-color:var(--port);text-align:center;font-size:1.12em;box-shadow:0 12px 24px #0006}
+.dockHUD19 .dockUse19 small{display:inline-block}
+.dockOverlay19{display:grid;align-items:safe center;justify-items:center;padding:4vh 4vw;pointer-events:auto;overflow:auto;background:#03090ec9;scrollbar-color:#64747a #07141c}
+.dockOverlay19>article{background:linear-gradient(120deg,#0d232c,#07131c 75%);border:1px solid var(--steel19);border-top:2px solid var(--port);width:min(920px,100%);padding:2em 2.3em;box-shadow:0 12px 60px #0007;min-width:0}
+.dockOverlay19 nav,.cargoDock19 footer,.dockOverlay19 .statsDock19{justify-content:space-between}
+.dockOverlay19 nav{border-bottom:1px solid var(--steel19);margin-bottom:1em;padding-bottom:.9em}
+.dockOverlay19 .backDock19{padding:.33em .62em}
+.dockOverlay19 header{align-items:center;gap:1.15em;margin:1em 0 1.3em}
+.dockOverlay19 header img{width:5.2em;height:5.8em;object-fit:cover;object-position:50% 26%;border:1px solid var(--steel19)}
+.dockOverlay19 h2{font-size:clamp(34px,3vw,52px)}
+.dockOverlay19 h3{font-size:clamp(23px,2vw,35px)}
+.dockOverlay19 p{line-height:1.5;color:#bed0d5;margin:.75em 0}
+.dockOverlay19 p.deckQuote19{font:clamp(20px,1.6vw,30px)/1.41 Georgia,serif;color:#fee6c8;margin:.73em 0 1em}
+.dockOverlay19 .buttonsDock19{margin-top:1.25em}
+.dockOverlay19 .stampDock19{color:#ffd095;padding:.68em 1em;border-left:2px solid #ffaa58;background:#f4b0630d}
+.dockOverlay19 .statsDock19{margin:1.14em 0;padding-bottom:1em;border-bottom:1px solid var(--steel19);font-size:.93em;color:var(--port)}
+.dockOverlay19 .benefitsDock19{margin:1.2em 0;padding:1.23em 0 .76em;border-block:1px solid var(--steel19)}
+.dockOverlay19 .routeGrid19{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
+.dockOverlay19 button.jobDock19{display:flex;flex-direction:column;padding:1.03em;align-items:stretch;width:100%}
+.dockOverlay19 .jobDock19 h3{font-size:1.7em;margin:.37em 0}
+.dockOverlay19 .jobDock19 b{display:block;margin-top:auto;color:var(--port);padding-top:.83em}
+.dockOverlay19 .cargoDock19{background:#0a1720;padding:1.1em;border:1px solid var(--steel19)}
+.dockOverlay19 .jobDock19 .cargoDock19{padding:0;background:none;border:none}
+.dockOverlay19 .cargoDock19 footer{padding-top:.77em;border-top:1px solid var(--steel19);color:#aabcc2;font-size:.9em}
+.dockOverlay19 .cargoDock19 strong{color:#ffcb88;font:500 1.31em Georgia,serif;letter-spacing:.02em}
+.dockOverlay19 .dockMinor19{font-size:.92em;margin:1.2em 0 0}
+.dockOverlay19 .pulseDock19,.dockOverlay19 .switchDock19{display:grid;grid-template-columns:repeat(4,1fr);gap:.61em;margin:.7em 0 1.11em}
+.dockOverlay19 .pulseDock19 b,.dockOverlay19 .switchDock19 button{text-align:center;padding:.85em 0}
+.dockOverlay19 .pulseDock19 b{font:14px/1.4 monospace;letter-spacing:.12em;color:#8babac;background:#182f38}
+.dockOverlay19 b.litDock19{background:var(--port);color:#091a20}
+@media(max-width:1120px){
+ .dockHUD19>footer span{display:none}
+}
+@media(max-width:800px){
+ .dockHUD19 aside{width:min(270px,44vw);padding:.84em}
+ .dockHUD19>footer{gap:.35em}
+ .dockHUD19>footer button{padding:.5em .74em}
+ .dockOverlay19>article{padding:1.25em}
+ .dockOverlay19 .routeGrid19{grid-template-columns:1fr}
+ .dockOverlay19 .jobDock19 .cargoDock19 h3{font-size:1.39em}
+ .dockOverlay19 .jobDock19 .cargoDock19 p,.dockOverlay19 .jobDock19 p{margin:.36em 0}
+ .dockOverlay19 .pulseDock19,.dockOverlay19 .switchDock19{gap:.34em}
+}
+@media(max-width:520px),(max-height:560px){
+ .dockHUD19 aside{max-height:52vh;overflow:auto}
+ .dockHUD19 aside h2{font-size:1.46em}
+ .dockHUD19 canvas{width:27vw}
+ .dockHUD19 button.dockUse19{bottom:26vh}
+}

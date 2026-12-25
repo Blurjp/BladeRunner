@@ -1,0 +1,152 @@
+[
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "Across an industrial fishing port at water level in very heavy midnight rain. Tall layered walls of a vast working city, giant cranes, glowing apartment towers above warm fish market stalls. A bank of lightning behind the skyline, black saltwater reflecting cobalt and orange in lower third. Panoramic distant exterior sky plate, horizon in the center. No foreground objects, no framing elements, no window, interior, close ups, screen effects or blur. Deep cinematic vista. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 0,
+  "job_id": "986db604-b3cf-432c-8a6f-797363319cee",
+  "file_name": "hf_20261225_201235_7ffdccfdb21b446980a3e2bf3ec3a06966140e0fba31fac21c9ae61b0122810a_986db604-b3cf-432c-8a6f-797363319cee.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "Elevated trains at station height during a rainstorm. Deep scarlet reflections on railway viaducts suspended over an impossibly deep downtown canyon of neon apartment blocks, towers and side streets beneath a hazy turquoise-black storm sky at night. Panoramic distant exterior sky plate, horizon in the center. No foreground objects, no framing elements, no window, interior, close ups, screen effects or blur. Deep cinematic vista. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 1,
+  "job_id": "a7464846-1346-409d-b71c-4e9bbf99c306",
+  "file_name": "hf_20261225_201236_384bbcfe2f382502da3f2e2d33134a62daf5615237779d4afdf2a659b7f0e5d2_a7464846-1346-409d-b71c-4e9bbf99c306.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "A futuristic hospital skyline viewed from low VTOL altitude, active searchlights streaking through low clouds above angular medical towers with glowing cyan stripes, white ambulance lights glitter through mist. After midnight in heavy rain. A bright electric storm illuminating the right of the sky. Panoramic distant exterior sky plate, horizon in the center. No foreground objects, no framing elements, no window, interior, close ups, screen effects or blur. Deep cinematic vista. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 2,
+  "job_id": "8bedf3f9-2ce9-44a2-bafc-dd3d9ea4705e",
+  "file_name": "hf_20261225_201236_c47fc96204e15b6f962ebb1e388c90e366187576fa20451e73d160fcb7d7358d_8bedf3f9-2ce9-44a2-bafc-dd3d9ea4705e.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "At street level in an enormous container dock during a freezing downpour at first light, huge orange gantry silhouettes in copper light and dust, sea wall stretching across distant city towers, break in the storm. Panoramic distant exterior sky plate, horizon in the center. No foreground objects, no framing elements, no window, interior, close ups, screen effects or blur. Deep cinematic vista. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 3,
+  "job_id": "cd759281-2020-4ed3-882e-21de36734fe7",
+  "file_name": "hf_20261225_201237_5878cc63460cb322699dc84873d09e5b18729f0d262f527017f9a2bda3418312_cd759281-2020-4ed3-882e-21de36734fe7.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "From a kilometer high over a colossal sprawling metropolis of luxury towers piercing black and purple rolling thunderheads, distant art deco passenger zeppelins, orange sunrise ribbon on horizon over a silver ocean, blue flash inside a cloud, breathtaking dawn. Panoramic distant exterior sky plate, horizon in the center. No foreground objects, no framing elements, no window, interior, close ups, screen effects or blur. Deep cinematic vista. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 4,
+  "job_id": "cbf1e9d5-38da-4627-864a-790f99954773",
+  "file_name": "hf_20261225_201238_22276074edde182b4423549abd82c12c5edd959ababe302d6464a13a1ba62ea3_cbf1e9d5-38da-4627-864a-790f99954773.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "From high earth orbit: black and star filled upper half, huge blue-green aurora flowing along the curved horizon of the Earth, hundreds of tiny amber lights on a dark coast and white clouds below, sharp pinpoints of satellites, evocative large format NASA photography. Panoramic distant exterior sky plate, horizon in the center. No foreground objects, no framing elements, no window, interior, close ups, screen effects or blur. Deep cinematic vista. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 5,
+  "job_id": "73e0f5fc-078c-4fdd-a17e-c90284b173fb",
+  "file_name": "hf_20261225_201238_8ef2a7029b3e4bcd2c793368781beaf3485e58100d27b7ac401363ff0437ee76_73e0f5fc-078c-4fdd-a17e-c90284b173fb.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "Evidence photo of an abandoned old ivory city bus with one mustard-yellow stripe, parked half under a huge concrete sea wall, deep floodwater lapping around its wheels, cold dawn, blue fishing twine leads to a warm light still on inside the bus. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 6,
+  "job_id": "86bec311-32f5-4ed5-8709-15bca76e54ad",
+  "file_name": "hf_20261225_201327_fe0f8b621ce56233e33307e3dd74b7112b48ec2fbfb8c45148c0d937ebf5d46b_86bec311-32f5-4ed5-8709-15bca76e54ad.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "An unlisted train platform deep below a city, interior of a vintage cream city bus parked on the platform seen through its open doors, folded blankets and an old paper destination roll with the back turned out hanging inside, wet footprints on the dark steps. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 7,
+  "job_id": "2a9a661a-92aa-4f01-9410-64e79982209c",
+  "file_name": "hf_20261225_201327_fb546e1e5f8fb9eaf4b14bf74aaf4519864bdf8193f4d88df6e38bba27a181e0_2a9a661a-92aa-4f01-9410-64e79982209c.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "A small emergency medical ward converted from the back of a derelict city bus. A row of clear oxygen masks hanging from overhead rails where grab straps used to be. A pulse machine glows cyan by the rain-streaked glass. Empty, poignant. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 8,
+  "job_id": "936c332a-0e10-47ae-8308-472596656594",
+  "file_name": "hf_20261225_201328_d03a37ce7e78781f7de31fb6c2616527bb52c75962242cd632f018aaa35b2d27_936c332a-0e10-47ae-8308-472596656594.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "Industrial workplace close-up. Shelves of weathered steel ticket blanks stamped with a small crescent, brass filing shavings, a red ink roller, engineering blueprints and a little hand press under beautiful high contrast task lamp light, with a cargo garage behind. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 9,
+  "job_id": "7d6ce3d3-cbf2-495a-837f-d009e3cfc6da",
+  "file_name": "hf_20261225_201329_c9726f09b9b35b17810f8e0e78980ad8bfbbb7b3b32e44919bc93314e0608a78_7d6ce3d3-cbf2-495a-837f-d009e3cfc6da.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "Hidden staff staircase leading from a palatial old Art Deco floating hotel down to a bus boarding platform, mesh wall hung with many tiny mismatched brass hotel keys on red cords. Cream and amber atmospheric steam. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 10,
+  "job_id": "802e226c-1623-4d2f-9484-8d216843e157",
+  "file_name": "hf_20261225_201329_d4060575c21d5849fe9c9dd745937da8770443616b5f42fc94559b4be54eea40_802e226c-1623-4d2f-9484-8d216843e157.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "A miniature radio relay on the roof of a battered ivory city bus. Inverted metal soup ladle and copper cable wired to a tiny radio glowing in a tin on the passenger roof, rain beading on roof, deep blue city lights beyond. Surreal realistic covert surveillance photograph. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 11,
+  "job_id": "5fd35993-8797-449b-bb2f-4f5a07a370e8",
+  "file_name": "hf_20261225_201331_7f0a8d4c15da7ecccd7a25539822d54433b5d5294f472c47efb0e3d01a56f3ff_5fd35993-8797-449b-bb2f-4f5a07a370e8.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "A tiny public city bus stop restored by volunteers under an old railway bridge after a flood. Its overhead lantern now shines yellow. A cream bus with a single gold stripe returning through mist around the corner. Quiet human hopeful street photography. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 12,
+  "job_id": "9440ae11-fc6e-46f4-80a7-e67bf655aa97",
+  "file_name": "hf_20261225_201406_a6b7d5c6338393dc3198eb1323432c32c5b1e801322cf2de1626dc4d671aaa44_9440ae11-fc6e-46f4-80a7-e67bf655aa97.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "A municipal public archive in a disused underground subway hall. A very long desk covered in carefully laid-out brass transit tickets, two empty chairs, angled afternoon light through a wet skylight and a coat left on the back of a chair, intimate and reverent. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 13,
+  "job_id": "4df4e648-16cb-4a60-b67a-7fcad02e8ce2",
+  "file_name": "hf_20261225_201407_f19441a972f8031151da4882a4a2113a6d05b060a88819c677b890737044e616_4df4e648-16cb-4a60-b67a-7fcad02e8ce2.png"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "Rainy morning at the water's edge, a trail of warm porch lights like a constellation passing along a row of dark old boat houses beneath a technologically advanced enormous silver megacity. The quiet after the storm. One very specific found photographic still, artistically composed, compelling evidence in a mystery. No human figures. Original retro-futurist maritime port in 2194 rendered with cinematic photorealism, subtle film grain, grounded weathered lived-in architecture, luminous atmosphere and realistic light falloff, very detailed. Full bleed wide frame. No captions, labels, readable letters, UI, graphic overlays or borders.",
+  "index": 14,
+  "job_id": "17119269-7931-4821-acdd-311a1096f7d9",
+  "file_name": "hf_20261225_201408_543b6ae069c18e0eb24881338b44c52e8e15af36ba76e63716beb98e6d53cc5a_17119269-7931-4821-acdd-311a1096f7d9.png"
+ }
+]

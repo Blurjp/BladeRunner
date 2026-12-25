@@ -1,0 +1,242 @@
+[
+  {
+    "index": 76,
+    "name": "Storm tenements",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "places",
+    "prompt": "Night apartments. Eight windows across and six floors precisely, protruding rusted steel concrete rescue balconies festooned with tiny kitchen lamps, teal roller shutters and air-conditioning units, box planters, flickering apricot windows in irregular distribution, some apartments dark. Seamless repeatable building facade texture viewed front on, strict flat orthographic elevation, wall fills every edge, no sky or ground. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "de637b66-fd6a-4424-ba62-687d47ccbee8"
+  },
+  {
+    "index": 77,
+    "name": "Midnight exchange",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "places",
+    "prompt": "Detail of an irregular glazed office tower at midnight, satin dark cyan black glass, nine tiers of thin luminous windows behind a blackened wide irregular metal grid. Internal clerical spaces, desks, occasional blinds. Muted cyan light and warm thin ceiling strip lights. Some dark offices. Reflection of the opposite city's lights. Seamless repeatable building facade texture viewed front on, strict flat orthographic elevation, wall fills every edge, no sky or ground. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "dd86164f-d5f0-4bf9-85d3-6b01cb4006d4"
+  },
+  {
+    "index": 78,
+    "name": "The kiln",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "places",
+    "prompt": "Night facade of a converted industrial brewery. Pairs of thick black exhaust pipes and inset glowing orange ventilation grilles among dark window strips. Dense repeating windows with arched transoms in weathered red oxidized steel and inset mullions. Deep rust red. Seamless repeatable building facade texture viewed front on, strict flat orthographic elevation, wall fills every edge, no sky or ground. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "436faeb4-a21b-4629-bea9-26b9de6b07d3"
+  },
+  {
+    "index": 79,
+    "name": "Late service",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "places",
+    "prompt": "Glowing exterior storefront of a retro roadside diner viewed from the street at night, long dining room windows, subtle chrome curved trim, upholstered maroon booths, tiny opaline lamps, scratched mahogany counter, light steam on glass, amber warm light, no people. Straight-on front only. Single commercial storefront texture, straight-on orthographic front elevation, fill every edge, no angle, no sky, no street, no cars. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "b6f8a908-8a25-4866-969d-8e2c245cc79d"
+  },
+  {
+    "index": 80,
+    "name": "Medical supply",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "places",
+    "prompt": "Cold glass emergency pharmacy storefront lit icy turquoise at night, wall of small white medicine cabinets, open bright automatic folding doors in center, brushed aluminum frames and yellow bollards outside, fluted glass, reflected neon. No signage. Single commercial storefront texture, straight-on orthographic front elevation, fill every edge, no angle, no sky, no street, no cars. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "7f802957-a799-462f-93eb-85b2f2b5058f"
+  },
+  {
+    "index": 81,
+    "name": "The Strand",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "places",
+    "prompt": "A grand hotel doorway seen from curb at night. Bronze art deco revolving door and pair of illuminated vertical glass lanterns flank the entrance, lobby gilded, cove lighting, velvet curtain, wet black veined marble. No text or sign. Single commercial storefront texture, straight-on orthographic front elevation, fill every edge, no angle, no sky, no street, no cars. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "6a6e340e-feae-4470-89dc-3563d6af1ec8"
+  },
+  {
+    "index": 82,
+    "name": "Repair broker",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "use_case": "places",
+    "prompt": "A slightly sinister electronics pawnshop repair garage front with a half raised steel shutter irregular ancient CRT screens, racks of old tools, tiny robot hands, disassembled copper radio parts, battered orange and dark moss painted frame lit by lamps. Single commercial storefront texture, straight-on orthographic front elevation, fill every edge, no angle, no sky, no street, no cars. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "bb86fac0-2a87-47ac-9cae-a345f22c1054"
+  },
+  {
+    "index": 83,
+    "name": "Chiller roofs",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Vertical overhead orthographic view looking straight down at the square flat roof of an industrial high-rise at nightfall. Groups of elaborate silver chiller fans, vents, generator blocks, serpentine metal insulated pipes, wet grilles, dim amber work lights. Fill square edge to edge with only rooftop. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "1b3ad49a-fec0-4afd-88d6-bf63ef1f3615"
+  },
+  {
+    "index": 84,
+    "name": "Iris",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "A luminous mechanical lens with metallic golden concentric rings floating against velvety dark red in the center of a vertical advertisement. Inspired by the iris of a deep sea creature, optical glass refracting amber, no person, old phosphor cinematic light. Simple, striking oversized composition centered. No typography. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "83110bc2-cbd5-4bed-9a96-1d50e93a861c"
+  },
+  {
+    "index": 85,
+    "name": "Ocean",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "9:16",
+    "use_case": "illustration",
+    "prompt": "Luminous bioluminescent lone cyan jellyfish drifting vertically with ethereal translucent tentacles in the midnight ocean. Exquisite dark cobalt background, turquoise halation, single bright silhouette centered horizontally and vertically. Vertical luxury outdoor advertisement art with no typography. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "718c798f-61d3-496e-af4d-b072b8aad5cb"
+  },
+  {
+    "index": 86,
+    "name": "Beyond the sea",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "illustration",
+    "prompt": "Horizontal mural for a futuristic interplanetary transportation service. Sleek silver delta shuttle lifting against vibrant peach sunset and a small pearl moon, crest of a dark ocean far below. Bright retro painterly poster, simple graphic composition for a distant billboard, no lettering. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "88be69af-6d7b-401e-9df3-1c7f921ca384"
+  },
+  {
+    "index": 87,
+    "name": "Rail livery",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "places",
+    "prompt": "Flat texture of a single subway car exterior from the side straight on, 5 rounded dark windows lit from inside by warm yellow light, two pairs of matching sliding entry doors, corrugated lower body, thin amber stripe and sleek steel aluminum cladding. No rail or wheels or scenery. The wall of the car fills every edge. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "4f042425-1670-4d64-972c-640c568b90b7"
+  },
+  {
+    "index": 88,
+    "name": "Scorched alloy",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Seamless tileable surface map of ripped dark automotive sheet steel, scorched and abraded metal with torn silver edges, planes of peeling blue black paint, a few jagged creases and rough scrape marks. Tangible microscopic detail. Neutral light without shadows. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "bd74fd56-2efa-4691-9913-db1911de4a7a"
+  },
+  {
+    "index": 89,
+    "name": "Safety glass",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Grayscale photorealistic opacity mask of shattered laminated automotive safety glass, a central impact with fine silvery irregular white radiating branching fractures on solid pitch black. No borders or objects, fine tapered angular web, mostly black, no lighting effects or background. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "8f9f421a-ee18-4981-b582-1fb08e6692f5"
+  },
+  {
+    "index": 90,
+    "name": "Hot metal",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Practical VFX element, tiny yellow white center spray of incandescent orange sparks fanning outward radially with irregular glowing short ballistic lines and trailing embers. Pure black background, no surface, nothing else, soft falloff to completely black on all edges for additive blending, not fireworks. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "5cb0eb7c-0722-4d7a-94e5-b6f1632a07a0"
+  },
+  {
+    "index": 91,
+    "name": "Carbon cloud",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Realistic practical VFX smoke element for an alpha mask, isolated billowing round textured pale gray plume of engine smoke on pure black background in a photographic studio. Soft turbulent wisps at the edges, entire plume in frame, pure black margins, nothing else. No fire. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "f070c86c-f273-489c-97d1-3a702c791c75"
+  },
+  {
+    "index": 92,
+    "name": "The dry dock",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "other",
+    "prompt": "Wide dark industrial photo studio wall viewed at eye level. Tall steel segmented wall, distant loading bay open to a misty blue port at midnight, paired warm vertical practical bars at the edges, suspended black cables. Center should be unobstructed and dim to silhouette a figure. Exquisite atmosphere. No characters, no props in foreground. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "7b7ebd82-d060-45b9-8314-e3de94a31c20"
+  },
+  {
+    "index": 93,
+    "name": "Stage deck",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "A continuous seamless tileable texture map of a dark graphite heavy steel stage floor, square gridded worn plates with faint residual yellow line stencil slivers. Industrial harbor machinery deck with rivets, damp shoe scuffs, tar stains. Diffusely lit top-down, no perspective. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "8de7a5cd-3cf6-4d76-9a0c-9a202662d5c7"
+  },
+  {
+    "index": 94,
+    "name": "Storm weave",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Tileable roughness texture, extreme macro photography of rainwater beading on black tactical ballistic nylon cloth. Finely woven fabric with tiny individual silver droplets, very dark mostly black field, no edge creases or folds. Neutral light. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "59c4b128-3259-4ed8-a202-1b7c49f7ab7d"
+  },
+  {
+    "index": 95,
+    "name": "Cracked hide",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Seamless tileable texture map, macro weathered antique black leather with branching tiny cracks and wear, subtle charcoal and umber micro-grain evenly illuminated, uninterrupted surface, no seams. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "41c5ece0-5e77-4052-8dad-87f4727a3aba"
+  },
+  {
+    "index": 96,
+    "name": "After rain",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "places",
+    "prompt": "Seamless 360 degree panoramic lighting environment of a crowded industrial port district at midnight. Equirectangular photograph. Wet street exactly at middle height, towers, bright sodium signs to the right and icy blue pharmacy windows ahead, distant harbor at far left. Soft overhead clouds, black wet pavement with strong colored reflections. Wide HDR exposure for light probe. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "de4e8b35-1825-4d6a-b462-6a8755f2c539"
+  },
+  {
+    "index": 97,
+    "name": "Amber spill",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "places",
+    "prompt": "Seamless 360 degree equirectangular photographic panorama of the interior of an empty rusted industrial depot with warm lamps hanging above a working kitchen set and large cold blue window walls at one end. Indirect reflected light, neon amber practicals, wide luminous range, floor, ceiling and horizon for environment probe. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "12852ead-30b2-4c57-a0ca-31a69322c482"
+  },
+  {
+    "index": 98,
+    "name": "Asphalt sheen",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "1:1",
+    "use_case": "other",
+    "prompt": "Strictly seamless tileable physically plausible wet asphalt roughness grayscale material. Looking straight down at granular road aggregate and scattered irregular shallow puddle outlines with broken edges. Black pools against charcoal gravel, smooth irregular mottling, no recognizable reflections, no objects or markings, no color. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "8e05fb79-7501-4e89-a422-444564b95a51"
+  },
+  {
+    "index": 99,
+    "name": "South Port",
+    "model": "auto",
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "use_case": "film_story",
+    "prompt": "A cinematic night still, 35 mm fine-grained anamorphic view of a sprawling flooded elevated coastal megacity in torrential mist. On the far RIGHT an orange-red elevated electric passenger train snakes between dense residential towers, in foreground right a dark blue vintage armored coupe on a rooftop, twin crimson taillights, wet concrete reflections. Left half in deep blue haze and shadow. Industrial detail, muted midtones, soft lens bloom. No humans. No lettering. Original retrofuturist coastal noir game asset. Real materials and fine detail. No words, letters, logos, borders, brand insignia or text.",
+    "job_id": "2c929b7c-0ded-4775-8ebd-56f6cc8e8580"
+  }
+]

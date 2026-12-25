@@ -1,0 +1,38 @@
+[
+  {
+    "name": "dent",
+    "duration": 1.6,
+    "model": "Sound",
+    "description": "Instant close heavy impact of a car fender with a steel post, a single sharp metal thump, buckling tin and a loose rattling trim tail. No engine."
+  },
+  {
+    "name": "tear",
+    "duration": 2.9,
+    "model": "Sound",
+    "description": "Sudden heavy collision, very deep initial impact, several resonant steel beams ripping through rivets and smashing against a hard concrete floor, final clatter. Close, dry and realistic, no explosion."
+  },
+  {
+    "name": "glass",
+    "duration": 2,
+    "model": "Sound",
+    "description": "Instant automotive tempered glass window breaking in one hit followed by a bright shower of tiny safety glass beads bouncing and tinkling onto wet asphalt. No other impacts."
+  },
+  {
+    "name": "skid",
+    "duration": 3.6,
+    "model": "Sound",
+    "description": "Close metal car door skidding along wet asphalt, rich steady grinding rasp with small bouncing bolts and bright friction hissing, even continuous loop."
+  },
+  {
+    "name": "port",
+    "duration": 16,
+    "model": "Sound",
+    "description": "Continuous distant rainy harbor city ambience at midnight, fine rain on a metal canopy, lapping water and a distant fog horn midway, footsteps, diffuse busy freeway tire hiss, stereo field recording, seamless bookends."
+  },
+  {
+    "name": "viaduct",
+    "duration": 6,
+    "model": "Sound",
+    "description": "One electric metro train passes overhead on a steel elevated viaduct, building from a distant rumble to the clack of the wheels, metallic squeal, then receding. Clear stereo field recording."
+  }
+]

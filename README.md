@@ -1,40 +1,573 @@
-# 雨港 · RAINHARBOR
+# The Ebb Line
 
-一个原创的中文赛博朋克侦探 RPG 原型。故事发生在 2089 年的雨港，调查员林渡需要查明记忆档案员林弥的死亡真相，并决定合成人证人的未来。
+An English-language investigative RPG prototype for desktop WebGL 2. Take a seat in the CG–29 Petrel with Eli. A concierge calls about an empty seat and a return fare someone paid seven years ago.
 
-## 运行
+## V25 · Between Stations
 
-需要 Node.js 20.19+ 或 22.12+（已在 Node.js 24 验证）。
+A cream bus turns up in six photographs taken during a missing hour. Eli can interview the people who were there while the ferry, train or aircraft is still moving. Take the controls, step away from the helm, or let the pilot handle a crossing. All dialogue and in-world signage are in English.
+
+![Eight in-game views of the South Port crossing](docs/Between_Stations_V25.jpg)
+
+### Run the game
+
+From this branch, use Python 3.11+, Node.js 22, npm and FFmpeg. Run in the repository root. A GPU with WebGL 2 support is recommended for play.
+
+~~~sh
+npm ci
+python3 apply25.py
+~~~
+
+Open **D09.html** in a desktop browser with hardware acceleration. The offline page takes a moment to unpack. If moving between builds or computers, export the old save and choose **Load save** on the title screen. V25 can read V24 saves and uses a separate storage key.
+
+The GitHub branch keeps 1,200 binary and data assets in nine indexed groups under **packs/**. The build restores missing assets automatically and leaves existing work untouched. Use **python3 unpack25.py --verify** to check the packs and local assets before editing. The full-history Git bundle already contains the loose assets. Include updated source assets when sharing edits to unpacked copies, which Git ignores in the compact branch.
+
+### Three ways in
+
+- **Between Stations** opens the new case. Find the two passengers, listen for a number from each and tune the radio. Recovered photographs can be enlarged. Interview choices and disclosures affect the final options. Use **J** to travel to the next passage or revisit a file.
+- **Night Freight** continues the six-stop investigation. Step inside during any crossing. Pick up or close passenger deliveries aboard eligible vessels. The far berth waits for you to disembark.
+- **Motor pool** opens six piloted routes. Choose **Open city** on any vehicle except Claret for free navigation. Follow the radar or take a different turn. A six-part side story plays at signal markers. Its progress lasts for that outing.
+
+| Control | At the helm | In the cabin |
+| --- | --- | --- |
+| B | Transfer control to the pilot | Return to controls or disembark |
+| W A S D | Power, brake or reverse, turn | Walk, hold Shift to run |
+| E / Q | Climb or descend in aircraft | E interacts |
+| X / V / P | Guidance or hold, view, pause | Drag or use Z and C to look |
+| 1 through 5 | | Walk to either passenger, radio, effects or pilot desk |
+| R / J / H | | Repair panel, case file, hide interface |
+| N | Toggle precipitation | Toggle precipitation |
+| Esc | Return to departure or case file | Close panel or open file |
+
+The game uses linked exterior and interior cameras. Vehicle damage uses local hull deformation, debris, smoke, power loss and breaker repairs. It does not model a full soft body. Background traffic and shopfronts are scenery. The open city streams a procedural street grid. The six story passages are authored routes. The twelve passenger rigs use three shared body meshes, fitted faces, accessories and synthetic speech with jaw animation. See [the cast](cast25_notes.md), [cabins](cabin25_notes.md), [open city](city25_notes.md) and [impacts](impact25_notes.md). The Unreal subtree remains a separate earlier prototype.
+
+### Verification
+
+Use Python Playwright and a Chromium executable. Set CHROME_BIN if needed. The deterministic review build drives a controlled simulation clock. The smoke test uses the production page.
+
+~~~sh
+node impact25_test.mjs
+node city25_signal.mjs
+WIDTH=880 SUITE='verifyBetween25 verifyPort24 verifyRoom23 verifyCrossing22' python3 review25.py
+python3 smoke25.py
+WIDTH=1168 SAME25=1 CAP='walk0 dial2 face0 _guest1 _shock2 _city2 _street3 _walk5' python3 review25.py
+python3 board25.py
+~~~
+
+## Play V24 · Night Freight
+
+Open **The_Ebb_Line_V24.html** on a desktop with hardware acceleration and WebGL 2 in a recent Chrome or Edge browser. Allow the single file to unpack the city and cast. Everything runs offline. The earlier chapters and flight map remain available. Use **Load save** to import an exported V23 save when switching paths or browsers. Separate local files may not share storage.
+
+**Thirty-six people got off the ferry. According to the city, it was empty.** In Low Bell fish market, Eli has two leads. June has kept a mechanical tide clock. Kit has a lunch tin and an old return ticket. The port has no record of the hour that connects them.
+
+Choose **Night Freight** to follow the six stops, or **Motor pool** to sample any vehicle independently. The earlier investigation **The Borrowed Hour** stays in the original menu. Its court file gains a notice once the new story closes. A follow-up in **Two Red Windows** also leads here. All new characters, text, signs and synthetic voice lines are in English.
+
+| Stop | Board here | Travel |
+| --- | --- | --- |
+| Low Bell | Minnow | Hydrofoil through the port |
+| Cinder Loop | Claret | Monorail with alternating target speeds |
+| St. Alden | Kite | Medical VTOL over the hospital roofs |
+| Nine Locks | Ox | Six-wheel carrier through freight lanes |
+| Hotel Lucent | Lucent | Airship above the city |
+| Dawn Array | Daybreak | Orbital rescue flight |
+
+| Keys | On foot | En route |
+| --- | --- | --- |
+| W A S D | Walk, hold Shift to run | W / S power and brake, A / D steer except on rail |
+| Drag | Look around or rotate an exhibit | Use the dock camera control before departure |
+| E | Interact, advance a voice line | Climb in flight, Q to descend |
+| 1 – 5 | Walk to two witnesses, two objects or the departure desk | |
+| R / J | Passenger calls / route book | |
+| H | Hide or restore the walking overlay | |
+| X / V / P | | Toggle pilot / camera / pause |
+| Esc | Close a view, skip a line sequence or save and exit | Return to boarding |
+
+Ask both witnesses for their stories. Open the two objects and ask each person about what you found. The comparison at the desk records one decision per location. Once filed, the choice stays with that save. Board, take control or ride with the pilot. Follow the six signal markers. Manual steering overrides the pilot. The route book allows revisiting unlocked stops and replaying runs to improve the score. An interrupted leg restarts from boarding.
+
+Twelve additional contacts are available by radio. Accept a request at the sender's stop. Once you have unlocked the destination, visit it and use **R** to hand over the item. Call back from **J → Deliveries**. The number of deliveries, interview choices and recovered signals can open additional options for the broadcast. Free runs do not advance your investigation.
+
+### Production notes
+
+The playable version includes six new walkable sets with scene transitions and six guided or manually controlled 740 m courses. The three aircraft have lateral and vertical movement, the monorail stays on its track, and the other two vehicles steer across a constrained channel or roadway. A passenger deck or cabin is an interior scene. It does not travel continuously through the chase camera world. Background windows use photographic plates. The V24 route has no native Unreal port.
+
+Twelve primary actors share three donor meshes. Each has a new 468-landmark fit, portrait textures, wardrobe colors, hair and individual voice cues. Some hair patterns repeat and directional light in the portrait can remain visible. Twelve more contacts use portraits and recorded lines without separate body rigs. The editable cast file holds neutral poses, reusable actions and face controls. The live staging, deliveries and dialogue are handled by the browser.
+
+Clone the source with **git clone The_Ebb_Line_V24.bundle EbbLine**. In that folder follow **Production inputs**. The game only needs the assets in Git. High-resolution originals, Blender studies and GLB exports are separate downloads. The GLB archive holds six exteriors, six furnished environments and 24 articulated exhibits. Stage and ship files do not include the case logic.
+
+| Code | Purpose |
+| --- | --- |
+| apply24.py, port24.js, case24.js, play24.js, watch24.css | Build, navigation, journal, staged interactions, save checks and route controls |
+| voyage24.js, fleet24.js, stations24.js | Vehicle motion, camera views, streets, rail, sea, orbital gates and interiors |
+| watch24.txt, calls24.txt, people24.json, returns24.json | Cases, testimony, characters, personal requests and callbacks |
+| relics24.js, tokens24.js | Physical evidence and personal belongings |
+| cast24.json, cast24_bake.py, cast24_landmarks.py, cast_stage24.py | Fitted heads, lip surfaces, hair guides and Blender stage |
+| dialogbank24.py, renderlines24.py | Local English voice bank with articulated timing |
+| gallery24.py, surfaces24.py | 48 portraits, location and case images plus 12 transit materials |
+| test24.js, view24.js, review24.py, smoke24.py | Branch checks, staged gameplay stills and production test |
+
+For optional asset exports see [fleet24.md](fleet24.md), [stations24.md](stations24.md) and [relics24.md](relics24.md). The command examples in cast_stage24.py render the witness studio. The game uses the baked files directly. Python Playwright, Chromium and a Linux environment with /tmp and /mnt/data are used for the checks below. Set CHROME_BIN if the binary is outside /tmp. The review build drives the engine with a controlled clock. These tests verify behavior and provide artwork review frames. They are not a hardware benchmark.
 
 ```sh
-npm ci --cache /workspace/.npm-cache
-npm run dev -- --port 5173 --strictPort
+python3 smoke24.py
+WIDTH=1328 CAP='floor0 face0 item0 _room1 _run0 _run1 _ship2 _run2 _run3 _run4 _run5 face5 _room2 _room3 _room4 face9 _room5 face10 _token8 book0' SUITE='verifyPort24' python3 review24.py
+WIDTH=820 SAME24=1 SUITE='voiceCheck23 verifyRoom23 verifyCrossing22' python3 review24.py
+python3 board24.py
 ```
 
-浏览器访问开发服务器的 5173 端口。生产构建使用 `npm run build`，本地预览使用 `npm run preview`。
+After a V24 build use the commands above for V23 regression checks. To run an older review script directly, first run the corresponding older build script to regenerate its game.js and HTML shell.
 
-## 已实现
 
-- 四个可随时切换的街区：旧港、夜市、白噪诊所、天穹大厦。
-- Canvas 绘制的动态雨夜城市、不同街区建筑与灯光、可移动的调查员。
-- WASD / 方向键移动，靠近地点按 E 交互；也支持点击地图或地点按钮。
-- NPC 对话、9 条可归档证据、四位密码解密、证据驱动的三项推理。
-- 一个可完整结案的案件、两种有不同后果的叙事结局。
-- 修理电台和面馆支线、信用点、合成雨声开关。
-- 自动本地存档、存档损坏恢复、带确认的重置、移动端界面。
+## Previous release · Two Red Windows (V23)
 
-没有外部图片、字体、API、数据库或账号需求。画面由代码绘制，环境音由 Web Audio 合成。存档保存在当前浏览器的 localStorage，不跨设备同步。
+Open **The_Ebb_Line_V23.html** in desktop Chrome or Edge with hardware acceleration enabled. The first load unpacks the city, cast and audio. The single file works offline with WebGL 2 and gzip DecompressionStream. Choose **Two Red Windows** on the title screen or **Visit Lantern Court** from the crossing log. No earlier case is required. The earlier investigations and flights are included. Use **Load save** with a V22 export when moving between files or machines. Different local paths can have different browser storage.
 
-## 验证
+Rosa Lane needs an old watch recording before the pilot board sits at six. Ada Finch has kept the machine in the kitchen, next to a blue cup full of screws. Eli can ask who used to drink from it. Only some of what the machine picked up was meant for the harbor.
+
+| Control | In the apartment |
+| --- | --- |
+| WASD, Shift | Walk, run |
+| Drag, Z / C | Look around, turn |
+| E | Use the nearest object, talk, or advance a line |
+| 1 / 2 / 3 | Walk to Ada, Rosa or the kettle |
+| 4 / 5 / 6 | Walk to the tin, switchboard or recorder |
+| 7 / 8 / 9 | Walk to the darkroom, windows or telephone |
+| J | Open Eli’s notebook, find evidence, replay heard lines |
+| H | Hide or restore the walking interface |
+| Enter, Space | Advance speech or fix a developing print |
+| Esc | Skip a spoken sequence, close a panel or leave the room while walking |
+
+Give each person time to talk. Try the kettle before questioning them. The two tape leaders have different audiences. Check who agreed to playback before using the blue splice. Only one circuit can run at a time. The blinds change the room lighting and what the crew can see. The photograph can be developed manually or with help from Ada. Revisit the telephone after the hearing and look for a new question at the first two witness desks in **The Last Crossing**. The final call is permanent for the current save.
+
+### V23 production and checks
+
+The Git bundle contains the source and runtime assets. Clone it with `git clone The_Ebb_Line_V23.bundle EbbLine` and enter the new folder. Follow **Production inputs** below. The separate Higgsfield archive carries the twelve full-resolution originals and a local contact sheet. The Blender set, animated lamps and seven camera cuts are documented in [blendlc23.md](blendlc23.md). The standalone props GLB retains editable groups. The actors, weather, interactions and live harbor are implemented in the WebGL edition. This chapter has no native Unreal build.
+
+| Files | Purpose |
+| --- | --- |
+| apply23.py, flat23.js | Cumulative build, room entry and teardown, controls, light, focus and save checks |
+| lantern23.js, harbor23.js, props23.js | Room, weather, ferry and interactive models |
+| windows23.js, hearing23.js, hud23.js, windows23.css | Interviews, physical evidence, hearings, journal and follow-up |
+| performance23.js, wardrobe23.js | Blocking, reaching, eye lines, cameras, clothing and hair |
+| voices23.json, voices19, timing19.json, dialogbank23.py | English script, synthetic speech, articulation cues and audio assembly |
+| visuals23, artwork23.json | Twelve in-game plates and generation records |
+| review23.py, view23.js, test23.js, smoke23.py | Review-only scenes, branch checks and production smoke test |
+
+Use Linux with Python Playwright and CHROME_BIN set to a Chromium executable for the checks below. Run them from the build directory after building D09.html. The review harness stages the views in the same engine with a controlled frame clock. It writes captures to /tmp. Board assembly uses those frames. Review controls are excluded from the playable download.
 
 ```sh
-npm test
-npm run build
-npm run test:e2e
+node lantern_test23.mjs
+python3 smoke23.py
+WIDTH=1408 CAP='_hand _together _box _photo _wide _ferry _window ada rosa tape' SUITE='voiceCheck23 verifyRoom23 verifyCrossing22' python3 review23.py
+mkdir -p /mnt/data
+python3 board23.py
 ```
 
-浏览器测试默认使用 `/usr/bin/chromium`，可用 `CHROMIUM_PATH` 指定其他 Chromium 可执行文件。端到端测试自动启动开发服务器，验证完整调查、密码错误重试、推理错误重试、两个结局、存档恢复、重置、移动端布局和键盘移动。
+The tests check navigation over multiple frame rates, all four filing decisions, the one-week follow-up, witness desk recall, audio metadata, a sample of audio playback, and the earlier six-stop crossing. Screenshot review is separate from those assertions. Browser checks run under software WebGL and provide no target hardware frame-rate guarantee.
 
-案件、地点、对话与证据定义在 `src/game.js`；界面和交互在 `src/main.js`；城市绘制在 `src/city.js`；布局在 `src/style.css`。后续可扩展更多案件、人物关系和地图。
 
-本项目使用原创世界、人物和剧情，只借鉴赛博朋克与黑色侦探类型的氛围，不使用《银翼杀手》的角色、素材或故事。
+## Previous release · The Last Crossing (V22)
+
+Open The_Ebb_Line_V22.html locally on a desktop with hardware acceleration, WebGL 2 and gzip DecompressionStream. Use a current Chrome or Edge release. Allow the port to finish loading. The game is in English and requires no server. Import a V21 save through **Load save** when switching filenames, browsers or devices. Browser storage for local files can differ between paths.
+
+**The Last Crossing** opens on the roof over Lantern Garage. A ferry crew left Slate Wharf a month ago. The fare box is still selling tickets. Each of six stops has a witness, an evidence image and a shortwave return. The case is playable independently of The Empty Mile. Its ending stays locked until all six returns have been recovered.
+
+1. Select **4** to walk to Lost Signals or find the operator yourself. Ask about the channel before transmitting to collect a signed statement. Each question can change the choices available later.
+2. At **5** use the numbered keys or the channel buttons to identify a return. An incorrect station gives a directional hint. Use **K** to replay evidence and follow the investigation. The numbered keys have different functions while tuning.
+3. Choose **Fly to** to walk back to the Petrel, climb and follow the route. Let the ship hover above the target, then use **E** to land. Flying by hand overrides guidance. Press **X** to resume it.
+4. On foot use **WASD** to walk, **Shift** to run, **Z/C** or drag to look, **E** to interact, and **H** to hide or restore the HUD. **Esc** closes a panel or exits to the title. Manual steering cancels a guided walk.
+
+| Deck destination | Shortcut | Result |
+| --- | --- | --- |
+| Petrel | 1 | Board and take off |
+| Local entrance | 2 | Enter the field case or satellite venue |
+| Tower lobby | 3 | Dispatches, tower floors and other investigations |
+| Lost Signals | 4 | Speak with a duty officer |
+| Beacon | 5 | Receive a call or check a local circuit |
+
+The title shortcut resumes at the active crossing stop. It preserves the previous Night Flight location until you take off. Night Flight remembers a saved deck position after a flight. Use **Skywalk** to return outside from a lobby or case room. The optional **Landing · Direct** setting restores immediate indoor arrival on regular flights. Satellite piers share 32 service circuits, each with a one-time reward. The world generates districts from addresses. Offices, architecture and duties recur. Interior entry still switches scenes.
+
+### V22 files and checks
+
+| Path | Contents |
+| --- | --- |
+| apply22.py, pack22.py, assets22.js | Offline resource packing, gzip models, texture loading |
+| concourse22.js, skywalk22.js | Approach, departure, deck geometry, transit, actors, movement and collision |
+| crossing22.js, crossing22.css, signals22.json, choices22.json | Six returns, voice cues, interviews, outcome checks, saved progress |
+| artwork22.json, visuals22, gallery22.py | 24 Higgsfield job records, in-game JPEGs and offline art gallery builder |
+| voices19, timing19.json, dialogbank22.py, renderlines22.py | 569 local voice clips with articulation data, including 21 new clips |
+| fittings22.js, fit22.md, fit22_runtime.md | Wardrobe geometry, cinematic GLBs and lower-triangle exports |
+| Unreal/README.md | Windows UE 5.4 source project and editor import instructions |
+
+The six principal witnesses in The Empty Mile have new body profiles and skinned garments derived from three base rigs. The Last Crossing uses six existing port residents at the terminals. The separate runtime GLBs include hair, clothes and accessories in their 47,954–49,124 triangles. These exchange files are for DCC and engine use. WebGL builds costumes on the existing actors. The costumes follow animated bones. Independent cloth collision has not been validated.
+
+The UE archive is a separate prototype for the Petrel and the six investigations from The Empty Mile. It includes raw geometry, voices, texture maps and importer inputs. The authored C++ navigation logic is independently testable. Unreal Editor compilation, import and gameplay remain unverified. The Crossing and the wider browser campaign are not in this engine port.
+
+After building, the following commands use a local browser with Playwright, or Node for the geometry test. The regression suite selects the direct-landing option for the earlier tests. The crossing suite uses normal landings. The memory sampling script uses Linux process metrics and psutil, and logs four controlled scene changes at 848 × 480.
+
+```sh
+node skywalk_test22.mjs
+CHROME_BIN=/path/to/chromium NO_SHOTS=1 python3 review22.py
+CHROME_BIN=/path/to/chromium python3 footprint22.py D09.html
+```
+
+For the high-resolution archive, put 0.png through 23.png in ../originals22 and run gallery22.py. The WebGL build has all required JPEGs in Git.
+
+
+## The Empty Mile · V21 case included in V22
+
+An air cab logs an extra mile on every fare. Its passengers keep arriving eleven minutes early. A driver sends you a recording on wax.
+
+1. Select **The Empty Mile** on the title screen. **Fly with Eli** takes off from Snow Lake. The camera cuts between the fuselage, cockpit and passenger seat in real time. Press **C** for your own view or **WASD** to take control. **X** returns to autopilot. At the destination, wait for the hover and press **E** to land. Choose **2** to walk through the public entrance.
+2. **Skip flight** is a shortcut to the selected stop. From the title-screen case entrance, this keeps your previous Night Flight position until you launch. Launching moves the active flight to the selected district. If you are already flying, use **K** for the case route or **M** for the atlas. Avoiding the shortcut leaves the entire route playable.
+3. On foot, use **WASD**, drag to look, **Shift** to run and **1–3** to choose a person. Walk along the guidance lights or click **Meet**, then press **E**. Interview the lead, ask a follow-up and get at least one other account. Press **F** to examine the exhibit and compare your reading with the evidence. Guesses can be retried.
+4. File publicly or protect the source. A filing pays 14 credits once. Open **K** to revisit records or fly to the next address. You can explore future stops early, but their witnesses hold back until the preceding records are filed. Filed decisions are permanent in the current save. Export to keep an earlier branch.
+5. After the sixth filing, call Inez. Three broadcasts are possible. The available choices depend on which records were filed and whether you heard both supporting witnesses at every location. The result pays 30 credits and three skill points once.
+
+| Stop | Address | Lead | Landmark |
+| --- | --- | --- | --- |
+| Lantern Garage | 5, 0 | Claudia Moss | Three rings of taxi bays |
+| The Orison | 13, 0 | Simon Wardell | Twin gold hotel spires |
+| Kestrel Roof | 13, −11 | Anika Perera | Round emergency tower |
+| Holloway Bakehouse | 3, −11 | Walter Dean | Copper silo cluster |
+| Sump Junction | −11, −11 | Mateo Solis | Twin rail arches |
+| Northglass | −11, 1 | Grace Ito | Moving armillary sphere |
+
+### Explore beyond the case
+
+An ordinary air pier also has a local facility. Use **Visit** on the roof or the tower lift. Different addresses recombine the six base layouts, roles, names, props and nearby routes. Main witnesses stay at their specific sites. **Night relay** offers one repeatable two-leg delivery at a time. Meet the shift lead and take the package, then get a signature at a second type of facility and deliver to a third. Each completion pays 36 credits and one skill point. **K** resumes a route and **M** locates the current receiver, even if you leave the area. Night relay is independent of air freight and the lift exchange. Local satellite staff speak through text.
+
+The six authored stops add six individually fitted 3D speakers and twelve returning supporting residents. The voice bank contains 548 prerecorded synthetic English clips, about 61 minutes 51 seconds including alternate answers, with 57 new in V21. The three original rig families supply the bodies. The face maps come from the earlier Night Desk portraits. The mouth uses mesh deformation and a shaded opening. The case has a finite script. The grid extends procedurally subject to browser resources. Travel between the flight, pier and building scenes switches the active 3D set.
+
+## V20 · The Quiet Floor
+
+Open The_Ebb_Line_V20.html in a hardware-accelerated desktop browser with WebGL 2. All game assets and audio are inside. Allow time for the first load. Use the title screen's **Load save** for a V19 export. The new local save key is ebb09en20. Browsers can give each local file a different storage area, so export a copy before changing versions.
+
+At 02:36 a caller asks for a floor to be evacuated. The building plans say the floor doesn't exist. Inez sends Eli a warm brass key.
+
+- **The Quiet Floor** goes straight to the Snow Lake lift at grid 0 / 0. Leaving through Save & exit preserves your previous flight position. Launching from the roof starts you at Snow Lake.
+- **Night Flight** starts with Eli aboard the Petrel. Let the opening run or take control. Press **P** in free flight for the three Night Desk signals. Each one has a radio story and a pair of private calls after landing. If you are already docked, use **L** to launch.
+- **N** approaches the nearest pier. When the landing indicator is ready, press **E**. Use **I** at the pier to open the tower lift. Snow Lake is also marked on the air atlas. Landing, taking the lift and moving between floors switch scenes.
+- While walking, use **WASD**, **Shift** and drag. Choose **1–3** to track a person, walk to them or use **Meet**, and press **E**. Use **F** for evidence or local work, **J** for notes, **I** for the lift and **H** for a clean view.
+- At Snow Lake, interview at least two witnesses on each floor. Ask a follow-up, inspect the evidence and decide what goes on record. Enter the studio whenever you want. Its witnesses wait for the five supporting files. Consider exporting a save before filing a decision.
+- Other piers offer the **Lift exchange**. Carry an item across three different floors. A job belongs to its own tower. The ledger can mark the return route if you leave. Air cargo remains on board.
+
+| Lift | Location | Feature |
+| --- | --- | --- |
+| 41 | Loft 41 | Split-level apartment and a brass lift key |
+| 28 | Mercy Annex | Surgical lights, hospital beds and a wristband |
+| 19 | The Low Room | Hotel bar |
+| G | Rain Market | Wet arcade and food stalls |
+| 12 | Meridian Rail | Passing train and platform |
+| 57 | Studio Nine | Broadcast theater |
+
+### The Night Desk
+
+Choose **P** in flight to start or pause an assignment. A or D switches to manual steering and X returns to lane assistance. P or Escape lets you retry or abort. In-progress pursuit motion resets on exit. Completed signals and best grades persist.
+
+| Signal | Action |
+| --- | --- |
+| Second plates | Keep 35–230 m behind the coupe. Brake at the handoff and hold J for a photograph. |
+| First breath | Stay within 75 m. Match altitude within 24 m using R and F, then hold J for a total of 15 seconds. |
+| Radio silence | Boost with Shift + W and cross six of the eight relay gates before the interceptor gets a lock. |
+
+After a successful signal, land at **any** pier. Select **Night Desk** in the lift to find both contacts. Choose either portrait to take the lift and open that terminal, or use **O** in the indicated room. Ask each caller one question. Compare the answers and decide. A permanent filing adds two credits per air freight job or per lift exchange. These bonuses stack across the three signals, once per filing. Replay a signal to improve the score or earn another flight fee.
+
+### What is procedural
+
+The address grid continues as you fly. Four skyline regions add towers, animated airships, lights, wind turbines, curved billboards and cloud layers. These details are decorative. Only the principal collision volumes affect flight. A pier hosts its own roster, jobs and six shared floor designs. Crew, objects, colors and handovers vary by address. The six authored files at Snow Lake have 18 returning witnesses and three possible broadcast outcomes. The six additional callers appear in still portraits with recorded dialogue. Local delivery dialogue is text. The 491 synthetic clips in the resident, investigation and air radio bank run for 54 minutes 25 seconds in aggregate, including alternate branches.
+
+## Night Flight and controls carried forward from V19
+
+Open The_Ebb_Line_V19.html locally in a modern desktop browser with hardware acceleration. The file is self-contained and can take a moment to unpack. Choose **Night Flight** on the title screen. The opening lasts about 32 seconds. Let the pilot fly the story or take over whenever you like. The city is rendered in real time and the radio uses local recordings. There is no login or network requirement.
+
+| Input | What it does in Night Flight |
+| --- | --- |
+| W / S and A / D | Accelerate, reverse and steer. The arrow keys also work |
+| R / F | Climb or descend |
+| Shift / Space | Boost or brake |
+| X / N | Toggle guidance to the marked pier, or approach the nearest pier |
+| C / drag / double-click | Cycle chase, wing, cockpit and passenger views, orbit and reset |
+| E | Land when within 45 m of a pier, at or below 190 m and at most 23 m/s |
+| M or Esc | Pause, browse the atlas, mark a route, switch effects and sound, save or replay the opening |
+| H / B | Hide the display or recover at the nearest clear intersection |
+| 1 / 2 | Answer the airborne call when two options appear |
+
+The **Air atlas** takes signed whole numbers, measured in blocks east and south. Select a stop to center the chart. Use **Fly here** for continuous travel or **Jump here** to skip the distance and hover over the pier. Press E to dock. **Return fare** locates the next story stop if you leave the route. **Counterfoil** appears after that flight. An active delivery gets its own shortcut. The atlas remembers 20 stars and 64 recent stops.
+
+Eli can walk around after landing. Use WASD, Shift and drag, then press E to talk. Keys 1–3 mark a crew member and the Meet button handles the walk if you prefer. The dispatch clerk offers freight jobs, the relay engineer needs help tuning a beacon and the night steward has a berth to allocate. Press J for the manifest, receipts and save export. L launches the Petrel. Press X after launch to follow your marked course. Check the radio at Mica Port. How you handle a transmission changes the witnesses, locations and evidence on the next trip. Testimony can open a new option in **Second Census**.
+
+Try these addresses to see different light and facilities. The night pier is also accessible outside the story.
+
+| East | South | Place |
+| ---: | ---: | --- |
+| 0 | 0 | Snow Lake, wind observatory |
+| 0 | −8 | Mica Port, night café |
+| −4 | −12 | Mirror Gardens, recovery ward |
+| 4 | −8 | Slate Gardens, winter garden |
+| 0 | −16 | Blue Bend, engine hall |
+| 20 | 0 | Moon Basin skyline |
+| 40 | 0 | Orchid Coast skyline |
+| −20 | 0 | North Sea skyline |
+
+### How the city scales
+
+Street addresses use exact signed integers. The map has no fixed edge. Blocks are generated deterministically from their address and rendered in a moving 420 m grid. The renderer streams 440 nearby blocks, keeps collision volumes local and recenters the simulation in multiples of 80 blocks. Extremely large entries are limited by host memory and browser integer and storage capacity. Landmarks and dock state are reproducible. The boundary between exterior flight and walking inside a pier is a scene change.
+
+There are eight authored interior families. Their layouts, signs, crew appearances, jobs, names and district details recombine. Most buildings are exterior geometry. Courier routes can continue indefinitely. Story chapters and recorded dialogue are finite. Flight uses assisted arcade handling with obstacles, contact damage and recovery. The detailed crash rigs in Crash Lab remain a separate mode. This is a WebGL prototype with editable Blender assets.
+
+### Other V19 changes
+
+* **Second Census** has six linked files with two sources apiece. Each has a different evidence task. Return to the desk or meet the person on foot. The source and disposition change which witnesses and final options are available.
+* **Night Directory** gains individual facial fits and hair variations, with 24 resident performances and synchronized speech. Across interviews, case lines, recovered objects, Census and flight radio there are 411 English synthetic voice clips, approximately 46 minutes 44 seconds in total. Some branches are mutually exclusive. Dock crews reuse the resident rigs and primarily speak in text.
+* **Travel** links the six existing South Port stops. Choose a car, the rail line or an interception. Vehicles in the earlier Free drive & flight arena retain their own controls.
+
+Use a separate exported save for each release if you are opening local HTML files from different folders. Loading a V18 export through **Load save** preserves the earlier investigation state. The new save key is ebb09en19.
+
+## Previous campaigns and controls
+
+
+### Night Directory
+
+On the title screen, choose **Night Directory**. In District 09, press N while on foot outside the other activity screens. The directory works with a new game or a compatible campaign save.
+
+- **Residents** opens a venue. Choose a portrait to talk immediately or use **Enter in 3D**. Walk with WASD, hold Shift to run, drag or use the left and right arrows to turn. Press 1–4 to mark a resident and follow the floor lights. **Meet now** skips the walk. Press E to speak, J for the casebook, Tab for the roster or Escape to go back.
+- **Casebook** tracks 25 investigations. You can start any of the twelve opening cases. Each opens one follow-up. The second resident remembers your first decision. You can carry several cases together. Use **Track case** to keep a specific witness prompt first. The evidence desk supports testimony, sequence, dial and matching puzzles. Ask all three personal questions for a hint in that resident's case. Decisions save immediately.
+- **Dead mail** tracks the six postmarks. Complete any investigation at each address to hear from Inez. The extra case can open a route in The Borrowed Hour. A signed court order stays final.
+- **Lost property** lists twelve short, separate errands. Select one and follow the gold trail on foot, then press F next to the diamond. Inspect the photograph and message. Identify the owner and hand back the item in person or via the directory. A wrong guess is recoverable. Returning an item pays two credits once.
+- File decisions, discovered evidence, private questions, returns and contact history survive an export. **Export save** writes a campaign JSON. Open **Load save** on the next release to bring it forward. The autosave restores the last address, not the exact pose or camera. Use **Save slots** from the title to branch before a choice.
+
+| Address | Opening investigations |
+| --- | --- |
+| Breakwater Clinic | The Blue Pocket · The Long Fare |
+| Lantern Court | Room for a Dog · A Bath with a View |
+| Tideglass Hotel | A Wake for the Living · One for the House |
+| Terminal Nine | A Minute and a Half · Good for One Return |
+| Slipway Six | Little Auk · Featherweight |
+| Beacon Studios | Seven Minutes on Air · For the Duration |
+
+Night Directory has 24 named contacts, 72 personal question-and-answer pairs and 58 witness steps. The 24 resident commissions form 12 linked pairs, plus one six-address investigation. The 12 lost-property errands are counted separately. The new English dialogue uses subtitles. The new 3D occupants use individual instances of six pre-existing character rigs with varied proportions, dyes and accessories. Their face geometry is shared. The Higgsfield photographs appear in the directory, conversations and item inspections. The walkable locations load as individual scenes. Markers locate inspectable objects, and still photographs supply the close-ups.
+
+### South Port after dark
+
+Three title entries let you inspect the same cast, city and impact model used by the game. They do not advance the story.
+
+- **Port after dark** has five cameras. Press 1–5 or use the view buttons. Use WASD, Q/E and the arrows to compose a shot, with Shift for faster travel. Space freezes traffic while the camera stays live. H hides the controls. P exports the next rendered frame as a PNG. The camera can move through walls. Drive returns you to the road at the starting lane.
+- **Character Studio** cycles between Eli, Mara, Dr. Rowan, Lev, Jett and Vale. Drag to orbit, scroll to zoom and select Portrait to see the facial shapes. Compare Quay, Sodium and Moon lighting, adjust speed or pause. WASD changes the direction of travel on the stationary stage. Talk uses a demonstration envelope. Recorded witness dialogue in the story drives its own animation.
+- **Crash Lab** uses the free-roam simulation. Keys 1–4 select a coupe, sedan, shuttle or jet. Use R to repeat a test, S for automatic 0.22× slow motion around first contact, Space to pause, C for camera orbit and Escape to exit. Drag and scroll to inspect a damaged hull.
+- In driving mode, FX switches cinematic rendering. Sound on/off controls the new audio and the existing case audio. The separate rain switch in the campaign still controls the original rain loop.
+
+### The Night Tenant
+
+Open **The Night Tenant** from the title screen, the case board or the end of The Last Transfer. It works as a standalone case. An earlier Beacon FM decision affects the new investigation if it is present when you enter the apartment.
+
+1. Explore Apartment 71 with WASD. Hold Shift to run. Drag with the mouse or turn with the left and right arrows. Follow the amber line on the floor plan and use E to interact. J opens the case notes. Escape closes the current view.
+2. At Central, choose a quiet crossing or an interception. On the quiet route, press E beside the brass readers in the first two cars. In a pursuit, use F to stun, Space to dodge and E to collect the battery. C turns the view on the train. Walk to the front of the third car. Once the train stops and the doors open, press E to step off.
+3. Explore the Flood Exchange. Take the readings in both galleries and talk to the operator before committing to a circuit. Which records survive depends on your choices. The trip back to Apartment 71 is part of the case.
+
+Use **Save slots** at the title, in your notes, on the platform or at the filing decision. The three slots are independent copies of the full campaign. Loading one replaces the active autosave after confirmation. Select the field case again from the title to resume. Saves track decisions and site progress. They do not restore your exact position or a moving train. Export a JSON file to move progress between browsers, devices or new builds.
+
+### Earlier cases and free exploration
+
+- **The Last Transfer** starts the South Port case. Follow the amber route. W/S control acceleration and reverse, A/D steer, Space brakes, Shift boosts and C changes camera. Use J for notes, route changes and manual save export. Press E within six metres of a waypoint at low speed.
+- Inside, use WASD to move, Shift to run, the left and right arrows to turn and E to interact. Examine the object and speak with the witness, then use the terminal at the far wall. Ask follow-up questions before leaving. Escape backs out of a conversation or returns to the parked car. The first signed interview between Mercy and Central matters. The case records evidence in the campaign save. On a restart, you return to the last visited street stop.
+- **The Borrowed Hour** can use corroborated evidence from the field case. The court still requires three record comparisons. One hearing order can be filed per save. Export a save before filing if you want to explore other branches.
+- **Start night shift** starts the 14-chapter campaign. Use B while on foot in the district to find buildings, M for a map and H for transit. The main district and South Port use separate scenes.
+- **Free drive & flight** offers two road vehicles and two free-flight aircraft. W/S pitch, A/D bank, Q/E turn, Shift/Ctrl adjust thrust and Space brakes. B switches between piloting and walking aboard the aircraft. In the air, automatic guidance climbs and circles while you are inside. Press P in the cabin to start pursuit. Returning to the controls with B suspends the encounter. A crash, restart or hangar exit ends the flight. Esc pauses.
+- **Transit** offers a walk through three connected metro cars. In pursuit, hold F to stun, press Space to dodge and E to recover evidence once the escorts are down.
+
+## Production inputs
+
+The build uses Python 3.11+, Node.js 22, npm and FFmpeg on PATH. FFmpeg extracts animation cues from the bundled voice recordings. Playback requires none of these development tools.
+
+```sh
+npm ci
+python3 apply25.py
+```
+
+Open D09.html. It contains the full browser build. Generated bundles and outputs are excluded from Git.
+
+### V21 project files
+
+| Files | Role |
+| --- | --- |
+| apply21.py, mile21.css | Single-file build, controls and layout |
+| mile21.js, interviews21.js, mile21.json, neighbors21.json, ending21.json | Travel, evidence, case state, dialogue and outcomes |
+| relay21.js, landmarks21.js | Cross-district deliveries, approach structures and contact volumes |
+| venues21.js, nightstage21.mjs, nightstage21.py | Walkable levels and Blender layout extraction |
+| actor21.js, cast21.json, cast21_bake.py, cast21_landmarks.json | Six fitted animated characters, surface detail and wardrobe |
+| visuals21, artwork21.json, gallery21.py | Runtime JPEGs and generation metadata for 24 Higgsfield images |
+| voices19, timing19.json, renderlines21.py, dialogbank21.py | Local voice bank, speech timing and optional generator |
+
+Build the browser version first. Blender 4.3.2 with Pillow and NumPy and the same Node packages was used for the following exports.
+
+```sh
+blender -b -t 2 --factory-startup --python-exit-code 1 -P nightstage21.py -- /tmp/The_Empty_Mile_V21.blend
+blender -b -t 2 --factory-startup --python-exit-code 1 -P cast21_stage.py -- /tmp/South_Port_Callers_V21.blend
+```
+
+The location file has 8,060 mesh objects, 478,042 triangles and 53 packed images. Timeline frames 1–6 switch the active camera in route order. The machinery and atmosphere are posed at arrival. Signage and lighting were reconstructed for Cycles. The separate caller file has six armatures with eight shape keys each. It plays one recorded take per character over 1,295 frames at 24 fps. Camera markers are at 1, 247, 440, 651, 840 and 1046.
+
+Precomputed facial fits, voice files and image textures are in Git. Normal builds need no AI services. To regenerate the separate original art gallery, supply the source PNGs under ../originals21 with the numeric names 0.png through 23.png. See gallery21.py for the output path. The artwork in the gallery includes illustrated establishing shots. For actual runtime captures, use screen21.js via review21.py. Run flight and cast capture separately on memory-constrained systems. Copy board21.html beside the captures in /tmp to render the game preview.
+
+### V20 project files
+
+| Source | Purpose |
+| --- | --- |
+| apply20.py | Compile the earlier campaigns and add flight and tower systems |
+| weather20.js, pursuit20.js | Regional skylines, weather, pursuit physics, targets and signals |
+| tower20.js, floors20.js | Lift, cameras, room geometry, routes and walkable stairs |
+| quiet20.txt, case20.js | Six files, interviews, case outcomes and delivery jobs |
+| desk20.js, callers20.json | Saved flight follow-ups, six contacts and standing bonuses |
+| radio20.json, dialogbank20.py, voices19 | Radio script, speech map and compressed recordings |
+| visuals20, artwork20.json, portraits20.json | 28 runtime images and their Higgsfield job records |
+| floorstage20.mjs, floorstage20.py | Extract level meshes and rebuild them in Blender |
+
+Build the HTML first to prepare the floor definitions. The Blender stage uses Blender 4.3.2, Node and Pillow. Timeline frames 1–6 switch between the six cameras in the table above. Geometry and textures are editable. Lighting and signage were reconstructed for Cycles. The train, props and effects are static. Gameplay and cast rigs are separate.
+
+```sh
+blender -b -t 2 --factory-startup --python-exit-code 1 -P floorstage20.py -- /tmp/Snow_Lake_V20.blend
+```
+
+The game uses the JPEGs in Git. The original 2K PNGs are separately distributed. With the 28 originals numbered 0.png through 27.png in ../originals20, run `python3 gallery20.py ../originals20 Higgsfield_V20.zip` and `python3 nightdesk20.py Night_Desk_V20.zip`. The second package includes the 12 radio lines and a standalone player. All game recordings are prebuilt. The optional speech pipeline is documented in renderlines20.py.
+
+### V19 project files
+
+| Source | Purpose |
+| --- | --- |
+| apply19.py | Assemble the release against the historical campaign |
+| grid19.js, skyline19.js | Exact street addresses, floating origin, skyline, street and aerial traffic |
+| airsim19.js, airview19.js, airhud19.js | Vehicle handling, radio, weather, camera, pads and atlas |
+| passenger19.js, craft19.js | The cabin close-up and the Petrel model |
+| skydock19.js, echo19.js, flightLines19.json | Crew, dispatch, beacons, local pledges and two linked flight cases |
+| arc19.js, arc19.json, journey19.js, journey19.py | Census, witness logic, puzzle progress and travel |
+| identity19.js, head19.json, groom19.json | Skin and head variations derived from the portrait and rig library |
+| interview19.js, voices19, timing19.json | Synthetic dialogue, playback controls and timed mouth animation |
+| visuals19, artwork19.json | 17 Higgsfield runtime images, generation prompts and job records |
+
+Use the following commands from the checkout after installing the Node dependencies. Blender 4.3.2 was used to build the two standalone sources. The Petrel exporter requires Pillow. The ship file contains a studio propulsion animation. The cast file contains clothing and movement studies from frame 1 to 1440 followed by one voiced close-up per person from frame 1441. The last frame is 4564. The fitted faces come from frontal references and approximate the side profiles.
+
+```sh
+blender -b -t 2 --factory-startup --python-exit-code 1 -P petrel19.py -- /tmp/Petrel_CG29_V19.blend
+blender -b -t 2 --factory-startup --python-exit-code 1 -P cast_stage19.py -- --out /tmp/South_Port_Residents_V19.blend
+blender -b -t 2 --factory-startup --python-exit-code 1 -P performance19.py -- /tmp/South_Port_Residents_V19.blend /tmp/South_Port_Performances_V19.blend
+```
+
+All audio needed for playback is checked in. The offline speech generator in renderlines19.py is optional and documents the Kokoro ONNX dependencies. If rebuilding the still archive from uncompressed originals, run `python3 gallery19.py /path/to/originals Higgsfield_V19.zip`. Index 0–5 supplies evidence art, 6–11 the interview backgrounds, 12–15 the distant sky and 16 the title. The standalone HTML embeds the compressed textures.
+
+### Earlier sources
+
+
+| Source | Purpose |
+| --- | --- |
+| apply18.py, shell.html | Night Directory integration, data checks and single-file build |
+| residents18.json, peopleNorth18.json, peopleSouth18.json | Character identities, greetings, private questions and histories |
+| casesNorth18.json, casesSouth18.json, signal18.json | 25 investigations, offers, evidence and consequences |
+| network18.js, exchange18.js, desk18.js | Save schema, investigation state, conversations, puzzles and on-foot HUD |
+| ward18.js, cast_stage18.py | Six 3D venues, wardrobe, rig instances, routing and Blender cast |
+| returns18.json, lost18.js | Twelve recoveries and handovers |
+| portraits18, found18, artwork18.json, foundArt18.json | The 36 production images, original prompts and cleanup records |
+| apply17.py | V17 integration, single-file export and controls |
+| motion17.js, motion17.py | Gait phase, two-bone inverse kinematics, planted feet, head tracking, gestures and the cast stage |
+| lighting17.js, finish17.glsl | Filtered reflection probes, PCF shadows, local spill, paired depth samples, lens response and exposure |
+| district17.js, district17.py, camera17.js | City dressing, elevated transit, taxi controllers, cameras and frame export |
+| impact17.js, impact17.py | Contact solver inputs, material scars, deformation, mass transfer, debris and the crash viewer |
+| audio17, foley17.json, audio17.js | Six original Sound effects and a listener-relative stereo mix |
+| maps, artwork17.json | Higgsfield source records and runtime textures 76–99 |
+| apply16.py | Assemble the V16 modules on top of the V15 source |
+| space16.js, sets16.js | Third-person movement, interior geometry, camera, fog, lighting, reflections, cloth and floor-plan routing |
+| tenant16.js, exchange16.js, slots16.js | Investigation, dialogue, circuits, choices and saves |
+| rail16.js, rail16.py | Moving train, ticket readers, pursuit and platform hand-off |
+| audio16, artwork16.json, maps | New voice and ambience recordings, 20 Higgsfield image records and runtime textures |
+| model16.mjs, export16.py | Two editable interiors built in Blender from the JavaScript geometry |
+| transfer15.js, rooms15.js | Field case logic, map guidance and 3D interiors |
+| dialogue15.js, envelope15.py, radio15 | Interview cameras, dialogue animation and audio |
+| city15.js, city15.py | Sky, road materials, façade placement and district landmarks |
+| cabin15.js, cabin15.py | Flight hand-off, cabin encounters and motion |
+| engine12.js, night14.js | Vehicle physics, impact effects, traffic |
+| maps, artwork15.json | Runtime images and exact Higgsfield generation records for 30–55 |
+| model15.mjs, export15.py | Editable Blender reconstruction from the game room builder |
+
+Higgsfield_V18.zip contains 36 final production PNGs, 36 runtime JPEGs, manifest.json and an offline Index.html. The main build needs only the committed JPEGs. To rebuild the archive using the source images, put the PNG for each manifest index in originals18/ as N.png for a resident or propN.png for an item. Retouched portraits go in tidy18/N.png. Run python3 artpack18.py. The archive preserves the final version of each selected image.
+
+Higgsfield_V17.zip contains the 24 original PNGs, JPEG runtime maps, a prompt manifest and an offline Index.html gallery. To rebuild the archive, place the numbered source PNGs in originals/ with numeric names from 76.png to 99.png and run python3 artpack17.py. The game build uses the versioned JPEGs and needs no archive or network connection.
+
+### Blender
+
+South_Port_Residents_V18.blend groups the 24 editable residents by address beside their packed photographic references. In Blender 4.3, use frames 1, 241, 481, 721, 961 and 1201 for the six venue cameras. Press Space to play the silent rehearsal or F12 to render the wardrobe. Each actor has its own rig, action tracks and materials. This is a cast stage, with the full buildings remaining in the game.
+
+```sh
+blender -b -t 3 --factory-startup --python-exit-code 1 -P cast_stage18.py -- --out /tmp/South_Port_Residents_V18.blend
+blender -b -t 3 --factory-startup --python-exit-code 1 -P cast_stage18.py -- --check /tmp/South_Port_Residents_V18.blend
+```
+
+South_Port_Cast_V17.blend is a packed 15-second rehearsal scene built from the six game rigs with their source actions, facial animation tracks and two wardrobe materials. In Blender 4.3, press Space for timeline playback or F12 to render. Camera 00 is the ensemble, 01–06 are portraits and 07 is a three-quarter view. The timeline runs at 24 fps. Idle starts at 1, Walk at 73, Run at 145, Talk at 217 and Idle returns at 313. The Blender scene is silent. Runtime leg IK, dialogue response and cloth adjustments are applied in JavaScript during play.
+
+```sh
+blender -b -t 4 --factory-startup --python-exit-code 1 -P cast_stage17.py -- --out /tmp/South_Port_Cast_V17.blend --preview /tmp/South_Port_Cast_V17.png --width 1680 --samples 96
+blender -b -t 4 --factory-startup --python-exit-code 1 -P cast_stage17.py -- --check /tmp/South_Port_Cast_V17.blend
+```
+
+To rebuild the two earlier interiors with Blender 4.3, use the following command from the repository root after installing Node dependencies.
+
+```sh
+blender -b -t 6 --python-exit-code 1 -P export16.py
+```
+
+The generated The_Night_Tenant_V16.blend has two collections with ten cameras. Use timeline frames 1, 25, 49, 73 and 97 for Apartment 71. Use 121, 145, 169, 193 and 217 for the Flood Exchange. Use F12 for the current Cycles view. Packed images travel with the file. Actors and the game interface are separate. The earlier South Port and vehicle Blender files are distributed independently.
+
+### Verification
+
+Install Python Playwright and set CHROME_BIN to a Chromium executable with WebGL 2. Run from the repository root after building.
+
+```sh
+node cast21_test.mjs
+WIDTH=512 NO_SHOTS=1 python3 review21.py
+python3 check21.py
+WIDTH=1184 SUITE='' NO_SHOTS=1 QUICK=1 FLY21=1 python3 review21.py
+WIDTH=1184 SUITE='' NO_SHOTS=1 QUICK=1 CAST21=1 python3 review21.py
+
+# V20 only, after running apply20.py
+WIDTH=512 NO_SHOTS=1 python3 review20.py
+python3 check20.py
+WIDTH=1176 QUICK=1 NO_SHOTS=1 SHOTS20=1 python3 review20.py
+
+# V19 only, after running apply19.py
+WIDTH=640 NO_SHOTS=1 python3 review19.py
+python3 check19.py
+WIDTH=1280 python3 cinema19.py
+
+# Legacy checks
+WIDTH=1232 python3 review18.py
+FRAME_STEP=1 python3 check18.py
+FRAME_STEP=1 python3 check17.py
+OUTPUT_DIR=/tmp python3 gallery18.py
+```
+
+review21.py adds full-route tests, six floor plans, all three broadcast outcomes, voice readiness, repeat-filing checks and long-distance handovers. check21.py runs the released page with controlled frames. It checks saved data in the V20 format, interrupted speech, takeoff and the first evidence file.
+
+review20.py runs the previous suites plus the tower investigations, floor route checks, weather, all three signals and post-flight filings. Set SHOTS20=1 to capture the game and copy board20.html beside the game20_*.jpg files in /tmp to view the contact sheet. check20.py uses the production HTML with controlled frame timing. It checks actual audio playback, the opening, the lift, a case and a saved flight with three cleared signals.
+
+review19.py builds an instrumented review.html. Its suites cover exact-coordinate jumps and adjacent piers, two origin changes, both airborne decisions, all six Counterfoil combinations, delivery and navigation, motion, voices, ground cases, vehicles, transit, impact and save checks. check19.py exercises the release UI. cinema19.py uses review.html for timed game captures and a story flight with a delivery.
+
+review18.py exercises both outcomes for every commission, the two radio routes, all 24 contact paths, 12 simultaneous cases, each lost-item route, false matches, payment protection and save validation. It also runs the campaign, apartment, rail, crowd, movement, camera, physics and aircraft tests. QUICK=1 skips older systems. NO_SHOTS=1 omits the six room and three close-range captures.
+
+check18.py opens the production page, tests the title entry, dialogue, case tracking, a wrong answer and recovery, filing, importing a legacy save and restoring the new export, then meets a resident and recovers an item in 3D. check17.py covers the earlier primary campaign and free-drive controls. FRAME_STEP=1 advances the animation callback explicitly for software-rendered test runs. These checks establish functional behavior without measuring GPU frame rate. gallery18.py uses the two V18 test runs’ temporary captures. Use its cast argument to render only the contact sheet.
+
+### Rebuild the V17 interactive comparison
+
+Run the following in a clean working tree checked out at v17. The first two commands temporarily generate a V16 build, then the next command restores V17. The gallery contains the two original camera captures for each pair. The comparison of the wall crashes uses an identical starting velocity with a chase camera attached to the vehicle. Its position after the impact changes with the solver.
+
+```sh
+python3 apply16.py
+python3 baseline17.py
+python3 apply17.py
+WIDTH=1232 SKIPTEST=1 SHOTS="same0 same1 same3 same4 same5 motion0 motion1 crash0 crash2 city3 train" python3 review17.py
+OUTPUT_DIR=/tmp python3 gallery17.py
+```
+
+### Scope
+
+This is a desktop WebGL prototype. The wet ground uses a local planar reflection. The light probes are filtered LDR panoramas with expanded highlights. Contact shading is screen-space and the main shadow frustum is local. The 216 instanced commuters and 12 skinned pedestrians are distinct tiers of detail. Totals describe the district, with distance culling for local street views. Crowd figures are scenery, with no individual persistent story or collision simulation. The crash model deforms meshes around the contact point. Breakup transfers mass and linear momentum to separate rigid bodies. The remaining hull uses simplified colliders and has no continuous soft-body solver. The face rigs have blinks and mouth shapes but no independent eyeball controls.
+
+Entering a site switches to a walkable room and pauses the street. Cabins use local coordinates with scrolling views. Aircraft physics continue during live cabin play. The windows use scenic images. Impact damage combines rigid bodies, dents and detachable meshes. Traffic and pedestrians cover the central roads. The Night Tenant adds four voiced calls from June Bell, three location loops, boot steps and a short procedural pipe tap. Other new dialogue is subtitled. The Last Transfer includes five radio calls, rain and four voiced witness statements. Jett’s statement and optional follow-up dialogue are text-only. Jaw movement follows the recorded voice level. The remaining dialogue is largely subtitled.
+
+Three.js and Rapier license texts are included. See Release.md for the V13 asset notes and Orbital.md for the separate vehicle study.

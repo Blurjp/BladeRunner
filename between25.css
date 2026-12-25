@@ -1,0 +1,17 @@
+.home15 .copy15 .new25 button{background:linear-gradient(107deg,#573431,#211c21);border-color:#c37f5d;box-shadow:inset 3px 0 #ffbb84;display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+.home15 .copy15 .new25 button small{color:#ffd2ac}.home15 .copy15 .new25 button:hover{background:#81452d}
+.home15 .copy15{max-height:96vh;overflow-y:auto;scrollbar-width:thin}
+.cabin24 header{padding:3vh 3vw;background:linear-gradient(#04121aef,transparent);text-shadow:0 2px 4px #000}
+.cabin24 footer{position:absolute;bottom:0;left:0;right:0;padding:6vh 2vw 2.6vh;text-align:center;background:linear-gradient(transparent,#061723cc 39%,#030d14ed)}
+.cabin24 .route25,.port24 .knob25{display:flex;align-items:center;justify-content:center;gap:.46em}
+.cabin24 .route25 button{background:#0a212bec}.cabin24 .route25 button:hover{background:#26535b}
+.route25 small{margin-right:.34em;color:#e4a775}.cabin24 p{color:#ffdead;margin:.57em auto .22em;font:clamp(16px,1.4vw,28px) Georgia;text-transform:none;letter-spacing:.025em}
+#near25{color:#ffca92;text-shadow:0 2px 5px black;padding:1em}
+.knob25 button{width:32%;text-align:center}.knob25 strong{color:#ffc18b;font:2em ui-monospace,monospace;text-align:center;flex:1}
+.alert25{position:absolute;top:14vh;left:4vw;font:500 clamp(12px,.96vw,18px) ui-monospace,monospace;background:#061824ce;color:#d9f9fa;padding:.59em .79em;border-left:2px solid #75cee2;pointer-events:none}
+.alert25:empty{display:none}.alert25.hot25{background:#4b221beb;color:#ffe8c7;border-color:#ff8657}
+.lightbox24{background:#03090ffa;display:grid;place-items:center}.lightbox24 .image24{width:96vw;height:86vh;object-fit:contain}.lightbox24 button{position:absolute;top:1.6vh;right:3vw}
+@media(max-height:760px){.home15 .copy15 .launch24 button{padding:6px 12px}.port24 article{padding:1em}.port24 article p{margin:.6em 0}.port24 article button{padding:.55em .75em}}
+@media(max-width:820px){.cabin24 .route25{flex-wrap:wrap}.cabin24 .route25 button{padding:.4em .55em}.port24 article{width:min(60vw,480px)}.new25 button small{display:none}}
+@media(max-width:560px){.port24 article{width:92vw}.cabin24 header span{flex-direction:column}.alert25{top:24vh}}
+.home15 .copy15{max-height:100%;justify-content:flex-start;justify-content:safe center}.home15 .copy15>*{flex-shrink:0}

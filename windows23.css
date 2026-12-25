@@ -1,0 +1,59 @@
+.door23{margin-top:12px}
+.home15 .door23 .start23{position:relative;width:100%;display:block;padding:.48em 1em;text-align:left;background:linear-gradient(105deg,#561f1ff5,#29171aed);border:1px solid #bb644a;color:#ffe9c4;box-shadow:inset 3px 0 #ec8260}
+.home15 .door23 .start23:hover{background:#702e26}
+.start23 b{font:clamp(19px,1.8vw,32px)/1.08 Georgia}
+.home15 .door23 .start23 small{display:block;color:#ffb399;font:11px/1.55 monospace;letter-spacing:.13em}
+.start23 i,.start23 i:after{position:absolute;width:7px;height:21px;top:calc(50% - 10px);right:35px;background:#ff896d;box-shadow:0 0 12px #ef443e}
+.start23 i:after{content:'';right:-13px}
+.home15 .copy15{padding-block:1.8vh}.home15 .copy15 h1{font-size:clamp(43px,min(6.6vw,8.2vh),102px);margin-block:7px}.home15 .copy15>p{margin-block:.25em}
+.room23{position:fixed;inset:0;pointer-events:auto;--wine:#bb5840;--ivory:#ffecd3;--amber:#ffc18e;--sea:#abdad7;--ink:#05141e;color:var(--ivory);font:clamp(14px,1.11vw,22px)/1.46 system-ui;letter-spacing:0}
+.room23 h2{font:400 clamp(27px,2.65vw,56px)/1.02 Georgia,serif;letter-spacing:-.035em;margin:.42em 0;color:#fff1dc}
+.room23 small,.room23 .time23,.room23 footer,.room23 i,.room23 label b{font:500 clamp(10px,.82vw,16px)/1.4 monospace;letter-spacing:.13em;color:var(--sea);text-transform:uppercase}
+.room23 button{border:1px solid #7692935e;background:#1b353eaf;color:#f5eee1;font:500 clamp(13px,1.02vw,20px)/1.36 system-ui;letter-spacing:.005em;text-align:left;padding:.66em .95em;border-radius:1px}
+.room23 button:hover,.room23 button:focus-visible,.room23 .selected23{background:#29535b;color:#fff;border-color:#afdcd9}
+.room23 .warm23,.room23 .ready23{background:#fcc18d;color:#161819;border-color:#ffc68f}
+.room23 .warm23:hover,.room23 .ready23:hover{background:#fee3b5;color:#1c242a}
+.room23 .quiet23{background:none;border:0;color:#bfd9db;padding-left:0;margin-top:1em}
+.walk23{touch-action:none;background:linear-gradient(90deg,#06131a8f,transparent 33%)}
+.walk23 aside{position:absolute;top:4vh;left:2vw;max-height:84vh;width:clamp(206px,18.8vw,360px);overflow:auto;background:linear-gradient(112deg,#06131ce8,#06141c96);padding:1.1em;border-top:2px solid #e38464;scrollbar-width:thin}
+.walk23 aside h2{font-size:clamp(22px,2vw,34px)}
+.walk23 aside p{font-size:.93em;color:var(--amber);margin:.6em 0 1em}
+.walk23 aside button{width:100%}
+.walk23 .dest23{display:flex;gap:.7em;padding:.58em .68em;align-items:center;margin:0;border:0;border-top:1px solid #95aab238;background:#05101a44}
+.dest23 b{margin-left:auto;color:#f6bb79}.dest23 i{color:#89a3a5;font-size:.82em}
+.walk23 .hot23{background:#74503a80}
+.walk23 .book23{margin-top:.9em;text-align:center}
+.walk23 .top23{position:absolute;top:4vh;right:2vw;display:flex;gap:.6em}
+.top23 button,.room23 .transport23 button{background:#06141ebf}
+.walk23 footer,.walk23 strong,.walk23 .use23,.room23 .fix23{position:absolute;left:50%;bottom:3vh;transform:translateX(-50%);white-space:nowrap;background:#06141ebd;padding:.55em .95em;color:#fff}
+.walk23 strong,.walk23 .use23,.room23 .fix23{bottom:10vh;font-weight:500}
+.line23{background:linear-gradient(0deg,#020d17ea,transparent 33%,transparent 75%,#020d164d)}
+.room23 .time23{position:absolute;top:5vh;left:4vw;padding:.54em 1em;border-left:3px solid #f38463;background:#05141cc9}
+.subtitle23{position:absolute;bottom:6.4vh;left:50%;width:min(62%,1040px);transform:translateX(-50%);text-align:center;text-shadow:0 2px 6px #000}
+.subtitle23 small{font-size:.88em;letter-spacing:.17em;color:var(--amber)}
+.subtitle23 p{font:clamp(19px,1.67vw,34px)/1.32 Georgia,serif;margin:.35em 0 0;color:#fff8eb;text-wrap:balance}
+.transport23{position:absolute;top:5vh;right:3vw;display:flex;gap:.5em}
+.room23 .meter23{height:3px;position:absolute;bottom:0;background:#ffb57d;transform-origin:left;transform:scaleX(0);width:100%}
+.note23{display:flex;align-items:center;justify-content:flex-end;padding:3vh 2.4vw;background:linear-gradient(90deg,transparent 54%,#03111bf2 99%)}
+.note23 article{width:min(33vw,590px);max-height:94vh;padding:1.52em;background:linear-gradient(116deg,#05151ced,#05131efa);border-top:2px solid #d67953;overflow:auto;scrollbar-width:thin}
+.note23 p,.journal23 p{font:clamp(15px,1.3vw,24px)/1.47 Georgia;color:#f1e3cf;margin:.87em 0 1.2em}
+.note23 article button{display:block;width:100%;margin:.38em 0}
+.note23 .dial23{display:flex;gap:.9em;align-items:center;margin-block:1em}
+.dial23 input{width:76%;accent-color:#f7b178}
+.room23 .fix23.ready23{background:#9ae5cf;color:#09151a;box-shadow:0 0 14px #a2f8cd6b}
+.journal23{display:grid;place-items:center;background:#031019ba;overflow:auto}
+.journal23 article{background:#091a22fa;width:min(91vw,1360px);height:90vh;padding:3vh 3vw;overflow:auto;border-top:2px solid #dc8a56}
+.journal23 header,.journal23 main{display:flex;gap:4vw;justify-content:space-between}
+.journal23 header{align-items:center;border-bottom:1px solid #335360}
+.journal23 main>div{flex:1}
+.journal23 main button{display:flex;gap:1em;width:100%;margin:.25em 0;padding:.57em 1em;align-items:center}
+.journal23 main button small{display:block;font:.88em/1.37 system-ui;text-transform:none;letter-spacing:.01em;margin-top:.2em}
+.journal23 main nav{max-height:46vh;overflow:auto;scrollbar-width:thin;margin-top:.55em}
+.journal23 main nav button{display:block;padding-bottom:.94em;font-family:Georgia;font-size:1.04em}
+.journal23 main nav button small{margin-bottom:.48em;color:#ffb996}
+@media(max-height:760px){.walk23 aside{padding:.81em}.walk23 aside .dest23{padding:.42em .57em}.note23 article{padding:1.02em}.note23 article button{padding-block:.54em}.home15 .rail22,.home15 .feature20,.home15 .door23{margin-top:7px}.home15 .copy15 .rail15 button{padding-block:4px}}
+@media(max-width:960px){.note23 article{width:38vw}.walk23 footer{font-size:10px}.subtitle23{width:76%}.note23 h2{font-size:23px}.room23 .subtitle23 p{font-size:18px}}
+@media(max-width:660px){.note23{align-items:flex-end;background:transparent}.note23 article{width:100%;max-height:48vh}.walk23 footer{display:none}.walk23 aside{max-height:72vh}.journal23 main{display:block}.room23 .time23{max-width:43vw}.room23 .transport23 button{padding:.46em}}
+
+
+body.lanternMode23>canvas{filter:contrast(1.055) saturate(1.035)}

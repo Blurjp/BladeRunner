@@ -1,0 +1,168 @@
+"""Browser test for the released game, with CPU host frame control."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import os,json
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROME_BIN','/tmp/chromium'),args=['--disable-dev-shm-usage','--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--in-process-gpu','--autoplay-policy=no-user-gesture-required'])
+ p=b.new_page(viewport={'width':1280,'height':768})
+ errors=[]
+ p.on('pageerror',lambda e:(errors.append(str(e)),print('pageerror',e.stack[:500])))
+ p.on('console',lambda e:(errors.append(e.text[:1600]),print('console',e.text[:1600])) if e.type=='error' else None)
+ p.set_default_timeout(150000)
+ p.add_init_script("""const nativeRAF=window.requestAnimationFrame.bind(window)
+ window.requestAnimationFrame=f=>{
+ if(f.toString().includes('requestAnimationFrame(')&&f.toString().includes('performance.now(')){window.advanceGame19=f;return 0}
+ return nativeRAF(f)
+ }
+ window.observed=[]
+ const Play=HTMLMediaElement.prototype.play
+ HTMLMediaElement.prototype.play=function(){if(!this.loop&&this.src.startsWith('data:audio/mpeg'))observed.push(this);return Play.call(this)}""")
+ p.goto(Path(os.getenv('BUILD20','D09.html')).resolve().as_uri(),timeout=210000)
+ p.wait_for_selector('.dial18',timeout=220000)
+ def click(q,j=0):
+  p.locator(q).nth(j).evaluate('e=>e.click()')
+  assert not errors,errors[:1]
+ def frame():
+  p.evaluate('advanceGame19()')
+  assert not errors,errors[:1]
+ def snap(n):
+  p.evaluate("Promise.all(Array.from(document.images,i=>i.decode()))")
+  p.screenshot(path='/tmp/port20-'+str(n)+'.jpg',quality=96)
+  print('capture',n,flush=True)
+  assert not errors,errors[:1]
+ def ready():
+  p.wait_for_function("observed.length&&observed.at(-1).currentTime>.02&&observed.at(-1).duration>0",timeout=15000)
+ snap('title')
+ click('.startFloor20');ready()
+ assert p.locator('.level20').count()==6
+ snap('lift')
+ click('.level20-0')
+ frame();frame()
+ snap('walk')
+ click('.who20',0)
+ click('.meet20');click('.speak20')
+ ready();frame();frame();snap('witness')
+ click('.query20');ready()
+ assert p.evaluate('observed.slice(0,-1).every(x=>x.paused||x.ended)')
+ click('.return20')
+ click('.who20',1);click('.meet20');click('.speak20')
+ ready();frame();snap('witness2')
+ click('.inspect20')
+ snap('evidence')
+ click('.option20',0)
+ assert p.locator('.warning20').count()==1
+ click('.option20',1)
+ click('.fileIt20',0)
+ click('.visit20')
+ frame();frame();snap('ward')
+ click('.notes20')
+ snap('notes')
+ click('.return20')
+ click('.exit20')
+ click('.startFloor20')
+ assert '1 OF 6 FILED' in p.locator('.lift20').inner_text()
+ click('.exit20')
+ assert p.evaluate('observed.every(x=>x.paused||x.ended)')
+ print('Case gate, receipt, voice interruption, replay and lift passed')
+ click('.airStart19')
+ frame()
+ p.wait_for_selector('.intro19 .take19')
+ ready()
+ assert 'Eli' in p.locator('.lineAir19').inner_text()
+ snap('flight')
+ click('.take19')
+ assert not p.locator('.intro19').count()
+ p.keyboard.press('p');snap('signals')
+ p.keyboard.press('1')
+ assert p.locator('.scope20').count()
+ p.keyboard.press('Escape');p.keyboard.press('q')
+ p.keyboard.press('m')
+ p.fill('#east19','71684012731340829610237659384539')
+ p.fill('#south19','-84371598270134098235467192401678')
+ click('.locate19');click('.pin19')
+ assert p.locator('.tiles19 button').count()==35
+ click('.jump19')
+ p.keyboard.press('m')
+ assert '71684012731340829610237659384539'==p.input_value('#east19')
+ click('.airBack19')
+ assert p.locator('.dial18').count()==1
+ assert p.evaluate('observed.every(x=>x.paused||x.ended)')
+ print('Flight, saved beacon and map jump passed')
+ click('.dial18')
+ snap('contacts')
+ click('.card18')
+ ready()
+ click('.play19')
+ assert p.evaluate('observed.at(-1).paused')
+ click('.speed19');click('.volume19')
+ click('.play19')
+ p.wait_for_function("!observed.at(-1).paused")
+ assert p.evaluate('observed.at(-1).playbackRate==1.15&&observed.at(-1).volume==1')
+ frame()
+ p.wait_for_timeout(340)
+ frame();snap('nina')
+ click('.switch19');frame()
+ assert not p.locator('.onAir19').count()
+ snap('photo')
+ click('.switch19')
+ click('.mute19')
+ assert p.evaluate('observed.at(-1).paused')
+ click('.mute19');ready()
+ click('.answers18 button',1)
+ p.wait_for_function("observed.length>1")
+ assert p.evaluate('observed.slice(0,-1).every(x=>x.paused)')
+ click('.answers18 button',1)
+ ready()
+ p.keyboard.press('Escape')
+ click('.dialogue18 header button',2)
+ assert p.evaluate('observed.every(x=>x.paused)')
+ print('play, pause, mute, speed, interruption, clean release passed')
+ for j in [11,16,2,4,7,20,13] if os.getenv('PORTRAITS') else [11,16]:
+  click('.places18 button',j//4)
+  click('.card18',j%4)
+  ready()
+  frame()
+  p.wait_for_timeout(250)
+  frame()
+  snap('resident'+str(j))
+  click('.dialogue18 header button',2)
+ click('.top18 nav button',4)
+ snap('story')
+ click('.giveArc19')
+ if not os.getenv('EARLY'):ready()
+ snap('lead')
+ click('.acceptArc19');snap('choice')
+ p.keyboard.press('Escape')
+ assert not errors,errors[:1]
+ # Continue a post-flight save in the uninstrumented build and verify the complete radio cast.
+ p.evaluate('''() => {
+  const data=JSON.parse(localStorage.getItem("ebb09en20"))
+  data.pursuit20={wins:[1,1,1],best:[100,90,88],starts:[1,1,2]}
+  data.mute15=false
+  localStorage.setItem("ebb09en20",JSON.stringify(data))
+ }''')
+ p.reload(timeout=210000)
+ p.wait_for_selector('.startFloor20',timeout=220000)
+ click('.startFloor20')
+ for i in range(3):
+  click('.deskLink20')
+  click('.deskVoice20-'+str(i)+'-0')
+  for j in range(2):
+   ready()
+   assert p.evaluate('observed.slice(0,-1).every(x=>x.paused||x.ended)')
+   if i==0 and j==0:
+    click('.muteCall20')
+    assert p.evaluate('observed.every(x=>x.paused||x.ended)')
+    click('.muteCall20');ready()
+   click('.askDesk20');ready()
+   assert p.evaluate('observed.slice(0,-1).every(x=>x.paused||x.ended)')
+   if j==0:click('.nextCall20')
+  click('.compareDesk20')
+  click('.ruleCall20',i%2)
+  click('.deskLift20')
+ assert '3/3' in p.locator('.deskLink20').inner_text()
+ assert p.evaluate('observed.every(x=>x.paused||x.ended)')
+ assert p.evaluate('JSON.parse(localStorage.ebb09en20).calls20.sides')==[0,1,0]
+ print('Six callers, 12 clips, mute and filings passed')
+ print('PASS updated release')
+ b.close()

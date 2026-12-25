@@ -1,0 +1,4 @@
+Unreal/*.bat text eol=crlf
+
+/packs/* binary
+/packs/index.json text eol=lf

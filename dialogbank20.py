@@ -1,0 +1,71 @@
+"""Prepare the spoken lines in the port. No external queries. The clips are in git."""
+from pathlib import Path
+import json,hashlib,os,sys
+def read(key):
+    return json.loads(Path(key+'.json').read_text())
+def linekey(i,txt):
+    return str(i).zfill(2)+'_'+hashlib.sha256(txt.encode()).hexdigest()[:14]
+def cast():
+    # Each actor has a distinct recipe and cadence, kept across locations and cases.
+    return [
+    ('af_kore','af_heart',.16,.96),('am_michael','am_puck',.22,1.02),
+    ('bf_lily','bf_isabella',.23,.91),('bm_george','bm_lewis',.22,.96),
+    ('af_river','af_jessica',.35,.93),('am_fenrir','am_onyx',.5,.96),
+    ('af_nova','af_aoede',.21,.99),('am_puck','am_echo',.13,1.04),
+    ('bf_isabella','bf_emma',.21,.95),('am_onyx','am_michael',.17,.94),
+    ('af_sarah','af_bella',.11,1.05),('bm_lewis','bm_george',.23,.88),
+    ('af_aoede','af_jessica',.22,.99),('am_fenrir','am_michael',.22,.97),
+    ('bf_emma','bf_alice',.28,1.04),('bm_daniel','bm_fable',.15,1.0),
+    ('af_heart','af_kore',.32,.95),('am_eric','am_onyx',.36,.93),
+    ('af_jessica','af_river',.23,.94),('am_echo','am_liam',.27,1.03),
+    ('af_bella','af_sarah',.2,1.04),('bm_george','bm_fable',.36,.88),
+    ('af_alloy','af_sky',.25,1.03),('am_liam','am_michael',.34,.94),
+    ('af_heart','af_bella',.37,.89),('bm_fable','bm_george',.38,1.04),
+    ('bf_emma','bf_lily',.27,.97),('am_onyx','am_echo',.26,.94),
+    ('am_echo','am_puck',.36,1.01),('af_kore','af_aoede',.29,.92)]
+def dialogue():
+    lines={}
+    def add(i,txt):
+        assert 0<=i<30 and isinstance(txt,str) and txt.strip()==txt
+        key=linekey(i,txt)
+        if key in lines:assert lines[key]==[i,txt]
+        lines[key]=[i,txt]
+    people=read('peopleNorth18')+read('peopleSouth18')
+    for i,p in enumerate(people):
+        add(i,p['greeting'])
+    for i,p in enumerate(people):
+        for q,t in p['questions']:add(i,t)
+    for p in read('casesNorth18')+read('casesSouth18')+[read('signal18')]:
+        i=p['id'] if p['id']<24 else 20
+        for t in p['follow']+[p['offer'],p['dilemma']]:add(i,t)
+        for s in p['steps']:add(s['npc'],s['line'])
+        for c in p['choices']:add(i,c['reply']);add(i,c['echo'])
+    for a in read('returns18'):
+        add(a['giver'],a['line']);add(a['owner'],a['reply'])
+    if Path('arcSpeech19.json').is_file():
+        for i,txt in read('arcSpeech19'):add(i,txt)
+    for i,txt in read("flightLines19"):add(i,txt)
+    for t in read('radio20'):add(20,t)
+    for n,row in enumerate(Path('quiet20.txt').read_text().strip().splitlines()):
+        cells=row.split('|')
+        if n%4:
+            assert len(cells)==6,cells
+            for j in (1,3,5):add(int(cells[0]),cells[j])
+        else:assert len(cells)==16,cells
+    for i,g in enumerate(read('callers20')):
+        for j,p in enumerate(g[2]):
+            add(24+i*2+j,p['line']);add(24+i*2+j,p['answer'])
+    return lines
+def embed():
+    import base64
+    data=[{} for _ in range(30)]
+    cues=read('timing19')
+    used=set()
+    for key,(i,t) in dialogue().items():
+        audio=Path('voices19/'+key+'.mp3').read_bytes()
+        assert len(audio)>1400 and key in cues and cues[key]['duration']>.25,key
+        data[i][t]=[base64.b64encode(audio).decode(),cues[key]['track'],cues[key]['duration']]
+        used.add(key)
+    Path('audio20.json').write_text(json.dumps(data,separators=(',',':')))
+    print('Spoken lines',len(used),'Duration',round(sum(cues[k]['duration'] for k in used),1))
+if __name__=='__main__':embed()

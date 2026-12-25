@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Lantern Garage",
+    "title": "A penny on the needle",
+    "lead": "Eli, one night cab logs an extra mile on every fare. Its passengers keep arriving eleven minutes early. Claudia saved you the wheel recorder.",
+    "line": "You can make a taximeter say anything with a penny and a bit of patience. My brother used to show the apprentices. Here, take the penny away.",
+    "ask": [
+      "What does the other pen do?",
+      "Who brought you the complaint?"
+    ],
+    "answer": [
+      "Black runs straight off the axle. Blue takes the back seat spring. Sit down and you’ll see it jump. Careful, that wax is soft.",
+      "My brother. He rides along to collect my little girl after shift. He can still tell you every turn between here and the nursery by the feel of it."
+    ],
+    "object": "Wax mileage disc",
+    "detail": "The black pen cuts one notch per road mile. The blue trace rises under a passenger. On each run, five black notches lie under the raised blue trace. The booked ride is four miles. The meter also bills five.",
+    "puzzle": "Where does the extra mile appear?",
+    "options": [
+      "Only on the fare meter",
+      "On the road with a passenger aboard",
+      "On the empty return leg"
+    ],
+    "correct": 1,
+    "result": "He told me the river sounded different. Much further down. Simon at the Orison books every fare on that cab. Ask him for the other half of the ticket.",
+    "choices": [
+      "File the signed disc with the fare board",
+      "Trace the cuts and return Claudia’s disc"
+    ],
+    "effects": [
+      "That clears our drivers of padding the fare. My name’s on the seal, so I’ll be the one answering questions about the route.",
+      "I can give my brother his disc back. He likes to run his nail across the part where his niece climbs in."
+    ]
+  },
+  {
+    "name": "The Orison",
+    "title": "The late charge",
+    "lead": "Simon’s on the night desk. Find two halves with the same torn edge. I want the time somebody actually stepped out of that cab.",
+    "line": "There’s a bell here and a bell at the nursery. I used to hear the second one down the phone while the parents counted out their change.",
+    "ask": [
+      "Why do they all leave at quarter past?",
+      "What happens at half past?"
+    ],
+    "answer": [
+      "That’s when the hotel lets a shift go. Once an hour, all night. Precisely when they raise the lower bridge to let the barges through.",
+      "Another whole night goes on the bill. I once saw a mother get as far as the glass doors before the girl at the desk turned the little sign around."
+    ],
+    "object": "Paired bell slips",
+    "detail": "The torn halves match. Pickup was at quarter past two. The nursery stamped arrival at twenty-four past, eleven minutes before the booked time. The cab spent two minutes longer driving than the ordinary route requires. Both desks use the harbor clock.",
+    "puzzle": "How much waiting time did the cab avoid?",
+    "options": [
+      "Nine minutes",
+      "Eleven minutes",
+      "Thirteen minutes"
+    ],
+    "correct": 2,
+    "result": "Thirteen minutes is a full bridge lift. I watched the barges pass underneath. The only other road across has a locked gate and a little green wing on it.",
+    "choices": [
+      "Enter Simon’s matched slips in the public ledger",
+      "Keep the times and let Simon seal the slips"
+    ],
+    "effects": [
+      "The parents can contest a late charge with those stamps. The manager’s just asked me to come upstairs with my booking book.",
+      "Thank you. The hotel keeps a list of staff with children. They call it the list of people who can’t cover a double."
+    ]
+  },
+  {
+    "name": "Kestrel Roof",
+    "title": "Room beside the crate",
+    "lead": "I found that green wing on a rescue pad. Anika’s waiting under the windsock. Ask her what the cab carries across the river.",
+    "line": "We took the last incubator upstairs in pieces. The man from the hotel sat with a rubber seal around his wrist so we wouldn’t lose it.",
+    "ask": [
+      "What earns a cab a pilot key?",
+      "Who else rides up front?"
+    ],
+    "answer": [
+      "A standing order for clean feeding bottles. The ward gets a fresh crate every hour from the hotel washroom. Road couriers can take the high span when the bridge is up.",
+      "Just the driver. The crate goes beside her. There’s room for three in the back, if you put the folding ramp underneath."
+    ],
+    "object": "Pilot key",
+    "detail": "The roof keeps three green-wing keys. The flight lift takes a smooth shoulder. The high span takes a single shoulder cut and the ambulance cage takes two. The key signed out to the bottle cab has one deep cut.",
+    "puzzle": "Which lock will the courier’s key turn?",
+    "options": [
+      "The high span gate",
+      "The flight lift",
+      "The ambulance cage"
+    ],
+    "correct": 0,
+    "result": "That road adds a mile. The crate has a permit. The people behind it don’t. Walter can tell you when they started riding. His ovens blink every time that gate opens.",
+    "choices": [
+      "Register Anika’s account with the rescue board",
+      "Leave the key log in Anika’s custody"
+    ],
+    "effects": [
+      "They’ve asked for a demonstration run. I’ll bring the folding ramp. I want them to see how much room there really is.",
+      "I’ll keep signing for the bottles. If they ask who filled the back seat, I can honestly say I never looked."
+    ]
+  },
+  {
+    "name": "Holloway Bakehouse",
+    "title": "A heel of bread",
+    "lead": "The gate motor borrows power from the bakehouse. Walter keeps paper charts for the insurance man. Find the night his bread started coming back.",
+    "line": "I sent three rolls over for the night nurses. Next morning I got a heel back with two little tooth marks. I knew those teeth.",
+    "ask": [
+      "Whose teeth were they?",
+      "Can you separate the gate from the ovens?"
+    ],
+    "answer": [
+      "Claudia’s little girl. I taught her to whistle through that gap. Her uncle was the first to ask if he could ride with the bottles.",
+      "The motor pulls the needle straight down and lets go all at once. Our heaters come back one at a time. Looks like a staircase."
+    ],
+    "object": "Oven chart",
+    "detail": "A gate opening leaves a square dip. Oven restarts leave steps. The chart shows steps on Monday and square dips from Tuesday onward. Walter began sending rolls on Monday. The first bitten heel came back Thursday morning, after Wednesday night’s run.",
+    "puzzle": "Which night first links a gate opening to a child’s returned bread?",
+    "options": [
+      "Monday night",
+      "Wednesday night",
+      "Tuesday night"
+    ],
+    "correct": 1,
+    "result": "Wednesday. That was the first ride. By Friday there was a queue. Then a supervisor came round with a nice clean sheet saying we’d carried nobody all week.",
+    "choices": [
+      "Submit Walter’s signed shift chart",
+      "Give Walter the chart and keep an unsigned copy"
+    ],
+    "effects": [
+      "The gate hours are on the record now. I’ll have to explain why I let a tray of good bread go cold every hour.",
+      "I’d rather tell the parents myself. Some of them still think the city’s counting every ride toward a proper night service."
+    ]
+  },
+  {
+    "name": "Sump Junction",
+    "title": "What the wire says",
+    "lead": "I followed the passenger counter down to Sump Junction. Mateo’s got the lid off the relay. Keep your coat clear of the water.",
+    "line": "I know that loop. I stripped the ends with my teeth. Before you ask me to pull it out, let me show you what the city gets when somebody sits down.",
+    "ask": [
+      "What goes up the line with a count?",
+      "Why use the empty contact?"
+    ],
+    "answer": [
+      "The gate reads work badges through the cab roof. On an occupied trip it sends the names to payroll. One cleaner lost her night allowance for leaving the hotel in a rescue vehicle.",
+      "It was the only setting that left the names behind. We asked for a way to count heads without badges. I’ve still got the envelope they sent back."
+    ],
+    "object": "Bridged relay",
+    "detail": "The board reads the seat only when the violet wire is absent. Fitting the wire holds the vacant contact shut. A shut vacant contact always sends an empty trip, even with the seat pressed. A broken circuit sends a fault. The wire is fitted and the circuit is intact.",
+    "puzzle": "What reaches the city when three people sit down?",
+    "options": [
+      "A fault and no trip",
+      "An occupied trip with three names",
+      "An empty trip with no names"
+    ],
+    "correct": 2,
+    "result": "I thought they used that number to settle the fuel bill. Then Grace asked why the weather office was about to strike out our winter crossing.",
+    "choices": [
+      "File the wiring diagram under Mateo’s badge",
+      "Strip the badge number from the diagram"
+    ],
+    "effects": [
+      "They’ll have to admit the counter can lie. If they take my badge, tell the apprentice the pump sticks when it rains.",
+      "Leave the loop where it is until the last shift gets home. I’ll bring a hand counter tomorrow. You can borrow my thumb."
+    ]
+  },
+  {
+    "name": "Northglass",
+    "title": "The winter column",
+    "lead": "Grace pulled the original fog cards. Get up to Northglass before the morning reading. There’s still time to put a hold on the winter timetable.",
+    "line": "See the little round hole under the bird? I punched that myself. Lovely clear night. I could see a man lifting a child out of a cab across the river.",
+    "ask": [
+      "Why does a weather desk count riders?",
+      "What happens to the bottle run in winter?"
+    ],
+    "answer": [
+      "We decide which high roads get a paid fog pilot. For years we stood at the gate and counted coats. This winter they gave us the relay totals.",
+      "The bottles go by cargo lift. Unless we can show three occupied nights, the high span closes to cars until spring. The nursery keeps the same hours."
+    ],
+    "object": "Fog register",
+    "detail": "The register grants a winter pilot for three distinct occupied nights in one week. Only a witnessed passenger crossing counts. The relay reports zero. Signed nursery receipts establish two crossings on Wednesday, one on Thursday and one on Saturday. Friday has a gate opening but no passenger witness.",
+    "puzzle": "How many qualifying nights can the witnesses establish?",
+    "options": [
+      "Three",
+      "Four",
+      "Two"
+    ],
+    "correct": 0,
+    "result": "Three nights. Enough to challenge the order. The clerk wants the names of the people who saw them cross. He never asked for the names of the passengers.",
+    "choices": [
+      "Add Grace’s signed sighting to the public file",
+      "Seal Grace’s field notes with the forecast union"
+    ],
+    "effects": [
+      "I’ll take the stand in my good coat. My mother used to count that crossing. She’d have been delighted to see a person doing it again.",
+      "The union will keep the originals dry. If we need a fresh count, my volunteers can take turns at the rail."
+    ]
+  }
+]

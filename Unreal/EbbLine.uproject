@@ -1,0 +1,13 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.4",
+ "Category": "Games",
+ "Description": "The Ebb Line | A night crossing",
+ "Modules": [
+  {"Name": "Ebb", "Type": "Runtime", "LoadingPhase": "Default"}
+ ],
+ "Plugins": [
+  {"Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList":["Editor"]},
+  {"Name": "EditorScriptingUtilities", "Enabled": true, "TargetAllowList":["Editor"]}
+ ]
+}

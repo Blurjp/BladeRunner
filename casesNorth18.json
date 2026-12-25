@@ -1,0 +1,220 @@
+[
+  {
+    "id":0,
+    "title":"The Blue Pocket",
+    "hook":"A stranger pulled three people out of the flood. The rescue medal went to a coat.",
+    "offer":"See this blue coat? I put it on a stranger seven years ago. Last night the city sent a medal to the man on the laundry tag. He was already in a bed here when the rescue happened.",
+    "accept":"I’ll trace the coat past the laundry.",
+    "steps":[
+      {"npc":10,"task":"Trace the lining at the hotel","ask":"Pia, is that blue pocket original?","line":"I put it in. The new owner kept tearing the right pocket on her brass whistle. She made me sew another pocket over her left breast. See the green thread?","item":"Whistle pocket, left side"},
+      {"npc":18,"task":"Check the rescue crew with Rosa","ask":"Which of your crew carried brass whistles?","line":"Two pilots. Mae Scott wore hers at the left breast. June Rowe wore hers round her neck. Our deckhand, John Scott, carried a lamp. Mae’s still working under a borrowed permit.","item":"Pilot equipment roll"}
+    ],
+    "puzzle":{"kind":"infer","prompt":"Whose name belongs on the rescue roll?","options":["John Scott","June Rowe","Mae Scott"],"answer":2,"hint":"Match both the material of the whistle and where the coat held it.","success":"The stitching places the coat on Mae Scott, a pilot working on borrowed papers."},
+    "dilemma":"Mae wants her father to see her name in print. She’s also got a boat payment due. If the permit office reads tomorrow’s paper, she’ll be walking to work.",
+    "choices":[
+      {"label":"Print Mae’s name on the honor roll","reply":"Her father’s bought six papers already. The permit office wants the keys to her boat.","effect":"Mae gets public credit and the harbor opens a permit review.","echo":"Mr. Scott framed the whole page. Even the advert for foot powder."},
+      {"label":"Send the medal to Mae in a plain envelope","reply":"I’ll put a note in for her father. My handwriting looks remarkably official when I take my time.","effect":"The Scotts receive the medal privately. The public citation still names the wrong man.","echo":"Her father wears it under his coat. Shows it to everyone in the lift."}
+    ],
+    "follow":[]
+  },
+  {
+    "id":1,
+    "title":"The Long Fare",
+    "hook":"An ambulance billed for a pleasure cruise has fourteen wet seat belts.",
+    "offer":"They want my license for taking a ferry ride on duty. Fair enough, I took the ferry. The part they missed is how fourteen people got on behind me. Help me put the trip back together?",
+    "accept":"I’ll reconstruct the crossing.",
+    "steps":[
+      {"npc":15,"task":"Ask Yusuf about the bridge closure","ask":"What happened when the bridge shut?","line":"First the barrier fell. I had a car full of people in wheelchairs, so I called Tomas. He unfolded the ramp before I could even get the doors apart.","item":"Barrier before ramp"},
+      {"npc":17,"task":"Recover the dock sequence from Felix","ask":"Did you load the ambulance onto a ferry?","line":"After the ramp went out I hoisted a chair rack into the van. Then the ferry cast off. My boss said that rack was scrap. I reckoned it had one good trip left.","item":"Crane operator’s account"}
+    ],
+    "puzzle":{"kind":"order","prompt":"Rebuild the disputed dispatch from first event to last.","options":["Hoist the rack","Drop the barrier","Cast off","Unfold the ramp"],"answer":[1,3,0,2],"hint":"Yusuf saw the barrier and ramp. Felix saw the ramp, rack and departure.","success":"The ferry carried a makeshift accessible ambulance across after the bridge shut."},
+    "dilemma":"If I submit that crane record, Felix answers for taking scrap off the yard. If I call it an unauthorized trip, they dock me a week’s pay. Which story would you put your name to?",
+    "choices":[
+      {"label":"File the full rescue log","reply":"Right. I’ll take Felix to the hearing myself. He usually makes me pay for parking.","effect":"Dispatch cancels the fine. The yard summons Felix to account for the rack.","echo":"Felix wore his good boots to the hearing. I’ve never seen them without mud."},
+      {"label":"Take the fine and leave Felix off the record","reply":"Seven nights of eating at my sister’s. She’ll be delighted. Her husband will be less so.","effect":"Tomas loses a week’s wages and the yard closes the inventory query.","echo":"My sister’s bought a bigger pot. That hurt more than the fine."}
+    ],
+    "follow":[]
+  },
+  {
+    "id":2,
+    "title":"Carbon Paper",
+    "hook":"A second rescue register survives under a fishmonger’s price list.",
+    "offer":"I found a carbon copy under a sheet of haddock prices. Forty-seven minutes of admissions the city insists never happened. The reading drum needs three figures and somebody’s taken the little card.",
+    "accept":"I’ll find the drum settings.",
+    "steps":[
+      {"npc":0,"task":"Get the intake totals from Nina","ask":"What went on the first two wheels?","line":"Beds first. We opened eight. Then chairs, two of them. We had nine blankets if you’re counting, but the drum never cared about blankets.","item":"Intake count, 8 beds and 2 chairs"},
+      {"npc":21,"task":"Ask Basil to read the reel edge","ask":"What does the last wheel count?","line":"Feed holes along the green edge. One, two, three, four, five. Stop there. The big hole at the end is a thumb grip.","item":"Five green feed holes"}
+    ],
+    "puzzle":{"kind":"dial","prompt":"Set the admission drum to the night’s count.","options":["Beds","Chairs","Feed holes"],"answer":[8,2,5],"hint":"Leave out the blankets and the thumb grip.","success":"Ten living patients were struck from the roll together. One asked to disappear."},
+    "dilemma":"Nine people have been trying to prove they came ashore. The tenth wrote ‘please don’t tell him where I am.’ The registrar takes an intact sheet. Individual appeals take months.",
+    "choices":[
+      {"label":"File nine claims and seal the tenth for its owner","reply":"The last envelope can wait here until its owner calls. I’ll lend the others my office for the winter.","effect":"Nine claims enter the slow appeal queue. The last address stays sealed.","echo":"We’ve started a knitting circle in the appeals queue. One scarf per adjournment."},
+      {"label":"Submit the intact sheet for immediate recognition","reply":"I’ve got all ten confirmations. I’ll call the shelter before that last address goes up on the board.","effect":"All ten records are restored. A protected address enters the public register.","echo":"The shelter moved her before breakfast. She left me a bag of oranges."}
+    ],
+    "follow":["The permit office asked for Mae’s intake sheet. In looking for it, I found an entire page.","Nina wanted an envelope for that medal. Look what was stuck to the back of the packet."]
+  },
+  {
+    "id":3,
+    "title":"The Price of Standing",
+    "hook":"A salvage invoice lists a passenger’s legs among the fittings of an ambulance.",
+    "offer":"The yard sold a chair rack with a pair of powered legs still attached on paper. Now a collector wants to repossess the legs. Their owner has a dance lesson at six. Shall we make this quick?",
+    "accept":"Show me how to tell the parts apart.",
+    "steps":[
+      {"npc":19,"task":"Get Dev’s rule for bonded equipment","ask":"What proves a fitting traveled on that rack?","line":"The rack and its fittings bear the same lot number and a square punch. Round punches belong to the passengers’ own things.","item":"Square punches mark yard fittings"},
+      {"npc":1,"task":"Check the lot with Tomas","ask":"Which lot was on the rack in your van?","line":"Lot seven. I can give you four rubbings. A clasp, a rail, a loose hinge and the knee they’re after. The rain washed the labels off.","item":"Lot seven rubbings"}
+    ],
+    "puzzle":{"kind":"pair","prompt":"Which two fittings belong on the yard invoice?","options":["Square 7 · clasp","Round 7 · knee","Square 7 · rail","Square 4 · hinge"],"answer":[0,2],"hint":"Both marks have to match. A shared lot number alone proves nothing.","success":"The knee carries a passenger punch. A clasp and a rail account for the yard’s claim."},
+    "dilemma":"The collector accepts the correction. Now he wants those two fittings by morning. I can buy them from my apprentice fund or let him take the training rack apart.",
+    "choices":[
+      {"label":"Buy the parts from the apprentice fund","reply":"I’ll teach the class myself on Sundays. I was getting tired of sleeping in anyway.","effect":"The training rack remains intact. A paid assistantship is suspended.","echo":"She made the dance lesson. Sent us the bill for a new pair of heels."},
+      {"label":"Hand over the fittings and keep the stipend","reply":"My apprentice says he can build a new rail from a bed frame. I suppose I’d better show him how.","effect":"The apprentice keeps his wages. Practical sessions move to the ward.","echo":"The ward patients have opinions on our workmanship. Very detailed opinions."}
+    ],
+    "follow":["The hearing cleared Felix once they valued the rack. Then the collector read the inventory.","Tomas paid the fine. Some enterprising soul decided that meant the rack was still for sale."]
+  },
+  {
+    "id":4,
+    "title":"Room for a Dog",
+    "hook":"A dog comes back every evening with a rent receipt tucked into his collar.",
+    "offer":"That old terrier sleeps on our stairs. Twice a week he goes out with an empty purse and comes home with the rent paid for a room that went under. I’d like a word with his landlord.",
+    "accept":"Let’s follow the terrier’s receipts.",
+    "steps":[
+      {"npc":14,"task":"Trace the terrier’s route with Mika","ask":"Does the dog come through your stall?","line":"Twice a night. He drops his purse in a slot on the east side of the station. Always gets half a sausage. On rent nights he gets a slip too. He’s developed expensive tastes.","item":"East concourse collection slot"},
+      {"npc":6,"task":"Check the receipts with Leila","ask":"Which receipts still count as rent?","line":"The city presses a gull into housing receipts. Look for it under the ink. Anchor stamps buy luggage space. The porter keeps her receipts in his purse. Two a week from the same east slot.","item":"Gull watermark"}
+    ],
+    "puzzle":{"kind":"pair","prompt":"Pull both of the dog’s rent receipts from the bundle.","options":["West · gull · Sunday","East · gull · Monday","East · anchor · Tuesday","East · gull · Friday"],"answer":[1,3],"hint":"The terrier visits the east slot. Only the gull pays for housing.","success":"The dog carries receipts for a station porter who still pays rent on her submerged room."},
+    "dilemma":"The porter’s been sleeping in luggage storage. She thinks a break in payments will cost her a replacement home. I’ve got a spare staff room. I’d have to put her on our books.",
+    "choices":[
+      {"label":"Register the porter in the staff room","reply":"She’ll get the good sheets. I’ll tell her myself about the risk to her claim.","effect":"The porter gets a bed and a second address appears on her claim.","echo":"He sleeps across her door now. You have to step over him to bring her tea."},
+      {"label":"Keep her old lease and lend her the roof key","reply":"There’s a covered room up there. The rain sounds like a thousand little boots on the tin.","effect":"The porter shelters on the roof without a new address. Her old lease stays current.","echo":"The dog’s taken up barking at the ferries. The ferries have started answering."}
+    ],
+    "follow":[]
+  },
+  {
+    "id":5,
+    "title":"A Bath with a View",
+    "hook":"Every time a guest draws a hotel bath, the water bill goes up at Lantern Court.",
+    "offer":"Three hundred people here have paid for a honeymoon bath. Lovely view, I hear. Wouldn’t mind if they’d invited us. I need a reading off the old meter before I accuse anyone.",
+    "accept":"I’ll compare the two buildings.",
+    "steps":[
+      {"npc":8,"task":"Ask Vera about the honeymoon floor","ask":"Which baths ran after midnight?","line":"Only suite six. Two guests, one bath apiece and another for a very particular spaniel. Three fills. Our meter records every last drop.","item":"Suite 6, three fills"},
+      {"npc":19,"task":"Read the submerged pipe tag with Dev","ask":"Which line feeds the hotel from the court?","line":"I took rubbings while the pipe was exposed. The hotel spur bears a nine. The four is the gauge of the metal, if anyone tries selling you a different story.","item":"Spur 9 rubbing"}
+    ],
+    "puzzle":{"kind":"dial","prompt":"Select the disputed draws on the mechanical meter.","options":["Suite","Fills","Spur"],"answer":[6,3,9],"hint":"The spaniel had a bath too. Use the spur number from the rubbing.","success":"Both blocks were billed for the same three draws. The landlord pocketed the duplicate charge."},
+    "dilemma":"The landlord’s offered a refund tonight if we sign away the older bills. A full audit could pay for a new boiler, but the next collection’s tomorrow. Teacups out on every landing already.",
+    "choices":[
+      {"label":"Get everyone through tomorrow’s collection","reply":"I’ll count the cash on the stairs. Anybody wants to check my sums can pull up a bucket.","effect":"Tenants recover the latest overcharge and surrender the older claims.","echo":"Three hundred refunds. The spaniel sent us a very nice basket of biscuits."},
+      {"label":"Demand an audit of all the old bills","reply":"I’ll take the first collection out of my motorcycle money. Don’t let the boys down the yard hear about this.","effect":"A full audit begins. Hugo covers the first shortfall from his savings.","echo":"I got a postcard from the bloke who bought my bike. He’s reached the mountains."}
+    ],
+    "follow":[]
+  },
+  {
+    "id":6,
+    "title":"High Water Address",
+    "hook":"A housing appeal turns on which came first, a flood report or a change of address.",
+    "offer":"I’ve found the porter’s old claim. They say she moved out before the water came in. If I can put the warning ahead of her departure, the whole submerged floor qualifies for replacement homes.",
+    "accept":"I’ll put the night back in order.",
+    "steps":[
+      {"npc":23,"task":"Recover Malcolm’s storm log","ask":"When did you issue the warning?","line":"The harbor lamp went white, then I read the warning. I could hear the Lantern Court roof bell start up halfway through the second sentence.","item":"Weather booth log"},
+      {"npc":4,"task":"Ask Della when the key changed hands","ask":"Where was the porter when the roof bell sounded?","line":"Beside me, holding the ladder. She gave me her room key after the bell. I took her to the station once I’d hung it up.","item":"Key return witnessed"},
+      {"npc":13,"task":"Verify the porter’s arrival with Desmond","ask":"When did the station give her a new address?","line":"After she came through my gate with Della. I stamped her luggage ticket as temporary lodging. Never occurred to me they’d call that moving house.","item":"Temporary lodging stamp"}
+    ],
+    "puzzle":{"kind":"order","prompt":"Place the exhibits in the order they occurred.","options":["Room key returned","Weather warning begins","Lodging stamp","Harbor lamp turns white","Roof bell rings"],"answer":[3,1,4,0,2],"hint":"The roof bell sounded during the warning. The porter surrendered her key before reaching the station.","success":"The porter was still at home when the public warning began. The station entry recorded a rescue."},
+    "dilemma":"The judge will hear her alone tonight. If we file as a floor, everyone gets the same chance, but she’ll spend another winter waiting. She said to ask the person who found her.",
+    "choices":[
+      {"label":"Take the individual hearing tonight","reply":"I’ll get her coat. There’s a flat near the station that takes dogs.","effect":"The porter wins a replacement flat. Her neighbors still need separate hearings.","echo":"She sent us a picture of the dog in his own chair. He looks quite drunk with power."},
+      {"label":"File one claim for the entire floor","reply":"I’ll need a second folding table. You take the heavy end.","effect":"The court accepts a joint claim. No household receives immediate placement.","echo":"Everyone came to sign. One man brought his front door in a wheelbarrow."}
+    ],
+    "follow":["The registrar saw the porter’s second address and sent me a rejection by return post.","Good thing the roof has no street number. The registrar had to go back seven years to find a reason to refuse her."]
+  },
+  {
+    "id":7,
+    "title":"The Weight of Heat",
+    "hook":"A lift that climbs empty comes down too heavy to stop at the lobby.",
+    "offer":"My lift’s putting on weight. Every time the boiler kicks in, she comes down a quarter ton heavier. I’m taking her out of service unless you can find what’s riding on the roof.",
+    "accept":"I’ll trace the extra load.",
+    "steps":[
+      {"npc":5,"task":"Compare the load with Hugo’s water gauge","ask":"How much water goes missing when the boiler fires?","line":"Two hundred and fifty liters. Every time. I hear it come back down the drain when the lift reaches the cellar.","item":"250 liters per cycle"},
+      {"npc":17,"task":"Check the lift retrofit with Felix","ask":"What did the yard put above that lift?","line":"A hollow ballast tank. Holds a quarter ton of water. Old trick for saving power on the descent. The lead weights stay bolted to the shaft wall.","item":"Hollow ballast tank"}
+    ],
+    "puzzle":{"kind":"infer","prompt":"What makes the load change with the boiler?","options":["Water entering the ballast tank","Lead weights on the shaft wall","A faulty lobby floor indicator","A rider hiding inside the car"],"answer":0,"hint":"One liter of water weighs about a kilogram. Identify the moving vessel with room for that much.","success":"The boiler fills a forgotten tank on the lift roof. It empties only at the cellar."},
+    "dilemma":"Hugo can isolate the tank if we shut the heat for the night. Or I can park the lift and wait for the morning crew. Mrs. Boyd’s on nine and her husband’s downstairs with the shopping.",
+    "choices":[
+      {"label":"Cut the heat and let Hugo isolate the tank","reply":"I’ll send up the blankets on the first trip. Mr. Boyd can ride with them if he promises to hold the onions.","effect":"The lift reopens after inspection. The building spends a cold night.","echo":"Mrs. Boyd says the whole tower smells of onion soup. She sounded pleased."},
+      {"label":"Keep the heat on and close the lift","reply":"I’ll carry the shopping up. Nine floors is a long time to listen to Mr. Boyd talk about football.","effect":"The tower stays warm. Volunteers take groceries up the stairs.","echo":"We’ve got a relay going. Someone on five hands out cake at the turn."}
+    ],
+    "follow":["We hired a scale with what was left of the refund. You’re going to love what it says.","The auditors wanted everything weighed. Even the lift. Especially the lift, as it turns out."]
+  },
+  {
+    "id":8,
+    "title":"A Wake for the Living",
+    "hook":"A man has booked the ballroom for his own wake. He’s upstairs trying on ties.",
+    "offer":"Mr. Lake has an excellent suit and a perfectly serviceable pulse. His wife collected a widow’s pension after the flood. He’s afraid if he comes home properly they’ll ask her for seven years of it.",
+    "accept":"I’ll find out when the city declared him dead.",
+    "steps":[
+      {"npc":2,"task":"Examine Lake’s register with Ada","ask":"What did the clinic send the pension office?","line":"His coat was recovered first. We filed a missing-person report on the strength of it. The office issued a death certificate after that, without calling us.","item":"Coat recovery report"},
+      {"npc":18,"task":"Locate Lake on Rosa’s passenger list","ask":"When did you bring him back?","line":"After the certificate came out. I remember because he showed it to me before I let him board. He’d been working on a lightship with no shore leave.","item":"Lightship embarkation slip"},
+      {"npc":9,"task":"Recall Lake’s first night back with Andre","ask":"When did Lake first speak to his wife?","line":"He came straight from the boat to this bar. I dialed her myself. Never heard two people laugh so hard and then go so quiet.","item":"Bar telephone receipt"}
+    ],
+    "puzzle":{"kind":"order","prompt":"Reconstruct Mr. Lake’s journey through the records.","options":["Board Rosa’s boat","Call his wife","File missing report","Recover coat","Issue death certificate"],"answer":[3,2,4,0,1],"hint":"Lake already held his certificate on the boat. The call came after the crossing.","success":"The death certificate predates Lake’s return and his first call home."},
+    "dilemma":"His wife can prove good faith by entering that telephone receipt. It names my private switchboard, where half the district takes calls off the books. Or we let him stay a ghost a little longer.",
+    "choices":[
+      {"label":"Use the receipt to clear the Lakes","reply":"I’ll tell the desk to unplug the switchboard before the inspector gets here. Dinner for two, then. Together at last.","effect":"The pension office waives repayment. The hotel closes its private telephone line.","echo":"Mr. Lake chose the yellow tie. His wife made him change it before the soup."},
+      {"label":"Keep the line open and hold the appeal","reply":"They’ll have the ballroom until dawn. I’ll change the card on the door to ‘Private reception.’","effect":"The hotel keeps the line running. Lake remains legally dead pending other evidence.","echo":"His wife danced with him until the floor needed waxing. Nobody sent flowers."}
+    ],
+    "follow":[]
+  },
+  {
+    "id":9,
+    "title":"One for the House",
+    "hook":"A stranger pays for one empty glass every night and asks the bartender to keep it dry.",
+    "offer":"Every night a fellow orders an empty glass and asks me to stand it on the piano. Last night it shattered. He sent a thank-you note and a payment for the next one. Curious?",
+    "accept":"I’d like to see that glass.",
+    "steps":[
+      {"npc":11,"task":"Examine the break with Conrad","ask":"What was playing when the glass broke?","line":"Nothing. The lid was locked. I felt a vibration rise through the legs just before the break. The stranger had marked the bowl with a little wax dot.","item":"Wax-marked glass"},
+      {"npc":22,"task":"Show Tess the stranger’s receipt","ask":"Why would somebody keep breaking a glass in a quiet bar?","line":"That’s a survey order. Those glasses are calibrated to ring at the same frequency as the seawall. A break warns the engineers a support has shifted.","item":"Seawall vibration survey"}
+    ],
+    "puzzle":{"kind":"infer","prompt":"Why did the stranger thank Andre?","options":["The piano passed a tuning test","The glass registered a shift in the seawall","He had won a wager on the pianist","The bar stopped serving after hours"],"answer":1,"hint":"The piano was locked. Tess recognizes the survey order and explains what the break records.","success":"The hotel has been hosting a seawall alarm on top of its piano."},
+    "dilemma":"I’ve called the seawall crew. They’re checking the support. Do we tell the whole room what happened, or move the guests upstairs quietly while the engineers work?",
+    "choices":[
+      {"label":"Explain the warning and close the bar","reply":"I’ll leave the tip jar where it is. When a man has to run, he ought to run with both hands free.","effect":"Guests leave the bar and warn the next block. The staff loses a night of tips.","echo":"The neighbors left a jar of coins outside. Half of them are foreign. We’re counting anyway."},
+      {"label":"Move the party upstairs without an announcement","reply":"Roof service it is. Everybody gets a little umbrella tonight, even the man who takes his glass empty.","effect":"Guests move upstairs quietly. The neighbors hear about the alarm secondhand.","echo":"The roof crowd wants us up there every night. The downstairs neighbors would like a word."}
+    ],
+    "follow":[]
+  },
+  {
+    "id":10,
+    "title":"Stitch by Stitch",
+    "hook":"Two hotel pillowcases could put a dead man back on the electoral roll.",
+    "offer":"Lake’s wife came down to ask if we still had the linen from his first night back. We stitch the room and laundry shift into the hems. Somewhere in that stack is an independent witness.",
+    "accept":"I’ll help you date the linen.",
+    "steps":[
+      {"npc":8,"task":"Get the room mark from Vera","ask":"Which room did Lake have that night?","line":"The Gull Suite. Every piece of linen upstairs has a bird on it, but only the Gull has two bars under its wing. The stars belong to the ballroom.","item":"Gull Suite double bar"},
+      {"npc":4,"task":"Ask Della about the borrowed night crew","ask":"What thread did your crew use at the hotel?","line":"Green on nights, white on days. We sewed a guest’s initials inside the seam. You’ll want both pillowcases, head and spare. The date’s in the seam too. They split the initials across the set.","item":"Green night thread"}
+    ],
+    "puzzle":{"kind":"pair","prompt":"Choose the two pieces from Lake’s room on the night shift.","options":["White · two bars · spare","Green · star · head","Green · two bars · head","Green · two bars · spare"],"answer":[2,3],"hint":"Both hems need the two bars and green thread. Choose one head pillowcase and one spare.","success":"The two seams give Lake’s initials and the date of his return. The stitching also identifies the unlicensed night crew."},
+    "dilemma":"If we hand over the linen, the city can trace every woman on that shift. I could make a sworn copy myself. They’d have my name and Lake would have to wait for a handwriting check.",
+    "choices":[
+      {"label":"Let Pia swear to a copy","reply":"Give me the pen with the thick handle. I want them to be able to read every letter of my name.","effect":"Pia files a personal affidavit. The other workers stay off the record.","echo":"The examiner says my handwriting is distinctive. I think that’s polite for terrible."},
+      {"label":"Enter the paired pillowcases as evidence","reply":"I’ll call the crew together. They should hear it from me before anybody shows up at their doors.","effect":"The city accepts the linen as proof of residence and opens a staffing inquiry.","echo":"We wore our uniforms to the hearing. Every last button shone."}
+    ],
+    "follow":["The Lakes kept their pension. The elections office still insists a dead man can’t vote.","Vera’s keeping the phone line open. I think we can get Lake back on the books without touching it."]
+  },
+  {
+    "id":11,
+    "title":"The Quiet Register",
+    "hook":"Below the piano keys, a brass wheel counts movements of a wall across the harbor.",
+    "offer":"When I lifted the keyboard, I found a little paper drum. It’s been taking a record of every tremor since the ballroom flooded. The earliest strip is wound under a brass cover. Help an old man read the dials?",
+    "accept":"Let’s get the first strip out intact.",
+    "steps":[
+      {"npc":22,"task":"Recover the drum settings with Tess","ask":"How did the old recorders mark a tremor?","line":"Four needles cut the paper. Only one still works, but the dial takes the original count. The paper goes through seven guides before it reaches the spool.","item":"Four needles, seven guides"},
+      {"npc":16,"task":"Ask Amina to identify the seabed pickups","ask":"How many pickups did the ballroom have?","line":"Three ceramic bells under the piles. I got my sleeve caught on the third one. The two copper bells farther west belong to the ferry.","item":"Three ceramic pickups"}
+    ],
+    "puzzle":{"kind":"dial","prompt":"Release the drum using its original configuration.","options":["Needles","Guides","Pickups"],"answer":[4,7,3],"hint":"Use the original needle count and omit the copper ferry bells.","success":"The first shift predates the flood warning by forty-seven minutes. A tiny pencil note reads ‘wait for the guests to finish.’"},
+    "dilemma":"I wrote that note. I thought the shaking came from the kitchen fans. The strip belongs with the engineers. Do you want my name beside it when the paper gets hold of this?",
+    "choices":[
+      {"label":"Publish the signed note with the strip","reply":"Spell Conrad with a C, please. My brother’s had enough of my mistakes turning up at his door.","effect":"Engineers receive the trace and the paper runs Conrad’s signed account of the delay.","echo":"A woman rang to ask what I’d heard that night. We sat on the line for an hour."},
+      {"label":"Give the engineers the original and redact the byline","reply":"I’ll go down there in person. There are a few things about the sound I can’t put on paper.","effect":"The engineers receive the full account. The public story reports the delay without naming Conrad.","echo":"They’ve asked me to teach the young surveyors what a bad bearing sounds like. I said yes."}
+    ],
+    "follow":["After Andre cleared the bar, the silence let me hear a pawl clicking under the keyboard.","With the party on the roof I finally had the piano to myself. There was a sound beneath the dancing."]
+  }
+]

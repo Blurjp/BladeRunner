@@ -1,0 +1,122 @@
+[
+  {
+    "id": 0,
+    "greeting": "Sit down, Eli. You’re making the man with the broken foot feel he ought to give you his seat.",
+    "bio": "Nina knows which patients will lie about the pain so their neighbors go first.",
+    "questions": [
+      ["How did you know my name?", "Your mother used to write it on your coat in laundry ink. Every time I washed that thing you came back a little fainter."],
+      ["Why’s the clock face down?", "People count the seconds between the bell and my getting to them. I do too. Now we count ceiling tiles together."],
+      ["Who gets the bed by the window?", "Whoever can’t sleep. There’s a woman across the cut who does her ironing all night. Watching her turn a cuff is better than any pill."]
+    ]
+  },
+  {
+    "id": 1,
+    "greeting": "Mind the passenger door. Last fellow who slammed it had to come in through the roof to get his sleeve back.",
+    "bio": "Tomas drives the only ambulance in South Port with a tide gauge on the dash.",
+    "questions": [
+      ["How deep can that van go?", "See the scratch under the mirror? That deep if nobody sneezes. My partner painted a little fish there for luck."],
+      ["You always take the long way?", "The short way has nine speed humps. Take it once with a cracked rib and you’ll ask me to show you the seaside."],
+      ["What’s in the cigar box?", "Directions people gave us before the street signs came back. Past the blue dog. Left at the smell of pears. Still works in a few places."]
+    ]
+  },
+  {
+    "id": 2,
+    "greeting": "If you’re here to have a death amended, put the kettle on. The forms take seventeen minutes to thaw.",
+    "bio": "Ada keeps the clinic’s wet records in a freezer salvaged from a fishmonger.",
+    "questions": [
+      ["Do people get their names back?", "Eventually. Last week a man finally got the second T in his surname. He brought me two little cakes with a T on each."],
+      ["What can a clerk change?", "A date, with a witness. A spelling, with a receipt. The cause of a flood requires the signature of the flood."],
+      ["Why save the old paper?", "The city scans the front. People draw maps on the back. Guess which side I used to find my house."]
+    ]
+  },
+  {
+    "id": 3,
+    "greeting": "Hold this cup a moment. Thank you. You’ve just shown my apprentice six things a wrist has to do.",
+    "bio": "Rafi fits prostheses to the small habits their owners miss most.",
+    "questions": [
+      ["What do people ask for first?", "Yesterday? To peel an orange in one long strip. His wife used to wear it round her wrist. We spent the whole morning on the thumbnail."],
+      ["Who made your tools?", "My father cut the handles. He thought I’d be a watchmaker. When he saw my first knee he said I’d got the scale badly wrong."],
+      ["Why all the mismatched gloves?", "A little girl brings me the ones people lose on the ferry. We write down where they were sitting. Sometimes we get a reunion."]
+    ]
+  },
+  {
+    "id": 4,
+    "greeting": "Wipe your shoes on the second mat. The first one’s a courtesy to the landlord.",
+    "bio": "Della inherited the keys to Lantern Court and a promise never to lock the roof.",
+    "questions": [
+      ["What opens with the gold key?", "Nothing anymore. It was the key to my first room. I still like hearing it come home with me."],
+      ["Do you know everyone here?", "By the way they shut the gate. Listen. Two taps and a curse. Mr. Boyd’s been out buying onions."],
+      ["How high did the water get?", "Top of the B on the lobby sign. That boy on three keeps growing past it. We have a party every inch."]
+    ]
+  },
+  {
+    "id": 5,
+    "greeting": "Quiet a second. There. Hear the whistle? Someone on six just decided to shave.",
+    "bio": "Hugo can trace the plumbing of three city blocks by ear.",
+    "questions": [
+      ["Why carry two lunch boxes?", "One’s got my lunch. One’s got a very old valve I’m hoping to trade for a motorcycle. You’d be amazed at the offers."],
+      ["Whose pipes are these?", "Depends where they burst. Above your head they’re yours. Below your feet the city says you’ve damaged public property."],
+      ["Do you ever get a quiet night?", "Once. Couldn’t sleep. I took the washers out of my own tap and got a lovely eight hours."]
+    ]
+  },
+  {
+    "id": 6,
+    "greeting": "Come in. If anyone asks, you’re helping me carry a table. Three people standing still is a meeting here.",
+    "bio": "Leila argues housing cases on a folding table that travels from floor to floor.",
+    "questions": [
+      ["Do you charge by the hour?", "I charge according to the stairs. If you win, you carry the table down. If you lose, we go up another floor and appeal."],
+      ["How many hearings have you won?", "Enough that the bailiff knows how I take my tea. Few enough that he still buys it for me."],
+      ["What’s on the silver pin?", "The old shoreline. My father cut it from the last coin in the till when his shop went under. That nick was our front door."]
+    ]
+  },
+  {
+    "id": 7,
+    "greeting": "Going up? Give her a second. She’s thinking about it.",
+    "bio": "Kai grew up counting floors by the noises the lift made outside his bedroom.",
+    "questions": [
+      ["Why’s there a chair up there?", "Mrs. Boyd likes the view from halfway between eight and nine. On Sundays I park the spare car there for her."],
+      ["Do you talk to the machinery?", "I work alone in a shaft with an echo. Sometimes I ask a question and get a pretty good second opinion."],
+      ["What happened to the mirror?", "I turned it round. You should see the little messages on the silvering. Thirty years of people asking each other out."]
+    ]
+  },
+  {
+    "id": 8,
+    "greeting": "Welcome to the Tideglass. For a sea view, open the curtains. For a city view, give it an hour.",
+    "bio": "Vera once managed the honeymoon floor and still keeps fresh flowers at the night desk.",
+    "questions": [
+      ["How full is the hotel?", "For the tax office, half. For a gentleman offering to pay cash, entirely. For anyone whose ceiling has fallen in, let me check."],
+      ["Do you remember every guest?", "Only the ones who leave something behind. A gentleman once left a horse in the ballroom. He is particularly vivid."],
+      ["What do the flowers cost?", "A conversation. The grower misses his daughter. I let him tell me the same story about her driving test every Thursday."]
+    ]
+  },
+  {
+    "id": 9,
+    "greeting": "You look like you’ve walked a long way rehearsing a question. Want to try it on me?",
+    "bio": "Andre runs the hotel bar and a quiet exchange for favors nobody can afford to repay.",
+    "questions": [
+      ["What’s the house specialty?", "Pear soda, pinch of pepper, two cubes of ice. My grandmother called it a shipwreck. Her second husband called it grounds for divorce."],
+      ["Why the empty picture frames?", "After the flood people came in looking for photographs. I let them take the pictures home. The wall still owes me a few faces."],
+      ["You ever close early?", "If the fog gets thick enough I turn the chairs round and pretend we’re on a train. Last week we made it all the way to Lisbon."]
+    ]
+  },
+  {
+    "id": 10,
+    "greeting": "Pick your feet up. I’m giving this carpet one last chance to surprise me.",
+    "bio": "Pia runs the Tideglass linen crew and remembers every stain that came out in cold water.",
+    "questions": [
+      ["How do you manage all those rooms?", "I make the new hands lie down on every bed they finish. Amazing how quickly a person learns where the seams go."],
+      ["Ever find anything valuable?", "A wedding ring inside another wedding ring. I gave them both to the woman at breakfast. She put one on and ate in silence."],
+      ["Why save the little soaps?", "We carve boats out of them. The laundry crew races on Fridays. Last week a cruiser dissolved six inches from the line."]
+    ]
+  },
+  {
+    "id": 11,
+    "greeting": "Stand right there. You take a dreadful little echo out of this room.",
+    "bio": "Conrad tunes the hotel piano and repairs the hearing aids of its oldest regulars.",
+    "questions": [
+      ["Can you still hear the top notes?", "I can feel the disagreement between two strings through the wood. A piano is wonderfully indiscreet about its troubles."],
+      ["Why leave the piano unlocked?", "There’s a porter who plays every morning before the guests come down. He thinks he’s getting away with something. I’d hate to spoil it."],
+      ["When did you start working here?", "The year the sea took the ballroom windows. My first job was getting a small crab out of the pedal box. He put up a magnificent fight."]
+    ]
+  }
+]

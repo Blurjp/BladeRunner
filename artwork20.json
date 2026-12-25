@@ -1,0 +1,222 @@
+[
+  {
+    "index": 0,
+    "job_id": "bb53c796-6734-4066-9935-df7ebc4463bc",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. At the fortieth floor looking across a canyon of inhabited midrise apartment towers in gentle rain. Individual windows show tiny domestic life, washing lines, rooftop greenhouses, reflected yellow lamps in otherwise indigo predawn. Camera is outside, horizon centered, seamless panoramic background, no framing, no foreground objects, no window glass, 35mm film stock, intricate parallax layers. No lettering, characters, logos or watermarks."
+  },
+  {
+    "index": 1,
+    "job_id": "b3b2ccb0-b796-440d-804b-846024157217",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Sterile high-rise hospital exterior rooftop in a futuristic city, distant ambulances on circular air pads, cyan emergency helix light, looming vertical city towers in cold white night mist. Rain and dark sky. Camera is outside, horizon centered, seamless panoramic background, no framing, no foreground objects, no window glass, 35mm film stock, intricate parallax layers. No lettering, characters, logos or watermarks."
+  },
+  {
+    "index": 2,
+    "job_id": "070fac0b-960e-4826-b424-42d11d619ed0",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Ultra high altitude looking over the immense opulent art deco hotel district, a river reflecting molten gold, geometric gold floodlights on the rooftops, fireworks-like scattered flying taxis in a distant plum sky, black and amber. Camera is outside, horizon centered, seamless panoramic background, no framing, no foreground objects, no window glass, 35mm film stock, intricate parallax layers. No lettering, characters, logos or watermarks."
+  },
+  {
+    "index": 3,
+    "job_id": "8a9c90cf-10c1-4d1c-860a-1a5feee95833",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Street eye-level in a neon coastal night market, haze of steam and orange lanterns, crammed futuristic hole-in-the-wall kitchens, tiny distant pedestrians with umbrellas, flooded pavement. Frontal facades facing us across the street. Camera is outside, horizon centered, seamless panoramic background, no framing, no foreground objects, no window glass, 35mm film stock, intricate parallax layers. No lettering, characters, logos or watermarks."
+  },
+  {
+    "index": 4,
+    "job_id": "bb72f0d9-2f2d-45b0-856b-0884c0217ad2",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Futuristic rail junction, looking across multiple parallel overhead rail lines in middle of a huge midnight blue industrial high-rise district, elegant moving headlights, blade-like gantries and bokeh train windows, a silvery sliver of moon. Camera is outside, horizon centered, seamless panoramic background, no framing, no foreground objects, no window glass, 35mm film stock, intricate parallax layers. No lettering, characters, logos or watermarks."
+  },
+  {
+    "index": 5,
+    "job_id": "30f6352e-1a52-47b2-a4fb-8355fdf349c0",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "21:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Giant waterfront transmitter dishes and red antenna beacons rising from an immense futuristic port city in red-orange radiation fog at first light, rows of dark buildings fading into the distance, thin aerial traffic lights. Camera is outside, horizon centered, seamless panoramic background, no framing, no foreground objects, no window glass, 35mm film stock, intricate parallax layers. No lettering, characters, logos or watermarks."
+  },
+  {
+    "index": 6,
+    "job_id": "8fd81ceb-da43-4f45-b776-8d49f9500eeb",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Full width front elevation of built-in shelves of lived-in tenement kitchenette. Chipped teal cabinets, warm light beneath upper shelves on a kettle, dish towels, a neglected rubber tree, family snapshots, worn tiled backsplash. Architectural texture photographed absolutely square on, wall fills frame edge to edge, perfectly parallel verticals, zero rolled perspective, no floor or ceiling, no people, no lettering, no logos."
+  },
+  {
+    "index": 7,
+    "job_id": "f16a096f-a9de-48f7-b5c7-0bd3fcfa580e",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Full width frontal hospital diagnostics cabinet with softly glowing X-ray plates, wall-mounted industrial medical consoles, tube connectors, sterile brushed steel drawers, deep dark teal and ivory. No people or bodies. Architectural texture photographed absolutely square on, wall fills frame edge to edge, perfectly parallel verticals, zero rolled perspective, no floor or ceiling, no people, no lettering, no logos."
+  },
+  {
+    "index": 8,
+    "job_id": "340640d4-c013-4277-9ebd-a8cb844d7654",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Hotel club back bar, a full-width ornate ribbed brass framed backlit amber glass and fluted wood wall of shelves full of many varied unlabeled bottles, walnut art deco details, elegant, sumptuous and warm. Architectural texture photographed absolutely square on, wall fills frame edge to edge, perfectly parallel verticals, zero rolled perspective, no floor or ceiling, no people, no lettering, no logos."
+  },
+  {
+    "index": 9,
+    "job_id": "e09f0ba9-fbe2-4969-baa6-682838852b29",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Open ramen stall kitchen with six steaming pots, stacked handmade bowls, ladles, old red enamel and oxidized ventilation hood. Weathered stainless steel equipment. Warm fluorescent glow through steam, dark recesses. Architectural texture photographed absolutely square on, wall fills frame edge to edge, perfectly parallel verticals, zero rolled perspective, no floor or ceiling, no people, no lettering, no logos."
+  },
+  {
+    "index": 10,
+    "job_id": "bea88dad-1254-49ba-907d-c9e6f347a8ba",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Abandoned underground station French cream glazed tile wall with oxidized riveted steel support arches, conduits, large weathered art nouveau stained glass mural of a sun and curving train track. Deep turquoise accent. Architectural texture photographed absolutely square on, wall fills frame edge to edge, perfectly parallel verticals, zero rolled perspective, no floor or ceiling, no people, no lettering, no logos."
+  },
+  {
+    "index": 11,
+    "job_id": "c7c72c12-2e3f-4460-9270-b3652c9200ba",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Analogue sound studio broad wall with vintage modular reel to reel recorders, glowing amber VU meters and patchbay cables, brutalist black acoustic slats, a pair of monitor speakers, bronze reflections, high detail. Architectural texture photographed absolutely square on, wall fills frame edge to edge, perfectly parallel verticals, zero rolled perspective, no floor or ceiling, no people, no lettering, no logos."
+  },
+  {
+    "index": 12,
+    "job_id": "4a480953-7e77-488a-8a58-cf4625ccab42",
+    "model": "seedream_5_5",
+    "use_case": "illustration",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "9:16",
+    "prompt": "Original full bleed vertical futuristic billboard illustration. No lettering. Mid-century graphic screenprint of an adult jazz singer in profile in an elegant dark outfit facing a golden vintage microphone. Amber, ivory and black. A giant orange sun frames her silhouette. A memorable high-contrast image. Graphic illustration only edge to edge, absolutely no type, logos, frame, border, mockup or street."
+  },
+  {
+    "index": 13,
+    "job_id": "cfc11cc0-1f91-41fe-b229-46f0270d40e4",
+    "model": "seedream_5_5",
+    "use_case": "illustration",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "9:16",
+    "prompt": "Original full bleed vertical futuristic billboard illustration. No lettering. Geometric hand-painted underwater travel poster with a deep sea pressure helmet and a tiny underwater city seen through the glass, plankton, manta ray, cyan and jade on black. Graphic illustration only edge to edge, absolutely no type, logos, frame, border, mockup or street."
+  },
+  {
+    "index": 14,
+    "job_id": "3283347e-0be8-4900-8197-b68c7a27df11",
+    "model": "seedream_5_5",
+    "use_case": "illustration",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "9:16",
+    "prompt": "Original full bleed vertical futuristic billboard illustration. No lettering. Art deco railway design of a sleek streamlined silver train emerging from the top left diagonal on a curving elevated track above a dense city, vivid magenta and violet, cream highlights. Graphic illustration only edge to edge, absolutely no type, logos, frame, border, mockup or street."
+  },
+  {
+    "index": 15,
+    "job_id": "d0829d16-6ce3-4e10-9f5a-5967623fbdae",
+    "model": "seedream_5_5",
+    "use_case": "illustration",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "9:16",
+    "prompt": "Original full bleed vertical futuristic billboard illustration. No lettering. Space-age retrofuturist exploration poster, a gleaming orange EVA suit with dark visor reflecting the bright curve of a distant planet, bold white crescent, tiny spacecraft in inky black sky. Graphic illustration only edge to edge, absolutely no type, logos, frame, border, mockup or street."
+  },
+  {
+    "index": 16,
+    "job_id": "674c9c02-9a5e-49f0-8408-ebec70068eb5",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. A palm-sized scratched brass elevator key with a green glass inlay, three notches cut in one edge, hangs from a frayed black cotton thread above the faded building directory of an empty apartment. Morning light across brass. Insert shot of physical evidence, intimate macro lens, deeply tactile material surfaces, subject in the middle half, rim light and halation, thin focus but evidence legible. No readable lettering, overlays, logos, hands or people."
+  },
+  {
+    "index": 17,
+    "job_id": "a751ab35-6556-4c6f-ac95-92a45b4b6361",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. A traditional hospital paper wristband looped around the handle of a polished steel tea cup. The cup is cold and clean with lipstick smudge, beside gauze and a dim cyan lamp. No people. Insert shot of physical evidence, intimate macro lens, deeply tactile material surfaces, subject in the middle half, rim light and halation, thin focus but evidence legible. No readable lettering, overlays, logos, hands or people."
+  },
+  {
+    "index": 18,
+    "job_id": "99bc9388-18b6-40d6-82f3-b70af520891c",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. A small iridescent black lacquer gramophone record cracked across one side in its pigeon-blue paper sleeve, resting against a ribbed brass bar rail near the wet ring left by a glass. One red wax thumbprint on the sleeve. Insert shot of physical evidence, intimate macro lens, deeply tactile material surfaces, subject in the middle half, rim light and halation, thin focus but evidence legible. No readable lettering, overlays, logos, hands or people."
+  },
+  {
+    "index": 19,
+    "job_id": "5ae395ee-6a32-49f3-9645-e5ccc0cc7465",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Large cracked pale ceramic soup bowl, the fracture mended with beautiful gold seams, a split brass token visible inside encrusted with salt. Black countertop of a noodle stall, raindrops and amber street bokeh. Insert shot of physical evidence, intimate macro lens, deeply tactile material surfaces, subject in the middle half, rim light and halation, thin focus but evidence legible. No readable lettering, overlays, logos, hands or people."
+  },
+  {
+    "index": 20,
+    "job_id": "6a366b5d-11fd-4686-9eed-1a783e141f1a",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. Two thin orange transit ticket halves lying together on a worn chrome station bench. A circular punch goes through the joined halves, on embossed pale lines; a soft cobalt glow of a train receding in the background. Insert shot of physical evidence, intimate macro lens, deeply tactile material surfaces, subject in the middle half, rim light and halation, thin focus but evidence legible. No readable lettering, overlays, logos, hands or people."
+  },
+  {
+    "index": 21,
+    "job_id": "e023bda1-f836-42dc-a424-4727df1f17a7",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "use_credits": true,
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "prompt": "Original neo-noir science fiction investigative RPG. Photographic production design, practical lighting, believable advanced technology used for decades. A black spoked open-reel tape on a battered broadcast console, a finger-width piece of white leader tape has been spliced across the dark audio tape with a small straight razor beside the reel. Red and golden indicator lamps. Insert shot of physical evidence, intimate macro lens, deeply tactile material surfaces, subject in the middle half, rim light and halation, thin focus but evidence legible. No readable lettering, overlays, logos, hands or people."
+  }
+]

@@ -1,0 +1,80 @@
+[
+  [
+    "Second plates",
+    "Who owns a shift?",
+    [
+      {
+        "name": "Claudia Moss",
+        "role": "Drivers’ delegate",
+        "level": 0,
+        "line": "Look at the left-hand mirror. That's my scarf around the stem. I tied it there the morning my brother lost his sight. He still pays rent on that plate.",
+        "ask": "Why put two cars on one plate?",
+        "answer": "One driver takes the first twelve hours. The other takes the night. The city sees one car running all day and pays one pension. We split that too."
+      },
+      {
+        "name": "Simon Wardell",
+        "role": "Hotel dispatcher",
+        "level": 2,
+        "line": "We took a booking for a woman in a wheelchair. Both drivers turned up. Each of them thought the other one had brought the ramp.",
+        "ask": "Did the passenger make it?",
+        "answer": "I carried her down twelve steps. She kept apologizing to me. File the photographs, please. Vehicles on that route have to carry a ramp."
+      }
+    ],
+    "Send the photographs to the inspector",
+    "Separate cars get their own inspections. A hearing on shared pensions is scheduled.",
+    "Send the ramp fund the booking fee",
+    "The union has a folding ramp waiting at the hotel. The drivers still share a number."
+  ],
+  [
+    "First breath",
+    "A bed for the night",
+    [
+      {
+        "name": "Anika Perera",
+        "role": "Flight medic",
+        "level": 1,
+        "line": "We put the little one in the only heated crib left on the roof. I kept my glove on the glass the whole way down. She kept kicking it.",
+        "ask": "Why did you lose the route?",
+        "answer": "My permit names a hospital that went under seven years ago. The computer kept trying to land us on the water. I need someone to change that address."
+      },
+      {
+        "name": "Walter Dean",
+        "role": "Kitchen foreman",
+        "level": 3,
+        "line": "Every time a storm comes in, they take our ovens off the grid to heat the ward upstairs. Last night the cooks served six hundred people cold rice.",
+        "ask": "Can the ward share the circuit?",
+        "answer": "All I need is an hour on the boiler before dawn. Give me that and I'll make a pitcher of hot milk for every bed up there."
+      }
+    ],
+    "Register the roof as an emergency ward",
+    "Flight control recognizes the rooftop. The ward gets first call on emergency power.",
+    "Reserve the boiler hour for the market",
+    "The kitchens send a hot breakfast up in the first lift. The roof stays an unofficial refuge."
+  ],
+  [
+    "Radio silence",
+    "Somebody else’s voice",
+    [
+      {
+        "name": "Mateo Solis",
+        "role": "Relay technician",
+        "level": 4,
+        "line": "There was a second carrier wave under your signal. I could hear a man naming the stations before we got to them. He sounded just like me.",
+        "ask": "Did you make that recording?",
+        "answer": "I made it for the blind passengers. They cut the gaps out of my voice and used it to aim their tracking lamps. Please take it off the air."
+      },
+      {
+        "name": "Grace Ito",
+        "role": "Forecast producer",
+        "level": 5,
+        "line": "The night trains have gone quiet. I passed a woman with her ear against the handrail, waiting for the vibration to tell her which station she was in.",
+        "ask": "Who else can read the stops?",
+        "answer": "I've got six volunteers in the studio. None of them sound like the old recording. I think that's a good thing. Listen. They're learning the stops in pairs."
+      }
+    ],
+    "Withdraw the compromised recording",
+    "The old voice leaves the network. Transit crews escort passengers at each stop.",
+    "Put the volunteer pairs on air",
+    "The studio opens its microphones. Two different voices now announce each stop."
+  ]
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": 0,
+    "name": "Nina Cole",
+    "role": "Triage nurse",
+    "look": "Black woman, 43, warm dark brown skin, fine short twists swept up, tired but alert, teal emergency smock under a bone-white high collar, amber earpiece",
+    "venue": 0
+  },
+  {
+    "id": 1,
+    "name": "Tomas Vega",
+    "role": "Ambulance driver",
+    "look": "Peruvian man, 34, weathered copper cheeks, soaked black curls, small moustache, faded orange emergency jacket, grey chest harness",
+    "venue": 0
+  },
+  {
+    "id": 2,
+    "name": "Ada Finch",
+    "role": "Records clerk",
+    "look": "White woman, 68, pale eyes, untidy short silver bob, round amber spectacles with a mechanical temple, rust knit over a cream shirt",
+    "venue": 0
+  },
+  {
+    "id": 3,
+    "name": "Rafi Hale",
+    "role": "Prosthetist",
+    "look": "South Asian man, 51, neatly folded navy turban, salt and pepper beard, moss green leather workshop apron over rolled black shirt, quiet smile",
+    "venue": 0
+  },
+  {
+    "id": 4,
+    "name": "Della Price",
+    "role": "Building caretaker",
+    "look": "Afro-Caribbean woman, 61, braided silver crown, navy utility jumpsuit, brass keys clipped on her lapel, unsmiling, determined",
+    "venue": 1
+  },
+  {
+    "id": 5,
+    "name": "Hugo Marsh",
+    "role": "Plumber",
+    "look": "White man, 46, windburn, receding red hair, split ginger beard, yellow waterproof shell, steel ear protectors around neck",
+    "venue": 1
+  },
+  {
+    "id": 6,
+    "name": "Leila West",
+    "role": "Tenant advocate",
+    "look": "Young adult Arab woman, 31, olive complexion, maroon headscarf, plum long coat with circular nickel pin and subtle tailored seams",
+    "venue": 1
+  },
+  {
+    "id": 7,
+    "name": "Kai Bennett",
+    "role": "Lift mechanic",
+    "look": "Mixed East Asian and Black man, 26, dark curls shaved at sides, narrow jaw, petrol blue quilted jacket, copper headset on one ear",
+    "venue": 1
+  },
+  {
+    "id": 8,
+    "name": "Vera Knox",
+    "role": "Night concierge",
+    "look": "White woman, 50, sharp cheekbones, tall swept copper hair streaked grey, charcoal shawl-collar tuxedo with gold epaulettes, black onyx earrings",
+    "venue": 2
+  },
+  {
+    "id": 9,
+    "name": "Andre Hill",
+    "role": "Bartender",
+    "look": "Black man, 40, shaved head, sculpted goatee, oxblood satin waistcoat over a slate dress shirt, slim brass cuff, gentle amused expression",
+    "venue": 2
+  },
+  {
+    "id": 10,
+    "name": "Pia Reyes",
+    "role": "Housekeeper",
+    "look": "Filipina woman, 38, dark expressive eyes, long black hair in low ponytail, blue-grey tailored service uniform with ivory piping, collar microphone",
+    "venue": 2
+  },
+  {
+    "id": 11,
+    "name": "Conrad Shaw",
+    "role": "Piano tuner",
+    "look": "White man, 73, deep expressive creases, white moustache, black beret, camel herringbone overcoat, small ornate hearing aid",
+    "venue": 2
+  },
+  {
+    "id": 12,
+    "name": "Lena Ortiz",
+    "role": "Signal operator",
+    "look": "Latina woman, 45, dark auburn curly hair, scattered freckles, navy transit uniform, thin orange safety strip across one shoulder, bone conduction earpiece",
+    "venue": 3
+  },
+  {
+    "id": 13,
+    "name": "Desmond Pike",
+    "role": "Rail inspector",
+    "look": "Black man, 57, short grizzled salt-and-pepper buzz cut and beard, heavy dark charcoal waterproof uniform with cobalt trim, compact shoulder radio",
+    "venue": 3
+  },
+  {
+    "id": 14,
+    "name": "Mika Frost",
+    "role": "Platform vendor",
+    "look": "Finnish woman, 32, pale skin, sharp blonde undercut, thick crimson scarf over patched olive nylon coat, small nose ring, watchful smile",
+    "venue": 3
+  },
+  {
+    "id": 15,
+    "name": "Yusuf Grant",
+    "role": "Night conductor",
+    "look": "North African man, 35, brown skin, cropped black hair, navy conductor cap, olive wool uniform with polished buttons, narrow brass collar tabs",
+    "venue": 3
+  },
+  {
+    "id": 16,
+    "name": "Amina Hart",
+    "role": "Salvage diver",
+    "look": "Black East African woman, 37, dark brown skin, short coiled hair with water droplets, rust orange drysuit with graphite locking neck ring, scar through left eyebrow",
+    "venue": 4
+  },
+  {
+    "id": 17,
+    "name": "Felix Dunn",
+    "role": "Crane operator",
+    "look": "White man, 58, sun-beaten skin, shaved head and white stubble, dark green waxed coat, battered yellow safety helmet, one steel-rimmed goggle raised",
+    "venue": 4
+  },
+  {
+    "id": 18,
+    "name": "Rosa Lane",
+    "role": "Harbor pilot",
+    "look": "Mexican American woman, 54, silver-streaked dark braid, midnight blue pilot coat, fine mustard neckerchief, brass lapel signal whistle",
+    "venue": 4
+  },
+  {
+    "id": 19,
+    "name": "Dev Mercer",
+    "role": "Hull surveyor",
+    "look": "Indian man, 29, deep brown skin, dark wavy hair, geometric clear safety glasses, bright mustard canvas work jacket with charcoal collar, small flashlight on chest",
+    "venue": 4
+  },
+  {
+    "id": 20,
+    "name": "Inez Ward",
+    "role": "Field reporter",
+    "look": "Mixed Afro-Latina woman, 34, asymmetrical dark curls with copper tips, expressive eyes, aubergine jacket, studio headphones around neck",
+    "venue": 5
+  },
+  {
+    "id": 21,
+    "name": "Basil Moore",
+    "role": "Tape archivist",
+    "look": "White man, 65, bald crown with silver fringe, wiry eyebrows, square orange tinted spectacles, moss cardigan and charcoal shirt, old tape spool in pocket",
+    "venue": 5
+  },
+  {
+    "id": 22,
+    "name": "Tess Quinn",
+    "role": "Sound engineer",
+    "look": "Korean American woman, 36, short black choppy bob, black work shirt, silver sound cans around neck, asymmetric faded blue studio jacket draped over shoulders",
+    "venue": 5
+  },
+  {
+    "id": 23,
+    "name": "Malcolm Reed",
+    "role": "Weather presenter",
+    "look": "Pacific Islander man, 48, broad face, dark wavy slicked-back hair, softly lined forehead, light grey double-breasted suit with emerald tie and small lapel microphone",
+    "venue": 5
+  }
+]

@@ -1,0 +1,27 @@
+.voice19{display:flex;flex-wrap:wrap;align-items:center;gap:6px;position:relative;padding:.9em 0 1.12em}
+.night18 .voice19 button{font:500 12px ui-monospace,monospace;padding:.62em .75em;white-space:nowrap;letter-spacing:.03em}
+.voice19 .progress19{height:2px;position:absolute;bottom:2px;left:0;right:0;overflow:hidden;background:#ffffff18}
+.voice19 .progress19 i{display:block;height:100%;width:100%;background:#72d1c5;transform:scaleX(0);transform-origin:left}
+.night18 .voice19 .switch19{color:#ffc47c;border-color:#b284556b}
+.night18 .voice19 .play19{color:#a3f6e2;min-width:84px}
+.night18 .voice19.muted19 .mute19{color:#ffc274}
+.night18.portrait18.onAir19,.onAir19 .vertical18{background:transparent}
+.onAir19 .vertical18{touch-action:none;cursor:grab}
+.onAir19 .vertical18:active{cursor:grabbing}
+.onAir19 .vertical18 img{opacity:0;pointer-events:none}
+.onAir19 .vertical18:after{background:linear-gradient(0deg,#030911f5,transparent 41%),linear-gradient(90deg,#01070736,transparent 21%,transparent 94%,#0a1920bd)}
+.onAir19 .vertical18 section{pointer-events:none}
+.onAir19 .vertical18 section small{color:#bffff4;text-shadow:0 1px 3px #02080a}
+.night18 .dialogue18 main{padding:2.3vh 0}
+.night18 .dialogue18 main .line18{font-size:clamp(20px,1.72vw,32px);line-height:1.34}
+.night18 .dialogue18 .faint18{font-size:.93em}
+.night18 .dialogue18 .answers18{gap:.48em}
+.night18 .dialogue18 .reply18{padding:.73em 1em}
+.night18 .top18{padding:10px 2.6vw}
+.night18 .top18 nav{display:flex;align-items:center;flex-wrap:wrap}
+.night18 .top18 nav button:last-child{color:#ffcc91}
+.live18 footer span{font-size:12px}
+.live18 footer button{font-size:clamp(12px,.95vw,16px)}
+@media(max-width:1400px){.live18 footer span{display:none}.night18 .top18 .brand18{display:none}}
+@media(max-width:960px){.night18 .top18 .aux18 span{display:none}.night18 .top18{gap:6px}.night18 .top18 nav button{font-size:13px}.night18 .top18 nav{gap:4px}.night18 .voice19 button{padding:.54em}}
+@media(max-height:690px){.night18 .dialogue18 .reply18{padding:.56em .9em}.voice19{padding:.5em 0 .78em}.night18 .dialogue18 main{padding-top:1.1vh}.night18 .dialogue18 main .line18{font-size:19px}}

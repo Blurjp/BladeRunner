@@ -1,0 +1,223 @@
+[
+  {
+    "id": 12,
+    "title": "A Minute and a Half",
+    "hook": "An empty train stopped above the drowned pier. Lena faces dismissal for clearing the line too early.",
+    "offer": "I held that train for a minute and a half. Someone was waving a white sleeve on the pier. My panel says I cleared the line before the train even stopped. Find out which way the night ran.",
+    "accept": "I'll put the signals back in order.",
+    "steps": [
+      {"npc": 7, "task": "Ask Kai about the bridge lift.", "ask": "Could the lift camera see the track?", "line": "Only in the mirror. There's a white sleeve waving, then the train stops. The lift doors are still shut in both frames.", "item": "Lift mirror frames"},
+      {"npc": 16, "task": "Find the diver beneath the span.", "ask": "Amina, what happened when the doors opened?", "line": "The train was already still. A man came out of the lift carrying his dog. I took them both in my skiff. The signal went green as we pulled away.", "item": "Skiff log"},
+      {"npc": 22, "task": "Check the platform microphone with Tess.", "ask": "Was the green light early?", "line": "You can hear the relay click after the lift bell. The panel prints the time a signal was requested. It can take a while for the light to agree.", "item": "Relay recording"}
+    ],
+    "puzzle": {"kind": "order", "prompt": "Reconstruct the night from the pier rather than the control desk.", "options": ["Lift opens", "Signal turns green", "White sleeve waves", "Train stops"], "answer": [2, 3, 0, 1], "hint": "At the stop, the sleeve has moved and the lift is still closed.", "success": "Lena held the train until a pair of castaways cleared the bridge lift."},
+    "dilemma": "The board will take a signed statement from the diver. The pier's closed to civilians. Put her name down and they’ll take her skiff. Send the recording alone and I might lose the desk.",
+    "choices": [
+      {"label": "File Amina's signed log to clear Lena.", "reply": "I'll give her the first month's wages. She'll want the boat.", "effect": "The board reinstates Lena. Harbor patrol impounds Amina’s skiff.", "echo": "I'm back on the desk. I keep the light on over her empty berth."},
+      {"label": "Submit only the relay recording.", "reply": "Get her out of the building before they ask who was rowing.", "effect": "Amina keeps her skiff. Lena loses the east line pending review.", "echo": "They put me on depot lights. I can still see her skiff come in."}
+    ],
+    "follow": []
+  },
+  {
+    "id": 13,
+    "title": "Good for One Return",
+    "hook": "Two fares, one stretcher and a transfer pass that went through the wash.",
+    "offer": "Two fines on a single transfer number. One for a woman with a broken hip, one for the fellow who carried her home. If it was a medical transfer, both rides were free. Find me both halves of the ticket.",
+    "accept": "Show me the marks on the paper.",
+    "steps": [
+      {"npc": 1, "task": "Inspect Tomas’s transfer stock.", "ask": "Which punches make a stretcher pass?", "line": "Two halves. The driver cuts a crescent into the outward slip. The crew tears a window into the return slip when the patient gets home.", "item": "Stretcher pass template"},
+      {"npc": 10, "task": "Ask Pia what came out of the hotel laundry.", "ask": "Did you find two halves of a ticket?", "line": "Four scraps in a bedsheet. Two yellow, two blue. The return window on the blue one is round. The yellow one is square. We took the woman to a room upstairs.", "item": "Four laundry scraps"},
+      {"npc": 0, "task": "Verify the clinic's night issue.", "ask": "What did the clinic issue after dark?", "line": "Yellow stock all week. Our old square punch leaves a little tooth at one corner. Tomas still has the crescent cutter.", "item": "Night issue book"}
+    ],
+    "puzzle": {"kind": "pair", "prompt": "Select the outward and return scraps from the clinic's night pass.", "options": ["Blue crescent", "Yellow square", "Yellow crescent", "Blue circle"], "answer": [1, 2], "hint": "Both halves were issued together on the same color stock.", "success": "The two charges belong to one authorized medical transfer to the hotel."},
+    "dilemma": "I can cancel both fines by recording the hotel room as her home. Housing will release her old flat. Or I pay the fines out of our union's hardship tin and leave both addresses alone.",
+    "choices": [
+      {"label": "Register the hotel and cancel both fines.", "reply": "Right. I'll ask them to pack her things before the next family moves in.", "effect": "The clinic clears both fares. The housing desk reassigns her flat.", "echo": "Her sewing machine made it to the hotel. They had to take the door off."},
+      {"label": "Pay from the union tin. Keep her old address.", "reply": "We had just enough. The next man who comes in here limping gets my chair.", "effect": "She keeps her tenancy. The hardship tin is empty.", "echo": "The lads started putting their change in the tin again. It sounds expensive when it's nearly empty."}
+    ],
+    "follow": []
+  },
+  {
+    "id": 14,
+    "title": "The Orange Run",
+    "hook": "A row of oranges rolls onto the platform just before the night shelter closes.",
+    "offer": "I was sending soup down to the pier in the bridge lift. Tonight the baskets come back full. Somebody changed the three wheels on the dispatch box. Help me get a hot meal through.",
+    "accept": "I'll find the new dispatch setting.",
+    "steps": [
+      {"npc": 4, "task": "Check the baskets with Della.", "ask": "Which kitchens packed the soup?", "line": "Our fourth floor. Six baskets of soup, plus one of oranges for the rowers. The middle wheel counts every basket, even the fruit.", "item": "Kitchen tally"},
+      {"npc": 7, "task": "Get the new wheel order from Kai.", "ask": "Does the lift still run to the pier?", "line": "Yes. Left wheel is the kitchen floor. Right wheel is the receiving berth. They moved the shelter landings from berth seven to berth two this morning.", "item": "Lift service note"}
+    ],
+    "puzzle": {"kind": "dial", "prompt": "Set the dispatch box for the whole shipment.", "options": ["Floor", "Baskets", "Berth"], "answer": [4, 7, 2], "hint": "Include the fruit. Use the new landing.", "success": "The dispatch box clicks open. A loading slip has two destinations circled."},
+    "dilemma": "Seven baskets, one run left. The pier shelter feeds forty people. The rowers have been taking turns on the water since dawn. If I split it, the shelter has to thin the soup again.",
+    "choices": [
+      {"label": "Give the shelter all six soups. Fruit for the boats.", "reply": "I'll make the rowers something when I'm off. There's still flour at home.", "effect": "The shelter serves full portions. The boat crews share the fruit.", "echo": "One of the rowers made a little fleet out of peel. Come see."},
+      {"label": "Send two soups to the crews along with the oranges.", "reply": "Four baskets for the shelter. Della will make them stretch. She always does.", "effect": "Both crews get a hot meal. The shelter waters down its stew.", "echo": "Della wants her ladle back. The night crew's been using it to bail."}
+    ],
+    "follow": ["They took Amina's skiff. You should see the queue for the lift.", "Amina's still ferrying people. She brought me a whole sack of oranges for the trouble."]
+  },
+  {
+    "id": 15,
+    "title": "Somebody's Best Suit",
+    "hook": "An empty suit takes the first train to the Tideglass every night.",
+    "offer": "A porter hangs a charcoal suit in my carriage. Someone at the hotel turns the cuffs and sends it back. Tonight there's an envelope of cash in the lining. I'd like to know whose pocket that is.",
+    "accept": "I'll follow the suit through the hotel.",
+    "steps": [
+      {"npc": 8, "task": "Ask Vera who collects the coat.", "ask": "Who's wearing the charcoal suit?", "line": "Five men this week. We lend it to anyone going before the housing panel. A little dignity under those lights. Last man brought it back with the cuffs turned in.", "item": "Suit lending register"},
+      {"npc": 6, "task": "Find out what a turned cuff means.", "ask": "Why hide money in a borrowed coat?", "line": "Cuffs in means the next applicant needs a fare. The panel moved inland. The men who won their hearings started paying for the next man to get there.", "item": "Applicants’ code"}
+    ],
+    "puzzle": {"kind": "infer", "prompt": "Who was supposed to receive the money?", "options": ["The previous wearer", "The hotel tailor", "The train conductor", "The next applicant"], "answer": 3, "hint": "Leila described what the cuffs signal to the porter.", "success": "The suit carries an unofficial travel fund from hearing to hearing."},
+    "dilemma": "I can sew the money back in, or buy a book of anonymous fares. The book costs less per trip, but some applicants need the money for a room more than they need the train.",
+    "choices": [
+      {"label": "Leave cash for the next wearer.", "reply": "Can you thread a needle? My fingers are made for punching holes.", "effect": "The next applicant spends the cash on a room near the hearing.", "echo": "That coat came back smelling of lilacs and a good night's sleep."},
+      {"label": "Buy a book of anonymous fares.", "reply": "I can get twelve trips out of that envelope. I'll write the stops on the flyleaf.", "effect": "Six applicants have return fares. They still need somewhere to sleep.", "echo": "The sixth one gave his return to a woman in the queue. Walked all the way home."}
+    ],
+    "follow": ["The woman who gave up her flat has been taking in hems at the Tideglass. She sent me a peculiar job.", "Desmond's empty hardship tin got us talking about the other ways fares get paid."]
+  },
+  {
+    "id": 16,
+    "title": "Little Auk",
+    "hook": "A rescue launch lost at sea has ordered twelve loaves of fresh bread.",
+    "offer": "The Little Auk went under carrying my brother's crew. We buried three empty boxes. Now there's a baker demanding payment for a delivery to the boat. Please find out where he put that bread.",
+    "accept": "I'll trace the delivery.",
+    "steps": [
+      {"npc": 9, "task": "Find the baker's delivery sheet with Andre.", "ask": "Did your kitchen send bread to a wreck?", "line": "We pack for the baker. Twelve loaves to the Auk's old call number. A courier came up through our cellar with a red bag. Left me a brass washer as a tip.", "item": "Bread docket"},
+      {"npc": 5, "task": "Show Hugo the washer.", "ask": "Where would you get a washer this big?", "line": "A hand pump. We fitted those in the dry pocket under the old customs house. I saw the rosary of red courier bags on the stairs myself.", "item": "Pump washer"},
+      {"npc": 18, "task": "Ask Rosa who uses the boat's number.", "ask": "Could the launch still be afloat?", "line": "I watched it split in half. Two dockhands salvaged its radio and took it to the customs shelter. The radio still orders supplies under the name on its plate.", "item": "Recovery manifest"}
+    ],
+    "puzzle": {"kind": "infer", "prompt": "Which customer received the loaves?", "options": ["The launch crew at sea", "The customs shelter", "The hotel kitchen", "A scrapper on the pier"], "answer": 1, "hint": "The radio and the red bags ended up in the same place.", "success": "A dry pocket beneath the customs house lives on a sunken boat's supply account."},
+    "dilemma": "If I keep the Auk on the books, the shelter eats and the crew's families get no loss payment. Strike her off and the pension checks go out tomorrow. My mother could use hers.",
+    "choices": [
+      {"label": "Certify the wreck and release the pensions.", "reply": "I'll take the news to the shelter. They've got a right to hear it from me.", "effect": "The families receive their checks. The customs shelter loses its bread account.", "echo": "Mum bought a coat. She still buttons it wrong, just like he used to."},
+      {"label": "Keep the Auk's supply account alive.", "reply": "I'll tell Mum the paperwork's still going round. It's the only lie she lets me get away with.", "effect": "The shelter’s food deliveries continue. Three pensions remain frozen.", "echo": "The baker sends a thirteenth loaf now. It's got my mother's name on it."}
+    ],
+    "follow": []
+  },
+  {
+    "id": 17,
+    "title": "Featherweight",
+    "hook": "A ten-ton ferry came off the cradle. The crane scale recorded an empty hook.",
+    "offer": "My apprentice gets paid by the ton. Yesterday she got enough for a sandwich. The owners say she lifted an empty hook. Bring me the sequence from the windows across the water.",
+    "accept": "I'll reconstruct the lift.",
+    "steps": [
+      {"npc": 11, "task": "Collect Conrad's rehearsal notes.", "ask": "Could you see the crane from the ballroom?", "line": "I marked the interruptions on my score. First a bell, then a great clank as the ferry came clear of its cradle. The white scale lamp was dark until after that clank.", "item": "Margin notes"},
+      {"npc": 12, "task": "Ask Lena for the rest of the sequence.", "ask": "When did the scale lamp come on?", "line": "The ferry was hanging in the air. White means they set the scale to zero. The hook came down empty a minute later.", "item": "Bridge sight line"}
+    ],
+    "puzzle": {"kind": "order", "prompt": "Order the signals to show how the weight vanished.", "options": ["White lamp lights", "Ferry clears cradle", "Empty hook descends", "Crane bell rings"], "answer": [3, 1, 0, 2], "hint": "The crane rang before the clank. The scale was reset with the ferry in midair.", "success": "The scale was zeroed under load, erasing the apprentice's entire lift."},
+    "dilemma": "It was my hand on the switch. Foreman said it was the only way we'd get that ferry under the yard limit. Turn in my log and they'll pay the girl. They'll close the crane for an inquiry, too.",
+    "choices": [
+      {"label": "File the log and recover her full wages.", "reply": "Good. I'll tell the crew myself. Leave me the page with the bell on it.", "effect": "The apprentice is paid. The crane goes dark while the yard takes statements.", "echo": "It's quiet on the quay. I can hear the bread crust crack from up here."},
+      {"label": "Ask Felix to pay her privately and keep the crane open.", "reply": "That's my winter money. Aye. It was her lift.", "effect": "Felix covers the wages from his savings. The official weight stays at zero.", "echo": "She spent half on a scale of her own. Clever girl."}
+    ],
+    "follow": []
+  },
+  {
+    "id": 18,
+    "title": "The Bread Boat",
+    "hook": "A ferry pilot is drawing a new route through a part of the harbor with no public landing.",
+    "offer": "I've got a permit for one trial run to the customs house. The permit needs a landing code. The route markers went under years ago. The berth number might still be visible from the flats. Can you get me the numbers off the old service route?",
+    "accept": "I'll piece together the old crossing.",
+    "steps": [
+      {"npc": 21, "task": "Recover the customs call from Basil.", "ask": "Have you got a shipping call for the customs landing?", "line": "Right here. 'Gate three, make for the pair of stars.' Pair is two, if you want it in harbor shorthand. They count the stars on the approach board.", "item": "Shipping call"},
+      {"npc": 4, "task": "Check the red windows with Della.", "ask": "Can you see a number below the stars?", "line": "Through my kitchen window. A nine painted over a six. I watched the man do it after they moved the landing. It's the berth number.", "item": "Landing repaint order"}
+    ],
+    "puzzle": {"kind": "dial", "prompt": "Enter the gate, approach lights and current berth on the pilot's permit.", "options": ["Gate", "Stars", "Berth"], "answer": [3, 2, 9], "hint": "Use the number painted on top of the old six.", "success": "The new berth is registered. The pilot has one crossing before the channel closes."},
+    "dilemma": "I can bring a full load of families out or take a milling machine in. It takes so long to unload that I'd have to leave before the passenger ramp comes down. The shelter voted for the mill by a single hand.",
+    "choices": [
+      {"label": "Load the mill the shelter voted for.", "reply": "I'll lash it down. Tell the ones who packed to leave that I saw their hands too.", "effect": "The shelter starts milling grain. The families wait through another tide.", "echo": "Somebody down there has already started an argument about flour grades."},
+      {"label": "Bring out the families ready to leave.", "reply": "I'll take anyone waiting on that landing. You can explain the empty hold to the rest.", "effect": "The waiting families reach the upper quay. The mill stays ashore.", "echo": "I had six people on the bridge with me. They wanted to see where they were going."}
+    ],
+    "follow": ["Amina's mother gave me part of her pension for diesel. Asked if I could carry bread where the launch used to go.", "The Auk's still buying bread, but the baker's running short of flour. Time we got a proper boat through."]
+  },
+  {
+    "id": 19,
+    "title": "A Hull in Two Places",
+    "hook": "The ferry on Dev’s inspection stand has the same registration as a floating dormitory.",
+    "offer": "They built two boats out of one. A new ferry around the old keel, a bunkhouse in the old cabins. My stamp can follow one of them. First I have to prove which two pieces came out of the same yard.",
+    "accept": "I'll trace the yard marks.",
+    "steps": [
+      {"npc": 3, "task": "Examine the stamped metal with Rafi.", "ask": "You worked at the yards before the clinic?", "line": "I cut the little dies. Our yard stamped a swallow on the keel and a reed on every cabin frame. The foundry next door used a herring.", "item": "Die maker's sketch"},
+      {"npc": 17, "task": "Ask Felix which lot was lifted.", "ask": "Which lot did you lift?", "line": "Lot eight. Every piece had an eight after its little picture. In lot three the cabins were already gone.", "item": "Sling ticket"}
+    ],
+    "puzzle": {"kind": "pair", "prompt": "Choose the keel and cabin stamps that belong to the lifted ferry.", "options": ["Reed 8", "Swallow 8", "Herring 8", "Reed 3"], "answer": [0, 1], "hint": "Both pieces must carry the same lot number and the same yard's symbols.", "success": "One registration links the ferry's keel to the dormitory's original cabins."},
+    "dilemma": "Give the permit to the keel and we get our night ferry back. Give it to the cabins and thirty people can legally stay afloat. The harbor master has a tow crew waiting either way.",
+    "choices": [
+      {"label": "Certify the ferry by its keel.", "reply": "Right. Hand me the relocation forms before I put the stamp away.", "effect": "The night ferry sails. The harbor office orders the dormitory emptied.", "echo": "First passengers were carrying mattresses. I let them ride for free."},
+      {"label": "Register the cabins as the surviving vessel.", "reply": "Thirty names on the crew list. I hope somebody knows a knot.", "effect": "The dormitory stays moored. The night ferry loses its license.", "echo": "They've painted the name back on the bunks. One letter per pillow."}
+    ],
+    "follow": ["The inquiry at Felix's crane turned up two sets of papers for one ferry. They've landed on my desk.", "When the scale read zero, I tried tracing the ferry by its number. Two people answered."]
+  },
+  {
+    "id": 20,
+    "title": "Seven Minutes on Air",
+    "hook": "Someone bought seven minutes of silence in the middle of Inez’s most expensive broadcast.",
+    "offer": "My guest sat across from me and said nothing. For seven whole minutes. Then she thanked me, put her hat on and left. The station says I sold the slot. Find me the buyer before I lose my desk.",
+    "accept": "I'll find the signature on the booking.",
+    "steps": [
+      {"npc": 8, "task": "Trace the guest's hat at the Tideglass.", "ask": "Was the woman in the green hat staying here?", "line": "The hat belongs to our night cleaner. She stitches a little sun inside the brim. She lent it to a woman who came in from the customs shelter. The cleaner was still here when the program went out.", "item": "Cloakroom chit"},
+      {"npc": 2, "task": "Check Ada’s interpreter vouchers.", "ask": "Did the clinic buy a broadcast?", "line": "We paid for seven minutes of interpretation for a woman who signs. Our voucher covers the interpreter only. The airtime came out of somebody's wages.", "item": "Interpreter voucher"},
+      {"npc": 21, "task": "Inspect the payroll stub with Basil.", "ask": "Whose wages bought the slot?", "line": "Look at the bottom. That's my signature as witness. Under 'salary deduction' there's a drawing of a little sun. Eight rays. Looks like someone used to working with a needle.", "item": "Sun-marked payroll stub"}
+    ],
+    "puzzle": {"kind": "infer", "prompt": "Who paid the station for the silent minutes?", "options": ["The guest from the shelter", "Basil Moore", "The night cleaner", "The clinic"], "answer": 2, "hint": "The witness signed in ink. The buyer drew the mark sewn into the hat.", "success": "The cleaner bought airtime for a stranger. The guest had been signing to the booth through the glass."},
+    "dilemma": "She wanted to testify where the city was obliged to keep a record. All we've got on tape is my breathing. I can name the buyer and clear my desk, or take the blame while we look for the interpreter.",
+    "choices": [
+      {"label": "Publish the cleaner's receipt with her name.", "reply": "I'll go to the hotel before they print it. I want her to hear my voice first.", "effect": "The station clears Inez. The hotel suspends the cleaner for using its payroll service.", "echo": "The cleaner rang to say my apology was two sentences too long. I believe her."},
+      {"label": "Leave the buyer private. Let Inez take the suspension.", "reply": "They can have the desk. The microphone's mine. I kept the receipt.", "effect": "The cleaner keeps her shift. Inez loses her live slot for a week.", "echo": "I did a whole show from the laundromat yesterday. The spin cycle got a call of its own."}
+    ],
+    "follow": []
+  },
+  {
+    "id": 21,
+    "title": "For the Duration",
+    "hook": "The same man has left a different last message for six families.",
+    "offer": "The station sold farewell recordings after the flood. Six families let me listen to their copies. Different words, same little whistle between the teeth. I want to know when that voice got on the reels.",
+    "accept": "I'll date the voice against the background.",
+    "steps": [
+      {"npc": 11, "task": "Play the background notes for Conrad.", "ask": "Is that a piano on the farewell reels?", "line": "The practice upright from the hotel basement. That flat little A developed after the flood took the lid off. We moved it into the studio the day after it went flat.", "item": "Ballroom repair sheet"},
+      {"npc": 10, "task": "Ask Pia about the studio's visitors.", "ask": "Who sat at the piano in the studio?", "line": "A hired reader. I brought him tea while he read the families' letters into a microphone. The piano had already arrived. They boxed the reels after he went home.", "item": "Tea service receipt"}
+    ],
+    "puzzle": {"kind": "order", "prompt": "Set the four events in order to date the farewells.", "options": ["Piano reaches studio", "Reels are boxed", "Flood damages the piano", "Reader records the letters"], "answer": [2, 0, 3, 1], "hint": "The damaged instrument was in the booth before anyone brought the reader tea.", "success": "The station hired a reader to voice the families’ letters after the flood."},
+    "dilemma": "The guarantee says 'the voice you remember.' I can have every copy recalled for a refund. Or I'll put the reader's real name on the archive and let each family decide when they're ready to ask.",
+    "choices": [
+      {"label": "Recall all six copies and offer refunds.", "reply": "I'll make the calls. Might be best if they heard a familiar voice.", "effect": "The refunds go out. The station takes all six recordings out of circulation.", "echo": "One family asked me to read the letter again, in my own voice this time."},
+      {"label": "Credit the reader. Leave the copies with the families.", "reply": "He had a very nice name. Shame it's taken us seven years to use it.", "effect": "The archive identifies the reader. The station declines to issue refunds.", "echo": "His widow came by with a photograph. The little gap in his teeth was right where I thought."}
+    ],
+    "follow": []
+  },
+  {
+    "id": 22,
+    "title": "Hands in the Glass",
+    "hook": "Tess finds a second recording of the silent broadcast, shot from the wrong side of a window.",
+    "offer": "Our guest signed for seven minutes. The clinic paid an interpreter to read the signing live, but her train got stuck. A hotel camera caught the guest's hands in a window reflection. If I can line it up with the studio clock, an interpreter can read it now.",
+    "accept": "I'll find the matching frames.",
+    "steps": [
+      {"npc": 10, "task": "Recover the window view from Pia.", "ask": "How do I recognize the right reflection?", "line": "Halfway through the program the red HOTEL sign lost its O. It came back on before the end. The security camera caught the dark O twice, once at six and once at nine.", "item": "Two damaged-sign frames"},
+      {"npc": 12, "task": "Time the train shadow with Lena.", "ask": "Which train ran past the studio during the silence?", "line": "The silver local at nine. Its roof caught the light in the booth window. At six it was a black freight engine.", "item": "Night running sheet"},
+      {"npc": 20, "task": "Ask Inez about the cue light.", "ask": "What was on the studio monitor when the sign flickered?", "line": "During the silent broadcast the guest held up both palms under the red cue light. A silver flash crossed her fingers just as the O went dark.", "item": "Cue light sketch"}
+    ],
+    "puzzle": {"kind": "pair", "prompt": "Match the hotel and studio frames from the moment the guest held up her open palms during the silent broadcast.", "options": ["Hotel · dark O at nine", "Studio · black train, red cue", "Hotel · dark O at six", "Studio · silver flash, red cue"], "answer": [0, 3], "hint": "Match the silver roof to its departure time and the dark O.", "success": "The interpreter reads a list of dockworkers who kept the customs shelter dry, followed by a request to pay them."},
+    "dilemma": "The guest signed 'pay us' and then 'keep our faces off the air.' The port accepts only an uncut picture as proof. A transcript protects the crew, but all they'll get is a hearing.",
+    "choices": [
+      {"label": "Submit the full film privately to payroll.", "reply": "I'll make them sign for every copy. I hate how small a promise that is.", "effect": "Payroll releases the back pay. The port keeps an identifiable film.", "echo": "The first check cleared. The port still hasn't told me who has the negative."},
+      {"label": "File the transcript and keep the images sealed.", "reply": "I'll draw the curtains. The interpreter's coming back to help with the hearing.", "effect": "The crew gets a hearing date. Their faces stay out of the port registry.", "echo": "Tonight the woman in the green hat taught me how to sign 'again.'"}
+    ],
+    "follow": ["Inez got her desk back. The cleaner who paid for those seven minutes has a lot of time to sit in the lobby now.", "Inez brought her microphone in after they suspended her. The cleaner still has access to the hotel windows."]
+  },
+  {
+    "id": 23,
+    "title": "A Fine Day Offshore",
+    "hook": "A fishing boat has been answering a weather report made seven years ago.",
+    "offer": "Every Thursday I play a little of the old forecast for the crews who miss the man who read it. Tonight a boat answered him by name. They want the rest of the message. Basil's shelf has nine hundred reels.",
+    "accept": "I'll track down the rest of the report.",
+    "steps": [
+      {"npc": 18, "task": "Identify the call area with Rosa.", "ask": "Where did the boat call from?", "line": "The outer shoal, area five. They call it the orchard. When the tide goes out, the old apple trees stick up through the mud.", "item": "Orchard channel chart"},
+      {"npc": 21, "task": "Check the archive address with Basil.", "ask": "Where were the old shipping forecasts kept?", "line": "Rack eight. Use the area as the middle digit. Last digit is the day, counting Monday as one. The Thursday reel has a bit of red wool through the hub.", "item": "Shipping shelf card"}
+    ],
+    "puzzle": {"kind": "dial", "prompt": "Dial the archive address for the Thursday forecast at the orchard.", "options": ["Rack", "Area", "Day"], "answer": [8, 5, 4], "hint": "The outer shoal is area five. Count Thursday from Monday.", "success": "After the forecast the presenter tells his daughter which tree holds the family boat's spare key."},
+    "dilemma": "It's his daughter out there. She's trying to bring the old boat back. Read the hiding place over open radio and every scavenger gets it too. A private call has to wait for dawn, when the trees go under.",
+    "choices": [
+      {"label": "Give her the hiding place over open radio now.", "reply": "I'll read it once, slowly. She used to hate it when he spoke too fast.", "effect": "The daughter recovers the key. Two more boats turn toward the orchard.", "echo": "She called when the engine turned over. I left the microphone open so the whole coast could hear."},
+      {"label": "Keep the location private until dawn.", "reply": "She's got another tide in her. I'll sit up and keep her company.", "effect": "The location stays private. She spends another tide anchored offshore.", "echo": "We went through every kind of cloud I know. Then she started making up her own."}
+    ],
+    "follow": ["Basil recalled those farewells. Now callers keep asking whether they can trust a familiar voice on the radio.", "Since Basil put the reader's name on the farewells, I've been checking who actually read our old forecasts."]
+  }
+]

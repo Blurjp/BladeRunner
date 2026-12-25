@@ -1,0 +1,129 @@
+[
+ {
+  "title":"The bath on the landing",
+  "venue":1,
+  "hook":"A woman comes home to find her old apartment collecting rent from the city. The front door is at the bottom of the canal.",
+  "lead":[4,"Nell Ames came by for a bath. Used to live downstairs. There’s a cheque in my box for keeping her room warm. Eli, the divers go in through her kitchen window."],
+  "ask":"Who still has a key?",
+  "record":"The rent office pays for every warm room. Nell insists she has been sleeping at the Tideglass.",
+  "sources":[
+   [7,"Lift service chart","A clerk asked for the stops where the pipes are hot. He counted the ground floor as one. The first hot pipe is two floors above the first mark on his paper."],
+   [5,"Pipe inspector’s rubbing","See the little burns on my thumb? I held the tracing two floors too low the first time. Slide every mark up two floors and you’ll find the pipe." ]
+  ],
+  "finder":6,
+  "resolution":"The housing office is paying for heat from a hotel laundry pipe. It runs past Nell’s drowned front door.",
+  "dilemma":"The refund could keep our boiler going till spring. File the complaint and the city shuts it off for inspection. Which part of winter would you like me to explain to Nell?",
+  "decisions":[
+   ["File a public complaint","The inspectors put paper seals on the boiler. One of them left his coat for Nell.","Housing opens the hotel’s guest book. The building loses heat for the night."],
+   ["Let the tenants keep the payment","We bought fuel. Hugo saved the receipt in a biscuit tin for when they come asking.","The landlord keeps billing the city. The bar staff open their private tab book."]
+  ],
+  "legacy":[6,"Leila’s single-household petition gives Nell a precedent.","The joint petition gives the other tenants standing."],
+  "next":["Pia has permission to take the brass guest book off the desk.","Andre has been keeping a second book under the ice."]
+ },
+ {
+  "title":"Please hold",
+  "venue":2,
+  "hook":"Every evening at eight, the hotel switchboard calls a flooded apartment. Someone always picks up.",
+  "lead":[8,"Nell has been here eleven nights. The census calls her flat at eight. The first time I heard a man answer for her I went upstairs to make sure she was still breathing."],
+  "ask":"Where does the call actually ring?",
+  "record":"Three cloth wires emerge from the hotel switchboard. The operator logs every answered call as proof of residence.",
+  "sources":[
+   [10,"Linen crew’s call list","Our rooms take the blue wire. The kitchen gets the line beside ours. The brass plug at the far left rings a phone under the piano."],
+   [9,"Bar tab with a wiring sketch","The brass plug rings under that piano. Kitchen’s the middle socket. The blue one on the right wakes the beds upstairs."]
+  ],
+  "finder":11,
+  "resolution":"The census rings the piano. The voice belongs to an understudy on the railway payroll.",
+  "dilemma":"The understudy earns a meal for every call. Take my switchboard diagram and they’ll suspend him. Leave it here and tomorrow he’ll answer for another thirty people.",
+  "decisions":[
+   ["Give the railway the diagram","He left his meal tickets on the piano. There’s a boy here who could use them.","A signal operator can release the call log. The understudy loses his shift."],
+   ["Disconnect the piano quietly","We went through the whole overture without a single ring. He still came in for supper.","The official log stays sealed. A platform vendor agrees to show her receipts."]
+  ],
+  "legacy":[8,"The private phone has gone. These are last month’s calls.","The hotel kept its private line. Vera has tonight’s calls."],
+  "next":["Lena has a railway order to release the log.","Mika recognizes the handwriting on the last meal ticket."]
+ },
+ {
+  "title":"Half a ticket",
+  "venue":3,
+  "hook":"An understudy paid in meal vouchers checks in at two stations four minutes apart. The express takes nineteen.",
+  "lead":[13,"I know the boy. He gets sick on trains. Brought me his ticket to prove he hadn’t moved. He’d torn it in half and somebody had punched the missing piece."],
+  "ask":"Which way did the missing half travel?",
+  "record":"Trace the paper trail from the east gate to the clinic before the second census call. Trains are running late.",
+  "sources":[
+   [12,"Signal tower dispatch","Only parcels took the service bridge tonight. The lift went up empty and the mail cart came down full. The clinic signs for everything at the red door."],
+   [14,"Meal counter stubs","My oranges went over the service bridge with the mail cart. I tucked the torn tickets into the crate. The boy at the red clinic door sent back the peel."]
+  ],
+  "finder":15,
+  "resolution":"A crate of meal tickets reached the clinic four minutes after the east gate punch. Its manifest lists forty-eight beds.",
+  "dilemma":"The passengers on those tickets need supper tonight. I can get the whole crate impounded or give the tickets back one at a time. Either way the clinic will know who sent you.",
+  "decisions":[
+   ["Seal the crate for inspection","An orderly counted the stubs twice. He’s putting out forty-eight empty plates.","The clinic opens its equipment register. The meal counter stops accepting the tickets."],
+   ["Let every passenger eat first","The last woman gave me half her roll. She said it was the fare back.","The passengers eat. The ambulance driver will share his personal route sheet."]
+  ],
+  "legacy":[13,"The hardship fund survived the last fare dispute.","The hardship fund is empty after the fare dispute."],
+  "next":["Rafi can sign out the seized crate under its equipment number.","Tomas has a passenger list scratched into his dashboard."]
+ },
+ {
+  "title":"A bed for a bell",
+  "venue":0,
+  "hook":"The hospital’s night census shows forty-eight occupied beds in a room designed for twelve.",
+  "lead":[0,"I checked every blanket myself. Twelve warm people, twelve pairs of slippers. When that little bell rings, the night desk counts them all over again."],
+  "ask":"What is the desk measuring?",
+  "record":"The room meter records one person whenever it feels a warm surface. A complete census cycle has four passes.",
+  "sources":[
+   [3,"Pressure mat test","The first mat carries real weight. The second one is wired to it. Then the third. Then the fourth. The same pair of feet walks across all four."],
+   [1,"Ambulance tally","I brought in twelve people. I made four trips, three on each. Somebody took the final count and put it against every trip I made."]
+  ],
+  "finder":2,
+  "resolution":"Thirty-six spare places are billed to the harbor. Each has been assigned a life jacket. One is in Nell’s name.",
+  "dilemma":"The harbor pays us per occupied bed. Tell them how many there really are and the night nurse goes home. Let me amend it slowly and we keep charging for patients I’ve never met.",
+  "decisions":[
+   ["Publish the count tonight","Nina’s taking the long way home. She wants to see what her street looks like when everyone’s asleep.","The harbor permits a dive. The clinic has to close one ward."],
+   ["Correct one register per week","I made up a new stamp. It says, in very small letters, that I’m sorry.","The ward keeps its staff. The crane crew offers to lower a lamp after hours."]
+  ],
+  "legacy":[2,"One protected clinic address stayed off the public roll.","The restored register left a protected address in plain sight."],
+  "next":["Amina has a permit to swim below the berth.","Felix will lower a work lamp beyond the port’s sight line."]
+ },
+ {
+  "title":"The painted tide",
+  "venue":4,
+  "hook":"Thirty-six life jackets hang neatly on numbered hooks beneath a ferry pier. From the road, every one looks occupied.",
+  "lead":[19,"I signed for the jackets. Bright orange. You can count them from the bridge. The captain asked me to hang them where a photographer could get all thirty-six in the same frame."],
+  "ask":"What would the camera see at low tide?",
+  "record":"The city measures turnout from the bridge. Follow the pilot’s safe water to the camera mooring.",
+  "sources":[
+   [16,"Dive slate","Nell’s jacket is on the last hook. There’s a wire leading from it under the pier. Keep north of the wreck and don’t go near the intake grate."],
+   [17,"Crane lamp bearings","The lamp caught a wire moving with the tide. It runs from Nell’s jacket to a camera. Go north around the wreck. The intake will pull a launch sideways."]
+  ],
+  "finder":18,
+  "resolution":"The jacket cord fires a camera aimed at a painted waterline. A radio call sheet is tucked behind the lens.",
+  "dilemma":"The harbor takes its emergency head count from this camera. If I tell the patrol, they’ll close the channel. If I tell the crews alone, every family ashore will still be watching those jackets.",
+  "decisions":[
+   ["Call the harbor patrol","They tied a rope across the channel. My sister’s boat is on the other side. She’s holding up a picture of our mother.","An archivist can retrieve the patrol recording. The night crossing is suspended."],
+   ["Warn the crews in private","We’ve put a woman with binoculars on the bridge. She’ll have to stand there till dawn.","The ferry keeps moving. A studio engineer lets you listen to the spare channel."]
+  ],
+  "legacy":[18,"The shelter’s mill is already ashore.","The pilot’s last trip carried families to the upper quay."],
+  "next":["Basil has a patrol recording in the archive.","Tess has patch cables and a spare channel."]
+ },
+ {
+  "title":"The voice at the door",
+  "venue":5,
+  "hook":"Nell recognizes the understudy’s voice on a rehearsal tape. Then she hears herself giving him directions.",
+  "lead":[20,"Nell says she taught him to answer the phone. She was trying to keep her neighbors on the rescue list. Now someone has made a second list from the very same calls."],
+  "ask":"Where does one recording end and the next begin?",
+  "record":"Two recordings share a channel. One is a rescue drill. The other is a roll call for the city’s clearance hearing.",
+  "sources":[
+   [21,"Archive leader strip","On a rescue drill we put a soft tick before each name. The clearance clerk comes in on the gaps. You can hear him turning the pages."],
+   [22,"Spare channel log","Listen between the clicks. The rescue drill always starts with a tick. The clerk reading the clearance list never waits for one."]
+  ],
+  "finder":23,
+  "resolution":"Nell’s call has been copied into the clearance roll. Its final line is a forwarding address for a building that opens tomorrow.",
+  "dilemma":"Nell wants the people on that list to hear her explanation first. The city wants the tape before dawn. And you could always read the names of the streets on air, while there are people left to hear them.",
+  "decisions":[
+   ["Send the tape to the tide surveyors","The surveyors asked me to take a reading at the forwarding address. They say the tide there comes in twice.","The surveyors accept the evidence. An independent tide audit is available at the hearing."],
+   ["Give Nell the original for a family hearing","She’s trying out her first sentence in the corridor. Every time she gets to the word sorry, another door opens.","The families take custody. A closed family hearing is available."],
+   ["Broadcast the street names","The first caller wanted to know which end of the street to stand on. The second one asked me to wait while he got his shoes.","The station commits to a public correction at the hearing."]
+  ],
+  "legacy":[24,"The station already holds the timing of the blind platform.","The platform records are under seal with the families."],
+  "next":["A surveyor leaves Eli the key to a tide gauge inside tomorrow’s building.","Nell pockets the tape. Her key already fits a room in tomorrow’s building.","A caller gives the address of a transmitter inside tomorrow’s building."]
+ }
+]

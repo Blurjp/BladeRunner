@@ -1,0 +1,62 @@
+[
+  {
+    "index": 22,
+    "job_id": "eecbcd51-f459-42da-b8dd-e69328632fc0",
+    "model": "text2image_soul_v2",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "use_credits": true,
+    "use_case": "portrait_fashion",
+    "prompt": "Screen test still for an original futuristic noir narrative game, photographic character portrait of a 46 year old Black woman with close-cropped salt and pepper twists, faint smile lines, weary and proud in an indigo reflective municipal taxi union jacket, blurred city cab depot in cyan haze. Character is a fictional adult. Natural detailed human skin and age, grounded worn costume, looking straight at us like a private call from an old terminal. Centered face, eye level shot including top of hair, shoulders and upper torso, 65mm cinema lens, soft bounced key light and warm side edge light, subdued restrained colors, shallow depth of field. No words, no overlay, no frame, no UI, no logos."
+  },
+  {
+    "index": 23,
+    "job_id": "b5167514-3da0-4949-ab2c-5416d130b8c9",
+    "model": "text2image_soul_v2",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "use_credits": true,
+    "use_case": "portrait_fashion",
+    "prompt": "Screen test still for an original futuristic noir narrative game, photographic character portrait of a 36 year old Mediterranean man with curly black hair, olive skin, dark green eyes, pronounced nose, chipped front tooth, threadbare beige service collar with embroidered brass piping, troubled as he confesses a secret, warm orange-lit hotel switchboard behind him. Character is a fictional adult. Natural detailed human skin and age, grounded worn costume, looking straight at us like a private call from an old terminal. Centered face, eye level shot including top of hair, shoulders and upper torso, 65mm cinema lens, soft bounced key light and warm side edge light, subdued restrained colors, shallow depth of field. No words, no overlay, no frame, no UI, no logos."
+  },
+  {
+    "index": 24,
+    "job_id": "0cb2f462-7b5f-4bed-8d71-51ddd798ccb3",
+    "model": "text2image_soul_v2",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "use_credits": true,
+    "use_case": "portrait_fashion",
+    "prompt": "Screen test still for an original futuristic noir narrative game, photographic character portrait of a 29 year old Sri Lankan woman with dark brown skin and a short wavy bob, a silver stud on the right nostril, wide attentive eyes, white emergency flight suit, condensation behind her, teal ambulance cockpit. Character is a fictional adult. Natural detailed human skin and age, grounded worn costume, looking straight at us like a private call from an old terminal. Centered face, eye level shot including top of hair, shoulders and upper torso, 65mm cinema lens, soft bounced key light and warm side edge light, subdued restrained colors, shallow depth of field. No words, no overlay, no frame, no UI, no logos."
+  },
+  {
+    "index": 25,
+    "job_id": "10cedfd2-fbdd-4ba1-b2a6-0dbc9900dd10",
+    "model": "text2image_soul_v2",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "use_credits": true,
+    "use_case": "portrait_fashion",
+    "prompt": "Screen test still for an original futuristic noir narrative game, photographic character portrait of a 61 year old white man with grey receding hair, ruddy complexion, tired blue eyes and neatly trimmed white beard, rust-red cargo harness over a soft ribbed navy blue turtleneck, warm night market lights behind him. Character is a fictional adult. Natural detailed human skin and age, grounded worn costume, looking straight at us like a private call from an old terminal. Centered face, eye level shot including top of hair, shoulders and upper torso, 65mm cinema lens, soft bounced key light and warm side edge light, subdued restrained colors, shallow depth of field. No words, no overlay, no frame, no UI, no logos."
+  },
+  {
+    "index": 26,
+    "job_id": "162d9291-657e-406c-992f-57ce592f68ba",
+    "model": "text2image_soul_v2",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "use_credits": true,
+    "use_case": "portrait_fashion",
+    "prompt": "Screen test still for an original futuristic noir narrative game, photographic character portrait of a 32 year old Mexican man with brown skin, sharply defined cheekbones and gentle hazel eyes under dense brows, wavy short hair shaved on one side, slate-gray radio engineer flight jacket, tiny chrome hearing aid, moody purple station lights. Character is a fictional adult. Natural detailed human skin and age, grounded worn costume, looking straight at us like a private call from an old terminal. Centered face, eye level shot including top of hair, shoulders and upper torso, 65mm cinema lens, soft bounced key light and warm side edge light, subdued restrained colors, shallow depth of field. No words, no overlay, no frame, no UI, no logos."
+  },
+  {
+    "index": 27,
+    "job_id": "d1bd2dd7-b4fd-496b-b07e-7365e3549b37",
+    "model": "text2image_soul_v2",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "use_credits": true,
+    "use_case": "portrait_fashion",
+    "prompt": "Screen test still for an original futuristic noir narrative game, photographic character portrait of a 55 year old Japanese woman with ash grey blunt bob and dark eyes, deep laugh lines, sober steady gaze, burgundy weather service coat with padded collar, very thin spectacles, a soft amber broadcast studio background. Character is a fictional adult. Natural detailed human skin and age, grounded worn costume, looking straight at us like a private call from an old terminal. Centered face, eye level shot including top of hair, shoulders and upper torso, 65mm cinema lens, soft bounced key light and warm side edge light, subdued restrained colors, shallow depth of field. No words, no overlay, no frame, no UI, no logos."
+  }
+]

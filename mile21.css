@@ -1,0 +1,50 @@
+.home15 .feature20{grid-template-columns:1.16fr .94fr 1.08fr;gap:.52em}
+.home15 .feature20 .mileStart21{background:linear-gradient(104deg,#683b24,#44281c);color:#fff1dd;border-color:#ffb771}
+.home15 .feature20 .mileStart21:hover{background:#924f29}
+.home15 .feature20 .mileStart21 small{color:#ffcb95}
+.home15 .feature20 button b{font-size:clamp(18px,1.55vw,31px)}
+.home15 .feature20 button{padding:.76em 1.2em .76em .72em}
+.home15 .feature20 button span{right:.55rem;width:8px;height:8px}
+.book21{color:#ecf5ef;display:flex;isolation:isolate;position:fixed;inset:0;pointer-events:auto;background:radial-gradient(ellipse at 74% 34%,#203340,#07131b 59%,#061018);font:clamp(14px,1.04vw,20px)/1.48 system-ui,sans-serif;overflow:auto;padding:3.6vh 4vw;scrollbar-color:#83afa6 #05121d}
+.book21 article{width:100%;max-width:1530px;margin:auto}
+.book21 button{font:500 .94em/1.4 system-ui,sans-serif;color:#ebf4ee;letter-spacing:.01em;background:#0b2230;border:1px solid #a5cdd843;padding:.75em 1.33em;text-align:left;border-radius:2px;margin:0;cursor:pointer}
+.book21 button.gold21{background:var(--zone);color:#07171a;border-color:transparent;font-weight:660}
+.book21 button:hover,.book21 button:focus-visible{background:#294c59;color:white;border-color:#9fd9d6}
+.book21 header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.2em;border-bottom:1px solid #b7d5d753;gap:1.5em}
+.book21 small,.book21 em{font:500 .89em/1.4 monospace;color:var(--zone);text-transform:uppercase;letter-spacing:.12em}
+.book21 nav{display:flex;flex-wrap:wrap;gap:.6em}
+.book21 main{display:grid;grid-template-columns:.86fr 1.5fr;gap:5.3%;align-items:center;margin-top:3.3vh}
+.book21 h1,.book21 h2{font:400 clamp(41px,4.5vw,86px)/1.07 Georgia,serif;letter-spacing:-.045em;color:#fff2df;margin:0;text-align:left}
+.book21 p{font:400 1.06em/1.5 system-ui,sans-serif;color:#c5d1d0;margin:.6em 0 1.2em}
+.book21 .stop21{display:flex;width:100%;align-items:center;padding:0;border:1px solid #b3d2df2b;background:#12263491;gap:1em;margin:.47em 0}
+.book21 .stop21 img{width:26%;height:clamp(49px,8vh,96px);object-fit:cover}
+.book21 .stop21 span{display:block;flex:1}
+.book21 .stop21 em{font-size:.82em;color:#a4c9ca}
+.book21 .stop21 b{display:block;font:400 clamp(19px,1.68vw,33px)/1.18 Georgia,serif}
+.book21 .stop21 i{font:500 1.47em system-ui;color:var(--zone);margin-right:.71em}
+.book21 .selected21,.book21 .stop21:hover,.book21 .stop21:focus-visible{border-color:var(--zone);background:#23353f}
+.book21 .selected21 em{color:var(--zone)}
+.book21 .post21{background:#0b1c26;box-shadow:0 15px 86px #0005;overflow:hidden;border-top:2px solid var(--zone)}
+.book21 figure{position:relative;margin:0;height:clamp(238px,43vh,540px);background-position:center;background-size:cover;display:flex;align-items:end;isolation:isolate}
+.book21 figure:before{position:absolute;content:'';inset:0;z-index:-1;background:linear-gradient(0deg,#06121bfa,#06121b66 31%,transparent 58%)}
+.book21 figure>div{padding:1.6em 2.25em;width:100%}
+.book21 h2{font-size:clamp(43px,4.3vw,86px);margin:.08em 0 0}
+.book21 .plan21{padding:1.52em 2.25em}
+.book21 .plan21 p{font:400 clamp(19px,1.61vw,32px)/1.34 Georgia,serif;margin:.48em 0 .96em;color:#f0e9dd}
+.book21 .travel21{margin-top:1em;color:#a1bac3;font-size:.9em}
+.venue21 .continue21,.walk20 aside button.relay21{margin-top:.5em;color:#96e5e5;border-color:#93c6c7ad}
+.venue21 .proof21,.venue21 .relay21{margin-top:.55em}
+.paper21 .copy20 small{display:block}.paper21 .display20{background-size:contain;background-color:#07131b}
+.paper21 .option20 small{margin-top:.2em}
+.dockHUD19 aside .entry21,.dockHUD19 aside .journal21{display:block;width:100%;margin:.44em 0 0;text-align:left;border:1px solid #a6c5cd77}
+.dockHUD19 aside .entry21,.lift20 .entry21,.lift20 .journal21{color:#f4c98d;border-color:#e7bf7c97}
+.lift20 .liftBottom20{margin-top:1.3em}
+.dockHUD19 aside{overflow:auto;max-height:80vh}
+.fly19 header aside{flex-wrap:wrap;justify-content:end}
+@media(max-width:1050px){.book21{padding:2.5vh 3vw}.book21 main{gap:3.5%}.book21 .stop21{gap:.6em}.book21 .stop21 b{font-size:18px}.book21 figure>div,.book21 .plan21{padding:1.1em}.home15 .feature20 button span{display:none}.home15 .feature20 button{padding:.62em .46em}}
+@media(max-height:680px){.book21{padding:1.6vh 3.2vw;font-size:13px}.book21 article{margin:auto}.book21 main{margin-top:2vh}.book21 header{padding-bottom:.68em}.book21 figure{height:37vh}.book21 .plan21{padding:1em 1.6em}.book21 .stop21 img{height:clamp(42px,7.5vh,60px)}.book21 .stop21 b{font-size:18px}.book21 .stop21{margin:.35em 0}.book21 h1{font-size:35px}.book21 h2{font-size:39px}.book21 .plan21 p{font-size:18px}.book21 .travel21{margin-top:.61em}}
+@media(max-width:730px){.book21 main{display:flex;flex-direction:column-reverse;gap:2em}.book21 header{flex-wrap:wrap}.book21 main>div{width:100%}.home15 .feature20{grid-template-columns:1fr 1fr}.home15 .mileStart21{grid-column:1/-1}}
+
+.book21 .returnJob21,.atlas19 .pinRelay21,.paper20 .inPerson21{color:#ffce8e;border-color:#ffc4819c}
+.home15 .feature20 button small{letter-spacing:.065em;line-height:1.45}
+.walk20.venue21 aside h2{font-size:clamp(24px,2.24vw,44px)}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 12,
+    "greeting": "Stand on my left. I get the whole east line in my right ear.",
+    "bio": "Lena can hear a bad wheel three stations away. She sends the driver a pencil rubbing of the damaged rail.",
+    "questions": [
+      ["What does a clear line sound like?", "My wife stirring her tea. The dispatch loop goes through our kitchen. We're still trying to get it moved."],
+      ["Do people ever wave up here?", "There's a woman on the last train who signs the news to me through the glass. I know who's winning the election by how hard she rolls her eyes."],
+      ["What’s the thread on your wrist?", "My daughter gave it a tug every time the bridge shook. She could sleep through an earthquake now. I still wear it."]
+    ]
+  },
+  {
+    "id": 13,
+    "greeting": "Got a ticket? Good. Keep it. I need a witness tonight.",
+    "bio": "Desmond marks every fine he overturns with a blue square on his calendar.",
+    "questions": [
+      ["Why the blue squares?", "My first supervisor had a quota. He retired. I kept the quota and changed what I count."],
+      ["How do you spot a bad ticket?", "I rub the edge against my lip. The real ones taste of potato starch. You'll have to take my word for it."],
+      ["Who checks yours?", "A boy on the morning train makes me turn out both pockets. Last week he confiscated a pear."]
+    ]
+  },
+  {
+    "id": 14,
+    "greeting": "Coffee's a coin. Directions are free. For another coin I'll tell you where I actually go.",
+    "bio": "Mika sells coffee and fruit at the fork between the paying platform and the night shelters.",
+    "questions": [
+      ["Where do you actually go?", "Roof of the Tideglass. The laundry exhaust smells like summer. You can give me the coin tomorrow."],
+      ["How long have you had this cart?", "Three wheels belonged to my aunt. The fourth came off a patrol drone. I keep waiting for it to remember."],
+      ["Why save orange peels?", "People buying a hot drink sometimes just want to hold it. Hot peel in a little bag lasts twice as long and costs me nothing."]
+    ]
+  },
+  {
+    "id": 15,
+    "greeting": "If you're here for the last train, I've got good news. I've been on it for nine years.",
+    "bio": "Yusuf collects the unofficial names passengers give the stops and pencils them on the back of his timetable.",
+    "questions": [
+      ["What do they call this one?", "Last Chance to Apologize. After we pull out, the signal drops for six miles."],
+      ["Is that your own uniform?", "My father's. He was taller and went to sea. You can still see where the ship's name came off."],
+      ["What happens when everyone gets off?", "I sit in a different seat each night and ride the empty train to the depot. Last night I finally saw the moon from the left side."]
+    ]
+  },
+  {
+    "id": 16,
+    "greeting": "Hold still. You've got a sliver of shell on your collar. There.",
+    "bio": "Amina works the drowned streets by touch and keeps a dry notebook of the doors that still swing.",
+    "questions": [
+      ["Can you see much down there?", "Some days I see the back of my glove. On good days I see the wedding ring through the split in it."],
+      ["Any rooms you won't enter?", "The barber's on East Cut. Six mirrors and a door that shuts itself. You can see why I cut my own hair."],
+      ["Why keep a list of doors?", "The rescue maps show walls. If I get caught in a room, I'd like the next diver to know where the handles are."]
+    ]
+  },
+  {
+    "id": 17,
+    "greeting": "You’ll have to come closer. My good ear's up in the cab.",
+    "bio": "Felix operates the last hand-controlled crane on the waterfront and takes his lunch at roof height.",
+    "questions": [
+      ["Miss having a crew?", "Had a lad who gave me signals like he was conducting an orchestra. He's a traffic cop now. Still brings the street to a lovely stop."],
+      ["How do you spend a quiet shift?", "I lower a basket to the bakery. They send up bread and the day's complaints. I can fix about half."],
+      ["What's scratched on your hard hat?", "Heights of my boys. We'd stand it on the kitchen table and measure up from the floor. The youngest grew right off the top."]
+    ]
+  },
+  {
+    "id": 18,
+    "greeting": "You'll have my attention as soon as that tug clears the bend. There. All yours.",
+    "bio": "Rosa pilots night ferries by the distance between two red windows in Lantern Court.",
+    "questions": [
+      ["What if somebody shuts a curtain?", "I pay both apartments a little every month. At Christmas they put stars in the glass."],
+      ["Do you trust the harbor charts?", "For deep water. Everywhere else I trust a woman who sells bait on the end of a pole."],
+      ["Can you swim?", "Beautifully. I used to win races. Ask me to step off a boat and my knees still go soft."]
+    ]
+  },
+  {
+    "id": 19,
+    "greeting": "Careful with that stool. I signed off on the hull. The furniture's a different department.",
+    "bio": "Dev drew boats for the shipyard as a teenager. He now decides which of them must be cut apart.",
+    "questions": [
+      ["What was your first drawing?", "A ferry with a glass floor. Mum said she spent enough time looking at what we'd lost."],
+      ["Why carry two pencils?", "Graphite for steel, white wax for wood. Sometimes I have to make a line a man can see from the other end of a very long day."],
+      ["Does a ship ever pass on the first try?", "Once. Little blue launch. Builder broke down crying. I made him sit here till the kettle boiled."]
+    ]
+  },
+  {
+    "id": 20,
+    "greeting": "Want me to put the microphone away? You'll have to say it out loud. The fellow in the booth reads lips.",
+    "bio": "Inez reports from streets the network's map has already colored blue.",
+    "questions": [
+      ["Where did you get your start?", "Football scores. I could make a scoreless draw sound like the fall of an empire. Useful training for council meetings."],
+      ["Why report from an empty street?", "One man called from inland to say he'd heard his old gate squeak. Sent me a little tin of oil."],
+      ["Do you ever retract a story?", "I read the correction at the same hour, twice as slowly. Nobody stays up for the apologies page."]
+    ]
+  },
+  {
+    "id": 21,
+    "greeting": "Give that reel a moment to warm up. Cold tape takes the skin off a voice.",
+    "bio": "Basil can date a studio recording by the hum of whichever refrigerator stood behind the booth.",
+    "questions": [
+      ["Which year sounded best?", "The summer we had no money for a fridge. You can hear the ice man whistling halfway through the mayor's resignation."],
+      ["Can you find my voice?", "Tell me the year and what you were trying to get away with. We filed by subject until the roof came off."],
+      ["Why are the labels in pencil?", "My predecessor put permanent ink on a box marked TEMPORARY. That was thirty years ago. I like to give the future a chance."]
+    ]
+  },
+  {
+    "id": 22,
+    "greeting": "Try that again. The first time you spoke, a train went through you.",
+    "bio": "Tess repairs the studio's battered field recorders and knows which hotel windows rattle in sympathy.",
+    "questions": [
+      ["How can a train get in here?", "They poured the booth and the viaduct on the same footing. You can feel the express in your fillings."],
+      ["What do you listen to at home?", "My upstairs neighbor learning to tap dance. She's nearly got the turn. I haven't got the heart to tell her I know."],
+      ["Are all those headphones yours?", "One pair for the guest, one for me, one for the next person to tell me the hiss is all in my head."]
+    ]
+  },
+  {
+    "id": 23,
+    "greeting": "Beautiful evening for a second opinion. The instruments and I have had a falling-out.",
+    "bio": "Malcolm reads the shipping forecast in a suit that once belonged to a magician.",
+    "questions": [
+      ["Does the suit still work?", "Every so often a coin comes out of the lining. I've paid for two dinners and a very modest funeral."],
+      ["How far does your signal reach?", "A trawler called from the ice shelf last spring. They wanted to settle a bet about the color of my tie."],
+      ["What do people ask for most?", "Ten dry minutes. Enough to take a mattress downstairs or get a wedding party across the square."]
+    ]
+  }
+]

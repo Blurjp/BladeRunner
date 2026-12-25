@@ -1,0 +1,267 @@
+[
+  {
+    "index": 0,
+    "name": "Nina Cole",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One triage nurse. Black woman, 43, warm dark brown skin, fine short twists swept up, tired but alert, teal emergency smock under a bone-white high collar, amber earpiece. In a improvised coastal clinic, worn pale tiles and diagnostic light strips at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "013ab6e2-48da-4881-8106-ec0ceb0d003e",
+    "cleanup": {
+      "job_id": "363cadf2-9b32-4c9c-a825-14975686e1a6",
+      "prompt": "Retouch this exact environmental portrait. Remove any subtitles, watermarks of random generated letters, captions, text boxes, fake lettering and graphics printed across the foreground, leaving a pristine textless photograph. Restore the person's underlying fabric and unmarked clothing seamlessly. Preserve the identical face, hair, skin tone, outfit design and color, body pose, light, background, framing, portrait composition, all grain and texture. No additional objects. Return the clean photo alone.",
+      "model": "seedream_5_5"
+    }
+  },
+  {
+    "index": 1,
+    "name": "Tomas Vega",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One ambulance driver. Peruvian man, 34, weathered copper cheeks, soaked black curls, small moustache, faded orange emergency jacket, grey chest harness. In a improvised coastal clinic, worn pale tiles and diagnostic light strips at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "dd1fa37e-f6d9-43aa-848c-808c5bc76179"
+  },
+  {
+    "index": 2,
+    "name": "Ada Finch",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One records clerk. White woman, 68, pale eyes, untidy short silver bob, round amber spectacles with a mechanical temple, rust knit over a cream shirt. In a improvised coastal clinic, worn pale tiles and diagnostic light strips at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "30f5e032-b8fb-4d7a-b78f-5f9790c0c55b"
+  },
+  {
+    "index": 3,
+    "name": "Rafi Hale",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One prosthetist. South Asian man, 51, neatly folded navy turban, salt and pepper beard, moss green leather workshop apron over rolled black shirt, quiet smile. In a improvised coastal clinic, worn pale tiles and diagnostic light strips at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "fda1cf81-70f1-4a60-a50f-0c4e4fcbc2c6"
+  },
+  {
+    "index": 4,
+    "name": "Della Price",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One building caretaker. Afro-Caribbean woman, 61, braided silver crown, navy utility jumpsuit, brass keys clipped on her lapel, unsmiling, determined. In a old apartment atrium, dripping skylight, analog switch boxes and laundry at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "69c834f3-d181-4c51-9da2-eed8365462fe"
+  },
+  {
+    "index": 5,
+    "name": "Hugo Marsh",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One plumber. White man, 46, windburn, receding red hair, split ginger beard, yellow waterproof shell, steel ear protectors around neck. In a old apartment atrium, dripping skylight, analog switch boxes and laundry at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "0326a66a-4e39-47b2-a2f1-f51a24d2b057"
+  },
+  {
+    "index": 6,
+    "name": "Leila West",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One tenant advocate. Young adult Arab woman, 31, olive complexion, maroon headscarf, plum long coat with circular nickel pin and subtle tailored seams. In a old apartment atrium, dripping skylight, analog switch boxes and laundry at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "c79ebeda-932c-4cec-9cc4-09cc0cc3cf57",
+    "cleanup": {
+      "job_id": "b5f371ed-c0e9-496e-a2b4-2972afd52880",
+      "prompt": "Retouch this exact environmental portrait. Remove any subtitles, watermarks of random generated letters, captions, text boxes, fake lettering and graphics printed across the foreground, leaving a pristine textless photograph. Restore the person's underlying fabric and unmarked clothing seamlessly. Preserve the identical face, hair, skin tone, outfit design and color, body pose, light, background, framing, portrait composition, all grain and texture. No additional objects. Return the clean photo alone.",
+      "model": "seedream_5_5"
+    }
+  },
+  {
+    "index": 7,
+    "name": "Kai Bennett",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One lift mechanic. Mixed East Asian and Black man, 26, dark curls shaved at sides, narrow jaw, petrol blue quilted jacket, copper headset on one ear. In a old apartment atrium, dripping skylight, analog switch boxes and laundry at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "102faced-48af-4bed-8cd0-56237f0e2eb6"
+  },
+  {
+    "index": 8,
+    "name": "Vera Knox",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One night concierge. White woman, 50, sharp cheekbones, tall swept copper hair streaked grey, charcoal shawl-collar tuxedo with gold epaulettes, black onyx earrings. In a once lavish harbor hotel lobby, tungsten art deco fixtures and smoky amber glass at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "4f7c158f-fda2-40c8-a62d-376258290427"
+  },
+  {
+    "index": 9,
+    "name": "Andre Hill",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One bartender. Black man, 40, shaved head, sculpted goatee, oxblood satin waistcoat over a slate dress shirt, slim brass cuff, gentle amused expression. In a once lavish harbor hotel lobby, tungsten art deco fixtures and smoky amber glass at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "91c944b5-3110-472c-be13-173f3249426f",
+    "cleanup": {
+      "job_id": "99f02965-4eb1-4cd5-a3cb-eac6a119bcda",
+      "prompt": "Retouch this exact environmental portrait. Remove any subtitles, watermarks of random generated letters, captions, text boxes, fake lettering and graphics printed across the foreground, leaving a pristine textless photograph. Restore the person's underlying fabric and unmarked clothing seamlessly. Preserve the identical face, hair, skin tone, outfit design and color, body pose, light, background, framing, portrait composition, all grain and texture. No additional objects. Return the clean photo alone.",
+      "model": "seedream_5_5"
+    }
+  },
+  {
+    "index": 10,
+    "name": "Pia Reyes",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One housekeeper. Filipina woman, 38, dark expressive eyes, long black hair in low ponytail, blue-grey tailored service uniform with ivory piping, collar microphone. In a once lavish harbor hotel lobby, tungsten art deco fixtures and smoky amber glass at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "9a8f5bc9-2617-433e-81cb-4f9f38205432"
+  },
+  {
+    "index": 11,
+    "name": "Conrad Shaw",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One piano tuner. White man, 73, deep expressive creases, white moustache, black beret, camel herringbone overcoat, small ornate hearing aid. In a once lavish harbor hotel lobby, tungsten art deco fixtures and smoky amber glass at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "021b9553-9aec-4355-96e6-92bfa5b03ba8"
+  },
+  {
+    "index": 12,
+    "name": "Lena Ortiz",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One signal operator. Latina woman, 45, dark auburn curly hair, scattered freckles, navy transit uniform, thin orange safety strip across one shoulder, bone conduction earpiece. In a elevated metro station, passing train and sodium platform lights at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "7ad811d3-f0b0-4a10-b997-4eec18a7ec30"
+  },
+  {
+    "index": 13,
+    "name": "Desmond Pike",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One rail inspector. Black man, 57, short grizzled salt-and-pepper buzz cut and beard, heavy dark charcoal waterproof uniform with cobalt trim, compact shoulder radio. In a elevated metro station, passing train and sodium platform lights at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "8b7a4c40-4c23-4e4d-ad80-614eac455bda",
+    "cleanup": {
+      "job_id": "48a850e9-5c82-4ebf-91b3-8ec9a572cc19",
+      "prompt": "Retouch this exact environmental portrait. Remove any subtitles, watermarks of random generated letters, captions, text boxes, fake lettering and graphics printed across the foreground, leaving a pristine textless photograph. Restore the person's underlying fabric and unmarked clothing seamlessly. Preserve the identical face, hair, skin tone, outfit design and color, body pose, light, background, framing, portrait composition, all grain and texture. No additional objects. Return the clean photo alone.",
+      "model": "seedream_5_5"
+    }
+  },
+  {
+    "index": 14,
+    "name": "Mika Frost",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One platform vendor. Finnish woman, 32, pale skin, sharp blonde undercut, thick crimson scarf over patched olive nylon coat, small nose ring, watchful smile. In a elevated metro station, passing train and sodium platform lights at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "8914887f-bc3d-4ba6-b07c-05f9dab3bdee"
+  },
+  {
+    "index": 15,
+    "name": "Yusuf Grant",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One night conductor. North African man, 35, brown skin, cropped black hair, navy conductor cap, olive wool uniform with polished buttons, narrow brass collar tabs. In a elevated metro station, passing train and sodium platform lights at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "356cf672-29c1-496f-9323-4a122e8e887c"
+  },
+  {
+    "index": 16,
+    "name": "Amina Hart",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One salvage diver. Black East African woman, 37, dark brown skin, short coiled hair with water droplets, rust orange drysuit with graphite locking neck ring, scar through left eyebrow. In a industrial seawall salvage hangar, blurred cranes and welding glints in the drizzle at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "2d8d536c-1905-4ce0-b581-3d665f1fbfac"
+  },
+  {
+    "index": 17,
+    "name": "Felix Dunn",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One crane operator. White man, 58, sun-beaten skin, shaved head and white stubble, dark green waxed coat, battered yellow safety helmet, one steel-rimmed goggle raised. In a industrial seawall salvage hangar, blurred cranes and welding glints in the drizzle at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "384b0cc8-b1b6-469d-ac61-93dfb6fca732",
+    "cleanup": {
+      "job_id": "6125feaf-9e32-427a-b466-6c9e1405f3cd",
+      "prompt": "Retouch this exact environmental portrait. Remove any subtitles, watermarks of random generated letters, captions, text boxes, fake lettering and graphics printed across the foreground, leaving a pristine textless photograph. Restore the person's underlying fabric and unmarked clothing seamlessly. Preserve the identical face, hair, skin tone, outfit design and color, body pose, light, background, framing, portrait composition, all grain and texture. No additional objects. Return the clean photo alone.",
+      "model": "seedream_5_5"
+    }
+  },
+  {
+    "index": 18,
+    "name": "Rosa Lane",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One harbor pilot. Mexican American woman, 54, silver-streaked dark braid, midnight blue pilot coat, fine mustard neckerchief, brass lapel signal whistle. In a industrial seawall salvage hangar, blurred cranes and welding glints in the drizzle at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "27834e42-2eaf-4e67-9320-68c87e3d69cc"
+  },
+  {
+    "index": 19,
+    "name": "Dev Mercer",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One hull surveyor. Indian man, 29, deep brown skin, dark wavy hair, geometric clear safety glasses, bright mustard canvas work jacket with charcoal collar, small flashlight on chest. In a industrial seawall salvage hangar, blurred cranes and welding glints in the drizzle at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "ee0e93c7-a2d4-4df9-9021-eb9b0c7ee866"
+  },
+  {
+    "index": 20,
+    "name": "Inez Ward",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One field reporter. Mixed Afro-Latina woman, 34, asymmetrical dark curls with copper tips, expressive eyes, aubergine jacket, studio headphones around neck. In a overnight radio studio, warm meters, record shelves, and amber vacuum tubes at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "6a188c1d-257f-41d4-b6fc-a51b2a007ff2"
+  },
+  {
+    "index": 21,
+    "name": "Basil Moore",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Cinematic live-action character portrait from a grounded original near-future coastal detective RPG. One tape archivist. White man, 65, bald crown with silver fringe, wiry eyebrows, square orange tinted spectacles, moss cardigan and charcoal shirt, old tape spool in pocket. In a overnight radio studio, warm meters, record shelves, and amber vacuum tubes at midnight. Chest-up three-quarter portrait, looking just past the lens at an unseen interviewer. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, no lettering, no typography, no logos, no other people, no text overlays.",
+    "job_id": "a393c38f-9650-4278-a401-2e33061e12bd"
+  },
+  {
+    "index": 22,
+    "name": "Tess Quinn",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One sound engineer. Korean American woman, 36, short black choppy bob, black work shirt, silver sound cans around neck, asymmetric faded blue studio jacket draped over shoulders. In a overnight radio studio, warm meters, record shelves, and amber vacuum tubes at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "23f8aca1-3d94-49cd-91b5-5bc5284dcefc"
+  },
+  {
+    "index": 23,
+    "name": "Malcolm Reed",
+    "model": "soul_2",
+    "use_case": "characters",
+    "quality": "2k",
+    "aspect_ratio": "3:4",
+    "prompt": "Authentic clean environmental editorial portrait photograph for an exhibition about workers in a near-future coastal industrial city. One weather presenter. Pacific Islander man, 48, broad face, dark wavy slicked-back hair, softly lined forehead, light grey double-breasted suit with emerald tie and small lapel microphone. In a overnight radio studio, warm meters, record shelves, and amber vacuum tubes at midnight. Chest-up three-quarter portrait, looking just past the lens to the left. Face near center, hair fully in frame, visible shoulders. Authentic lived-in costume, textured skin, imperfect details. Soft cool cyan edge from wet night windows, warm amber practical key light, legible natural eye catchlights, subtle anamorphic halation and fine 35 mm grain, shallow depth of field, deep petrol and honey palette. Photographic realism, restrained candid expression, photograph fills the whole frame. Completely plain solid fabrics, unmarked clothing. Absolutely no writing, captions, subtitles or graphics anywhere in the photograph.",
+    "job_id": "f885e9db-0309-4df4-a754-4678fdcf4db8"
+  }
+]

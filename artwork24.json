@@ -1,0 +1,482 @@
+[
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. Black woman, 59, crown of silver twists, steady eyes, red vinyl fish auction apron over a navy jacket, rain mist, cold harbor lamps. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 0,
+  "file_name": "hf_20261225_193636_1f9accfe-d10e-40da-8ce6-ae0cc0274480.png",
+  "job_id": "1f9accfe-d10e-40da-8ce6-ae0cc0274480"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. mixed Black and Filipino young man, 26, brown skin, tight black curls with faded sides, orange survival vest over cobalt coveralls, yellow shrimp boat lights. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 1,
+  "file_name": "hf_20261225_193640_b34890d2-010d-47aa-b28c-d7259bd7e13f.png",
+  "job_id": "b34890d2-010d-47aa-b28c-d7259bd7e13f"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. Latina woman, 47, auburn bob and stray corkscrew curls, wine red conductor jacket with a brass collar pin, inside a red night train. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 2,
+  "file_name": "hf_20261225_193637_100a6db6-5b3b-4d0e-8019-8a12d016760c.png",
+  "job_id": "100a6db6-5b3b-4d0e-8019-8a12d016760c"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. white man with gentle creased face aged 68, white walrus moustache, blue worker cap, denim machinist smock, red rail carriage lights. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 3,
+  "file_name": "hf_20261225_193637_5e8e256c-9aa2-4fc6-b3a9-24deb1fc3bb9.png",
+  "job_id": "5e8e256c-9aa2-4fc6-b3a9-24deb1fc3bb9"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. Black woman in her forties with short twists, tired curious look, surgical teal high collar jumpsuit, cyan light, emergency clinic. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 4,
+  "file_name": "hf_20261225_193638_1d56bc81-ac68-4fdb-a669-e411e986c8fe.png",
+  "job_id": "1d56bc81-ac68-4fdb-a669-e411e986c8fe"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. South Asian man aged 31, tousled wavy hair, clear glasses, ivory medevac flight suit with saffron tape and a carbon collar, cyan medical lamps. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 5,
+  "file_name": "hf_20261225_193639_f7aee282-ab92-4b75-babc-0e68c9e3b252.png",
+  "job_id": "f7aee282-ab92-4b75-babc-0e68c9e3b252"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. Korean American woman, 38, angular black choppy bob, stern gaze, charcoal mechanic jacket with acid yellow visibility trim, night container depot. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 6,
+  "file_name": "hf_20261225_193649_d4d43841-d643-4442-9807-b8936e1641b5.png",
+  "job_id": "d4d43841-d643-4442-9807-b8936e1641b5"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. white man in his late forties, messy ginger beard, red weather beaten skin, mustard hazmat jacket and oil stain on his neck, dockyard crane lights. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 7,
+  "file_name": "hf_20261225_193730_5f2ba2e7-8ded-4202-b903-f6fca7976d21.png",
+  "job_id": "5f2ba2e7-8ded-4202-b903-f6fca7976d21"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. freckled white woman 52, auburn hair swept high with a silver streak, pearls, plum sculptured evening coat with a tall collar, velvet amber dirigible bar. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 8,
+  "file_name": "hf_20261225_193650_cf63cd71-4df5-4d93-a14d-74525b1c3ca2.png",
+  "job_id": "cf63cd71-4df5-4d93-a14d-74525b1c3ca2"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. Black man 41, clean-shaved scalp and neat goatee, black velvet dinner jacket, faded violet silk cravat, rich warm art deco airship hotel lamps. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 9,
+  "file_name": "hf_20261225_193730_cacebd71-1a1c-4db9-bd47-3c357cdc7367.png",
+  "job_id": "cacebd71-1a1c-4db9-bd47-3c357cdc7367"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. Filipina woman 37, black hair pulled back, distinct mole beneath one eye, white technical pressure suit with a rigid silver neck ring, dark orbital radio room. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 10,
+  "file_name": "hf_20261225_193731_332072a3-4b9e-4119-9d0d-cde2a73c93c9.png",
+  "job_id": "332072a3-4b9e-4119-9d0d-cde2a73c93c9"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Candid cinematic 85mm photograph of one original fictional person, tight chest up documentary character portrait, fully visible face near center with room for hair. Polynesian man, 50, thick wavy hair brushed back, strong jaw, black and orange rescue pressure suit with metal neck ring, blue rim light in orbital hangar. The 2190s retrofuturist working port of South Port. Emotion held back, looking just past the camera, compelling asymmetrical face, natural skin texture with pores and wear, subtle directional key, warm reflected light across eyes, cool rim light, shallow focus, rich film blacks and imperfect 35mm texture. No lettering or watermark, no celebrity, no illustration.",
+  "index": 11,
+  "file_name": "hf_20261225_193732_3f4d48ba-a247-44c0-a1a5-f7608a61a7b9.png",
+  "job_id": "3f4d48ba-a247-44c0-a1a5-f7608a61a7b9"
+ },
+ {
+  "use_case": "places",
+  "model": "nano_banana_3",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "Exterior photographic matte plate for an original 2190s industrial maritime metropolis. Black harbor water, moored fishing vessels with turquoise hulls, vast wet steel low wharves and glowing coral fish auctions, colossal sea walls framing distant city, hot pinpoints of sodium fog lamps. Vivid cinematic photorealism, detailed analog 35mm frame, immaculate legible layered silhouettes, panoramic anamorphic lens, extremely deep perspective, atmospheric and lived in. Full bleed unobstructed view to the horizon. No frame, no window, no UI, no graphic design, no title, no words, no people, no foreground obstruction.",
+  "index": 12,
+  "file_name": "hf_20261225_193600_6c6e9704486961539358b206d000ac1398856bc4b54329bdb4273d36254f7f24_166f3215-990c-4e84-ae55-d456a0500d29.png",
+  "job_id": "166f3215-990c-4e84-ae55-d456a0500d29"
+ },
+ {
+  "use_case": "places",
+  "model": "nano_banana_3",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "Exterior photographic matte plate for an original 2190s industrial maritime metropolis. Level lateral view from the height of raised monorail over a midnight chasm of buildings. Red elevated trains on distant stacked viaducts, copper trusses, rooftop gardens, illuminated deep magenta haze. Vivid cinematic photorealism, detailed analog 35mm frame, immaculate legible layered silhouettes, panoramic anamorphic lens, extremely deep perspective, atmospheric and lived in. Full bleed unobstructed view to the horizon. No frame, no window, no UI, no graphic design, no title, no words, no people, no foreground obstruction.",
+  "index": 13,
+  "file_name": "hf_20261225_193602_135457ed5bfeeadcc56e63377c0ab9ca84b100ce7498e11b7e69f6f75140c96f_e7d9e170-8d6c-4b70-9a94-4ec0c1e81b00.png",
+  "job_id": "e7d9e170-8d6c-4b70-9a94-4ec0c1e81b00"
+ },
+ {
+  "use_case": "places",
+  "model": "nano_banana_3",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "Exterior photographic matte plate for an original 2190s industrial maritime metropolis. Rooftop hospital helipad overlooking an enormous medical district, layered pale concrete heliports, white enamel rescue aircraft in distance, azure and amber lit wards, sickle moon. Vivid cinematic photorealism, detailed analog 35mm frame, immaculate legible layered silhouettes, panoramic anamorphic lens, extremely deep perspective, atmospheric and lived in. Full bleed unobstructed view to the horizon. No frame, no window, no UI, no graphic design, no title, no words, no people, no foreground obstruction.",
+  "index": 14,
+  "file_name": "hf_20261225_193603_3ebefe6d822cd1dcfee7c3c30e72b660da9ea8df3817bfe3c6d7e0be779e44f3_12e03d93-2077-4fc5-893d-98f7bf3a71d9.png",
+  "job_id": "12e03d93-2077-4fc5-893d-98f7bf3a71d9"
+ },
+ {
+  "use_case": "places",
+  "model": "nano_banana_3",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "Exterior photographic matte plate for an original 2190s industrial maritime metropolis. Industrial flood lock at ground level, enormous yellow gantry cranes towering over container sorting city, stacks of weather-worn containers, distant glowing foundry steam, street reflections at dawn. Vivid cinematic photorealism, detailed analog 35mm frame, immaculate legible layered silhouettes, panoramic anamorphic lens, extremely deep perspective, atmospheric and lived in. Full bleed unobstructed view to the horizon. No frame, no window, no UI, no graphic design, no title, no words, no people, no foreground obstruction.",
+  "index": 15,
+  "file_name": "hf_20261225_193603_400db632bb014ed1d6891397116ecda6ff746a8962b69fc285f0fc11e6191ced_a07cb8fa-2f12-4563-9e33-51280871d549.png",
+  "job_id": "a07cb8fa-2f12-4563-9e33-51280871d549"
+ },
+ {
+  "use_case": "places",
+  "model": "nano_banana_3",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "Exterior photographic matte plate for an original 2190s industrial maritime metropolis. Stunning view at thousand meter altitude floating among royal blue and gold airships between upper spires of skyscrapers piercing the low clouds, peach dawn and indigo sky, sparks of distant air traffic. Vivid cinematic photorealism, detailed analog 35mm frame, immaculate legible layered silhouettes, panoramic anamorphic lens, extremely deep perspective, atmospheric and lived in. Full bleed unobstructed view to the horizon. No frame, no window, no UI, no graphic design, no title, no words, no people, no foreground obstruction.",
+  "index": 16,
+  "file_name": "hf_20261225_193604_e3a10ec3e3621b8e8527b9c8843ff9876d9a1cea224ac0894ff9e1521e2b74c1_a40e10e6-68da-44ee-be7c-fa1a72c2dbbd.png",
+  "job_id": "a40e10e6-68da-44ee-be7c-fa1a72c2dbbd"
+ },
+ {
+  "use_case": "places",
+  "model": "nano_banana_3",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "Exterior photographic matte plate for an original 2190s industrial maritime metropolis. In near orbit at sunrise, curve of a blue planet below, black above, glittering settlements on the night coast and white clouds, massive rescue station solar wings and group of needle-like orbital habitat towers with blinking orange beacons at right, photographic deep space Vivid cinematic photorealism, detailed analog 35mm frame, immaculate legible layered silhouettes, panoramic anamorphic lens, extremely deep perspective, atmospheric and lived in. Full bleed unobstructed view to the horizon. No frame, no window, no UI, no graphic design, no title, no words, no people, no foreground obstruction.",
+  "index": 17,
+  "file_name": "hf_20261225_193604_d33c03dfff592804c88c867966a23a5fbf6c049b15be7f9f00dcc63f9c887b60_da6252b5-8735-4bb0-8408-456f648b0470.png",
+  "job_id": "da6252b5-8735-4bb0-8408-456f648b0470"
+ },
+ {
+  "model": "seedream_5_5",
+  "use_case": "film_story",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "A single unguarded photo in an investigative file, evocative story moment in a retrofuturist city built upon a submerged coastline in 2194. The gleaming wet wooden floor of an early morning fish auction secretly being used as a flood shelter. Lines of blue sleeping cots pushing between frost covered steel scales, elderly residents in orange blankets, two enamel bowls of soup and mismatched spoons foreground. Visceral photojournalism, subtle film grain, clear layered subject, available location light, deep texture. Edge to edge image only. No UI, timecode, numbers, frames, graphics, typography, watermark or border. No recognizable public figures.",
+  "index": 18,
+  "file_name": "hf_20261225_193809_27342c44-6923-4ad5-9246-d45fd5c279c2.png",
+  "job_id": "27342c44-6923-4ad5-9246-d45fd5c279c2"
+ },
+ {
+  "model": "seedream_5_5",
+  "use_case": "film_story",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "A single unguarded photo in an investigative file, evocative story moment in a retrofuturist city built upon a submerged coastline in 2194. A stranded dark red elevated commuter train seen from a parallel train. Every passenger window is steamed up except for small hand wiped circles. In one circle several adult faces look out into the rain. Red train and steel trusses tower above flooded streets. Visceral photojournalism, subtle film grain, clear layered subject, available location light, deep texture. Edge to edge image only. No UI, timecode, numbers, frames, graphics, typography, watermark or border. No recognizable public figures.",
+  "index": 19,
+  "file_name": "hf_20261225_193807_2635656a-1248-489b-b8cc-05154be86b0c.png",
+  "job_id": "2635656a-1248-489b-b8cc-05154be86b0c"
+ },
+ {
+  "model": "seedream_5_5",
+  "use_case": "film_story",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "A single unguarded photo in an investigative file, evocative story moment in a retrofuturist city built upon a submerged coastline in 2194. Photographic life-sized moment inside a hospital elevator, hands of a worker in blue medical gloves steady the wrist of an exhausted adult patient wrapped in silver emergency foil on a stretcher, red light reflected over their wrist pulse reader, care. Visceral photojournalism, subtle film grain, clear layered subject, available location light, deep texture. Edge to edge image only. No UI, timecode, numbers, frames, graphics, typography, watermark or border. No recognizable public figures.",
+  "index": 20,
+  "file_name": "hf_20261225_193811_d9630aee-483d-4805-96ae-b0c5d8e87ffe.png",
+  "job_id": "d9630aee-483d-4805-96ae-b0c5d8e87ffe"
+ },
+ {
+  "model": "seedream_5_5",
+  "use_case": "film_story",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "A single unguarded photo in an investigative file, evocative story moment in a retrofuturist city built upon a submerged coastline in 2194. Close industrial surveillance photograph from high on a cargo gantry, exactly six yellow boxy autonomous rescue rovers parked in an angled line on wet tarmac, their cargo doors thrown open to reveal folded stretchers inside. Pools of yellow light in blue rain. Visceral photojournalism, subtle film grain, clear layered subject, available location light, deep texture. Edge to edge image only. No UI, timecode, numbers, frames, graphics, typography, watermark or border. No recognizable public figures.",
+  "index": 21,
+  "file_name": "hf_20261225_193809_a51f114b-7cc7-4d51-83e0-5b4ee458ea07.png",
+  "job_id": "a51f114b-7cc7-4d51-83e0-5b4ee458ea07"
+ },
+ {
+  "model": "seedream_5_5",
+  "use_case": "film_story",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "A single unguarded photo in an investigative file, evocative story moment in a retrofuturist city built upon a submerged coastline in 2194. Rare photo of exhausted adult flood survivors in worker clothing eating breakfast in an incredibly lavish floating hotel ballroom, art deco crystal chandeliers, white linen dishevelled, amber dawn light reflecting aquamarine, backs of heads, candid. Visceral photojournalism, subtle film grain, clear layered subject, available location light, deep texture. Edge to edge image only. No UI, timecode, numbers, frames, graphics, typography, watermark or border. No recognizable public figures.",
+  "index": 22,
+  "file_name": "hf_20261225_193815_7eed32ea-b74a-4946-9a10-c4cedebbb06a.png",
+  "job_id": "7eed32ea-b74a-4946-9a10-c4cedebbb06a"
+ },
+ {
+  "model": "seedream_5_5",
+  "use_case": "film_story",
+  "resolution": "2k",
+  "aspect_ratio": "16:9",
+  "prompt": "A single unguarded photo in an investigative file, evocative story moment in a retrofuturist city built upon a submerged coastline in 2194. Close photograph of the open cargo bay of an orbital rescue shuttle on the top of the city, folded aluminum rescue bunks stretching away down the shadowy hold, hundreds of muddy civilian shoes paired and labelled with strips of cloth along the aisle, strips of sunset light. Visceral photojournalism, subtle film grain, clear layered subject, available location light, deep texture. Edge to edge image only. No UI, timecode, numbers, frames, graphics, typography, watermark or border. No recognizable public figures.",
+  "index": 23,
+  "file_name": "hf_20261225_193813_e2d4bd69-9f62-47ed-9055-7e46be3d8c96.png",
+  "job_id": "e2d4bd69-9f62-47ed-9055-7e46be3d8c96"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the sodden night port, fishing nets, South Port 2194. A white woman of 74, grey bob, green oilskin coat and cable sweater, sleepless ice blue eyes. Their job is Net maker. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 24,
+  "file_name": "hf_20261225_193936_e7bfe247-8933-41cf-8a15-7ed586a0cbc2.png",
+  "job_id": "e7bfe247-8933-41cf-8a15-7ed586a0cbc2"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the ferry bridge, South Port 2194. A broad Black man aged 38 with a shaved head, old gold stud, blue work overalls, sea mist. Their job is Launch pilot. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 25,
+  "file_name": "hf_20261225_193937_a2cd35e7-231d-43dd-9442-e873cc383103.png",
+  "job_id": "a2cd35e7-231d-43dd-9442-e873cc383103"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the vermilion train platform, South Port 2194. A Caribbean woman of 30, long tight burgundy twists, claret raincoat clasp and hoop earrings. Their job is Platform violinist. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 26,
+  "file_name": "hf_20261225_193937_808361ce-6738-4511-a9ce-bad36a6eaf25.png",
+  "job_id": "808361ce-6738-4511-a9ce-bad36a6eaf25"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the electric metro tunnel, South Port 2194. A Chinese American man in his late fifties, fine crow's feet, spruce night maintenance vest and headlamp. Their job is Tunnel cleaner. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 27,
+  "file_name": "hf_20261225_193938_223292d5-28f4-4385-b312-17ecc0bd5d86.png",
+  "job_id": "223292d5-28f4-4385-b312-17ecc0bd5d86"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the white emergency ward, cyan lights, South Port 2194. A elderly South Asian woman, brown skin, long neat gray plait and pistachio nurse scrubs. Their job is Ward secretary. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 28,
+  "file_name": "hf_20261225_193939_d62c1347-a0c9-4dff-b2d1-edca62ae7ac6.png",
+  "job_id": "d62c1347-a0c9-4dff-b2d1-edca62ae7ac6"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the hospital lift, South Port 2194. A Irish man in his early thirties, freckled pale skin, strawberry blond hair, navy work shirt. Their job is Lift technician. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 29,
+  "file_name": "hf_20261225_193940_8591a479-ceed-4a9e-8c65-928dc4b477d7.png",
+  "job_id": "8591a479-ceed-4a9e-8c65-928dc4b477d7"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the sorting depot cranes and yellow hazard lights, South Port 2194. A Middle Eastern woman in her early forties, olive skin, curly dark hair, angular teal glasses, yellow jacket. Their job is Union delegate. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 30,
+  "file_name": "hf_20261225_194015_3801bfc4-4ad6-4199-8c21-4f6c67579dcd.png",
+  "job_id": "3801bfc4-4ad6-4199-8c21-4f6c67579dcd"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the roadside canteen, flyover, South Port 2194. A Mexican man in his forties, dark wavy hair, curled moustache, saffron kitchen whites. Their job is Dispatch cook. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 31,
+  "file_name": "hf_20261225_194017_ef711d0a-70d4-45f6-bfd4-b707bdf38bef.png",
+  "job_id": "ef711d0a-70d4-45f6-bfd4-b707bdf38bef"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the brass and amber sky ballroom, South Port 2194. A woman from Ghana aged 50, rich dark skin, close shaved grey hair, gold cheek piercing, violet dress. Their job is Night florist. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 32,
+  "file_name": "hf_20261225_194017_d9bdea9a-15d5-462d-a270-a84ea1b1e1e8.png",
+  "job_id": "d9bdea9a-15d5-462d-a270-a84ea1b1e1e8"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the airship deck at dawn, South Port 2194. A white man aged 29, long chestnut curls, black satin uniform with green lapels. Their job is Room steward. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 33,
+  "file_name": "hf_20261225_194018_64a794dc-f850-47c8-a53a-f9e3dfc3a5a9.png",
+  "job_id": "64a794dc-f850-47c8-a53a-f9e3dfc3a5a9"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the orbital workshop, Earth in distance, South Port 2194. A indigenous American woman 45, copper brown skin, two black braids, white EVA neck ring. Their job is Vacuum welder. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 34,
+  "file_name": "hf_20261225_194019_c4a67a3e-82f5-4abf-9abd-1a452ff42f95.png",
+  "job_id": "c4a67a3e-82f5-4abf-9abd-1a452ff42f95"
+ },
+ {
+  "model": "text2image_soul_v2",
+  "use_case": "characters",
+  "aspect_ratio": "3:4",
+  "quality": "2k",
+  "prompt": "Raw color photograph of a background character from an original gritty science fiction detective game, tight candid cinematic 65mm portrait in the rescue craft flight deck, South Port 2194. A white bald man with a white stubble beard and small gold spectacles aged 65, orange pressure suit. Their job is Air officer. Calm and guarded, looking straight into lens, gentle eye glint, natural textured human skin and flyaway hairs, 35mm film grain, strong cinematic side lighting and dark bokeh. One person only, realistic and unglamorous. No logos or writing, celebrity or watermark.",
+  "index": 35,
+  "file_name": "hf_20261225_194019_8bcbbcb4-bb50-4f1c-94c4-35825bfb556b.png",
+  "job_id": "8bcbbcb4-bb50-4f1c-94c4-35825bfb556b"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, Tiny floating sewing workshop built into a dark trawler, mended teal fishing nets, a copper thimble hanging on a red thread and sunlight through mist. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 36,
+  "file_name": "hf_20261225_194055_14ae51376ab1ff95f493fdb5cee3ff3327358c34a5a7ddb72f8cd391dc5cd893_d5b7f53d-9e5a-46d7-8244-0932feeb75c3.png",
+  "job_id": "d5b7f53d-9e5a-46d7-8244-0932feeb75c3"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, A water taxi tied to a mangrove tree growing through a flooded red brick street. A red scarf knotted around the post. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 37,
+  "file_name": "hf_20261225_194057_6c9022a38161fd14f77cd4a93f866f7d4eb9328775f891b2e5daf169ceb93971_988c21ef-c363-4f46-808a-47a836a97e70.png",
+  "job_id": "988c21ef-c363-4f46-808a-47a836a97e70"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, An open violin case lined with faded green velvet containing a single long white feather on a deserted train platform, warm overhead light, train rushing by. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 38,
+  "file_name": "hf_20261225_194058_54b01e67115e386965fc97ae6255d5ef23915dc5bec559c153bdaff22f9d5b21_6372316c-5608-4d24-9f74-92203ab5f6e0.png",
+  "job_id": "6372316c-5608-4d24-9f74-92203ab5f6e0"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, Fern garden and little white flowers growing in a cavernous wet disused monorail tunnel, starry maintenance lamps above. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 39,
+  "file_name": "hf_20261225_194059_bcb2fccbb220c47b753b880c49e244dd373b79e5a6f0eaf404e1a47c6125306d_156994c1-f531-4c61-b793-775c36c2015c.png",
+  "job_id": "156994c1-f531-4c61-b793-775c36c2015c"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, A beautifully quiet rooftop greenhouse secretly built on top of a future hospital, white sickroom beds between tomato plants, moonlight. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 40,
+  "file_name": "hf_20261225_194100_1c0ccbc86e564e1f33913544cf6174d96d03cd474c640d85d03f693ee34bd725_cbdc0f86-bf0f-4df2-ab8c-3cbc19e90c65.png",
+  "job_id": "cbdc0f86-bf0f-4df2-ab8c-3cbc19e90c65"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, Inside an empty utilitarian hospital lift with a wall covered with small crinkled paper stars, warm hospital lighting. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 41,
+  "file_name": "hf_20261225_194100_209e2be08c206e6e7efc7185c546129094d68770c07b1f88dd6f43228f0c54d5_e5b751d6-d6e6-4e48-af2c-06312bc84356.png",
+  "job_id": "e5b751d6-d6e6-4e48-af2c-06312bc84356"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, A vast industrial rainy nighttime container dock with hundreds of yellow safety helmets lined up on wet ground in solidarity, complex elevated highways. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 42,
+  "file_name": "hf_20261225_194138_e61827f27a41dd80913fb610b9b978013f2afa0c3d4415e0cd5716cd12aaaed0_03ff978a-d098-4319-868f-5760a237d0b9.png",
+  "job_id": "03ff978a-d098-4319-868f-5760a237d0b9"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, Intimate empty makeshift truckers canteen beneath stacked roadways at dawn, one bowl of hot tomato soup on brushed steel counter and a clean spoon in foreground. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 43,
+  "file_name": "hf_20261225_194139_e8ae4f56f78e0a18db5d60fdab3acc4da81d0c0ddeac3d376174d7cc2a147916_fd7d8ef6-68b2-4acf-9286-7644afe442e2.png",
+  "job_id": "fd7d8ef6-68b2-4acf-9286-7644afe442e2"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, A wedding bouquet of small white wildflowers left on a polished black grand piano in an opulent golden sky lounge above the clouds at sunrise. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 44,
+  "file_name": "hf_20261225_194139_3da1b34e4f19507b02efa69bbbd702df1a888b66244bf4c8c2ced449dc87b5aa_fd7ee192-e62f-41ae-9387-2618fbc36f1f.png",
+  "job_id": "fd7ee192-e62f-41ae-9387-2618fbc36f1f"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, A luxurious room of a great airship hotel turned into an emergency dormitory, mirrored walls, beds beneath a glowing low pink sky. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 45,
+  "file_name": "hf_20261225_194140_eb8cdca3936a23cc38a57b688e8f5635f27fdf3017d3f1b4a160e4bb2e315e06_71e2ef3e-a09d-44dd-ab25-40d6e98c308e.png",
+  "job_id": "71e2ef3e-a09d-44dd-ab25-40d6e98c308e"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, A worn golden welding visor floating weightless inside the observation dome of an orbital drydock, planet Earth rising behind. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 46,
+  "file_name": "hf_20261225_194140_ae461f1599e517263f1bd05dcc1863f44ef97c1258c3511ec8786cf7b1f20e02_7aecb20f-bb09-4052-9b00-042cca72cf80.png",
+  "job_id": "7aecb20f-bb09-4052-9b00-042cca72cf80"
+ },
+ {
+  "model": "nano_banana_3",
+  "use_case": "places",
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "prompt": "One story photograph, cinematic 35mm news photography, A pair of heavy orange spaceflight gloves one held in the other, on a bare metal seat in an empty recovery ship cabin, Earthlight through domed windows. In the industrial analog-futuristic sea city of 2194, richly observed melancholic drama, photorealistic stunning contrast and rich film textures, unexpected detail. No people, no UI, no words or logos. Unobstructed edge-to-edge photograph, no border or graphics.",
+  "index": 47,
+  "file_name": "hf_20261225_194141_46023e5f218e14c9c23ba3442b026a690f35e4aa089407d67a39c3f8402a8fa8_850d355d-dee0-4078-952a-d6b0e0772b05.png",
+  "job_id": "850d355d-dee0-4078-952a-d6b0e0772b05"
+ }
+]

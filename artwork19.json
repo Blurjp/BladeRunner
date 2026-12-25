@@ -1,0 +1,160 @@
+[
+  {
+    "index": 0,
+    "job_id": "6817596c-44dc-4bbc-8750-83b95c2c7ced",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "prompt": "An original cinematic evidence insert, key object crisply in focus at the center. Wet aged brass pipe steaming as it enters a partially submerged brownstone apartment window. Worn bathtub tiles. Canal surface at sea level catching blurry golden lantern reflections. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 1,
+    "job_id": "cf097c7d-b35d-40f7-bc4a-54cdeff40e11",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "prompt": "An original cinematic evidence insert, key object crisply in focus at the center. Focus tightly on an antique hotel switchboard with three blue, brass and amber fabric phone cords beside a counter bell and a dark upright piano, tungsten mood. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 2,
+    "job_id": "b19392b6-3b85-4f07-92d2-a29cf270bea2",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "prompt": "An original cinematic evidence insert, key object crisply in focus at the center. A single perforated half of a paper train ticket caught between damp oranges in a wooden crate in the rain at a metro station at night, a train passing behind. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 3,
+    "job_id": "8e43ebe2-9cb7-4385-ab4f-ef07f9ae0f7f",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "prompt": "An original cinematic evidence insert, key object crisply in focus at the center. A small hand-operated bell on a dim hospital nightstand in the near foreground, rows of faded blue blankets and an empty wheelchair under teal fluorescent strips. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 4,
+    "job_id": "40e389a2-2507-494b-891d-6c9347e72b9e",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "prompt": "An original cinematic evidence insert, key object crisply in focus at the center. Rows of bright orange life jackets hanging in tidy rows on hooks on the underside of a ferry pier, photographed from a low gangway, lower edges reflected in oily black water. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 5,
+    "job_id": "2559706b-a1b3-41ea-afb1-d6b2553b3506",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "prompt": "An original cinematic evidence insert, key object crisply in focus at the center. Two overlapping reel-to-reel tape recorders beside a red studio microphone and spools of brown magnetic tape on a broadcast engineer’s bench, rainy city lights beyond. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 6,
+    "job_id": "127c582e-f792-4eac-924a-495089d21d84",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "places",
+    "aspect_ratio": "3:4",
+    "prompt": "An original cinematic unoccupied background plate for a character conversation, photographed completely out of focus with soft circular bokeh, strongest light at either edge, deep dark low-contrast center. Night emergency clinic. Teal overhead diagnostic strips, out of focus steel IV rack silhouetted against a sea-green frosted glass divider. Amber waiting room lights far left. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 7,
+    "job_id": "9c8e156b-8863-47a6-9180-1437ae4335ef",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "places",
+    "aspect_ratio": "3:4",
+    "prompt": "An original cinematic unoccupied background plate for a character conversation, photographed completely out of focus with soft circular bokeh, strongest light at either edge, deep dark low-contrast center. Covered entrance to a faded social housing courtyard, strings of tungsten lanterns above an ancient service elevator, green brass, warm light disappearing into shadow. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 8,
+    "job_id": "4dba442f-1a88-49a8-90fb-d585dc1cd197",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "places",
+    "aspect_ratio": "3:4",
+    "prompt": "An original cinematic unoccupied background plate for a character conversation, photographed completely out of focus with soft circular bokeh, strongest light at either edge, deep dark low-contrast center. Quiet after-hours waterfront hotel lounge with illuminated brass bar shelves and a frosted blue aquarium. Circular warm lights behind a polished counter. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 9,
+    "job_id": "01d1be49-6271-46df-93f4-47cf04f00026",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "places",
+    "aspect_ratio": "3:4",
+    "prompt": "An original cinematic unoccupied background plate for a character conversation, photographed completely out of focus with soft circular bokeh, strongest light at either edge, deep dark low-contrast center. Empty rain-slicked metro concourse, low blue guide lamps and a passing ivory train smeared into narrow streaks of light. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 10,
+    "job_id": "fe30ee01-748e-425f-942c-dfd50658684b",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "places",
+    "aspect_ratio": "3:4",
+    "prompt": "An original cinematic unoccupied background plate for a character conversation, photographed completely out of focus with soft circular bokeh, strongest light at either edge, deep dark low-contrast center. A blue container gantry in the harbor in heavy rain. Amber beacon on dockside crane, rows of distant city lights across dark water. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 11,
+    "job_id": "55280e10-cf49-4db9-8e07-efaf0b99e0fd",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "use_case": "places",
+    "aspect_ratio": "3:4",
+    "prompt": "An original cinematic unoccupied background plate for a character conversation, photographed completely out of focus with soft circular bokeh, strongest light at either edge, deep dark low-contrast center. Radio studio B. A red recording light, vertical analog sound level meters, cyan ripples on wet glass with a distant city glowing in the background. Midnight in a working coastal city in the near future. Restrained neo-noir film still, atmospheric deep petroleum shadows, soft sodium highlights, damp textures, fine 35mm grain, black levels preserved. No people, no signage, no typography, no borders."
+  },
+  {
+    "index": 12,
+    "job_id": "17bb4d67-9fdf-46cc-816f-98a78b27b359",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "A photographic cinematic aerial film still for an original science-fiction detective RPG, believable industrial future. Extremely wide aerial panorama from an altitude of 600 metres, horizon across the middle. Far away layers of impossibly dense concrete arcology towers disappearing into heavy petrol teal night clouds, fine scattered honey window lights stretching into infinity below the mist. A few distant obstruction lights. Cloud bases illuminated from below over the flooded coastal plain. Mostly clouds and haze in upper 55 percent. Distant horizon only. No objects or buildings close to camera. Deep volumetric layering and tangible scale, long lens, organic high contrast with soft diffused highlights, true to life, subtle halation, desaturated deep shadows, serious atmosphere, no writing or logos, no graphic overlays or borders, no people.",
+    "use_credits": true
+  },
+  {
+    "index": 13,
+    "job_id": "752c53d1-dd0a-46de-95c4-432fac3e727b",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "A photographic cinematic aerial film still for an original science-fiction detective RPG, believable industrial future. Extremely wide panorama from an altitude of 650 metres. Boundary of a monumental deep industrial metropolis at the last moment before dawn. Ochre smog blended with deep slate navy clouds. Faint molten sodium light spreading across a thick layer of grime and rain, ashen towers barely discernible far into the mist, endless pinpoint street lamps below. Strongest orange atmospheric glow near the central horizon. No objects close to camera, distant horizon only. Deep volumetric layering and tangible scale, long lens, organic high contrast with soft diffused highlights, true to life, subtle halation, desaturated deep shadows, serious atmosphere, no writing or logos, no graphic overlays or borders, no people.",
+    "use_credits": true
+  },
+  {
+    "index": 14,
+    "job_id": "e7b55b16-d2cc-4abd-8d74-f32045d9ceb1",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "A photographic cinematic aerial film still for an original science-fiction detective RPG, believable industrial future. Extremely wide panorama from 1100 metres in the night, almost indigo black at top with bright cold silver moonlight scattered by layers of snow clouds, far silhouettes of vast antenna towers emerging from sheets of fog deep below, a city blanket of tiny warm lights with the consistency of distant constellations. Horizon across the middle. No foreground objects or vehicles. Deep volumetric layering and tangible scale, long lens, organic high contrast with soft diffused highlights, true to life, subtle halation, desaturated deep shadows, serious atmosphere, no writing or logos, no graphic overlays or borders, no people.",
+    "use_credits": true
+  },
+  {
+    "index": 15,
+    "job_id": "6e58b444-38c9-452f-a36c-744422253efe",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "aspect_ratio": "21:9",
+    "resolution": "2k",
+    "prompt": "A photographic cinematic aerial film still for an original science-fiction detective RPG, believable industrial future. Extremely wide nocturnal aerial panorama of endless agglomeration of hundreds of gritty residential arcologies mixed with giant cooling towers at the horizon. Hundreds of faint red aviation lights, giant violet smog banks with illuminated undersides. Ruby city glow on deeply overcast plum night sky. Only distant city skyline, horizon level, no foreground subjects. Deep volumetric layering and tangible scale, long lens, organic high contrast with soft diffused highlights, true to life, subtle halation, desaturated deep shadows, serious atmosphere, no writing or logos, no graphic overlays or borders, no people.",
+    "use_credits": true
+  },
+  {
+    "index": 16,
+    "job_id": "6d977bc1-c595-4be9-9b8d-e74470751103",
+    "model": "seedream_5_5",
+    "use_case": "film_story",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "prompt": "A photographic cinematic aerial film still for an original science-fiction detective RPG, believable industrial future. A single original futuristic aerodynamic black flying sedan with four compact round ducted vectored lift engines recessed in its outboard corners, panoramic glass canopy, warm orange diagonal rescue stripes and thin paired red taillights, seen flying away from us and to the right between wet black skyscrapers. Vehicle on right third. Stunning bright amber smog streaming backlit through vast towers. Abstract turquoise signage on the skyscraper to right. Left third dark near-black negative space. No wheels, no roads, no wings, no aircraft propeller, no other close-up vehicles. Deep volumetric layering and tangible scale, long lens, organic high contrast with soft diffused highlights, true to life, subtle halation, desaturated deep shadows, serious atmosphere, no writing or logos, no graphic overlays or borders, no people.",
+    "use_credits": true
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "id":24,
+  "title":"The Blind Platform",
+  "hook":"Every address stamps its outgoing mail with the same destination. The transit map skips that stop.",
+  "offer":"Six postmarks. Same platform, six different dates. When I was nine, my mother made me promise never to wait there. I thought she was scared of trains. Ask the conductor why the doors stay shut.",
+  "accept":"I'll ride the route on paper first.",
+  "steps":[
+    {"npc":15,"task":"Ask Yusuf about the unmarked stop.","ask":"What happens between the Exchange and the clinic?","line":"I turn my key. The lights go out in the lead car. Listen to the brake tape. Two bells, then a steel door. If I open the doors here, the living passengers see their own names on the wall.","item":"Conductor's brake tape"},
+    {"npc":7,"task":"Ask Kai about the platform lift.","ask":"Does that lift under the building really stop at the basement?","line":"It runs past the basement to the platform. The steel door closes before the lift starts its trip back up. The bell in our lobby is the last noise on that trip. You can tell it's ours. It rings flat.","item":"Lift maintenance card"},
+    {"npc":2,"task":"Show Ada the six postmarks.","ask":"Whose names do they put on the wall?","line":"Patients due at the clinic without papers. The lift starts before the intake desk prints their names. Then the lobby bell rings as the lift arrives. That tells the clerk to tear off the stub. Once a year I bring the stubs back.","item":"Box of intake stubs"}
+  ],
+  "puzzle":{"kind":"order","prompt":"Sync the conductor's tape with the intake recorder. Put all five events in time order.","options":["The lift starts","The lobby bell rings flat","Two train bells sound","The intake desk prints a name","The steel door closes"],"answer":[2,4,0,3,1],"hint":"The two train bells and the flat lobby bell are different markers. The printer runs while the lift is moving.","success":"A name is printed before anyone reaches the desk. The wall is a waiting list for people who have yet to arrive."},
+  "dilemma":"My mother's name is still in there, Eli. I can give a reporter the timing and keep the names with the families. Or the court can take the originals under seal. I need you to choose before I lose my nerve.",
+  "choices":[
+    {"label":"Broadcast the timing. Keep the stubs here.","reply":"I'll make them listen to the clock. If anyone asks about my mother, I'll tell them she was early for everything.","effect":"Beacon can arrange a public correction at the hearing. The families keep custody of the names.","echo":"A hundred people called to say their lobby bells ring flat too."},
+    {"label":"Let the families file the box under seal.","reply":"Take the key. I'll walk you there. I haven't seen the courthouse since they covered the windows.","effect":"A sealed family hearing is available. The station withholds the recording.","echo":"They sent us a receipt for the box. The clerk signed in pencil so no one could lift the signature."}
+  ],
+  "follow":[]
+}

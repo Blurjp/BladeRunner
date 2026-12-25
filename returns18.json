@@ -1,0 +1,206 @@
+[
+  {
+    "id": 0,
+    "giver": 0,
+    "owner": 10,
+    "title": "A second pocket",
+    "spot": "Clinic counter",
+    "x": -2.64,
+    "y": 1.24,
+    "z": -4.48,
+    "line": "I found it under the blue coat. Whoever did this stitches hotel linen with the same green thread. The needle curves to the left.",
+    "choices": [
+      3,
+      10,
+      22
+    ],
+    "reply": "You found my left-handed needle. Four hundred pillowcases this month and my sister still thinks I’m at the front desk."
+  },
+  {
+    "id": 1,
+    "giver": 1,
+    "owner": 7,
+    "title": "Between floors",
+    "spot": "Waiting chairs",
+    "x": 4.68,
+    "y": 0.89,
+    "z": 5.66,
+    "line": "My passenger left this behind. He said it opens every lift at Lantern Court. Said it was the only room in the building he could afford.",
+    "choices": [
+      7,
+      4,
+      13
+    ],
+    "reply": "That little triangle opens the roof hatch. Never told anyone I used to go up there to watch the dawn with my dad."
+  },
+  {
+    "id": 2,
+    "giver": 4,
+    "owner": 13,
+    "title": "Crescent moons",
+    "spot": "Meeting table",
+    "x": -4.63,
+    "y": 1.23,
+    "z": 2.12,
+    "line": "A ticket inspector sat there last night, punching little moons for a girl who missed the last train. He forgot the punch.",
+    "choices": [
+      8,
+      15,
+      13
+    ],
+    "reply": "The girl has two beds on opposite sides of the city. Now she’s got the same moon over both."
+  },
+  {
+    "id": 3,
+    "giver": 5,
+    "owner": 18,
+    "title": "Safe water",
+    "spot": "Right laundry bank",
+    "x": 7.42,
+    "y": 1.64,
+    "z": 4.94,
+    "line": "The harbor pilot asked me to dry it in the laundry. I left it near the spin cycle. Now it points straight at the spin cycle.",
+    "choices": [
+      18,
+      16,
+      19
+    ],
+    "reply": "That’s my father’s compass. He used to tap it twice before we left the breakwater. Never worked for him either."
+  },
+  {
+    "id": 4,
+    "giver": 9,
+    "owner": 21,
+    "title": "A dry martini",
+    "spot": "Hotel bar",
+    "x": -2.16,
+    "y": 1.58,
+    "z": -4.86,
+    "line": "The fellow who keeps the radio archive left a reel beside his glass. Paid for the drink with an hour of last August.",
+    "choices": [
+      20,
+      21,
+      11
+    ],
+    "reply": "It’s the sound of his wife laughing at the ice machine. August was the last time it did that trick."
+  },
+  {
+    "id": 5,
+    "giver": 11,
+    "owner": 3,
+    "title": "Middle C",
+    "spot": "Upright piano",
+    "x": 7.6,
+    "y": 1.43,
+    "z": 1.55,
+    "line": "I kept hearing an extra note. Found a prototype finger under the keys. A visitor from the clinic was testing the spring for a pianist.",
+    "choices": [
+      5,
+      22,
+      3
+    ],
+    "reply": "I made this for a woman who only asked to be able to play one note. She has a duet lined up for tomorrow."
+  },
+  {
+    "id": 6,
+    "giver": 12,
+    "owner": 17,
+    "title": "The yellow box",
+    "spot": "East bench",
+    "x": 6.06,
+    "y": 1.12,
+    "z": 5.51,
+    "line": "Our passenger kept trying to lower the departure board. He operates the crane out at Slipway Six. Made me promise not to tell his crew.",
+    "choices": [
+      17,
+      7,
+      19
+    ],
+    "reply": "I got off that shift still looking for the horizon. If the board’s crooked now, let me know. I owe you a lift."
+  },
+  {
+    "id": 7,
+    "giver": 14,
+    "owner": 6,
+    "title": "Five spares",
+    "spot": "Fruit cart",
+    "x": -7.48,
+    "y": 1.63,
+    "z": 1.87,
+    "line": "The tenant advocate left this bundle while she counted the fruit. One spare for each family in the appeal, she said.",
+    "choices": [
+      4,
+      2,
+      6
+    ],
+    "reply": "A spare key is useful in court. They can stamp a file vacant. They can’t explain why the keys are still warm."
+  },
+  {
+    "id": 8,
+    "giver": 16,
+    "owner": 2,
+    "title": "Yesterday’s date",
+    "spot": "Survey desk",
+    "x": 3.93,
+    "y": 1.16,
+    "z": -5.43,
+    "line": "Pulled this tin up off the old intake jetty. The records clerk at Breakwater kept asking if we’d found a stamp with a wooden handle.",
+    "choices": [
+      0,
+      2,
+      8
+    ],
+    "reply": "It’s still set to the day the water came in. I can finally close the book on that shift."
+  },
+  {
+    "id": 9,
+    "giver": 19,
+    "owner": 22,
+    "title": "A little feedback",
+    "spot": "Crane base",
+    "x": -5.1,
+    "y": 1.42,
+    "z": -5.2,
+    "line": "The sound engineer who wired up our loading alarms let me borrow these. The left side cuts out whenever someone says my name.",
+    "choices": [
+      22,
+      12,
+      21
+    ],
+    "reply": "That coil is wound out of a ship’s telephone. The left side only works when you’re facing home."
+  },
+  {
+    "id": 10,
+    "giver": 20,
+    "owner": 8,
+    "title": "Turn twice",
+    "spot": "Tape deck",
+    "x": 2.69,
+    "y": 1.48,
+    "z": -4.91,
+    "line": "The Tideglass night concierge brought in a key to record the sound of an old lock. I’ve been trying to return it for a week.",
+    "choices": [
+      10,
+      8,
+      9
+    ],
+    "reply": "This opened the honeymoon suite before there was a sea view. Now it opens a room full of life jackets."
+  },
+  {
+    "id": 11,
+    "giver": 23,
+    "owner": 15,
+    "title": "Short breath",
+    "spot": "Mixing desk",
+    "x": -2.5,
+    "y": 1.55,
+    "z": -4.94,
+    "line": "The night conductor lent me a whistle to stand in for the wind. I tried to give it back at his station. His train never stops long enough.",
+    "choices": [
+      13,
+      18,
+      15
+    ],
+    "reply": "It’s a training whistle. My first week I blew it so hard the driver came out to see if I was all right. We’ve been married eleven years."
+  }
+]

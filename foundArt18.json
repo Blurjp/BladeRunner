@@ -1,0 +1,122 @@
+[
+  {
+    "index": 0,
+    "job_id": "43b1371a-9228-44a5-abba-bdc4464d7e7a",
+    "title": "A second pocket",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a hand-sewn navy overcoat with a tiny square turquoise pocket on the outside, a curved needle trailing sea green thread resting on the cloth on a wet stainless steel examination counter. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 1,
+    "job_id": "bf84b99f-8b4b-4a5f-ada2-a67878044bc0",
+    "title": "Between floors",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a heavy industrial triangular brass elevator service key on a loop of red cord, on a teal vinyl clinic waiting bench, tiny scratch marks on the metal. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 2,
+    "job_id": "fab099b3-5064-40ec-a783-12b6bc1f69b6",
+    "title": "Crescent moons",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a worn steel handheld train ticket punch, with lime paper confetti punched in crescent shapes on a mahogany tenant meeting table. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 3,
+    "job_id": "1088abf1-e963-4db6-a8f0-6a947fc1e473",
+    "title": "Safe water",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a faded navy canvas pouch, unfurled to reveal a brass marine compass and a hand-rigged miniature wooden buoy, resting on a battered apartment laundry machine. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 4,
+    "job_id": "858a2fd1-9c6f-4f99-b48a-88cc41c6c9cb",
+    "title": "A dry martini",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a black magnetic tape reel with a red leader and matte brass core under one empty crystal cocktail glass, dark lacquer hotel bar, amber spill. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 5,
+    "job_id": "4c3ef9df-3c6d-41ec-a33f-dab8f82a0dc0",
+    "title": "Middle C",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a delicate hand-sized brass mechanical prosthetic finger with an exposed spring resting across the ivory keys of a battered old upright piano in an empty hotel lounge. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 6,
+    "job_id": "9bc90624-c7f7-4f03-9864-eab0c1308aaf",
+    "title": "The yellow box",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a battered yellow industrial crane pendant control with two black buttons and a coiled thick black wire on a stainless steel train station bench. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 7,
+    "job_id": "bf42ac1b-b7f6-4e05-8c32-521cc6d0deb7",
+    "title": "Five spares",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a fist sized bundle of chipped keys with different colored enamel beads and many tied blank linen tags, resting inside a box of oranges at a train station market stall. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 8,
+    "job_id": "42edde1e-7f84-4c70-8f88-d8e428d5178e",
+    "title": "Yesterday’s date",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a worn rubber clinic date stamp with a turned cherrywood handle, inside a little open waterproof steel tin on a wet harbor drawing desk, salty water droplets. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 9,
+    "job_id": "1f9cdf59-2b4c-4d0b-a38d-e964829b1bc3",
+    "title": "A little feedback",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a pair of weatherbeaten black studio monitoring headphones with one opened earcup exposing fine copper voice coils, sitting on top of a rusting blue shipping crate in a wet harbor. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 10,
+    "job_id": "d5174dca-eea3-4c6f-b02e-4c6c0cc1f918",
+    "title": "Turn twice",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of a diamond-shaped mother-of-pearl hotel key fob on a small braid, with an old brass skeleton key, on top of a dark professional tape recorder in a radio booth. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  },
+  {
+    "index": 11,
+    "job_id": "ef2dc90f-3c82-4aab-88e1-8a4185ef4412",
+    "title": "Short breath",
+    "model": "seedream_5_5",
+    "resolution": "2k",
+    "aspect_ratio": "4:3",
+    "use_case": "product",
+    "prompt": "A single photorealistic cinematic insert shot of an ivory railway conductor whistle with a waxed red braided lanyard on a vintage radio mixing console, blurred faders and little amber indicators. Tactile character-specific found object from a grounded coastal noir mystery at midnight. Cinematography focused on the object prominently at center, shallow falloff behind it. Authentic worn materials. Amber practical sidelight, wet cyan reflections, inky shadows, restrained grain. No people, no hands, absolutely no written words, labels, logos, captions or borders."
+  }
+]

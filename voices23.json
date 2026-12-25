@@ -1,0 +1,338 @@
+{
+  "open": [
+    2,
+    "Leave the door on the latch, Eli. She'll knock anyway."
+  ],
+  "knock": [
+    18,
+    "I did knock."
+  ],
+  "cups": [
+    2,
+    "I know. You still do the little one at the end."
+  ],
+  "ask": [
+    18,
+    "The night pilot board meets at six. I need the original watch tape before then. She says you can get that machine to turn."
+  ],
+  "terms": [
+    2,
+    "You can mend it. Ask me before you play anything in this room."
+  ],
+  "teaAda": [
+    2,
+    "The blue one's hers. I've been using it for screws."
+  ],
+  "teaRosa": [
+    18,
+    "You washed it."
+  ],
+  "teaAda2": [
+    2,
+    "It was a short repair."
+  ],
+  "third": [
+    18,
+    "Good. Three cups. He can sit for this bit."
+  ],
+  "pair": [
+    2,
+    "Two cups. Are you planning to leave us alone with each other?"
+  ],
+  "secret": [
+    18,
+    "You asked her first. Of course you did. She's got the nice handwriting."
+  ],
+  "aFirst": [
+    2,
+    "She used to steer by those two red windows. Mine and the flat next door. When we got married, we took down the wall."
+  ],
+  "aSecond": [
+    2,
+    "Ask her how many beds they brought up here that night. Then ask how many we had permits for."
+  ],
+  "aTrue": [
+    2,
+    "Thirty people slept here after the breach. If I put those lamps on the record, the housing office gets thirty names and a reason to come in."
+  ],
+  "aCold": [
+    2,
+    "I gave the board a statement. I can get you a copy if you want one with a seal."
+  ],
+  "aTrust": [
+    2,
+    "I said the windows stayed dark. They cut her night hours to nothing. I knew what that meant for the boat. I let her find out by post."
+  ],
+  "aCold2": [
+    2,
+    "She wants a sentence taken off her file. I'd like to take back the whole winter."
+  ],
+  "aPermit": [
+    2,
+    "All right. The white leader is harbor traffic. The blue splice is our kitchen. Don't play past the click without asking her too."
+  ],
+  "aNo": [
+    2,
+    "I said ask me first. It shouldn't have been a difficult thing to do."
+  ],
+  "rFirst": [
+    18,
+    "Two reds. That's the only way you know the bow will clear the old lift. One red, you hold. I saw two."
+  ],
+  "rSecond": [
+    18,
+    "She told you about the people upstairs. Did she tell you where the letter came?"
+  ],
+  "rTrue": [
+    18,
+    "The board sent my suspension to the boat. Our deck boy read it out loud. He was sixteen. He thought it was a commendation."
+  ],
+  "rCold": [
+    18,
+    "I still do the daylight runs. It's the hours after dark they don't trust me with."
+  ],
+  "rTrust": [
+    18,
+    "We'd put a deposit on a little tug. She kept her half in that tin. I carried mine around in my boot for eleven months."
+  ],
+  "rPermit": [
+    18,
+    "If she says yes, play the blue bit. I want to remember exactly what I said. I've made it prettier over the years."
+  ],
+  "rNo": [
+    18,
+    "You could have asked. There was time."
+  ],
+  "tinA": [
+    2,
+    "I kept the rings on the same ticket. Otherwise one of us might have got brave and taken hers back."
+  ],
+  "tinR": [
+    18,
+    "That's not a ticket. It's the deposit slip. Look at the back. There are two fares written in pencil."
+  ],
+  "tin2": [
+    2,
+    "I couldn't get the deposit back. So I bought us two places on the first boat out. I waited until they pulled the gangway in."
+  ],
+  "tin3": [
+    18,
+    "You waited at the wrong pier, Ada. They moved the sailing after the flood."
+  ],
+  "photoA": [
+    2,
+    "That's the day we took down the wall. The photographer complained about the light. We had to put the kettle on four times."
+  ],
+  "photoR": [
+    18,
+    "There's a reflection in the wheel. The tower and both windows. They said it was impossible to see both from the helm."
+  ],
+  "photoOld": [
+    2,
+    "Keep it under the red light a little longer. We only have the one sheet."
+  ],
+  "power": [
+    2,
+    "Old wiring. You can have the kitchen, the darkroom or the two reds. Pick one."
+  ],
+  "askBoth": [
+    2,
+    "She said you could? Then stay. If I try to turn it off, put your hand on mine."
+  ],
+  "archiveA": [
+    2,
+    "Lantern Court to Mercy. Both lamps burning. Bring her in, Rosa. We've got blankets for thirty."
+  ],
+  "archiveR": [
+    18,
+    "I see them. You can knock that wall through now. I'm coming home."
+  ],
+  "roomR": [
+    18,
+    "Ada, listen. If the inspector comes, say the windows were dark. Let them put it on me. I can get another boat."
+  ],
+  "roomA": [
+    2,
+    "And if you can't?"
+  ],
+  "roomR2": [
+    18,
+    "Then I'll be home for breakfast for once."
+  ],
+  "speechless": [
+    2,
+    "I played that last sentence every morning. I got to where I could time the toast by it."
+  ],
+  "speechlessR": [
+    18,
+    "I told you what to say to the inspector. I didn't tell you to stop calling."
+  ],
+  "broke": [
+    2,
+    "She gave me an excuse. I used it for two years."
+  ],
+  "askedR": [
+    18,
+    "Thank you for stopping the tape. Nobody else in this business ever thinks to stop."
+  ],
+  "only": [
+    2,
+    "The white part proves the lamps were on. It also gives the housing office our address."
+  ],
+  "afterPublic": [
+    2,
+    "After the winter hearing, the board started asking for the whole recording. Even the bits before you say your name."
+  ],
+  "afterPrivate": [
+    18,
+    "The pilots kept the Slate Wharf keys. I can get a witness here before dawn if we can get their attention."
+  ],
+  "afterJoint": [
+    18,
+    "I heard what you did at Slate Wharf. You made them promise in front of the whole harbor. I want one promise in front of just her."
+  ],
+  "knell": [
+    20,
+    "Eli, I can run twelve seconds on the weather band. Past that, the station has to keep the original. What am I putting on air?"
+  ],
+  "leave": [
+    20,
+    "All right. I'll hold the weather for you. A pilot on the water can certify a sight line if you give her two steady reds."
+  ],
+  "wrong": [
+    18,
+    "One light means wait. The whole harbor knows that much."
+  ],
+  "lit": [
+    18,
+    "See her turn? The skipper's putting her wheel exactly where mine was. Watch the glass."
+  ],
+  "beam": [
+    2,
+    "She's flashed us twice. Someone down there can see both windows."
+  ],
+  "admitA": [
+    2,
+    "I can sign my own name this time. I'll admit I lied. Leave the flat number off the form."
+  ],
+  "admitR": [
+    18,
+    "I'll sign with you. I'm not asking for a boat tonight. I'm asking for my name back."
+  ],
+  "admitBoth": [
+    18,
+    "I'll sign with you. And next time you wait for me at a pier, call me. Even if you're already angry."
+  ],
+  "pressured": [
+    2,
+    "You've got your proof. You haven't got my signature."
+  ],
+  "newsA": [
+    20,
+    "The board has the harbor call. They've reopened the night watch file. Housing heard the address too."
+  ],
+  "newsB": [
+    20,
+    "The original is in the evidence locker. The board has ordered back pay. Both names will appear in the morning transcript."
+  ],
+  "newsC": [
+    20,
+    "I sent the new sight test and the statement. The night pilot gets a supervised crossing on Friday. She needs a second pair of hands."
+  ],
+  "newsD": [
+    20,
+    "I pulled the slot. The suspension stands for now. I've put a blank reel in your box, in case either one of them calls."
+  ],
+  "outA": [
+    18,
+    "I got the letter. This time I let the boy open it. I made him read the good part twice."
+  ],
+  "outA2": [
+    2,
+    "They've been to measure the wall. Can you find me the number of someone who puts walls back?"
+  ],
+  "outB": [
+    2,
+    "A woman on the bus finished my sentence for me. I hadn't even got to the word breakfast."
+  ],
+  "outB2": [
+    18,
+    "I paid off the tug. I took her name off it the same afternoon."
+  ],
+  "outC": [
+    2,
+    "She asked if I was free on Friday. I wrote down the pier number. Twice."
+  ],
+  "outC2": [
+    18,
+    "I've still got a key. I thought I'd try the doorbell first."
+  ],
+  "outD": [
+    2,
+    "I posted a letter this morning. Three lines and a drawing of the pier. That was as far as I got."
+  ],
+  "outD2": [
+    18,
+    "I put her drawing above the wheel. I can make the turn with my eyes shut. I like having it there."
+  ],
+  "heartA": [
+    2,
+    "I was wrong to leave you alone with that letter. I'm sorry."
+  ],
+  "heartR": [
+    18,
+    "I know. I wanted to hear it in the room."
+  ],
+  "backA": [
+    2,
+    "The blue cup's on the draining board. It's never quite dry by the time she comes back."
+  ],
+  "backR": [
+    18,
+    "On a clear night you can see the steam from her kitchen before you see the lamps."
+  ],
+  "coldA": [
+    2,
+    "There's a new lock on the door. You can leave things with the woman downstairs."
+  ],
+  "coldR": [
+    18,
+    "I still count both lights. One for the turn. One for the flat that isn't there anymore."
+  ],
+  "note": [
+    20,
+    "Keep a copy of the sight test, Eli. A ferry remembers very little after they paint over the name."
+  ],
+  "dry": [
+    18,
+    "The line on the spool is where I cut the tape. Turn it back to the white mark."
+  ],
+  "callA": [
+    2,
+    "Do you want the version I signed or the one that happened?"
+  ],
+  "callR": [
+    18,
+    "I can give you the heading down to half a degree. It's the rest I keep getting wrong."
+  ],
+  "quiet": [
+    2,
+    "You didn't have to stay for the kettle. I'm glad you did."
+  ],
+  "quietR": [
+    18,
+    "I used to tell her we were safest at night. The lights make it easier to see what you might hit."
+  ],
+  "brokenR": [
+    18,
+    "You let that run while she asked you to stop. I'll handle my own tape from here."
+  ],
+  "honest": [
+    2,
+    "You told me before you pressed it. I wish I'd done that for her."
+  ],
+  "cut": [
+    18,
+    "The first voice is hers. The noise behind it is our kettle. The whistle's been cracked since the wedding."
+  ]
+}
