@@ -1,0 +1,67 @@
+{
+ "title":"In Her Own Words",
+ "actors":[14,22,21,15],
+ "objects":["Paper cup","Pocket recorder","Blue cassette","Brass key"],
+ "inspect":[
+  "A strip of orange peel curls inside the cup. Someone has copied the words of a loan advert around its rim. The last two words are underlined twice.",
+  "The red light is steady. On the tiny screen, the same three peaks appear before a station name and before an offer of instant credit.",
+  "A blue cassette in a cracked case. On the label, a pale strip where a second piece of tape once covered June Frost’s signature.",
+  "The teeth still smell of machine oil. A chain runs from the key to a little hatch marked LOCAL ANNOUNCEMENTS."
+ ],
+ "prompts":[
+  "Ask Mika which words she underlined.",
+  "Find the pocket recorder in the second car.",
+  "Check the label on Basil’s cassette.",
+  "Ask Yusuf what the brass key opens."
+ ],
+ "visits":[
+  "Try the coffee before you put sugar in. I’ve changed suppliers. That’s my cup by the window.",
+  "Have you heard the announcement for Cinder Loop? There’s a little catch in her throat. Listen for it when the adverts come on.",
+  "I’ve kept a seat for a box of old tapes. Go on, sit down. They’ve had a long enough rest.",
+  "I used to call the stops myself. A whole generation of people in this town say Meridian the way my father did."
+ ],
+ "interviews":[
+  {
+   "start":"Little bird. Mum called me that when she picked me up after school. Yesterday she offered me a loan from the ceiling of this train. She’s been dead eleven years.",
+   "ask":["Where did they get those two words?","Would you still want to hear her on the line?"],
+   "reply":[
+    "I sat under the desk while she recorded the stops. On the last take she asked if I’d had enough, little bird. I suppose they kept the whole afternoon.",
+    "I walk the long way to work so I can hear her say Sump Junction. If you have to take that away to stop the loans, I’ll take the short way."
+   ],
+   "log":"Mika recognised a private name in a public advert. The station voice belonged to her mother."
+  },
+  {
+   "start":"That’s June Frost clearing her throat. Same three little clicks in both places. I can get one file out of this recorder before the night loop writes over it.",
+   "ask":["Save the advert as evidence.","Keep the clean station calls for playback."],
+   "reply":[
+    "Got it. A cash advance, in June’s voice, with the carriage number underneath. Mika’s in the front car. Basil’s in the third. Let them hear this.",
+    "Three stops, all clean. We’ll need written permission to play them. Basil has the old tapes in the third car. Tell Mika in the front what we found."
+   ],
+   "log":"The loan advert and the station call share the same breath. Mika and Basil both knew June Frost."
+  },
+  {
+   "start":"June signed under that strip of tape. Someone stuck a price over it. I can lift the top layer, but whichever side I soften will lose its ink.",
+   "ask":["Keep the price and the buyer’s name.","Save June’s signed permission."],
+   "reply":[
+    "Harbour Credit, twelve pounds for the whole session. Good Lord. I spent more than that on the flowers for her funeral.",
+    "Here it is. Station names in my own words, on this line only. Signed, June Frost. I’ll put it in a sleeve for the conductor."
+   ],
+   "log":"The original cassette carried two labels. The one on top was a price tag."
+  },
+  {
+   "start":"I can turn off the new voice here. I can also send the whole feed to a public hearing. They’ll play every word of it in an open room. Does Mika know that?",
+   "ask":["Retire the voice. Call the stops yourself.","Request a public hearing. Put the feed on record.","Run only the three calls June signed for."],
+   "reply":[
+    "All right. Give me a second to find my glasses. I’d hate to get the name of my own station wrong on my first night back.",
+    "The clerk has it. That little red light means the feed is sealed. I’ll call the stops until the hearing. Will you go and tell her?",
+    "Three short clips and a signature. The old machine can manage that. Wait till we pass the signal. You’ll hear her take a breath."
+   ],
+   "log":"Yusuf took the train off the commercial feed. Mika is still in the front car."
+  }
+ ],
+ "after":[
+  "I thought I’d hate the quiet. Then Yusuf said Meridian exactly like his dad. I’d forgotten I knew his dad.",
+  "My name’s on the witness list. I’ve got to stand up in a room full of strangers and tell them what Mum used to call me. Come sit in the front row, will you?",
+  "There. Did you hear her smile on Junction? I’d just shown her a bird I made out of orange peel. I can still make it. Give me your cup."
+ ]
+}

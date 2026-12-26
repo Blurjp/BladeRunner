@@ -1,0 +1,9 @@
+.sky28 .ticket30{color:#a4edee;border-color:#8bdedd96}
+.rail30 .meter30{white-space:normal;margin:.45em 0 .76em;font-size:1em}
+.railBar30{width:14.4em;height:3px;background:#729eaa61}
+.railBar30 b{display:block;min-width:3px;background:#ffbe77;height:100%}
+.rail30 header label,.rail30 header h2,.rail30 .meter30{text-shadow:0 2px 7px #020f19,0 0 12px #060d13}
+.transit30 article nav{justify-content:flex-end}
+@media(max-width:950px){.rail30 header nav{max-width:63%}.rail30 .guide28{font-size:.85em}.sky28.rail30 header h2{font-size:1.63em}}
+@media(max-width:650px){.rail30 .guide28{display:none}.sky28.rail30 header{flex-wrap:wrap}.rail30 header nav{max-width:100%}.rail30 footer{bottom:2%}}
+.rail30 .speaker30{position:absolute;bottom:26%;left:50%;transform:translateX(-50%);background:#03101bc9;border-left:2px solid #59e6dd;padding:.6em 1em;font-size:1.16em;max-width:65%;width:max-content;text-align:center}

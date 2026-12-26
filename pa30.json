@@ -1,0 +1,17 @@
+{
+ "commercial":[
+  "This is Sump Junction. Harbour Credit has a cash advance for you, little bird.",
+  "Cinder Loop. Short on rent? We can take it from your next shift.",
+  "Meridian Rail. Your fare is covered. Interest starts when the doors open."
+ ],
+ "local":[
+  "Sump Junction, folks. Take your time. I can see you coming.",
+  "Here we are at Cinder Loop. Somebody’s left a scarf in the second car.",
+  "Meridian Rail. Good night to those getting off. Good morning to the rest."
+ ],
+ "heritage":[
+  "This is Sump Junction.",
+  "Cinder Loop.",
+  "Meridian Rail."
+ ]
+}

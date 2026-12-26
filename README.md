@@ -2,6 +2,61 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V30 · Night rail
+
+*My mother read the stops. She never sold anything.*
+
+Take an elevated train through South Port. In Car 02, a sound engineer has heard the same three clicks in a station call and a loan advert. The train keeps moving while you walk, listen and decide what to keep.
+
+![Six live frames from the Night rail service](docs/Night_Rail_V30.jpg)
+
+### First trip
+
+Open **The_Ebb_Line_V30.html** locally in desktop Chrome or Edge with WebGL 2 and hardware acceleration. Choose **High Water**, then **U → 1** for the Sump Junction platform. Walk through any open door or press **F**. The train waits on the platform until you board.
+
+For a slower approach, use **U → Fly to station** in flight. When you arrive in the station's public hall, press **U** again to go up to the platform. All prior chapters are available from the title screen. Use **Export save** in an older build and **Load save** in this one to move between files.
+
+| Action | Control |
+| --- | --- |
+| Walk or run through four linked cars | WASD and Shift. Drag or use arrow keys to look. V switches between first and third person. |
+| Start *In Her Own Words* | Press 2 to reach the recorder. Press T to speak to Tess Quinn. Use numbered replies, R to replay and E to step away. |
+| Follow an active lead | J opens the casebook. Choose a lead to walk to it. Keys 1–4 guide you to any car. E examines that car's object. |
+| Ride | Space shortens the stop or toggles 3× travel in motion. The doors open on the right. |
+| Get off | Press F during travel to request the next stop, or walk out when the doors open. T on the platform takes the street lift. F on the street returns you to the aircraft. |
+| Intercept a courier | K during a ride. Chase with Shift + W, sidestep red bolts and pulse with Q inside six metres. Three hits secure the route. Esc ends the pursuit. |
+| Save | Esc opens the menu. Position, train progress, evidence, decisions and cleared routes are retained. A live pursuit or conversation restarts separately. |
+
+### Service and scope
+
+The line runs from Sump Junction through Cinder Loop and Meridian Rail, then back to Sump Junction. Three 720 m runs take 48 seconds each at normal speed, with a 16-second station dwell. Doors stay open while you cross the sill. There are four witnesses, eight seated commuters and a station broadcast that responds to the case. The spoken English material includes 20 dialogue recordings with timed mouth movement and nine arrival announcements. Eli's questions are text.
+
+The train uses its own 3D corridor with moving buildings, windows, railway structures and an overtaking Hail taxi. The station lift links it to the open city. The trains seen while flying are still ambient traffic. The corridor uses earlier Higgsfield artwork for facade surfaces and illuminated panels. The 3D carriage asset ships separately in GLB and Blender formats. Riders, city, interactions and sound are part of the browser game.
+
+### Build and verify
+
+Use Node 22 or later, Python 3.11+ and FFmpeg. The compact repository restores the media from local packs. The full source bundle includes the originals. Run from the repository root.
+
+~~~sh
+npm ci
+python3 apply30.py
+~~~
+
+Open **D09.html**. For the browser checks, install Python Playwright and set **CHROME_BIN** to your Chromium executable. The standalone Node test exhausts the 36 valid order and response combinations.
+
+~~~sh
+python3 unpack25.py --verify
+node rail30_test.mjs
+TEST30=1 PACKED30=1 python3 review30.py
+python3 smoke30.py
+~~~
+
+[Carriage export and mesh tests](coach30_export.py) include Blender 4.3 reproduction commands. The optional speech rebuild uses the local models described in [renderlines30.py](renderlines30.py) and [renderpa30.py](renderpa30.py). Recording files are included. Reproduce the contact sheet with the camera harness.
+
+~~~sh
+WIDTH=1064 CAP='taxi.1.2.1.49 door.1.1.0 _platform.1.0.1 cab.1.0.1.30 pursuit.2.0.1.38 _interview.1.2.1.37 _prop.2.0.1.37 front.2.0.0.36 rail.2.1.1.38 passenger.2.0.1.35' python3 review30.py
+python3 capture30.py
+~~~
+
 ## V29 · The Six Metre Fare
 
 The meter at Lantern Garage says the last passenger travelled six metres. Someone has paid the fare twice. Take the receipt to Kai Bennett, then decide whose account to follow across South Port.
