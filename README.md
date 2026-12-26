@@ -2,6 +2,51 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V47 · The Standby Seat
+
+“This end’s dry. I tried them both.”
+
+The woman on your radio has a coat pocket full of clockwork and twenty-five minutes until her bus. Meet Lou Mercer outside Station Six. The conversation changes with the report you filed, the question you asked in the cockpit and the people you let buy you supper.
+
+### Find Bay 2
+
+1. Start **High Water**. Press **O** (letter), **0** (zero), **K**, **6**. Follow the flight instructions below. **Sign any report** in Eleven Seconds. The extra rooftop call is optional. To hear it, actually open the radio on its assigned roof.
+2. Launch with **E**. Once clear of the roof, press **1** in free flight for Station Six. After landing wait for the hatch to finish opening. Press **F** to get up and **R** to walk down the ramp.
+3. On foot, press **K**, **7**, **G** for the crew stop or walk to the **07 North Apron** sign under the South Port awning. **E** sits with Lou. The scene runs in the street and uses the existing save slot for this edition.
+4. Select answers with number keys or clicks. **E** advances a single line. Turn the side key twice. Use **←** or **→** to move the alarm hand. **E** also moves it forward up to the first possible wake time, then sets it. The two times have different consequences. The clock belongs to this encounter and never advances the whole city.
+5. **R** replays, **M** mutes and **Esc** gets up. **L** saves and exits. Choose Resume in the same browser. After the first visit, stand up and use **E** near Lou or **K**, **7**, **G** to return for the next morning. Lou remembers the time you set and which things you chose to keep private.
+
+### At the stop
+
+Lou is a new stylized, seated 3D character with a sculpted face, animated mouth, eyes, hands, a watch and a flight jacket. Mouth timing comes from phonemes in the 65 synthetic English recordings shared across both mornings. The mechanical clock has a spring key, two bells, working hands and a felt stop. The route 07 crew coach brakes, kneels and opens a sliding door. It is part of this scene. The player can fly Nightjar and use the existing metro. There is no boarding or driving mode on this crew coach.
+
+![The Standby Seat, in-engine views](docs/The_Standby_Seat_V47.jpg)
+
+### Build the latest version
+
+On the compact GitHub branch first run **python3 unpack25.py --verify**. The downloadable Git bundle already contains the expanded resources. Use a recent Node runtime and Python 3.10 or later.
+
+~~~sh
+npm ci
+python3 apply47.py
+for f in *44_test.mjs *45_test.mjs *46_test.mjs *47_test.mjs
+do
+  node "$f" || exit 1
+done
+~~~
+
+Open **D09.html** locally in a desktop browser with WebGL 2 and hardware acceleration. The game stores its progress in the browser. It recognizes earlier saves when they share a storage area. A new filename can have its own storage area.
+
+With Python Playwright installed and **CHROME_BIN** set, the full browser test starts a new game, files a report, takes the extra call, flies home, goes to the bench and returns for a second visit. Set **ALARM47=55** to exercise the later alarm. On a slow software renderer **DPR47=.31 DRAW_STRIDE47=180** samples GPU submissions during this control test. The scene capture uses all draws and a signed report fixture.
+
+~~~sh
+python3 smoke47.py
+WIDTH=944 python3 review47.py
+python3 capture47.py
+~~~
+
+The older build commands in the sections below reproduce their historical editions.
+
 ## V46 · Eleven Seconds
 
 A pilot came in low with one paying passenger and a voice in her ear. Dispatch says the channel was closed. The company will fix the skid if Lou will sign its version of the landing.

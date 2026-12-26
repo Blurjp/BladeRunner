@@ -6,7 +6,9 @@ const source=name=>readFileSync(new URL(name,import.meta.url),'utf8')
 const read=name=>JSON.parse(source(name))
 const plain=name=>source(name).replace(/^import .*$/gm,'')
 const game=source('game.js')
-const lanes=game.slice(game.indexOf('const buildings40=['),game.indexOf('function block40('))
+// Load the matching physical collision volume with the sampled street.
+const bay=game.includes("if(seatBlock47(x,z))")?plain('stand47.js').replace(/^export .*$/gm,'')+'\n':''
+const lanes=bay+game.slice(game.indexOf('const buildings40=['),game.indexOf('function block40('))
 const names=['floor44','travel44','start44','validState44','atDoor44','atConsole44','upgrade44','chartPage44','spots39','arm40','guide40','route40','upgrade42','validMetro41','metroAt41','landing43','clear41','fieldPick43','surfaces43','airStep41','validShip41','park41','boardStep42',
  'guideCabin42','cabinInput42','boardTag42','localGuide43','localWay43','localInput43','ride43','apron43',
  'blank41','motion40','elev43','inside40','outsideShip43','validate41','keyBoard42','land42','dispatch41',

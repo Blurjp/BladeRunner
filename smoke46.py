@@ -222,6 +222,9 @@ def smoke():
                 p.wait_for_selector(".radio46", state="detached")
                 cockpit("Eleven Seconds")
                 log("Return call and close verified")
+                if os.getenv("CONTINUE47") == "1":
+                    from smoke47 import continue47
+                    continue47(p, key, visible, cockpit, log)
             assert not errors, errors[:3]
             log("Eleven Seconds PASS")
         except Exception:
