@@ -1,0 +1,82 @@
+/* Trunk desk. Keep the selector face and the moving patch leads in view. */
+.ticket52,.manual52{
+ position:absolute;box-sizing:border-box;pointer-events:none;
+ color:#effcf7;border:1px solid #aac9c745;background:#071a24f2;
+ box-shadow:0 .75em 2em #020a1399;font:500 clamp(12px,1vw,18px)/1.3 Arial,sans-serif
+}
+.ticket52{
+ right:4%;top:23%;width:13.8em;padding:.73em .8em .42em;
+ border-top:2px solid #9ceadd;letter-spacing:normal;text-align:left
+}
+.ace52{
+ color:#17282f;transform:rotate(-1.7deg);padding:.44em .7em .28em;
+ margin:0 -.16em .5em;box-shadow:.15em .27em .56em #030709a8;
+ border-radius:.26em;background:linear-gradient(124deg,#e1cc9c,#fff0cd 35%,#f6e5bf 78%,#d3bb93)
+}
+.ace52>div{
+ display:flex;align-items:center;justify-content:space-between;
+ font:600 .81em/1.26 monospace;letter-spacing:.055em;text-transform:uppercase
+}
+.ace52>div>span{color:#9b3932;font:700 1.55em/1 Georgia,serif;letter-spacing:0}
+.ace52>b{
+ display:block;text-align:center;color:#112633;
+ font:normal 1.56em/1.42 Georgia,serif;letter-spacing:.066em;font-variant-numeric:tabular-nums
+}
+.feed52{
+ display:flex;justify-content:space-between;align-items:baseline;gap:.5em;
+ padding:.36em 0;border-top:1px solid #bee1d526;line-height:1
+}
+.feed52>b{color:#f7efdf;font:500 1em/1 Arial,sans-serif}
+.feed52>span{color:#c0cbd0;font:500 .91em/1 monospace}
+.ticket52 .heard52>span{color:#91f6df}
+.ticket52 .heard52>span:before{content:'✓ ';font-family:Arial,sans-serif}
+.manual52{
+ left:5%;top:23%;width:min(33em,89%);max-height:48vh;overflow:auto;pointer-events:auto;
+ padding:1.05em 1.34em;border-left:3px solid #fdc77d;font-size:clamp(13px,1.1vw,19px)
+}
+.manual52>b{font:600 .9em monospace;letter-spacing:.085em;color:#97e7db;text-transform:uppercase}
+.manual52>p{margin:.24em 0 .85em;font:normal 1em/1.36 Arial,sans-serif;color:#fff1dd}
+.manual52>p:last-child{margin-bottom:0}
+footer:has(.controls52){gap:.35em}
+footer:has(.controls52)>small{margin:0 0 .28em}
+footer:has(.controls52)>p{margin:.24em 0 .55em;line-height:1.19}
+footer .status52{font:600 clamp(11px,.95vw,17px)/1.25 monospace;letter-spacing:.09em;color:#b2ffed}
+footer .prompt52{font:normal clamp(15px,1.35vw,24px)/1.19 Georgia,serif;color:#fff6e5}
+.controls52,.controls52 .bank52,.controls52 [role=group]{
+ display:flex;align-items:center;flex-wrap:wrap;row-gap:.32em;column-gap:.82em;pointer-events:auto
+}
+.controls52{flex-direction:column;align-items:flex-start;font-size:clamp(12px,1vw,18px)}
+.controls52 [role=group]{column-gap:.26em}
+footer nav .controls52 button,.sky28.reach51 footer nav .controls52 button{
+ cursor:pointer;pointer-events:auto;min-height:2.48em;white-space:nowrap;text-align:center;
+ font:500 1em/1.17 Arial,sans-serif;padding:.45em .69em;letter-spacing:0;text-transform:none;
+ border:1px solid #9abcca66;border-radius:.2em;background:#091c29f7;color:#f3f7f6
+}
+footer nav .controls52 button kbd,.sky28.reach51 footer nav .controls52 button kbd{
+ font:600 .94em monospace;color:#9fe9dc;background:none;letter-spacing:0;padding:0 .22em 0 0;margin:0
+}
+footer nav .controls52 button:is(.hot,.gold28),.sky28.reach51 footer nav .controls52 button.gold28{
+ background:#ffd39b;color:#142428;border-color:#ffddaa
+}
+footer nav .controls52 button:is(.hot,.gold28) kbd,.sky28.reach51 footer nav .controls52 button.gold28 kbd{color:#142428}
+footer nav .controls52 button:is(:hover,:focus-visible),.sky28.reach51 footer nav .controls52 button:is(:hover,:focus-visible){
+ border-color:#b4fff1;background:#164a50;color:white
+}
+footer nav .controls52 button:is(:hover,:focus-visible) kbd,.sky28.reach51 footer nav .controls52 button:is(:hover,:focus-visible) kbd{color:white}
+footer nav .controls52 button:focus-visible{outline:2px solid #fff2c7;outline-offset:2px}
+@media(max-width:780px),(max-height:460px){
+ .ticket52{width:13.1em;top:24%;font-size:11px;padding:.53em .7em .35em}
+ .ace52{padding:.34em .5em .18em}
+ .ace52>b{line-height:1.3}
+ .manual52{top:21%;padding:.75em 1em;max-height:52vh;font-size:12px;width:min(45em,90%)}
+ .manual52>p{margin:.15em 0 .53em;line-height:1.19}
+ footer .controls52{font-size:11px}
+ footer .controls52 .bank52{column-gap:.6em}
+ footer .controls52 [role=group]{column-gap:.22em}
+ footer nav .controls52 button,.sky28.reach51 footer nav .controls52 button{padding:.38em .43em;min-height:2.3em}
+ footer .prompt52{font-size:14px}
+}
+@media(max-width:590px){
+ .ticket52{top:26%;right:4%;font-size:10px}
+ footer:has(.controls52){max-height:47vh;overflow:auto;pointer-events:auto}
+}
