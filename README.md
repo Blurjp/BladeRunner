@@ -2,6 +2,56 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V52 · The Long Ring
+
+Two rings. The same number every morning. An ace of hearts in your sleeve.
+
+The footbridge at West Pier is open. The woman who runs Night Flowers can see a sliver of your coat on her security screen. One floor up, Eddie Bell is trying to catch the yard tram. Follow a call through a manual telephone exchange before the morning crew takes a lift motor out of an empty building.
+
+### Play
+
+* **Standalone** · Open **Wren52.html** locally in a desktop browser with WebGL 2. Press **1**, **2** or **3** to preview an earlier decision and **E** to confirm it. For the crossing first, open **Begin earlier** or choose **4–6**. The two chapters share the boat, the ward and the new district. This file uses a lighter model of Eli and a separate save slot.
+* **Campaign** · Open **D09.html** and finish Change of Watch. From the ward look east for the footbridge. You can also resume Wren with **F** from North Apron after Room Tone. To start here from a fresh game, choose **High Water → O → 0 → K → 9**. Choose **6**, **7** or **8**, press **G** and check the receipt at Bay 2. Press **8** there to commit. Entries **1–2** start at Tide House and **3–5** at Last Lock.
+* **Existing progress** · The campaign reads the previous local slot if the new one is empty. Browsers may isolate local files by name. **P** exports a portable save. In the campaign choose **Load save** to bring over an earlier campaign. In the standalone edition, **O** accepts a V51 or V52 Wren export or a campaign export after Room Tone. Progress moves from the campaign into the smaller edition in one direction. **L** saves and exits. **K** opens notes.
+
+### West Pier
+
+**WASD** walks, **Shift** runs, the mouse or arrows aim, and **V** changes view. **G** follows a lead, **E** interacts, and **Esc** steps away. Approaches can call and board the lift, travel and finish on foot. Use **U** to enter it yourself. Pick **7** for the shop floor, **8** for the exchange or **9** for the roof. A cancelled route leaves an occupied lift travelling to its destination. After Ward Seven, walk to **1** Night Flowers, **2** Eddie, **3** the trunk desk or **4** the roof lamp. **H** returns to the launch when walking. **Z** changes the weather.
+
+At the desk, **1–3** select a dial. Turn with **←** and **→**. **4** and **5** connect either end. **6** connects the line. **E** listens. **H** gives instructions. The ace can help after a failed attempt. **7** and **8** request a copy or a call. Read the notice before confirming with **C**, or cancel with **X**. **Esc** disconnects. At the roof lamp match the flashes with **1** and **2**. The captions also carry the pattern.
+
+You can leave a conversation and return to its speaker. Check the order before signing. Some choices need evidence or consent, and a copy can outlast a decision. Revisit the counter and the roof afterward. The windows at Orchard Rise respond to the case. That building across the water is scenery in V52.
+
+### Build and verify
+
+On the compact GitHub branch run **python3 unpack25.py --verify** first. The expanded Git bundle already contains the voice stems. Rebuilding uses Python 3.10+ and Node 24. No voice model or external service is needed.
+
+~~~sh
+npm ci
+python3 apply52.py
+for f in *44_test.mjs *45_test.mjs *46_test.mjs *47_test.mjs *48_test.mjs *49_test.mjs *50_test.mjs *51_test.mjs *52_test.mjs
+do
+  node "$f" || exit 1
+done
+~~~
+
+Browser checks use Python Playwright with Chromium specified by **CHROME_BIN**. To regenerate the V51 fixtures run the first three commands below from a clean V51 build, then the remaining commands from the V52 build. The keyboard tests accelerate the simulation and sample WebGL draws on software renderers. Use **DRAW_STRIDE52=1 CLOCK52=1** for native pacing. The Node migration check uses the internal Acorn parser in Node 24. The capture tool drives the regular walking and case controllers with a fixed clock.
+
+~~~sh
+python3 apply51.py
+cp game.js /tmp/parent52.js
+SAVE51=/tmp/short51.json python3 prove51.py
+SAVE51=/tmp/wren51.json python3 smoke51.py
+
+python3 apply52.py
+node --expose-internals migrate52.mjs
+python3 prove52.py --both
+python3 entry52.py
+python3 capture52.py
+~~~
+
+[In-game frames](docs/The_Long_Ring_V52.jpg) · [Case and dialogue](long52.mjs) · [Lift and walking](walk52.mjs) · [Switchboard](operator52.mjs) · [Full case replay](tour52.mjs)
+
 ## V51 · Change of Watch
 
 “Can you feel that through your feet? When I was little I thought anybody on a boat could tell which one it was.”
