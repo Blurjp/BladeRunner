@@ -2,6 +2,56 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V40 · Request Stop
+
+A cold cup of coffee has been keeping a bus stop open. At the Last Cup, Mika asks you to leave the saucer alone. The light across the water used to mean that anyone left behind could come upstairs. Tomas remembers the night he turned it off.
+
+Open the standalone HTML in a hardware-accelerated desktop browser. Choose **High Water**, then press **O → 0 → X** (letter O, zero, X). X starts a walk from Station Six to the diner. Or turn around, head through the gate marked **Street / Nightjar** and go your own way. For a V39 export, use **Load save** on the title screen. If you are at the alterations counter, **Z** returns to the public hall.
+
+![Twelve frames captured during the walk through Lantern Court and Ferry Walk](docs/Request_Stop_V40.jpg)
+
+### On foot
+
+| Input | Action |
+| --- | --- |
+| WASD / Shift | Walk or run. Moving cancels a guided walk. |
+| Drag / arrows / V | Look around or switch between first and third person. |
+| N | Open the street map. Pick an address to walk there. |
+| G / Esc | Follow the current lead or stop walking. Esc also backs out of an interaction. |
+| 1–4 on the street | Walk to Bellwether Clinic, the Last Cup, Mercer Radio or Lightwell. |
+| 5–8 on the street | Walk to Tide House 3B, Union Hall, the request post or Station Six. |
+| E / Enter | Interact, advance a single line or send a signal. Use numbered choices or the on-screen buttons when there are several options. |
+| J / H | Read field notes or hide the walking interface. The lamp puzzle also has labels in text. |
+| T / R / M | Toggle automatic dialogue, replay a line or mute audio. |
+| L / P | Save and exit, or export a portable save. |
+
+All six interiors are open from the start. The order you ask questions matters. The case remembers your filing and any delivered reply from *Half Fare* when you first interact in the district. Inspect both sides of the print. If you need more time at Union Hall, leave the book open. Ask people what they want before committing them to anything. After filing, check the post and revisit the people you met.
+
+The public hall, connecting passage, Lantern Court, Ferry Walk and six ground-floor interiors share one WebGL scene, player and camera. The map uses the same collision rules and movement as walking. Conversations and inspections use directed camera cuts. Boarding the train or Nightjar still changes scenes. The rest of the skyline is scenery. This build leaves the Unreal project unchanged.
+
+Four returning residents use the existing faces and rigs with new clothing details, expressions and gestures. Graham and Eve appear on audio. The 92 synthetic English clips total 9 minutes 35 seconds across all branches. That figure includes alternative versions of the same exchange.
+
+### Build and verify
+
+On the compact GitHub branch run **python3 unpack25.py --verify** first. The complete Git bundle includes the expanded assets. See the V34 prerequisites below. The Playwright checks use **CHROME_BIN** for the Chromium executable. The voice recordings and mouth timings are checked in. A production build writes **D09.html**.
+
+~~~sh
+npm ci
+python3 apply40.py
+for f in *40_test.mjs half39_test.mjs seam38_test.mjs
+do
+    node "$f" || exit 1
+done
+STRESS40=1 node lanes40_test.mjs
+TEST40=1 python3 review40.py
+python3 smoke40.py
+WIDTH=1088 CAP="$(python3 capture40.py --list)" python3 review40.py
+python3 capture40.py
+~~~
+
+The route tests cover manual interruption, door clearance, point-to-point guidance, camera clearance and returning to the counter. The story tests exercise 16 histories, six letters and three possible filings. The packaged check uses the title screen, map, walking controls and save system of the standalone game.
+
+
 ## V39 · Half Fare
 
 Someone has been paying to keep a child's glove in a railway locker for thirty years. Tonight the charge appears on Eli’s payslip. The last driver on the night line remembers the stop. Eve remembers the other side of the window.
