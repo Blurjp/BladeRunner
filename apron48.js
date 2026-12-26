@@ -259,7 +259,7 @@ function makeApron48(T){
  for(const x of [-8,0,8])piling(x,-36)
  rail(-26.91,-1.68,-26.91,-7.9);rail(-26.91,-7.9,-16.12,-7.9)
  rail(-3.91,-7.9,-3.54,-7.9);rail(3.54,-7.9,8.87,-7.9)
- rail(38.14,-7.9,41.91,-7.9);rail(41.91,-7.9,41.91,-1.68)
+ rail(38.14,-7.9,41.91,-7.9);rail(41.91,-7.9,41.91,-6.6);rail(41.91,-2.6,41.91,-1.68)
  // The unguarded lip and the space above it are used by the rescue gate.
  for(const x of [110.4,159.6])slab(ochre,x,.006,-4.63,.16,.009,6.17)
  slab(ochre,135,.005,-7.69,51.9,.008,.12)

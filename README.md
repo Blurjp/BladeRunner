@@ -2,6 +2,47 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V49 · The Clean Plate
+
+“I’d got as far as the wedding. You were asleep every time I came to get it.”
+
+Eli is taking an empty plate to a kitchen below the bus terminus. He knows the building. He has never met the woman who kept it running. Bring the person you crossed Salt Bend with. What the two of you have already said to each other matters here.
+
+### Find Lower Street
+
+* On a new save, play **High Water → O → 0 → K → 8 → G**. At Bay 2, press **8** to board the first service. Follow the prompts through **Salt Bend**. The crossing, boarding and alternative exits are described below. On a returning save use the local resume option or import an exported save. V49 reads the previous local slot when it is visible to the browser. Export before switching files or devices.
+* At North Apron, **1**, **2** and **3** lead to the optional stops. Revisit them before you meet your companion for extra conversations. **G** walks to the loading bay. Use **E** there to start. **WASD** takes over at any time during an assisted walk. Drag the view or use the arrow keys. **V** switches perspective. **Z** changes the weather.
+* Take the stairs or press **T** to walk to the freight landing, then **T** again to call or ride the car. **G** follows the next lead via the stairs. Wait for the door to open. At the first fork press **G** for the laundry or **5** for the pump room, or walk there and press **E**. You can visit both rooms in either order. **H** leads back upstairs.
+* Press **E** to listen or operate the object under inspection. When a progress bar appears, **Left** and **Right** move it in single steps. Use **E** again when full. For a decision use the numbered replies or click them. **R** repeats a line, **M** toggles audio, **Esc** steps away, cancels an assisted walk or returns you to Station Six. **L** saves and exits. Resume with **8** at the Bay 2 bench.
+* Return to the loading bay after visiting the kitchen. The street remains open. The game stores your guide, what you brought with you, investigation order, interrupted interactions, decisions and the state of the room.
+
+### Scope and build
+
+The street, service lift, staircase, laundry, pump room and kitchen share the North Apron WebGL scene. The coach is a separate route from the main city. The apartments across the water are scenery in this build. Movement through the lift is choreographed. The water level, return flow and cloth stain are animated from case state. June Bell is an original stylized articulated model. Dialogue uses local synthetic speech with mouth cues. The 114 clips include mutually exclusive conversations.
+
+On the compact GitHub branch run **python3 unpack25.py --verify** first. The Git bundle includes the expanded assets. With Python 3.10+, Node and the dependencies installed, use the following from the repository root.
+
+~~~sh
+npm ci
+python3 apply49.py
+for f in *44_test.mjs *45_test.mjs *46_test.mjs *47_test.mjs *48_test.mjs *49_test.mjs
+do
+  node "$f" || exit 1
+done
+~~~
+
+Open **D09.html** in a desktop browser with hardware acceleration and WebGL 2. The standalone HTML embeds its assets. Use Python Playwright and set **CHROME_BIN** to a local Chromium executable for the tests below. The smoke test drives real keyboard input in the packed file with an accelerated clock and reduced drawing frequency. The review uses an instrumented local build, with deterministic ticks and full rendered frames at selected checkpoints.
+
+~~~sh
+RESUME48=1 RESCUE48=axle python3 smoke49.py
+WIDTH=912 python3 review49.py
+python3 capture49.py
+~~~
+
+[In-game frames](docs/The_Clean_Plate_V49.jpg) · [Story and dialogue](plate49.mjs) · [Traversal](paths49.mjs)
+
+The instructions below describe earlier episodes and builds.
+
 ## V48 · Salt Bend
 
 “Two close together by the drain. I could find those holes in the dark.”

@@ -1,0 +1,9 @@
+
+.sky28.plate49 .knob49{display:flex;position:static;margin:.17em 0 .75em;width:fit-content;max-width:100%;white-space:nowrap;gap:.92em;align-items:center;color:#fff6e1;font:500 .93em/1.52 monospace;letter-spacing:.05em;text-transform:uppercase}
+.sky28.plate49 .knob49 i{width:clamp(5em,18vw,23em);height:.32em;background:#718087;position:relative}
+.sky28.plate49 .knob49 i:before{content:"";position:absolute;inset:0;background:#f2c177;transform:scaleX(var(--amt));transform-origin:left}
+.sky28.plate49 .knob49 i:after{content:"";position:absolute;width:.34em;height:1.22em;top:-.44em;left:calc(var(--amt)*100%);background:#fff1c9}
+.sky28.plate49 .legs48 span.track49{color:inherit;opacity:.8}
+.sky28.plate49.quay48 .legs48 button{font-size:.86em}
+.sky28.plate49.spoken49 footer p{text-wrap:pretty}
+.sky28.plate49.spoken49{background:linear-gradient(180deg,#020916ab,transparent 24%,transparent 48%,#030c17d4 89%)}
