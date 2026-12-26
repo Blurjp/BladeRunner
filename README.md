@@ -2,6 +2,53 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V53 · Dry Weight
+
+Someone has let out the sleeve of a coat Eli lost years ago. In the room where he finds it, someone has washed one plate and left the others on the table.
+
+The eleven windows across from West Pier belong to a real building now. Take Wren through the basin and step off at Orchard Rise. Six flights of public steps lead from the landing past the Dry Room and Stock & Scion to the nursery and motor house. Walk through the doors, inspect the coat and work the scale. June remembers what you did at the trunk desk. Who you ask, the order of visits and what you do with a sealed packet change the next conversation and who takes the wheel.
+
+### Start playing
+
+* **Standalone** · Open **Wren53.html** in a desktop browser with WebGL 2. Choose **1**, **2** or **3** to preview the history of West Pier. Press **E** to begin aboard Wren. To play the preceding two chapters, expand **Begin earlier**, or use **4–6** for The Long Ring and **7–9** for Change of Watch. The standalone has a lighter Eli model and its own save slot.
+* **Campaign** · Open **D09.html**. Continue after signing the morning order in The Long Ring. **5** plots a course and takes you back to Wren. Press **E** at the wheel. For a fresh chapter start go to **High Water → O → 0 → K → 9 → 9**. Pick **1–3**, press **G** and review the receipt at Bay 2. **8** commits the history. **Z** steps back. Earlier cases remain accessible from the first chapter menu.
+* **Existing saves** · Both editions check older local slots. Some browsers isolate files by path. Use **P** to export progress before changing files. The standalone import key **O** reads Wren 51–53 or a campaign save after Room Tone. In the campaign use **Load save** for campaign exports. Keep the two editions’ saves separate. You can move a campaign to the smaller edition in one direction.
+
+### Controls
+
+At the wheel **T** changes the destination. **G** starts an assisted crossing. **E** lets you get up during an assisted crossing or at a berth. Return to the wheel with **H**, then **E**. **WASD** takes over when Eli is on duty, **Space** brakes, **C** switches the camera and **N** operates the running lights. For one decision, Iris handles the next crossing. Choose a destination and press **G** to ask her to take it.
+
+On foot use **WASD**, **Shift** and the mouse or arrow keys. **G** walks to the next lead. At Orchard Rise, **1** goes to the Dry Room, **2** to Stock & Scion, **3** to the grafting table and **4** to the motor house. **E** interacts. At the scale **E** sets zero, **← / →** adjusts the brass marker and **E** checks the reading. **Esc** steps away from a conversation. **K** opens field notes, **Z** changes weather, **M** toggles audio, **R** repeats a line and **L** saves and exits.
+
+### Build and check
+
+On the compact GitHub branch run **python3 unpack25.py --verify** to restore the recorded dialogue and other assets. The expanded Git bundle already has the assets. Rebuilding uses Python 3.10+, Node 24 and the checked-in speech. The offline voice renderer is optional.
+
+~~~sh
+npm ci
+python3 apply53.py
+for f in *44_test.mjs *45_test.mjs *46_test.mjs *47_test.mjs *48_test.mjs *49_test.mjs *50_test.mjs *51_test.mjs *52_test.mjs *53_test.mjs
+do
+  node "$f" || exit 1
+done
+python3 prove53.py
+python3 entry53.py
+python3 capture53.py
+~~~
+
+The browser checks use Python Playwright, Chromium at **CHROME_BIN**, accelerated time and sampled WebGL draws. Use **CLOCK53=1 DRAW_STRIDE53=1** for real time. The campaign migration check needs a V52 save after both return visits. With the earlier V51 fixtures described below, run the following in order.
+
+~~~sh
+python3 apply52.py
+cp game.js /tmp/parent53.js
+SAVE52='/tmp/after52-{build}.json' python3 prove52.py --campaign
+python3 apply53.py
+node --expose-internals migrate53.mjs
+python3 prove53.py --campaign
+~~~
+
+[In-game frames](docs/Dry_Weight_V53.jpg) · [Dialogue and decisions](weight53.mjs) · [Landing and navigation](pilot53.mjs) · [Orchard walk](orchard53.js) · [June](june53.js) · [Round trip](tour53.mjs)
+
 ## V52 · The Long Ring
 
 Two rings. The same number every morning. An ace of hearts in your sleeve.
