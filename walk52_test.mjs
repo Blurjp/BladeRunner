@@ -194,4 +194,3 @@ assert(!follow52(w,path52(w,'roof'),NaN))
 assert(!stepWalk52(w,-1));assert(!stepWalk52(w,Infinity))
 check(w)
 console.log('Pier, Exchange and rooftop passed',{journeys,frames,rides,calls,resumes})
-

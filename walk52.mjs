@@ -241,4 +241,3 @@ export function follow52(w,list,distance){
  }
  return true
 }
-

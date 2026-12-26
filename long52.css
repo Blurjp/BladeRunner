@@ -1,0 +1,11 @@
+#ui.intro details{margin:.8em 0 1.05em;color:#acccc9}
+#ui.intro summary{cursor:pointer;font-size:1em;letter-spacing:.01em}
+#ui.intro summary:hover{color:#f9dcaa}
+#ui.intro nav{position:sticky;bottom:0;padding:.56em 0;background:#051421e6}
+#ui .notes{background:#071720ee;padding:1em 1.5em;box-shadow:0 10px 72px #0008}
+@media(max-height:680px){
+ #ui.intro p{margin:.32em 0 .58em}
+ #ui.intro h1{font-size:clamp(31px,6vh,42px)}
+ #ui.intro .tickets{margin:.58em 0}
+ #ui.intro details{margin:.65em 0}
+}

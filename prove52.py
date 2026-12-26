@@ -78,6 +78,11 @@ def proof(browser, captions, campaign):
         p.add_init_script("if(!localStorage.getItem('ebb09en52') && !localStorage.getItem('ebb09en51'))"
                           "localStorage.setItem('ebb09en51'," + json.dumps(old) + ");")
     p.add_init_script("""{
+        const play=HTMLMediaElement.prototype.play
+        HTMLMediaElement.prototype.play=function(...args){
+            if(this.src.startsWith('data:audio/mpeg'))window.proveSpeech52=this
+            return play.apply(this,args)
+        }
         const request=window.requestAnimationFrame.bind(window)
         const now=performance.now.bind(performance),start=now()
         let count=0,prior=null,frame=start,paint=true
@@ -144,6 +149,12 @@ def proof(browser, captions, campaign):
             visible(root + " footer p", captions[cue])
             checks += 1
             key(choice or "e")
+
+    def listen():
+        p.wait_for_function("""() => {
+            const audio=window.proveSpeech52
+            return audio && !audio.error && !audio.muted && audio.currentTime>.05
+        }""", timeout=18_000)
 
     def resume():
         if campaign:
@@ -309,6 +320,16 @@ def proof(browser, captions, campaign):
         log("V51 history loaded")
         visit("shop")
         shot("shop")
+        visible(root + " footer p", captions["slip"])
+        listen()
+        if not campaign:
+            key("y")
+            visible("#ui header button", "Voice off")
+            assert p.evaluate("window.proveSpeech52.muted")
+            key("y")
+        key("r")
+        listen()
+        log("Embedded speech and replay passed")
         hear("slip stem counter boiler order dated/1 keep glass dirt bulb")
         assert case()["shop"] and case()["flower"] == "keep"
         visit("office", reload_ride=True)
