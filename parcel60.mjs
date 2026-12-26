@@ -29,7 +29,7 @@ export function unpack60(data,histories=[]){
   }
   if(!source)return null
   const w=source.west59||vessel(source)
-  if(!w||w.b?.dock!=='orchard'||w.return60)return null
+  if(!w||w.b?.dock!=='orchard'||w.return60||w.windows61)return null
   for(const k of ['p','pitch','talk','car56','ride55','night56','show57','delivery58','outside59']){
    if(local[k]===undefined)delete w[k]
    else w[k]=copy(local[k])

@@ -151,7 +151,7 @@ export function playWest53(deck=defaultDeck){
  const voice=Object.keys(audio52).length?narration51(q,message,deck.audio):localVoice52(q,message)
  function speak(replay=false){
   const row=mode!=='intro'&&cue53(w)
-  voice.sync(row&&!/^(house|merrow|morning|outside|return)-/.test(row.at)?row:null,spoken,replay)
+  voice.sync(row&&!/^(house|merrow|morning|outside|return|windows)-/.test(row.at)?row:null,spoken,replay)
  }
  function pause(x){
   mode=x;q.paused=mode!=='play';q.keys={};q.walk=null;hide=false;stamp=''
@@ -202,7 +202,7 @@ export function playWest53(deck=defaultDeck){
    const payload=full?deck.campaign(state,parent):{[deck.schema||'west53']:state}
    if(!payload){message('Campaign mismatch. Press P to keep a Wren save.');return}
    const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}))
-   a.href=url;a.download=full?'EbbLine-Campaign-V60.json':deck.download||'Ebb-Line-Orchard-Rise.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return
+   a.href=url;a.download=full?(deck.worldName||'EbbLine-Campaign-V60.json'):deck.download||'Ebb-Line-Orchard-Rise.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return
   }
   if(mode==='intro'){
    if(k==='o'){$('import').click();return}

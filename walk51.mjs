@@ -1,5 +1,6 @@
 // Wren foot movement. Shore positions are global. Deck and gangway positions
 // are in the moving hull frame. Both landings are tied at zero heading.
+import {tread61,secured61,stops61} from './bridge61.mjs'
 import {walkPier51,stops51} from './pier51.js'
 import {walkFerry51,seats51} from './ferry51.js'
 import {validTide51} from './tide51.mjs'
@@ -16,6 +17,7 @@ export function extendPier51(floor,stops){
 export function passage51(s,x,z,area=s?.p?.area){
  if(!s?.b||!Number.isFinite(x)||!Number.isFinite(z))return false
  if(area===boat){
+  if(z>1.12&&!s.b.dock)return tread61(s,x,z)
   if(z>1.12&&(!side(s.b.dock)||!inGate(x)))return false
   return z>hinge?z<lip:walkFerry51(x,z)
  }
@@ -53,7 +55,7 @@ export function deck51({b,p}){
 function step(s,dx,dz){
  const {p,b}=s,z=p.z+dz
  let x=p.x+dx,area=p.area
- if(area===boat&&z>=lip){
+ if(area===boat&&z>=lip&&!secured61(s)){
   if(!b.dock||!inGate(x))return false
   x+=b.x;area=b.dock
  }else if(area!==boat&&z<lip){
@@ -139,7 +141,7 @@ function target(id){
 }
 export function path51(s,id){
  if(!validWalk51(s)||s.seated||typeof id!=='string')return null
- const a=s.p,b=target(id)
+ const a=s.p,b=secured61(s)&&Object.hasOwn(stops61,id)?{area:boat,...stops61[id]}:target(id)
  if(!b||!passage51(s,b.x,b.z,b.area))return null
  if(a.area===b.area)return section(s,a,b)
  // Keep the walker over the center of the entire span. Boarding from

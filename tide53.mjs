@@ -88,6 +88,21 @@ function track(b,angle,vx,vz,wind){
  return {power:clamp(force/(force>=0?3.31:2.34),-1,1),steer,thrust,
   retard:b.speed>0?clamp(force+2.34,-3.6,0):0}
 }
+// The slack reach between Night Mail and the western gates. Work the
+// existing twin screws all the way to station. Steering breaks the hold.
+export const rendezvous61=Object.freeze({x:1280,z:channel51(1280).z,heading:Math.PI})
+export function onStation61(b){
+ const a=rendezvous61
+ return !!b.auto&&!b.dock&&Math.abs(b.x-a.x)<.18&&Math.abs(b.z-a.z)<.17&&
+  Math.abs(turn(b.heading-a.heading))<.035&&Math.hypot(b.slip,b.speed)<.12&&Math.abs(b.yaw)<.024
+}
+function tend61(b,wind){
+ const a=rendezvous61,d=b.x-a.x
+ if(Math.abs(d)>61)return pilot(b,wind)
+ const vx=clamp(-.76*d,-Math.min(14,Math.sqrt(4.34*Math.abs(d))),4.86)
+ const vz=clamp(.78*(a.z-b.z),-2.58,2.58)
+ return track(b,a.heading,vx,vz,wind)
+}
 function pilot(b,wind){
  const orchard=b.auto==='orchard'
  if(orchard&&b.x>=1415||b.x>=1422&&b.z< -3.7)return cross(b,b.auto,wind)
@@ -172,7 +187,7 @@ function integrate(b,h,input,manual){
  // load without making the fully aligned bow strike the end fender.
  const clearance=berth==='west'?-.035:berth==='home'?.035:0
  const cmd=mooring?track(b,mark.heading,(mark.x+clearance-b.x)*.456,(mark.z-b.z)*.86,wind):
-  b.auto?pilot(b,wind):manual
+  b.auto?(input.station61?tend61(b,wind):pilot(b,wind)):manual
  b.rudder=lag(b.rudder,cmd.steer,h,.22)
  b.throttle=lag(b.throttle,cmd.power,h,.31)
  const thrust=b.throttle*(b.throttle>0?3.31:2.34)

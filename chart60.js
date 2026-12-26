@@ -25,7 +25,7 @@ const names={...locations60,iris:'Iris',back:'Iris',stern:'Viewer',helm:'Helm',c
 const label=id=>names[id]||id.replace(/([A-Z])/g,' $1').replace(/\d+$/,'').replace(/^./,a=>a.toUpperCase())
 const ink='#061621',blue='#0c2530',paper='#f9efd6',gold='#ffbd74',mint='#99ece1',pale='#87aeb2',grid='#8fd5e429'
 const {min,max,abs,sin,cos,PI}=Math,clamp=(x,a,b)=>max(a,min(x,b))
-export function chart60(canvas){
+export function chart60(canvas,extension=null){
  const c=canvas.getContext('2d',{alpha:false})
  let W,H,F,t=0,scope,revision,state,old,mask,maskKey
  const ui=canvas.ownerDocument.getElementById('ui')
@@ -78,7 +78,7 @@ export function chart60(canvas){
   dot(a*.83,-d*.45,2,gold);dot(a*.83,d*.45,2,mint)
   c.restore()
  }
- function reach(w,x,y,width,height,destination){
+ function reach(w,x,y,width,height,destination,station=null){
   clip(x,y,width,height)
   const b=w.b,wide=width/height>1.5
   const sx=v=>x+width*(.1+.625*clamp(v/1370,0,1)+.19*max(0,(v-1370)/100))
@@ -105,6 +105,11 @@ export function chart60(canvas){
    path([[X,Y],[X,y2+(id==='orchard'?1:-1)*F*.87],[x2,y2+(id==='orchard'?1:-1)*F*.87]],color)
    dot(X,Y,5,ink,color)
    text(ports[id],x2,y2,color,wide?1.1:1.31,id==='home'?'left':'right',width*.43,true)
+  }
+  if(station){
+   const u=sx(station.x),v=sy(station.z)
+   dot(u,v,9,null,gold)
+   path([[u-14,v],[u+14,v]],gold);path([[u,v-14],[u,v+14]],gold)
   }
   const X=sx(b.x),Y=sy(b.z)
   pulse(X,Y,mint,4);hull(X,Y,b.heading,22)
@@ -278,7 +283,7 @@ export function chart60(canvas){
   const log=w.return60
   const key=[log?.log?.length,log?.dial,log?.miss].join('/')
   if(old!==w||key!==revision){state=status60(w);old=w;revision=key}
-  const s=state,opening=q.line52?.at==='return-title'||ui?.classList.contains('intro')
+  const s=state,opening=['return-title','windows-title'].includes(q.line52?.at)||ui?.classList.contains('intro')
   const head=ui?.querySelector('header')?.getBoundingClientRect().bottom||0
   const foot=ui?.querySelector('footer')?.getBoundingClientRect().top||H
   const x=W*.046,width=W-2*x
@@ -293,6 +298,7 @@ export function chart60(canvas){
    viewer(s,x+3,y,width-6,height)
    return
   }
+  if(extension?.({w,q,opening,c,x,y,width,height,F,t,rect,text,path,dot,pulse,clip,ticks,rim,hull,reach,approach}))return
   const goals=(s?.targets||[]).map(id=>id==='back'?'iris':id)
   const to=docks60[goals[0]]
   const cross=to&&w.b.dock!==to

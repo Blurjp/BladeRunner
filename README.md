@@ -2,6 +2,42 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V61 · The Last Three Windows
+
+A man has flown past his stop three times. A woman is taking dinner to the terminus. The relief tender has two passengers for Wren. There is one seat.
+
+[**The_Last_Three_Windows_V61.html**](play/The_Last_Three_Windows_V61.html) is the offline waterfront edition. Download the raw HTML and open it in a modern browser. This chapter follows *The Return Fare*. There are four ways to start with a different history. Older starts are available under the tickets.
+
+### Make the transfer
+
+- Pick a ticket, press **E** and speak with Iris. The late run and the reserved seat depend on what happened on your last visit to the returns office. **G** walks to the next lead. **J** takes a second lead when one is available. **E** investigates and **1–3** select replies. **Esc** steps away.
+- At the wheel sit with **E**, then use **G** to put Wren on a course between the bridges. **E** lets you stand up under pilot. **G** takes you to starboard. Before final approach, steer with **WASD** to take over and press **G** at the wheel to resume. Iris keeps both vessels aligned during boarding.
+- Wait for both ramps. Walk with **WASD**, drag to turn and use **V** to change view. Or follow **G** or **J** to either seat. The gangway and cabin work in both directions. **B** leads back to the Wren gate while connected. **O** goes to the aircraft ramp. **H** leads back to the helm. The full investigation also works with the on-screen buttons.
+- Watch Graham’s hand and the chain. Each set catch stays in place if you miss the next one. Vivian can help with a difficult catch. At the ramp, the person who crosses and what they carry depend on your conversations.
+- **Z** changes the weather. **K** opens the field notes. In the two standalone editions **P** exports Wren and **L** saves and returns to the title screen. Use **O** there to preview a JSON save. Export a copy before confirming a new start. Each edition has its own browser save.
+- To take the chapter back to the wider city, first import a campaign export made during an active Wren visit. In the chapter, press **K** and choose **Export campaign** to return a copy with the rest of the city intact. Preset histories and standalone Wren exports do not contain a campaign.
+- The scene uses the original Nightjar airframe, a crew-flown relief tender with a working port hatch, and Wren’s existing deck. You can steer Wren and walk into the tender during the rendezvous. The campaign’s free-flight controls remain in the city. These are Three.js builds with a playable pilot chart fallback in the two standalone editions. Dialogue is in English with animated faces and subtitles. Wren includes earlier voice recordings. The new chapter has mechanical and engine sounds but no new recorded voices.
+
+### Build and verify V61
+
+Use Node 24, Python 3, Python Playwright and a Chromium executable in **CHROME_BIN**. The small edition needs no external asset packs. The Wren and campaign builds use the repository packs. The wrapper step exposes the same city aircraft to the chapter renderer.
+
+```sh
+npm ci
+node pack61.mjs --check
+for test in *61_test.mjs; do node "$test" || exit 1; done
+python3 unpack25.py --verify
+python3 apply61.py
+python3 entry61.py
+WREN61=1 python3 prove61.py
+python3 prove61.py
+CHART61=1 python3 prove61.py
+```
+
+Run **node pack61.mjs --small** to build the compact edition alone. The browser checks use accelerated movement and sample selected frames. Set **CLOCK54**, **DRAW_STRIDE54**, **CLOCK57** and **DRAW_STRIDE57** to 1 for ordinary speed and full WebGL draws. Run the browser checks one at a time on a software renderer.
+
+The [the-return-fare-v60](https://github.com/Blurjp/BladeRunner/tree/the-return-fare-v60) branch preserves the previous chapter with its original controls and build scripts.
+
 ## V60 · The Return Fare
 
 Iris says Martin turned in his boat with one passenger too many. The fare press counted four crossings. The only witness saw a boot.

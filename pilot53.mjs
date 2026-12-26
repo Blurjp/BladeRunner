@@ -7,6 +7,7 @@ import {nearby51} from './crossing51.mjs'
 import {firstLift52} from './gallery52.js'
 import {firstLong52} from './long52.mjs'
 import {firstExchange52} from './exchange52.js'
+import {position61} from './bridge61.mjs'
 import {seats51} from './ferry51.js'
 import {valid50} from './room50.mjs'
 import {validWatch51} from './watch51.mjs'
@@ -98,6 +99,8 @@ export function importWest53(data){
 }
 
 export function deck53(w){
+ const air=w.link61&&position61(w)
+ if(air)return air
  const {b,p}=w
  if(p.area==='orchard')return {x:p.x,z:p.z,y:annex?.rising?.(w)??floor53(p.x,p.z,layer53(p)),yaw:p.yaw}
  if(!water(w)||p.area!=='boat'||p.z<=hinge)return deck52(w)
@@ -320,7 +323,7 @@ export function walkTime53(w,q,dt){
  }
  const input=w.talk?{}:q.keys||{},was=b.dock
  const weather=[.36+.21*Math.sin(b.time*.082),.02,.32,1,0][w.weather]
- helm53(b,dt,{weather,...(w.seated?{w:input.w,s:input.s,a:input.a,d:input.d,brake:input[' ']}:{})})
+ helm53(b,dt,{weather,station61:!!w.link61,...(w.seated&&!w.link61?.t?{w:input.w,s:input.s,a:input.a,d:input.d,brake:input[' ']}:{})})
  if(water(w)&&!unlocked(w))b.dock=null
  if(b.dock&&b.dock!==was)w.to=b.dock==='west'?'home':'west'
  q.pulse=Math.max(0,(q.pulse||0)-dt*1.9)

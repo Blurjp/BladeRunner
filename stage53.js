@@ -420,7 +420,7 @@ export function stage53(performer=null,annex=null){
   const {b,p,a:story,talk,seated}=w,where=deck53(w),t=b.time
   const shore=p.area==='orchard',story53=shore&&talk
   const stop=story53&&(w.pool54?.place||w.orchard53?.place)
-  const transfer=w.inReturn60&&talk?q.line52:null
+  const transfer=(w.inReturn60||w.inWindows61)&&talk?q.line52:null
   const story52=transfer?.place==='console'?transfer:talk&&!story53&&w.x52?.at?w.x52:null,beat=story52?.at,place=story52?.place
   const clock=q.clock||0,desk=w.desk52||rest,site=p.area==='west'&&p.x>1477.58
   const aboard=p.area==='boat',at=talk&&!story52&&!story53&&story.at
@@ -465,7 +465,7 @@ export function stage53(performer=null,annex=null){
   boat.position.set(b.x,b.heave,b.z)
   boat.rotation.set(b.roll,b.heading,b.pitch,'YZX')
   boat.updateMatrixWorld(true)
-  gate=b.dock?Math.min(1,gate+dt*2.35):Math.max(0,gate-dt*3.6)
+  gate=w.link61?Math.max(0,Math.min(1,(w.link61.t-13.5)/.8)):b.dock?Math.min(1,gate+dt*2.35):Math.max(0,gate-dt*3.6)
   ferry.update(t,{open:gate,speed:b.speed,steer:b.rudder,throttle:b.throttle,rain:b.weather,wind:b.weather})
   aces.update(w,q.clock,dt)
   pier.update(b,{chair:story.chair,light:!story.done||story.outcome!=='quiet',outcome:story.outcome},dt)
@@ -699,7 +699,7 @@ export function stage53(performer=null,annex=null){
   }
   annex?.light(w,q,key,rim)
   canal.update(b,c,dt)
-  const shelter=inside||shore&&covered53(eye.x,eye.z)||onSet&&(!seated||w.view!==0)
+  const shelter=!!(w.link61&&(w.p.z>6.31||w.inWindows61&&!close))||inside||shore&&covered53(eye.x,eye.z)||onSet&&(!seated||w.view!==0)
   rain(w,t,shelter)
   noise.step(q.bus,b,{on:!q.mute&&!q.paused,shelter,feet:annex&&shore&&p.x>1488&&p.z< -39.1?0:feet,inside,tone:q.pulse,
    ring:!talk&&!site&&!shore&&context51(w).near==='phone',dt,listen:at==='water',voice:!!l&&(at!=='water'||!!active)})
