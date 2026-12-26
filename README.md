@@ -2,6 +2,52 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V35 · Aftershock
+
+Fly the night mail, follow a pursuit into the passenger lounge, or test the hull with a controlled impact. Open the standalone HTML on a desktop browser with hardware acceleration and choose **High Water**. **O → 4** gives you the helm, **O → 5** starts *Dead Letter* and **O → 7** opens the new impact study. Press **N** to compare the weather. Import a previously exported save from the title screen when changing local HTML files.
+
+![Flight, cabin and crew in two editions of the game](docs/Nightjar_V34_V35.jpg)
+
+### Inspect a strike
+
+Select a test with **1** for head-on, **2** for an offset approach, **3** for a vertical descent, or **4** for low speed. Press **F** to launch. Use **R** to reset or **T** to return to the Petrel. After a low-speed collision, **B** takes control of the damaged craft. Test losses do not increment the flight death counter. The study uses the current game world, so it changes your position and aircraft. Export a save before testing to preserve a particular location.
+
+| During a crash | Action |
+| --- | --- |
+| P or Space | Pause or resume the debris simulation |
+| . | Advance one 1/90-second rigid step and two structural steps |
+| G | Switch between normal speed and 0.2× |
+| V | Cycle follow, side and overhead views |
+| X | Show or hide the local strain display |
+| H | Hide or restore flight instruments |
+
+The plot shows the load-bearing structure in the hull's local frame. Its bow is on the left. The numbers labelled **Peak** and **Now** measure maximum node displacement from the undeformed position. Broken links include members severed when a joint releases. The diagnostic overlay uses the same live simulation as the pilot's view. It is available in ordinary crashes with **X**. Live wrecks and exact dents are transient. The flight save restores aircraft position and condition, and story encounters have their own checkpoints.
+
+![Impact recorder and structural failure in the game](docs/Aftershock_V35.jpg)
+
+### Physics and image
+
+- The co-moving lattice has 721 nodes and 6,233 beams in ten zones. It runs at 180 Hz and drives the visible skin. Elastic recovery, yielding, irreversible deformation and tension failure interact with nine breakable attachments. Contact after the first strike can buckle and separate other sections. Rapier advances the 27 assemblies, 48 glass fragments and 16 loose fittings at 90 Hz with gravity and CCD. Rigid collision proxies approximate each assembly's shape. They do not conform to each individual dent. The tuning has no real-aircraft certification or engineering calibration. Towers stay intact.
+- In the initial 373-block streaming sample, 499 rooftop additions occupy the existing wing footprints. They have matching collision volumes. The city adds parallax window shading, lit interiors, traffic, wet-surface reflections and altitude-dependent haze. The new upper floors are exterior scenery. The previous interior locations and investigations remain available.
+- The three upgraded airframes include revised engine housings, fittings, navigation lighting, wipers, brakes and exhaust history. Eli and six witnesses retain their original rigs with fitted accessories, eye motion, skin and fabric work. The finish reuses the existing Higgsfield alloy plate, character portraits and facade images. This release uses WebGL. The Unreal project is unchanged.
+
+### Build and verify
+
+Use the V34 prerequisites below. If working from the compact GitHub checkout, **python3 unpack25.py --verify** restores and checks the media packs. The full bundle already includes the source media. Build and run tests in sequence. The browser checks use Python Playwright with **CHROME_BIN** set to a Chromium executable.
+
+~~~sh
+npm ci
+python3 apply35.py
+node air35_test.mjs
+node break35_test.mjs
+TEST35=1 python3 review35.py
+CORRIDOR33=1 python3 review35.py
+TEST34=1 python3 review35.py
+python3 smoke35.py
+~~~
+
+The **Nightjar_3D_V35.zip** kit includes four GLBs, two Blender 4.3.2 scenes and a simulation trace. Open the impact scene at frame 22 to inspect first contact and scrub forward to see buckling and secondary strikes. The proof scene is a separate tower fixture at 42 m with a 63 m/s normal velocity. Its shape keys sample local deformation, and the parent assemblies carry motion. See **air35_export.py** and **wreck35_export.py** for commands, then use **collection35.py** with **PACK35** set to a new ZIP path. **capture35.py** assembles actual captures with both the V34 and V35 comparison inputs present.
+
 ## V34 · Dead Letter
 
 *The red Kestrel is transmitting the passenger list. Rosa can cut the signal if you keep her close enough. Halfway through the turn, someone starts breathing on the line.*

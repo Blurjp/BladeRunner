@@ -1,0 +1,9 @@
+.sky28.helm34 .lattice35{position:absolute;width:min(29vw,475px);left:3.1%;top:31%;box-shadow:0 7px 27px #020d1e63;pointer-events:none;max-height:39vh}
+.sky28.blackbox34 .task34{line-height:1.48}
+.sky28.blackbox34 footer nav{gap:.62em}
+@media(max-width:1000px),(max-height:620px){
+ .sky28.helm34 .lattice35{width:26vw;top:33%}
+ .sky28.blackbox34 footer nav{gap:.28em}
+ .sky28.blackbox34 footer nav button{padding:.51em .64em}
+ .sky28.blackbox34 footer .guide28{display:none}
+}
