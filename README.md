@@ -2,6 +2,59 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V44 · The Night Register
+
+Alice buried her mother on Tuesday. This morning she lifted a fresh copy of her mother's signature off the press.
+
+Choose **High Water**, then **O** (letter) and **0** (zero) to enter Station Six. With the station open, press **K** for The Night Register. The standalone HTML runs offline on a desktop browser with hardware acceleration. To move an earlier save across filenames, use **P** in the earlier game and **Load save** on the new title screen. Keep the original export.
+
+### Start with Alice
+
+1. Press **K**, **1**. **J** opens Eli's notes and **Z** returns to the case. **G** follows the next lead on foot, including doors and lifts. **WASD** takes back control. You can visit any address in the file in any order. Look for **E** at a witness or receiver.
+2. For a flight instead, choose **F** in the file to pin it. At Station Six press **B** to reach Nightjar. Press **E** at each prompt to board, sit and take off. Once airborne press **G** for the pinned roof. To pick a spot yourself, use **K** in the air, then **Z / X** to page the map. Select **F06** on North Span and press **J**. **F** stands up during autopilot. The cabin still travels while you walk.
+3. When the hatch opens, walk out or press **R**. **T** opens the lift. **G** calls the ground floor, **1 / 2** visit the two upper tenancies, **R** returns to the roof. At F06, meet Alice at Guild Press on **G**. Try the other floors while you're there. **E** approaches a resident or a terminal, then **E** starts the encounter.
+4. **G** outside a menu follows your pinned lead. **K**, **X** opens the full directory. Page with **Z / X**, select an address by number, then choose a stop. **K**, **N** walks to Lantern Market. **K**, **B** walks to North Span. **I** in The Night Register opens the twelve earlier river cases. **C** on foot in the river districts cycles the weather.
+
+### Four cases on one street
+
+* **Carbon Copies** follows a night printer, her father and the woman who made a guide for a signature.
+* **The Long Table** opens with a cook counting forty votes on forty supper receipts.
+* **The Blue Window** asks who keeps a lamp burning after the last tenant moves out.
+* **The Night Register** begins when a projectionist finds a wedding film sewn onto a public record.
+
+Try a different opening question when a witness holds something back. Play both tracks on a recorded object. Compare accounts in the notebook, return to the first contact and decide when to file. For some options you need another witness or an earlier file. You can leave a decision open. Once filed, it stands. Visit the people involved again, check the street lights and read the bank wire. When all four files are closed, take the North Span call with **E**. **Esc** puts the call on hold. Return to the same handset and use **E** to pick up again. **R** repeats a line. **L** saves and exits during a conversation or ride.
+
+![In-game views of the tower districts](docs/The_Night_Register_V44.jpg)
+
+### What is playable
+
+The High Water scene now includes all 80 formerly shuttered bank towers plus 24 more in Foundry Row and Prism Heights. These 104 addresses each have three furnished walkable interiors and an open roof. The floors between the modeled stops are facade. The 36 earlier river venues retain their original layouts. All 140 roofs have landable areas. On foot, cross Meridian Link or North Span to get between banks. Lantern Market has 24 open-front stalls. The skyline beyond the new northern boundary is scenery.
+
+The 312 new interiors reuse 32 fittings and trade themes. Twelve live contacts and four recorded sources occupy sixteen rooms. The remaining 296 have written messages. Visit all three floors of an address to uncover a final line for that building. These are short stories, separate from the four investigations. The new cast uses the existing character rigs with new clothing details, gestures, timed English synthetic voices and facial animation. The last call combines four local decisions with a choice on the line. The 243 tested conversations are permutations of that scene.
+
+Weather blends between light rain, fog, snow and clear conditions. Visibility, precipitation, light and ambient sound change. Vehicle handling stays the same. Eight couriers, six parcel vans, two ferries and the North Span train provide traffic. Nightjar is flyable and the existing River Line takes passengers. The added traffic runs its own routes. This release targets the WebGL game. Older mission scenes and the Unreal project remain separate.
+
+### Build and check V44
+
+The compact GitHub checkout needs **python3 unpack25.py --verify** first. The full Git bundle contains expanded assets. Use the project Node and Python dependencies, Playwright and a Chromium installation. Set **CHROME_BIN** to the executable path.
+
+~~~sh
+npm ci
+python3 apply44.py
+for f in *44_test.mjs
+do
+  node "$f" || exit 1
+done
+WIDTH=600 TEST44=1 python3 review44.py
+GAME44="$PWD/D09.html" python3 smoke44.py
+WIDTH=960 CAP="$(python3 capture44.py --list)" python3 review44.py
+python3 capture44.py
+WIDTH=768 MIX44=/tmp/lift44.raw MOVIE44=/tmp/film44 python3 review44.py
+ffmpeg -framerate 10 -i /tmp/film44/%04d.jpg -f s16le -ar 24000 -ac 2 -i /tmp/lift44.raw -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart The_Lift_V44.mp4
+~~~
+
+The browser journey checks the same character, camera and scene throughout motion. It deliberately reloads the game three times. The separate packaged test drives native keyboard and map controls. For slow software renderers use **DPR44=.27 DRAW_STRIDE44=120** on the packaged test to sample draws. The capture pass draws every movie frame, starting at the parked Nightjar on P05. The audio pass replays the same route against the game clock for the wind, lift, doors, footsteps and Esther's line.
+
 ## V43 · Second Sunrise
 
 Felix posted a birthday parcel when his son was six. It came back this morning. His son turns thirty on Saturday.

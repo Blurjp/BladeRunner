@@ -1,0 +1,59 @@
+.sky28.concourse39.register44.evidence44 main{
+  display:flex;align-items:flex-start;justify-content:center;
+  scrollbar-color:#7eaaa9 #122228;overflow:auto;pointer-events:auto
+}
+.evidence44 .leaf44{
+  --paper:#ebeee6;--ink:#8ed8cf;--brass:#ffd392;--rule:#42616b99;
+  margin:auto 0;width:min(100%,67em);display:grid;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+  font:400 clamp(15px,1.22vw,22px)/1.26 Georgia,serif;
+  color:var(--paper);text-align:left;background:#06161f9c;
+  border-block:1px solid #487079;box-sizing:border-box
+}
+.sky28.register44.evidence44 .leaf44 p{
+  display:block;font:inherit;line-height:inherit;padding:0;margin:.22em 0 0;
+  background:none;color:inherit;max-width:none;letter-spacing:0
+}
+.evidence44 .leaf44 b{
+  display:block;color:var(--ink);font:500 .76em/1.28 "DejaVu Sans Mono",monospace;
+  text-transform:uppercase;letter-spacing:.056em
+}
+.evidence44 .headline44{
+  display:flex;gap:1.4em;align-items:center;grid-column:1/-1;
+  color:#ffedd4;padding:1.02em 1.18em;
+  background:linear-gradient(120deg,#67483142,#c98e4e11);border-bottom:1px solid var(--rule)
+}
+.evidence44 .headline44 b{color:var(--brass);flex:0 0 9em}
+.sky28.register44.evidence44 .leaf44 .headline44 p{font-size:1.21em;line-height:1.18;margin:0}
+.evidence44 .margin44,.evidence44 .checks44{min-width:0;display:flex;flex-direction:column}
+.evidence44 .margin44{border-left:1px solid var(--rule);background:#172e342e}
+.evidence44 .jot44{padding:.78em 1.2em;flex:1 0 auto;border-bottom:1px solid var(--rule)}
+.evidence44 .jot44:last-child{border-bottom:0}
+.evidence44 .checks44 b{display:flex;flex-wrap:wrap;gap:.18em .6em;justify-content:space-between;letter-spacing:.018em}
+.evidence44 .checks44 b span{font-size:.9em;text-transform:none;letter-spacing:0;color:#a5c0bc}
+.evidence44 .first44{box-shadow:inset .14em 0 var(--brass)}
+.evidence44 .first44 b span,.evidence44 .margin44 b{color:var(--brass)}
+.evidence44 .pending44,.evidence44 .pending44 b{color:#a5bdc3}
+.evidence44 .margin44 .link44 b{color:#9ae6da}
+.evidence44 .nextnote44{padding:.88em 1.2em;background:#17404788}
+.evidence44 .nextnote44 span{display:block;font:500 .83em/1.25 system-ui,sans-serif;margin-top:.28em;color:#c1e5e4}
+@media (max-width:900px),(max-height:550px){
+ .sky28.concourse39.register44.evidence44 main{inset:18.5% 3.8% 2.6%}
+ .evidence44 .leaf44{font-size:13px;line-height:1.16}
+ .evidence44 .headline44{gap:.64em;padding:.56em .73em}
+ .evidence44 .headline44 b{flex-basis:8.25em}
+ .sky28.register44.evidence44 .leaf44 .headline44 p{font-size:1.08em;line-height:1.15}
+ .evidence44 .jot44,.evidence44 .nextnote44{padding:.42em .73em}
+ .sky28.register44.evidence44 .leaf44 p{margin-top:.13em}
+ .evidence44 .leaf44 b{font-size:10px;line-height:1.12}
+ .evidence44 .nextnote44 span{margin-top:.17em}
+}
+@media (max-width:565px){
+ .sky28.concourse39.register44.evidence44 header{display:flex;flex-direction:column;align-items:flex-start;gap:.5em}
+ .sky28.concourse39.register44.evidence44 header nav{max-width:100%}
+ .sky28.concourse39.register44.evidence44 main{top:max(25%,89px)}
+ .evidence44 .leaf44{grid-template-columns:minmax(0,1fr);font-size:14px}
+ .evidence44 .margin44{border:0;border-top:1px solid var(--rule)}
+}
+.evidence44 .epilogue44{grid-column:1/-1;padding:.9em 1.2em;border-top:1px solid var(--rule);background:#1e3339;color:#ecddc7}
+.evidence44 .epilogue44 b{color:var(--brass);letter-spacing:.1em}

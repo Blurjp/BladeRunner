@@ -1,0 +1,381 @@
+[
+ {
+  "title": "Carbon Copies",
+  "hook": "At Guild Press, Alice has a fresh signature from a woman she buried on Tuesday.",
+  "sites": [
+   {
+    "id": 121,
+    "f": 0,
+    "name": "Alice Hartwell",
+    "role": "Night printer",
+    "look": 10,
+    "intro": "Look at the tail on that H. Mum always caught her sleeve in the ink. How did she sign this three days after her funeral?",
+    "ask": [
+     "What was she signing?",
+     "Could you copy her hand?"
+    ],
+    "reply": [
+     "A vote to sell our block. She used to chain herself to the front gate every time a surveyor came round.",
+     "I can do her name. Never got the little smear right. Why, are you taking samples?"
+    ],
+    "trust": 0,
+    "again": "That metal plate under my press serves the whole street. Pull it tonight and the kitchen can't issue supper slips.",
+    "after": [
+     "I cut her name out with a knife. They sent back a blank supper book for the entire block.",
+     "I locked the tray. The first slip out tomorrow will still say Mum wants to sell. I'll have to watch it print.",
+     "Two inks, two jobs. The kitchen gets her name in blue. I put the black ribbon in her sewing box."
+    ]
+   },
+   {
+    "id": 104,
+    "f": 2,
+    "name": "Morgan Brooks",
+    "role": "Union treasurer",
+    "look": 13,
+    "intro": "Jean left a dent in that armchair. I've been sleeping in it since Tuesday. What's Alice doing back on shift?",
+    "ask": [
+     "How much is the block worth?",
+     "Were you there when Jean signed?"
+    ],
+    "reply": [
+     "Enough to fix every lift twice over. My own flat goes with the rest of them.",
+     "I steadied her elbow. She said if her soup got cold, she'd haunt me. I wish she'd hurry up."
+    ],
+    "trust": 1,
+    "again": "Our committee bought one plate for the whole building. I signed the receipt. Someone added a second use in pencil.",
+    "after": [
+     "My first job as a widower was to take soup up sixteen flights. I made it to nine.",
+     "Nobody knocked. I got a full night's sleep. Then I saw the sale notice under the door.",
+     "Alice brought me the blue copy. We sat on the floor, both of us afraid to take Jean's chair."
+    ]
+   },
+   {
+    "id": 123,
+    "f": 1,
+    "name": "Nora Fincham",
+    "role": "Low vision specialist",
+    "look": 6,
+    "intro": "Jean had a pinhole of sight left. I made her a guide so she could find the signature box by touch.",
+    "ask": [
+     "Which box could she feel?",
+     "Did anybody pay you twice?"
+    ],
+    "reply": [
+     "The small one, with two brass studs. Bring me a dinner slip. Run your thumb along the bottom edge.",
+     "One invoice, one guide. You're welcome to count the screws."
+    ],
+    "trust": 0,
+    "again": "The ballot has no studs. Her pen never touched it. Check the little voice latch at Ink and Ash.",
+    "after": [
+     "Alice wants the guide back. I've wrapped the studs so they won't scratch her hands.",
+     "I fitted three more guides this week. I wonder how many forms each one signs.",
+     "They've ordered a second die. I'll put a ridge down the middle so you have to choose a side."
+    ]
+   },
+   {
+    "id": 40,
+    "f": 0,
+    "name": "Jean Hartwell",
+    "role": "Brass signature guide",
+    "record": true,
+    "intro": "One plate of stew for every night hand. Stamp the slips for me while I'm in hospital, would you, Morgan?",
+    "again": "You can keep the stamp for meals. Anything about the house, you bring the paper to my bed. I'll sign it myself."
+   }
+  ],
+  "options": [
+   "Strike Jean's name",
+   "Seal the evidence",
+   "Limit the stamp to meals"
+  ],
+  "stakes": "Striking Jean's name suspends the kitchen's authority. Sealing the plate leaves her vote in the count.",
+  "echo": "The blue ink on the meal slips matches Jean's signature guide."
+ },
+ {
+  "title": "The Long Table",
+  "hook": "Each night Simon serves forty suppers. This morning his till counted forty votes.",
+  "sites": [
+   {
+    "id": 50,
+    "f": 0,
+    "name": "Simon Holt",
+    "role": "Supper cook",
+    "look": 15,
+    "intro": "Forty bowls. Forty little crosses beside the word yes. I asked if they wanted bread.",
+    "ask": [
+     "Whose idea was the bread box?",
+     "Who came in hungry?"
+    ],
+    "reply": [
+     "Mine. The till charges for a whole loaf if I leave the line empty. You try explaining that to a till.",
+     "Esther came down with both hands full of kids. I hadn't seen my wife in six months. I gave them the ends. Best bit."
+    ],
+    "trust": 1,
+    "again": "Give the papers to a reporter and every late shift gets a name and a face. Burn them and the crosses count.",
+    "after": [
+     "The paper printed my menu next to the list. Three people on that page lost their day jobs.",
+     "Every scrap went through the stove. Esther stood by it till the last name curled up.",
+     "We tore forty stubs along the fold. Every cross came away clean. I kept Esther's order in my apron."
+    ],
+    "callback": [
+     "Ever since they cut Jean's name out, I've had to buy the stew out of my own pay. We're down to carrots.",
+     "Alice put a seal on the press. Morgan's the first through that door every night, checking if it's still there.",
+     "That blue stamp you got us? It washes off with the soup. The little black crosses stay put."
+    ]
+   },
+   {
+    "id": 132,
+    "f": 2,
+    "name": "Esther Reed",
+    "role": "Nursery supervisor",
+    "look": 4,
+    "intro": "Keep your voice down. The little ones sleep through freight traffic, but say their parents' names and they're up.",
+    "ask": [
+     "Why do the parents need cover?",
+     "Did Simon ask you to lie?"
+    ],
+    "reply": [
+     "Two jobs void a housing grant. Their names on a night slip cost more than a year's rent.",
+     "Simon hasn't asked me for a thing in six months. He sends soup in my good wedding china."
+    ],
+    "trust": 0,
+    "again": "The kids draw on the backs of the slips. Hold one to the light. You'll see where the tally ends.",
+    "after": [
+     "One of the cots is empty tonight. They took the early train before the housing office opened.",
+     "We can keep the nursery till the sale. Simon's offered to store the cots in his kitchen.",
+     "He brought a bowl for himself this time. I found a second spoon. That's as far as we got."
+    ]
+   },
+   {
+    "id": 122,
+    "f": 1,
+    "name": "Isaac Snow",
+    "role": "Shift steward",
+    "look": 7,
+    "intro": "My sister Diana used to run that till. I put her on an early ferry the day the auditors came.",
+    "ask": [
+     "What did she steal?",
+     "What was Diana scared of?"
+    ],
+    "reply": [
+     "Half a roll of till paper and my good coat. We can go looking for the coat if you like.",
+     "She heard the counting wheel turn twice. Once when she rang up a bowl. Again when she handed it over."
+    ],
+    "trust": 1,
+    "again": "She left a test roll in the tea shop. Still Water. Listen for the click between the two stamps.",
+    "after": [
+     "Diana rang. She saw her name from the ferry. She didn't ask when she could come back.",
+     "I swept up the ashes. A few strokes of a pen, and they get to sell the ground we stand on.",
+     "Diana sent me a picture of the ferry timetable. She's circled Friday."
+    ]
+   },
+   {
+    "id": 130,
+    "f": 0,
+    "name": "Diana Snow",
+    "role": "Till test roll",
+    "record": true,
+    "intro": "Test order, one bowl, extra bread. There's the kitchen stamp. Wait for it. There goes the ballot wheel.",
+    "again": "The teeth only bite below the fold. Keep the lower half and you can challenge the vote without giving them a single name."
+   }
+  ],
+  "options": [
+   "Publish the full roll",
+   "Burn the orders",
+   "Submit anonymous stubs"
+  ],
+  "stakes": "Publishing protects the building and exposes the workers. Burning the roll protects their jobs and preserves the tally.",
+  "echo": "Jean's meal plate puts a kitchen imprint on every alleged ballot."
+ },
+ {
+  "title": "The Blue Window",
+  "hook": "Robin's lamps are supposed to go dark when the last tenant moves out. A whole row still blinks.",
+  "sites": [
+   {
+    "id": 134,
+    "f": 0,
+    "name": "Robin Wells",
+    "role": "Lamp maker",
+    "look": 22,
+    "intro": "I got an order to kill the blue lamps on Foundry Row. The man who placed it called me from one of the empty flats.",
+    "ask": [
+     "How did you know which flat?",
+     "What's the penalty for refusing?"
+    ],
+    "reply": [
+     "My father taught me to listen for the hum. Every coil winds a little differently. That one I wound by hand.",
+     "One fine per window. Count them on your way down."
+    ],
+    "trust": 0,
+    "again": "If the lamps stay on, the city calls those flats occupied and counts their votes. Switch them off and the night run flies blind.",
+    "after": [
+     "A pilot came in asking for a hand lamp. I gave him the one I keep beside the bed.",
+     "I wound a new coil for the end flat. Funny how quiet the phone's been since the votes went through.",
+     "The first amber lamp went up at dusk. From the street it looks like somebody's home cooking."
+    ],
+    "callback": [
+     "My apprentice's name was on Simon's list. She cleared out her bench this morning. Wouldn't even take her tools.",
+     "Simon kept the stove going all night. I could smell the paper burning from here. I know which names he saved.",
+     "Somebody pushed a stub under my door. No name. Just a cross and the serial number off one of my lamps."
+    ]
+   },
+   {
+    "id": 69,
+    "f": 1,
+    "name": "Caleb Wren",
+    "role": "Flight dispatcher",
+    "look": 19,
+    "intro": "Two short flashes, one long. Every pilot on my board knows what that means. My brother taught them.",
+    "ask": [
+     "Was Lucas selling votes?",
+     "Why fly by window light?"
+    ],
+    "reply": [
+     "He sold a little furniture when he lost his licence. That was hard enough for him.",
+     "Tower glass throws our beacons back at us. You can land in your own reflection. Those lamps get the medicine through."
+    ],
+    "trust": 1,
+    "again": "Lucas left a flight lesson in the atelier. Play the second approach. I can still hear him tapping the window.",
+    "after": [
+     "We sent the insulin by rail. The boxes came back warm. Now we send two men with ice.",
+     "No losses on my board. Ten empty flats voted to sell. I keep both numbers in the log.",
+     "First run on the new lights came in low. My brother talked her down from a desk right here."
+    ]
+   },
+   {
+    "id": 128,
+    "f": 1,
+    "name": "Mabel Frost",
+    "role": "Night teacher",
+    "look": 2,
+    "intro": "My class used to count lit windows for arithmetic. Then my son Martin started paying for their exercise books.",
+    "ask": [
+     "Could you show me a page?",
+     "How much did Martin offer?"
+    ],
+    "reply": [
+     "Here. Small dots for a lamp that blinks. Big circles for a room with people in it. Even the youngest knew the difference.",
+     "Enough for pencils and a hot room till spring. I'd take it again."
+    ],
+    "trust": 0,
+    "again": "The housing office turned every little dot into a circle. Martin wants the lifts running before winter. So do I.",
+    "after": [
+     "My pupils brought candles to class. They think the trouble's with the electricity.",
+     "Martin brought me flowers. They're still in the paper. I can't bring myself to put them in water.",
+     "They sent back the books. Today the children are counting people getting off the train."
+    ]
+   },
+   {
+    "id": 118,
+    "f": 2,
+    "name": "Lucas Wren",
+    "role": "Pilot training lantern",
+    "record": true,
+    "intro": "First approach. Look for the steady blue. That's a window with a family behind it. Keep clear.",
+    "again": "Second approach. See the flashing row? Those are my route lamps. Change the glass to amber and the receiver still picks up the rhythm."
+   }
+  ],
+  "options": [
+   "Cut the blue circuit",
+   "Keep the route lit",
+   "Fit amber route lenses"
+  ],
+  "stakes": "Dark windows cost the night pilots a route. Blue windows give the empty flats a vote in the sale.",
+  "echo": "The supper tally and the lamp survey carry the same block of voter numbers."
+ },
+ {
+  "title": "The Night Register",
+  "hook": "Daniel has one reel left to screen before a sale becomes final. Someone has sewn a wedding film onto the end.",
+  "sites": [
+   {
+    "id": 108,
+    "f": 0,
+    "name": "Daniel Sloane",
+    "role": "Public projectionist",
+    "look": 5,
+    "intro": "At midnight I put the result up on the tower. Someone spliced a wedding into the reel. I know the groom. That's me.",
+    "ask": [
+     "Who gave you the reel?",
+     "Do you want to watch it together?"
+    ],
+    "reply": [
+     "The committee sent it over in a padlocked tin. I keep a spare key in the sugar jar.",
+     "Just the walk back down the aisle. Olive gave me her shoes to carry. There, see? I had them on the wrong hands."
+    ],
+    "trust": 1,
+    "again": "The result sells the block and pays for new lifts. Stop the screening and our tenants keep their homes. Some can't get down the stairs.",
+    "after": [
+     "I ran it to the end. They're measuring for lifts downstairs. Somebody's already taken the nameplate off our door.",
+     "I shut the lamp off. Half the street cheered. Then I saw the upstairs windows going dark, one by one.",
+     "We put the roof deed up on the tower. For the first time in thirty years I heard a crowd read the small print aloud."
+    ],
+    "callback": [
+     "Looks like my screen's the brightest thing on Foundry Row since you cut those lights. I can see the pilots circling.",
+     "Every blue light on that row gets a vote tonight. My wife's on the stairs with a folding chair, waiting to cast hers.",
+     "See that amber reflection on the screen? We took those flats out of the count. The sale still wins by one."
+    ]
+   },
+   {
+    "id": 116,
+    "f": 2,
+    "name": "Holly Peters",
+    "role": "Nursery aide",
+    "look": 14,
+    "intro": "Mum took the wedding film out every anniversary. This year I had to take it to her. The lift stopped a floor short.",
+    "ask": [
+     "How did Olive get downstairs?",
+     "You opened the committee tin."
+    ],
+    "reply": [
+     "Four neighbours and a kitchen chair. They sang the whole way down so she wouldn't hear them breathing.",
+     "Dad keeps the spare key in the sugar. I haven't put sugar in my tea since I was twelve."
+    ],
+    "trust": 0,
+    "again": "Mum recorded that little bit at the end in the union hall. She kept a copy with the roof papers. Listen before you let Dad run it.",
+    "after": [
+     "We got the first ride in the lift. Mum asked the man at the door if we needed a ticket to come back.",
+     "Dad's learning the words to the song. We're carrying her up together this time.",
+     "Mum's put her chair by the new lift. Every time it stops she asks who's coming for tea."
+    ]
+   },
+   {
+    "id": 129,
+    "f": 2,
+    "name": "Martin Frost",
+    "role": "Housing committee chair",
+    "look": 23,
+    "intro": "My mother walks up those stairs twice a day to teach. She stops at every landing and pretends she's checking the mail.",
+    "ask": [
+     "Who bought your vote?",
+     "What would one lift cost?"
+    ],
+    "reply": [
+     "Ask the committee. They'll give you a number. Then ask them how many stairs they've climbed this week.",
+     "A year's rent on the roof would cover it. We could lease the landing lights if the old deed still held."
+    ],
+    "trust": 1,
+    "again": "I counted the meal slips. I counted the lamps. Prove the vote can't stand and I'll put my own name on a new proposal.",
+    "after": [
+     "My mother handed me her key this morning. She said I'd paid too much for it.",
+     "Every neighbour wants the chair now. I've left the committee door open. Nobody's walked in.",
+     "I'm collecting signatures in person. My mother made me read the whole thing twice. Fair enough."
+    ]
+   },
+   {
+    "id": 138,
+    "f": 1,
+    "name": "Olive Peters",
+    "role": "Wedding film splice",
+    "record": true,
+    "intro": "Daniel, turn the projector down a little. That's the roof deed under my bouquet. We signed it the day we married.",
+    "again": "The roofs belong to the tenants together. We can rent the landing lights and keep the flats. But only while the sale is still open."
+   }
+  ],
+  "options": [
+   "Screen the sale",
+   "Halt the screening",
+   "Lease the roof rights"
+  ],
+  "stakes": "A sale pays for the lifts and costs families their homes. A freeze keeps the flats and leaves people stranded upstairs.",
+  "echo": "The route lights have a rental value of their own. The roof deed may still cover them."
+ }
+]
