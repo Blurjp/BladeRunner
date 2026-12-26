@@ -2,6 +2,48 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V57 · House Lights
+
+Beth Mercer has a part in a film she has never seen. The programme says she plays herself. Across the bridge from the Merrow, a woman is painting a sea on the inside of the curtain. At seven the Crown opens its doors.
+
+[**Play the offline 3D chapter**](play/House_Lights_V57.html) by choosing **Download raw file** on GitHub and opening the saved HTML in a browser with WebGL 2. It includes the renderer, models and English script. Sound is optional. If WebGL is unavailable, a map and the same choices remain playable. The new scenes use subtitles and environmental sound. No new recorded voices are included.
+
+### Getting to the Crown
+
+- **House Lights** starts on Bridge Street. Pick a history with **1–6**, then **E**, or press **O** to import a completed Merrow save. You can start here without playing the earlier cases. **G** takes you to the first lead, **J** to the other. Press **E** when you arrive. Decide what to say with **1–3**. **Esc** steps away without losing your place.
+- Walk with **WASD**, run with **Shift** and drag to turn. **V** switches camera. During projection it changes between the lens and the wide view. **Z** changes the weather, **Q** toggles the map, **M** toggles sound and **K** opens the notebook. Touch controls are available in the standalone.
+- Out of dialogue the number keys take you to the box office, stage, booth, hotel desk, laundry or Room 206 in order. **U** approaches the lift. Choose **7**, **8** or **9** inside, then **E** to step out. You can walk the same routes by hand. The sky and traffic beyond the railing are scenery in this standalone.
+- In **Wren57.html** and the full campaign, start at *The Far Wall* or continue your own Orchard Rise save. **6** leads to Coach 04 after the baths. Finish the ride and the hotel shift. **X** leads to the Crown on foot or from Wren’s deck while docked at Orchard Rise. The theatre is open for exploration before the case begins. **G** and **J** follow the case once the night shift ends. Visit earlier stops again after the show.
+- **P** exports the current chapter. When a world was imported, **B** exports a copy with the new choices while keeping your world position. To continue at the Crown in the larger edition, travel back to the current lead. V57 uses its own local save slots and can read older ones. Export before changing browsers or moving files.
+
+### Build and test
+
+Use Node 24, Python 3, the pinned npm dependencies and the packed assets in this branch. To rebuild only the standalone, run `npm ci`, `node packHouse57.mjs` and `node release57.mjs`. The first HTML keeps source readable for inspection. The smaller production download is **House_Lights_V57.html**. Both are self-contained.
+
+~~~sh
+python3 unpack25.py --verify
+npm ci
+node packHouse57.mjs --check
+GOMAXPROCS=2 GOMEMLIMIT=2450MiB python3 apply57.py
+for f in *{38..57}_test.mjs
+do
+  node "$f" || exit 1
+done
+~~~
+
+The full build also writes **Wren57.html** and **D09-V57.html**. The following checks use Python Playwright and Chromium. Set **CHROME_BIN** to the local executable. The test scripts use a software GPU here. **DRAW_STRIDE57** can skip intermediate draws while preserving live rendering at the sampled checkpoints. The game itself always renders normally.
+
+~~~sh
+DRAW_STRIDE57=480 python3 prove57.py
+DRAW_STRIDE57=480 RELEASE57=1 python3 prove57.py
+python3 crownJourney57.py
+python3 entry57.py
+~~~
+
+The story suite covers 54 routes, all six prior histories, both orders of investigation and 12 print sequences. The walking and Wren suites check collision, elevator rides, interrupted conversations, return trips, invalid saves and consequences after the show. Browser checks cover desktop and phone-sized standalone views, a Wren visit from a hotel save and a full campaign start followed by a V56 migration and mid-scene resume. These checks sample specific routes. They do not measure frame rates on a gaming GPU.
+
+[Story](house57.mjs) · [Hotel handoff](fare57.mjs) · [Theatre](crown57.js) · [Ada](ada57.js) · [Projector](prints57.js) · [Bridge Street](southsky57.js)
+
 ## V56 preview · The Warm Side
 
 The night porter at the Merrow answers the second call first. Look at the pillowcase under her pencil. It has the guest’s room number on one side and four missing hours on the other.
