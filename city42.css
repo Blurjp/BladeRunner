@@ -1,0 +1,8 @@
+.sky28.concourse39.casebook41 section{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;inset:17% 5.3% 4%;gap:.46em 2.1em;scrollbar-color:#c1895c #192d35;padding-right:.5em}
+.sky28.concourse39.casebook41 h3{font-size:1.32em;margin:.22em 0}
+.sky28.concourse39.casebook41 article{font-size:.93em;position:relative;padding:.41em 0}
+.sky28.concourse39.casebook41 article button{margin-top:.43em}
+.sky28.concourse39.casebook41 p{font-size:1.04em;margin:.21em 0}
+.sky28.concourse39.district41 footer{flex-wrap:wrap}
+@media(min-aspect-ratio:3/2) and (min-width:960px){.sky28.concourse39.casebook41 article button{position:absolute;right:.2em;top:.4em;font-size:.92em}.sky28.concourse39.casebook41 h3{margin-bottom:.42em}}
+@media(max-width:670px){.sky28.concourse39.casebook41 section{inset:20% 4% 2%;font-size:11px}.sky28.concourse39 header nav button{font-size:10px}}

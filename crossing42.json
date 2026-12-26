@@ -1,0 +1,203 @@
+{
+ "title": "Above the Mark",
+ "cases": [
+  {
+   "title": "The Spare Seat",
+   "sites": [
+    12,
+    19,
+    14
+   ],
+   "cast": [
+    15,
+    0,
+    74
+   ],
+   "record": "June Park",
+   "object": "Harness reel",
+   "action": "Pull out the webbing",
+   "clue": "Two sets of stitch holes on a single strap.",
+   "invite": "Find Yusuf at the Low Tide counter.",
+   "a": "Who sets the second place?",
+   "b": "How heavy was the baggage?",
+   "c": "What did June call you?",
+   "d": "Whose name is on the strap?",
+   "options": [
+    "Sign the passenger slip",
+    "Give June the reel",
+    "Offer two sworn statements"
+   ],
+   "cost": "A passenger can claim a pension. Someone signed the cargo slip."
+  },
+  {
+   "title": "Above the Mark",
+   "sites": [
+    15,
+    23,
+    16
+   ],
+   "cast": [
+    5,
+    23,
+    75
+   ],
+   "record": "Wendy Moss",
+   "object": "Tide gauge",
+   "action": "Free the brass float",
+   "clue": "The city raised zero by the height of one doorstep.",
+   "invite": "Look for Hugo in the cold store.",
+   "a": "Where was your bed?",
+   "b": "Did you change the scale?",
+   "c": "Why do you sleep up here?",
+   "d": "Who bought the new gauge?",
+   "options": [
+    "Restore the old zero",
+    "Leave the marker alone",
+    "Publish both readings"
+   ],
+   "cost": "A corrected gauge proves the damage and condemns the flats above the market."
+  },
+  {
+   "title": "House Lights",
+   "sites": [
+    13,
+    21,
+    18
+   ],
+   "cast": [
+    22,
+    7,
+    76
+   ],
+   "record": "Ellis Grey",
+   "object": "Cue drum",
+   "action": "Turn to cue thirteen",
+   "clue": "A distress frequency is cut into the applause track.",
+   "invite": "Meet Tess on the night watch at Signal House.",
+   "a": "Were you on stage?",
+   "b": "Is the signal still live?",
+   "c": "Why flowers for an empty box?",
+   "d": "Which lift still runs?",
+   "options": [
+    "Call the coast station",
+    "Give Kai the master",
+    "Play the uncut interval"
+   ],
+   "cost": "A live call sends a rescue crew. A private copy leaves the harbour record untouched."
+  },
+  {
+   "title": "The Dry Room",
+   "sites": [
+    17,
+    20,
+    22
+   ],
+   "cast": [
+    4,
+    2,
+    77
+   ],
+   "record": "Grace Ford",
+   "object": "Deposit box",
+   "action": "Lift the false bottom",
+   "clue": "The keys fit a floor missing from every survey.",
+   "invite": "Ask Della about the votive keys at Saint Elmo.",
+   "a": "Which one did you keep?",
+   "b": "Is anyone still paying rent?",
+   "c": "Why did you keep her handwriting?",
+   "d": "How many accounts?",
+   "options": [
+    "Transfer the deed to the bank",
+    "Leave it with Della",
+    "Open a residents' trust"
+   ],
+   "cost": "Two accounts from the waterfront can establish occupancy. A public hearing will name the residents."
+  }
+ ],
+ "script": [
+  {
+   "A": "Two cod suppers every Thursday. She tips on both. The kitchen wants to know if they should keep the other one hot.",
+   "Aa": "My sister June. She used to kick me under the table for reading my paper while she ate. Now she buys me one.",
+   "Ab": "Eighty kilos exactly. Nobody weighs eighty kilos exactly. That's what we were allowed to write for a wheelchair and a bag.",
+   "A2": "Ask Nina at Eden what she signed for. Drydock Nine kept the safety belt when they broke up the old ferry.",
+   "B": "June's trying to get a survivor's pension. The form wants the number off her husband's seat. He came ashore on my lap.",
+   "Bc": "She called me his other wife. She was laughing. I was still trying to get the buckle off my uniform.",
+   "Bd": "I put my own name down. Medical freight went first. Walking passengers waited on the shingle.",
+   "B2": "I do remember the colour of the thread. Orange. He'd mended the strap with fishing line so it'd show up in the dark.",
+   "C": "Yusuf, it's June. I took his coat in for the sleeves. They found your ticket in the pocket.",
+   "C2": "I know who gave up the seat. Stop buying his dinner and come and eat it.",
+   "ready": "I can sign for him. Then they ask why Nina listed him as freight. I haven't asked her what they'd take away.",
+   "opt": "She offered to go first. If I give them my ticket as well, they'll have to hear us together.",
+   "o0": "All right. I'll use my good pen. I suppose this is the last time I sign his name.",
+   "o1": "I'll wrap it in the paper. I want her to find it when I'm still there.",
+   "o2": "Two chairs at the hearing. I'll bring the crossword. Nina cheats something terrible.",
+   "f0": "They've stopped my shifts. June came over with enough fish to see me through the week.",
+   "f1": "She's wearing a little orange thread round her thumb. She asked me to tell you that.",
+   "f2": "We lost the first hearing. On the way out six people asked where you get the forms.",
+   "ride": "I saw you get off the train. You held the doors for a man with a chair. It's a habit, isn't it?"
+  },
+  {
+   "A": "Fish in the stairwell again. The city says the last flood missed us by eleven inches. Look at the ice in my boots.",
+   "Aa": "Third landing, behind the blue door. Malcolm and I used to measure our boy against it. Pencil marks all the way up.",
+   "Ab": "I moved one brass screw. They said there was a new standard. They even sent me a little training film.",
+   "A2": "The gauge is in the Flood Office. Get Malcolm to read you the weather from his window at Sun Court.",
+   "B": "I can see our old kitchen from this balcony. Sometimes I ring the phone down there. It still works.",
+   "Bc": "Because from here the whole street looks dry. I have to tell people that at six every morning.",
+   "Bd": "The same company that bought the rights to the word moderate. I wish that were a joke.",
+   "B2": "Wendy sent me both readings. I put one on air. Hugo heard the other one on the answerphone.",
+   "C": "Mal, it's Wendy on the first shift. Water's at the top of the blue step. The dial's still on zero.",
+   "C2": "I can hear a telephone under the floor. Will you please stop ringing it?",
+   "ready": "The landlord has a van waiting outside. You set that needle back, he'll have everybody out by breakfast.",
+   "opt": "Malcolm kept a second channel open. We can give the height above the step and the height above the sea.",
+   "o0": "There. That's what eleven inches sounds like. Everybody upstairs dragging a bed across the floor.",
+   "o1": "I'll put a little pencil line here. At least the next plumber will wonder what it's for.",
+   "o2": "Hold the microphone down by my feet. He can do the numbers. I'll do the weather.",
+   "f0": "I found the blue door on a skip. The caretaker helped me get it in the lift.",
+   "f1": "They renewed my contract this morning. That's how I knew you'd left it alone.",
+   "f2": "Hugo came over after the show. We sat on the balcony and measured the rail for a child who's thirty now.",
+   "ride": "Your landing lights came right through the kitchen window. For a moment I could read the pencil marks."
+  },
+  {
+   "A": "Hear that little stumble? Someone claps a beat too soon. Every night, just as the last ferry pulls in.",
+   "Aa": "Up in the flies with a pair of shoes in my hands. I did the footsteps for a woman who couldn't walk any more.",
+   "Ab": "The applause is on a loop. The three knocks underneath it change with the tide.",
+   "A2": "I cut the original drum at the Lark. Kai keeps a receiver in the greenhouse at Winterglass.",
+   "B": "You can tell which seats at the opera are empty. Those are the ones that get fresh flowers.",
+   "Bc": "My dad bought a season ticket when he lost his hearing. Said the best bit of an opera was getting dressed.",
+   "Bd": "The service lift. It goes down two floors past the stalls, into the old harbour relay.",
+   "B2": "I put a bell on the lift. Dad knocks the same rhythm back through the pipes. Last night he missed a beat.",
+   "C": "Tess, this is Ellis in the pit. I've got six men from the harbour here. They say their shift ended twelve years ago.",
+   "C2": "If the steward comes looking for them, give us another interval. I'll pay the musicians.",
+   "ready": "The coast station thinks it's a boat in trouble. If they follow the sound they'll find the room beneath the theatre.",
+   "opt": "Kai can get the doors open for one interval. If you let the audience hear it, somebody might recognise a voice.",
+   "o0": "They're sending the launch. I'll stay on the line and talk them down the stairs.",
+   "o1": "Tell him not to turn it over. The back is my first audition. I was eight.",
+   "o2": "I've got the house lights up. Look at them. Nobody's getting out of their seat.",
+   "f0": "My dad came up in the service lift with a paramedic. He complained about the music all the way.",
+   "f1": "I wound it up for him. He put a finger on the drum and kept it there until the end.",
+   "f2": "Six people left their seats and went downstairs. Seven came back. One of them had to sit on my coat.",
+   "ride": "The rail makes a low note under the glass. I can tell how many cars are coming before I see them."
+  },
+  {
+   "A": "Leave one key in the dish. Otherwise the next person thinks we're closed. Have you ever seen a church with a closing time?",
+   "Aa": "The one with the bit of green wool. Grace tied it on so I could feel for it without putting the light on.",
+   "Ab": "The bank gets a penny a month for every bed. Same standing order since the night we carried the mattresses upstairs.",
+   "A2": "They took the deposit box to Vale Museum. Ada at Branch Bank will know what they left in it.",
+   "B": "Every month Grace came in for change. Forty little copper coins. I made her count them back to me.",
+   "Bc": "She had a beautiful capital D. For a year that was the only way I knew she was still writing to Della.",
+   "Bd": "Forty beds, one account. One owner on paper. An owner needs an address and the floor doesn't exist.",
+   "B2": "The museum thinks the keys are an installation. The label says the artist wishes to remain anonymous.",
+   "C": "Della, if you hear this, you found the little catch. I'm leaving the dry room to the people who sleep there.",
+   "C2": "Ada has the forms. Give her the green key. I should have done it years ago.",
+   "ready": "A penny a month kept us invisible. The minute I sign this someone's going to come round with a tape measure.",
+   "opt": "Ada found two names in the harbour files. They'll stand up with us. We could put all forty names down.",
+   "o0": "Take the dish as well. If the bank wants to be a landlord it can sit here and hand out the keys.",
+   "o1": "You'd better take the green one. I'll have the lock changed in the morning.",
+   "o2": "Forty signatures. We'll need the long table from the vestry. And a pen that works on damp paper.",
+   "f0": "The first thing they did was send me a key. I can't remember when I last had one of my own.",
+   "f1": "She turned the dish over after closing. Grace had written my address underneath it.",
+   "f2": "Della came in with a roll of pennies. This time I let her do the counting on my side of the glass.",
+   "ride": "Your ship passed the museum just now. Every key in the case swung the same way except one."
+  }
+ ]
+}

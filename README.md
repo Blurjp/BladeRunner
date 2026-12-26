@@ -2,6 +2,66 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V42 · Above the Mark
+
+Hugo opens the cold store in the morning and finds fish on the third landing. According to the Flood Office, the river never reached his boots.
+
+Download the standalone HTML and open it in a desktop browser with hardware acceleration. Choose **High Water**, then press **O** and **0** (letter O, then zero) to enter Station Six. A portable V41 save can be imported with **Load save**.
+
+### A flight to Saltworks
+
+1. Press **B** to walk to the nearest pad. If Nightjar is elsewhere, call it with **E** and wait for it to park. Walk up the illuminated ramp with **WASD** and drag to look around. You can also press **E** at the ramp for a guided walk to the right armrest. Moving manually cancels the guide.
+2. At **Sit down**, press **E** and let Eli settle. Press **E** again at **Take off** to close the hatch and lift. Press **Esc** while the hatch closes to cancel. The camera stays behind Eli by default.
+3. Fly with **W/S** for thrust, **A/D** to turn, **E/Q** for altitude, **Shift** for boost and **X** to brake. **V** switches the flight deck and chase cameras. Press **4** for the approach to Saltworks. Above 12 m you can press **Esc** to fly manually again.
+4. After landing, wait for the ramp to extend. **F** stands up. Walk through the cabin to the open door or press **R** to follow the aisle onto the pier. You can also take off again without leaving the chair.
+5. Walk to Union Cold or press **I** then **6** to start Hugo's case. **E** talks or examines evidence. For the next leg, **Y** walks to the train, **E** boards or calls it, **5** takes it to Highgarden and **E** steps out after the doors open. The aisle remains open in transit.
+
+![Nightjar and the new river districts, captured from the WebGL build](docs/Above_the_Mark_V42.jpg)
+
+### River Line
+
+The train and Nightjar use the same stop numbers. Choose **1** for Station Six, **2** for Crown Market, **3** for Northlight, **4** for Saltworks or **5** for Highgarden. Follow the bridges on foot to cover the same ground. **N** opens the map, **Z / X** turn its pages and choosing a destination starts a guided walk. On the street **F** heads to Low Tide in Saltworks. **L** saves and exits and **P** exports a portable save.
+
+| New district | Open doors |
+| --- | --- |
+| Saltworks | Low Tide, Signal House, Drydock 9, Union Cold, Flood Office, Saint Elmo |
+| Highgarden | The Lark, Eden Pharmacy, Branch Bank, Winterglass, Vale Museum, Sun Court |
+
+**I** opens all eight case files. The new investigations can be played in any order. **G** follows a lead in the river districts. Return to the second witness after filing.
+
+* **5 · The Spare Seat** — Every Thursday June pays for two dinners. Yusuf needs to know how long to keep the other one hot.
+* **6 · Above the Mark** — Hugo has a pair of ruined boots and a complaint the city won't take.
+* **7 · House Lights** — Tess hears somebody clap one beat early every night at the last ferry.
+* **8 · The Dry Room** — Della asks you to leave a key in the dish at Saint Elmo. Someone else has been counting them.
+
+Each case has two immediate filing choices and a third that requires both witnesses' trust. The Dry Room also checks for two prior filings among the new cases. Eight returning residents have new conversations. June Park, Wendy Moss, Ellis Grey and Grace Ford appear in recordings. There are six additional passing pedestrians. The 76 new synthetic English lines total 6 minutes 56 seconds across all routes.
+
+The local Nightjar cabin, platforms, streets and new ground floors share a WebGL scene. You can walk in the parked ship and remain seated in flight. Approaches and touchdowns use the five marked pads. The skyline beyond the explored corridor is scenery. The older full-size Nightjar and story train missions retain their separate scenes. This release leaves the Unreal project unchanged.
+
+### Build and check V42
+
+On the compact GitHub branch run **python3 unpack25.py --verify** first. The full bundle includes the expanded assets. See the V34 prerequisites below. Set **CHROME_BIN** to a Chromium executable for browser checks. The release build writes **D09.html**.
+
+~~~sh
+npm ci
+python3 apply42.py
+for f in *42_test.mjs case41_test.mjs case40_test.mjs half39_test.mjs
+do
+    node "$f" || exit 1
+done
+WIDTH=660 TEST42=1 python3 review42.py
+python3 smoke42.py
+WIDTH=988 CAP="$(python3 capture42.py --list)" python3 review42.py
+python3 capture42.py
+~~~
+
+The smoke test uses keyboard events on the standalone game. For software-only machines, **DRAW_STRIDE42=120 DPR42=.27** samples WebGL draws while retaining the game clock and inputs. To record the continuous Saltworks to Highgarden demonstration use a fresh output directory. The capture driver advances two simulation steps per frame and checks that the world, avatar and hull stay attached. The silent clip shows game time at 12 frames per second. It does not measure GPU performance.
+
+~~~sh
+WIDTH=800 MOVIE42=/tmp/nightjar42 python3 review42.py
+ffmpeg -framerate 12 -i /tmp/nightjar42/%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 16 -movflags +faststart Nightjar_V42.mp4
+~~~
+
 ## V41 · Borrowed Names
 
 Rafi knows the sound of his father's hand. He filed the catch himself. This week he heard it on three different patients. The hospital wants two of them charged with theft.
