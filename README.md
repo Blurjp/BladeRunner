@@ -2,6 +2,57 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V51 · Change of Watch
+
+“Can you feel that through your feet? When I was little I thought anybody on a boat could tell which one it was.”
+
+Iris Ward came back in a little crew launch. She has an address written on a ferry slip. The route takes Eli through the last lock, under the middle span and into a former maternity ward on West Pier.
+
+### Standalone edition
+
+Open **Wren51.html** locally in a desktop browser, pick a history with **1**, **2** or **3**, then press **E** to begin. **O** previews a Wren save or a V50 or V51 campaign export after Room Tone. If Wren is already in progress, your current position and conversations come with it. Confirm with **E**. The chapter keeps a separate local slot. Its exports only load in the standalone edition. Use the full game for an ongoing campaign. The two editions share the same story, sound, boat, walking controls and scenery. The smaller edition uses a simpler model of Eli and omits the rest of the city. **F** hides or restores the interface in free play. **Y** toggles voice independently of the harbour sounds.
+
+### Starting the crossing in the full game
+
+* Finish **Room Tone**. Press **F** at North Apron or Tide House. This opens a separate scene for the last 1.47 km. The earlier journey and your statement remain available. **Esc** steps away from a conversation, cancels a walk or returns to the earlier district. **F** resumes the crossing.
+* A new player can choose **High Water**, then **O** (letter), **0** (zero), **K**, **9**. Pick **3**, **4** or **5** for a Wren history, press **G** and walk to the bench. Check the account there. Only **8** at Bay 2 commits those decisions. **1** and **2** enter Room Tone. For the entire trip take **K → 8** instead.
+* **L** saves and exits. **P** exports a portable save. If the V50 save is visible and there is no new save, it carries forward. When switching filenames, export from the old build and use **Load save** on the new one if needed.
+
+### Playing
+
+* **WASD** walks. Use the arrows or drag to look. **Shift** runs. **G** follows a lead on foot. **E** talks, examines and advances. Click replies or use their numbers. **R** replays. **M** mutes. **K** opens Eli’s field notes and pauses the crossing. Use the arrows to scroll.
+* After talking to Iris, **H** walks to the helm and **E** takes the wheel. **W/S** command forward or reverse thrust. **A/D** turn. **Space** brakes. Watch the lateral bar for the banks. **N** switches the bow light. **Z** cycles weather. **V** switches between the chase camera and the windscreen. **C** puts the camera over Eli’s shoulder.
+* **G** at the wheel engages the automatic crossing. **T** reverses its destination while under way. Use **E** to leave the wheel with the automatic pilot engaged or while tied up. Walk to Iris with **I**. Return with **H** and **E**. Manual thrust, steering or braking takes over. The launch can travel both ways.
+* At West Pier, leave the helm and walk off the boat or follow **G**. The five station shortcuts inside the ward are **1** bed, **2** clock, **3** locker, **4** window and **5** telephone. **J** answers the signal, once per flash. The window offers another chance to answer. Left and right adjust the time cards. **A** helps with the arithmetic. The investigation works with sound muted. If you listen to the running engine when Iris asks, you can hear two taps followed by a knock on the port side.
+
+### What carries forward
+
+The first meeting depends on the recording, the guide, and small choices in the previous chapter. Your actions on the water and in the ward affect which replies are available. You can hang up to look around before signing. The room and field notes keep your statement. The return crossing has its own short scenes. Speech uses 97 original English synthetic takes across all variants. The water uses a shader with simulated light reflections. The physics model handles wind, banking, inertia, fenders and assisted mooring. The canal traffic is scenic. Only Wren is pilotable in this scene. Boat Nine still follows its own script at Tide House.
+
+### Build and check
+
+Use Python 3.10 or newer and a current Node installation. On the compact GitHub branch, run **python3 unpack25.py --verify** first. The Git bundle contains the expanded assets. Speech is already included.
+
+~~~sh
+npm ci
+python3 apply51.py
+for f in *44_test.mjs *45_test.mjs *46_test.mjs *47_test.mjs *48_test.mjs *49_test.mjs *50_test.mjs *51_test.mjs
+do
+  node "$f" || exit 1
+done
+~~~
+
+Open **D09.html** in a desktop browser with hardware acceleration and WebGL 2. Browser checks use Python Playwright and **CHROME_BIN** for the path to Chromium. The production smoke test uses real keyboard input and samples drawing on software renderers. Set **DRAW_STRIDE48=1 CLOCK48=1** for full rendering in real time. The review uses a controlled clock for screenshots. The captures use the Wren edition with the interface hidden. The development replay is separate from both browser tests.
+
+~~~sh
+RESUME48=1 python3 smoke51.py
+RETURN51=1 python3 prove51.py
+WIDTH=1168 python3 review51.py
+python3 capture51.py
+~~~
+
+[In-game frames](docs/Change_of_Watch_V51.jpg) · [Story and dialogue](watch51.mjs) · [Helm](tide51.mjs) · [Boarding](walk51.mjs)
+
 ## V50 · Room Tone
 
 “I was so pleased with those boots I used to wear them on the train.”
