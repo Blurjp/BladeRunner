@@ -1,0 +1,46 @@
+.sky28.concourse39{background:linear-gradient(180deg,#030914bd,transparent 27%,transparent 52%,#02142294 76%,#030a12fc);color:#fcf8ef;font-size:clamp(12px,1.05vw,20px)}
+.sky28.concourse39 header{top:3.7%;gap:1em}
+.concourse39 header>div{min-width:max-content;text-shadow:0 1px 10px #020910}
+.concourse39 header h2{font:400 clamp(28px,3.4vw,66px)/1.1 "Liberation Serif",Georgia,serif;margin:.1em 0}
+.concourse39 header label,.concourse39 .way39 label,.concourse39 section label,.concourse39 footer label,.concourse39 small,.concourse39 .dials39 label{font:500 .86em/1.45 "DejaVu Sans Mono",monospace;letter-spacing:.105em;text-transform:uppercase;color:#ffce92}
+.concourse39 footer{bottom:4%;display:block;text-align:left}
+.sky28.concourse39 button{padding:.59em .88em;line-height:1.15;font-size:.94em;background:#071621d9;white-space:nowrap}
+.sky28.concourse39 button.gold28,.sky28.concourse39 button.selected39{color:#13222a;background:#ffca88;text-shadow:none}
+.sky28.concourse39 button:hover,.sky28.concourse39 button:focus-visible{color:#061820;background:#cef7ee;text-shadow:none}
+.concourse39 footer p,.concourse39 .task39{font:400 clamp(17px,1.66vw,33px)/1.32 "Liberation Serif",Georgia,serif;color:#fff9e9;text-shadow:0 2px 8px #00111c;margin:0 0 .66em;padding:0;max-width:min(89vw,50em);text-wrap:pretty}
+.concourse39 .move39{font-size:.89em;color:#c0dfe1;letter-spacing:.04em;margin-bottom:.87em}
+.concourse39 .task39{margin-bottom:.25em}
+.concourse39 footer small{display:block;margin-bottom:.8em;text-transform:none}
+.concourse39 .way39{position:absolute;right:3.1%;top:14.5%;display:flex;align-items:center;gap:1.35em;background:#04131ecc;border-right:2px solid #91e4db;padding:.8em 1.1em}
+.concourse39 .way39 label{color:#c6f5ef}
+.concourse39 .range39{color:#ffce92;font:500 1.06em monospace;letter-spacing:.05em}
+.concourse39 .time39{width:95%;height:2px;background:#86d0df42;margin-top:.45em}
+.concourse39 .time39 i{display:block;width:100%;height:100%;background:#ffc982;transform-origin:left;transform:scaleX(0)}
+.concourse39 .dials39,.concourse39 .log39{position:absolute;top:28%;left:3.1%;padding:1.1em 1.24em;background:linear-gradient(105deg,#041824fc,#041622d9);border-left:2px solid #ffbd75}
+.concourse39 .dials39{width:22.8%;min-width:168px}
+.concourse39 .dials39>div{display:flex;gap:.43em;margin:.85em 0}
+.concourse39 .dials39 b{font:400 2.19em monospace;background:#07141d;color:#9cbfc5;padding:.14em .29em;border:1px solid #8cc4ce52}
+.concourse39 .dials39 .on39{border-color:#ffce91;color:#ffd69c}
+.concourse39 .dials39 small,.concourse39 .log39 small{display:block;color:#c2dbe2;text-transform:none;letter-spacing:.01em}
+.concourse39 .log39{top:20%;width:min(54vw,768px);max-height:61%;overflow:auto;pointer-events:auto}
+.concourse39 .log39 p{margin:.35em 0 .74em;font:400 1.02em/1.36 system-ui}
+.concourse39 .log39 article{border-top:1px solid #75b8cc38;padding-top:.51em}
+@media(max-height:600px),(max-width:920px){
+ .sky28.concourse39 header{gap:.45em;top:2.8%}
+ .sky28.concourse39 nav{gap:.26em}
+ .sky28.concourse39 button{font-size:11px;padding:.48em .55em}
+ .concourse39 .dials39{padding:.65em .78em;top:27%}
+ .concourse39 .dials39>div{margin:.53em 0}
+ .concourse39 .dials39 b{font-size:1.7em}
+ .concourse39 .way39{top:19%;padding:.5em .84em;gap:.65em}
+ .concourse39 .log39{width:62vw}
+ .concourse39 footer p,.concourse39 .task39{font-size:16px;line-height:1.21}
+}
+.sky28.letter39{background:linear-gradient(90deg,#030f1cef 0%,#03111bd9 36%,transparent 68%),linear-gradient(0deg,#020914de,transparent 25%);color:#fff8ea}
+.sky28.letter39 article{position:absolute;left:4%;top:47%;transform:translateY(-50%);width:41%;text-shadow:0 1px 8px #030d16;font-size:clamp(15px,1.68vw,34px)}
+.letter39 article h2{font:400 2em/1 "Liberation Serif",Georgia,serif;margin:.36em 0}
+.letter39 article p{font:400 1.03em/1.35 "Liberation Serif",Georgia,serif;margin:.5em 0;text-wrap:pretty}
+.letter39 article label,.letter39 article small{font:.64em/1.35 monospace;letter-spacing:.11em;text-transform:uppercase;color:#ffc990}
+.sky28.letter39 footer{bottom:6%;left:4%}
+.sky28.letter39 button{font-size:clamp(11px,1.12vw,21px);padding:.66em .91em}
+@media(max-height:460px){.letter39 article h2{font-size:1.65em}.letter39 article p{line-height:1.23}.sky28.letter39 article{width:45%}}

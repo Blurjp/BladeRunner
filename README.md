@@ -2,6 +2,53 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V39 · Half Fare
+
+Someone has been paying to keep a child's glove in a railway locker for thirty years. Tonight the charge appears on Eli’s payslip. The last driver on the night line remembers the stop. Eve remembers the other side of the window.
+
+Download the standalone HTML and open it in a desktop browser with hardware acceleration enabled. Choose **High Water** and press **O → 0** (the letter O, then zero). Use **Load save** on the title screen to bring a V38 export into a different local file. If the save opens at the alterations counter, **Z** goes to the hall. The counter case can be played before or after the new investigation.
+
+![Station Six and the night post aboard the train, captured in game](docs/Half_Fare_V39.jpg)
+
+### Explore Station Six
+
+| Input | Action |
+| --- | --- |
+| WASD / Shift | Walk or run on the public side of the counter and down the concourse. |
+| Drag / arrow keys / V | Look around or switch between first person and third person. The camera pulls in near walls. |
+| G / 1–6 | Walk to the next lead or to a specific person, object or gate. Manual movement cancels the walk. |
+| E / Enter | Interact nearby or advance a single line. Use the numbered choices or click to make a decision. |
+| J / H | Check field notes or hide the walking interface. The bells also have a visual count. |
+| 0–9 / arrows / E | Set the fare wheels and press the punch. |
+| T / R / M | Toggle automatic advances during dialogue, replay or toggle audio. |
+| C / Z | Switch from the hall to *Room to Grow* and back. At the counter, the V38 controls below still apply. |
+| L / P / Esc | Save and exit from the hall, export a save or step back. S moves backwards here. |
+| B on the train | After filing, walk to the night post in the assigned car. Answer the letter and ride one stop. Read the reply at the box or hear it later on the station phone. |
+
+The case remembers which file was already on the counter when the investigation began. Talk to people again after examining the glove. At the departure gate, each filing opens a different existing platform. Boarding uses a scene change. Mail travels with the train. Your answer remains in the save even when you leave the car.
+
+The four English voices use 66 synthetic clips totalling 7 minutes 42 seconds across all routes. Nina and Ada appear at the counter. Eve and Graham are heard remotely. The game uses the existing character rigs and portrait textures. The concourse, mechanisms and train post box are real-time WebGL geometry. This release covers the public hall and the train interactions. The Unreal project is unchanged.
+
+### Build and verify
+
+On the compact GitHub branch, run **python3 unpack25.py --verify** first. The Git bundle includes the expanded assets. Use the V34 prerequisites and point CHROME_BIN at a Chromium executable for the Playwright tests. The English voice files and mouth timing data are included. Building from source creates **D09.html**.
+
+~~~sh
+npm ci
+python3 apply39.py
+node walker39_test.mjs
+node fares39_test.mjs
+node hall39_test.mjs
+node half39_test.mjs
+node seam38_test.mjs
+TEST39=1 python3 review39.py
+python3 smoke39.py
+WIDTH=1088 CAP="$(python3 capture39.py --list)" python3 review39.py
+python3 capture39.py
+~~~
+
+With Blender 4.3 and Chromium available, **python3 fares39_export.py** produces a packed Blender scene with seven camera shots and a neutral GLB in metres. It contains the locker bank, glove, punch, telephone and associated fixtures. The 252 frames at 24 fps illustrate the moving parts using demonstration digits. The separate export omits the actors, the building and the train.
+
 ## V38 · Room to Grow
 
 Eve North has until the last ferry leaves to prove where she slept the winter the river came in. The coat she remembers has Eli’s name in it. At the Station Six alterations counter, Nina Cole and Ada Finch disagree about who wore it last.
