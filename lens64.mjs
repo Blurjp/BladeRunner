@@ -1,0 +1,244 @@
+import {makeCrowd64} from './crowd64.mjs'
+import * as T from 'three'
+import {pavement64,cityEnv64,dice64} from './wet64.mjs'
+import {district64,glow64} from './district64.mjs'
+import {makeFreight64} from './freight64.mjs'
+import {makeInterceptor64} from './interceptor64.mjs'
+import {makeShops64} from './shops64.mjs'
+import {bound64} from './drive64.mjs'
+const clamp=bound64
+function finish64(renderer){
+ // Blur hot pixels at quarter-resolution, then composite the highlights in linear space.
+ const quad=new T.PlaneGeometry(2,2),camera=new T.OrthographicCamera(-1,1,1,-1,0,1)
+ const hdr=renderer.extensions.has('EXT_color_buffer_float')
+ const make=(depthBuffer=false)=>new T.WebGLRenderTarget(1,1,{depthBuffer,type:hdr?T.HalfFloatType:T.UnsignedByteType})
+ const image=make(true),half=make(),soft=make()
+ const v='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xyz,1.);}'
+ function pass(code){
+  return new T.Mesh(quad,new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{source:{value:null},bloom:{value:null},stepSize:{value:new T.Vector2()},day:{value:0}},
+   vertexShader:v,fragmentShader:'varying vec2 u;uniform vec2 stepSize; uniform float day;uniform sampler2D source,bloom;\n'+code}))
+ }
+ const horizontal=pass(`void main(){
+  vec3 c=vec3(0.);
+  for(int i=-5;i<=5;i++){
+   vec3 s=min(texture2D(source,u+stepSize*float(i)).rgb,vec3(3.));
+   c+=s*smoothstep(.28,.92,max(s.r,max(s.g,s.b)))*exp(-.089*float(i*i));
+  }
+  gl_FragColor=vec4(c*.173,1.);
+ }`)
+ const vertical=pass(`void main(){
+  vec3 c=vec3(0.);
+  for(int i=-5;i<=5;i++) c+=texture2D(source,u+stepSize*float(i)).rgb*exp(-.084*float(i*i));
+  gl_FragColor=vec4(c*.17,1.);
+ }`)
+ const display=pass(`void main(){
+  vec3 c=texture2D(source,u).rgb;
+  vec3 bloomLight=texture2D(bloom,u).rgb;
+  c+=bloomLight*mix(.52,.28,day);
+  vec2 edge=u-.5;
+  c*=mix(.88,1.03,day)-.90*dot(edge,edge);
+  c*=mix(vec3(1.01,1.025,1.07),vec3(1.,.96,.88),day);
+  c=clamp((c*(2.33*c+.059))/(c*(2.02*c+.88)+.17),0.,1.);
+  c+=vec3(.001,.002,.004);
+  gl_FragColor=vec4(c,1.);
+  #include <colorspace_fragment>
+ }`)
+ let prior=''
+ return (scene,cam,w,h,sky,ultra)=>{
+  const key=[w,h,ultra].join('/')
+  if(key!==prior){
+   prior=key;image.samples=ultra?4:0
+   image.dispose();image.setSize(w,h)
+   half.setSize(Math.ceil(w/4),Math.ceil(h/4));soft.setSize(half.width,half.height)
+   horizontal.material.uniforms.stepSize.value.set(1.1/half.width,0)
+   vertical.material.uniforms.stepSize.value.set(0,1/half.height)
+   horizontal.material.uniforms.source.value=image.texture
+   vertical.material.uniforms.source.value=half.texture
+   display.material.uniforms.source.value=image.texture
+   display.material.uniforms.bloom.value=soft.texture
+  }
+  display.material.uniforms.day.value=sky===2?1:0
+  renderer.setRenderTarget(image);renderer.render(scene,cam)
+  renderer.setRenderTarget(half);renderer.render(horizontal,camera)
+  renderer.setRenderTarget(soft);renderer.render(vertical,camera)
+  renderer.setRenderTarget(null);renderer.render(display,camera)
+ }
+}
+function rain64(scene){
+ const rnd=dice64(803),p=[]
+ for(let i=0;i<2450;i++){
+  const x=rnd()*47-23.5,y=rnd()*19,z=rnd()*39-19.5
+  const d=rnd()*.19+.10
+  p.push(x,y,z,x+.05,y-d,z+.018)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(p,3))
+ const o=new T.LineSegments(g,new T.LineBasicMaterial({color:0xb0cbdd,transparent:true,opacity:.244,depthWrite:false}))
+ scene.add(o)
+ return (t,sky,x,z)=>{
+  o.visible=sky===0
+  if(!o.visible)return
+  o.position.set(x+Math.sin(t*.52)*.7,0,z)
+  const a=g.attributes.position
+  for(let i=1;i<p.length;i+=6){
+   let y=(p[i]-t*11%19+19)%19
+   a.array[i]=y;a.array[i+3]=y+(p[i+3]-p[i])
+  }
+  a.needsUpdate=true
+ }
+}
+function lights64(scene){
+ const sky=new T.HemisphereLight(0xc3e1ff,0x574157,.94)
+ const sun=new T.DirectionalLight(0xffdcac,1.0)
+ const rim=new T.DirectionalLight(0x72dcff,1.32);rim.position.set(12,7,-24)
+ const f=new T.PointLight(0x20e9ed,30,10),r=new T.PointLight(0xff4521,29,12),head=new T.SpotLight(0xb9f4ff,100,26,.644,.46,1.45)
+ scene.add(sky,sun,sun.target,rim,f,r,head,head.target)
+ Object.assign(sun.shadow.camera,{top:18,bottom:-18,left:-20,right:20,near:1,far:83})
+ sun.shadow.camera.updateProjectionMatrix()
+ sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00036;sun.shadow.normalBias=.035
+ return (hero,view,mode,high)=>{
+  const {x,z,a}=hero,day=mode===2,p=Math.cos(a),q=Math.sin(a)
+  sky.intensity=day?1.92:mode===1?.98:.62
+  sun.position.set(view.x-13,27,view.z+18);sun.castShadow=high
+  sun.target.position.set(view.x,0,view.z)
+  sun.intensity=day?3:.53
+  const cast=1+Math.sin(x*.398)
+  f.position.set(x+p*1.38+q*3.2,2.56,z+q*1.38-p*3.2)
+  r.position.set(x-p*2.18-q*3.4,2.81,z-q*2.18+p*3.4)
+  f.intensity=14+cast*9;r.intensity=33-cast*8
+  head.position.set(x+2.7*p,1.1,z+2.7*q)
+  head.target.position.set(x+14*p,.34,z+14*q)
+  head.intensity=day?18:76
+ }
+}
+const build=(v,detail)=>v<3?makeInterceptor64({variant:v,detail}):makeFreight64({variant:v-3})
+export function createLens64(surface,game){
+ const renderer=new T.WebGLRenderer({canvas:surface,antialias:false,alpha:false,powerPreference:'high-performance'})
+ renderer.shadowMap.type=T.PCFShadowMap
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.055,330),fog=new T.FogExp2(0x132438,.009)
+ scene.fog=fog;scene.background=new T.Color(0x163346)
+ const finish=finish64(renderer),street=district64(scene,makeShops64)
+ const pavement=pavement64(scene),lights=lights64(scene),rain=rain64(scene)
+ cityEnv64(scene)
+ const crowd=makeCrowd64();scene.add(crowd.root)
+ const pools=[new T.PointLight(0xffffff,1,7),new T.PointLight(0xffffff,1,7)]
+ scene.add(...pools)
+ const carLights=glow64()
+ let hero,variant=-1
+ const traffic=game.cars.map((c,i)=>{
+  const a=build((i%4===0?0:3)+c.variant,'traffic')
+  scene.add(a.root);return a
+ })
+ const halo=new T.Group();scene.add(halo)
+ const spots=[]
+ for(const side of [-1,1])for(const front of [-1,1]){
+  const lamp=new T.Sprite(new T.SpriteMaterial({map:carLights,color:front<0?0xff200a:0xbef6ff,transparent:true,opacity:.6,blending:T.AdditiveBlending,depthWrite:false}))
+  lamp.scale.set(2.4,1.41,1);halo.add(lamp);spots.push({lamp,side,front})
+ }
+ let t=0,high=false
+ function render(s,dt){
+  const {car,walk,sky,ultra,view,pan,tilt}=s
+  const body=walk||car
+  if(high!==ultra){high=ultra;renderer.shadowMap.enabled=ultra}
+  if(variant!==car.variant){
+   if(hero)hero.dispose()
+   variant=car.variant;hero=build(variant)
+   hero.root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}})
+   scene.add(hero.root)
+  }
+  const ww=surface.clientWidth,hh=surface.clientHeight
+  const scale=high?Math.min(1.55,2560/ww):Math.min(devicePixelRatio||1,1536/ww)
+  const w=Math.max(1,Math.round(ww*scale)),h=Math.max(1,Math.round(hh*scale))
+  if(surface.width!==w||surface.height!==h)renderer.setSize(w,h,false)
+  t+=dt
+  const day=sky===2
+  fog.color.setHex([0x153443,0x60818d,0xd4aa81][sky])
+  fog.density=[.0105,.028,.0096][sky]
+  scene.background.copy(fog.color)
+  scene.environmentIntensity=day?1.82:1.01
+  const pose=(obj,c)=>{
+   obj.root.position.set(c.x,0,c.z)
+   obj.root.rotation.y=-c.a
+   obj.update(dt,c.v,c.steer,c.brake,t)
+  }
+  pose(hero,car);traffic.forEach((o,i)=>pose(o,s.cars[i]))
+  halo.position.copy(hero.root.position);halo.rotation.y=-car.a
+  const truck=variant>=3
+  for(const {lamp,side,front} of spots){
+   lamp.position.set(front*(truck?3.135:2.683),front===-1?(truck?.67:.85):.65,side*(truck?.93:.77))
+   lamp.material.opacity=front===-1?.34+.25*car.brake:.50
+  }
+  crowd.update(t,sky,body,s.contact);street.update(t,sky,car);rain(t,sky,body.x,body.z)
+  pavement(t,sky,[car,...s.cars],street.lamps,high)
+  lights(car,body,sky,high)
+  for(let i=0;i<2;i++){
+   const side=i?1:-1,lamp=pools[i]
+   const nearest=street.lamps.filter(b=>b[1]*side>0).sort((a,b)=>Math.abs(a[0]-body.x)-Math.abs(b[0]-body.x))[0]
+   if(nearest){
+    lamp.position.set(nearest[0],2.84,side*11.59);lamp.color.setHex(nearest[2])
+    lamp.intensity=28*clamp((6.0-Math.abs(nearest[0]-body.x))/2.7,0,1)
+   }
+  }
+  const {x,z,a}=body
+  camera.aspect=w/h
+  const zoom=clamp(1.5-camera.aspect,0,.9)
+  let angle=a+pan,elev=(truck?1.3:0),height=1.7,fov=57
+  const ahead=(h,dx,dz=0)=>[x+Math.cos(angle)*dx-Math.sin(angle)*dz,h,z+Math.sin(angle)*dx+Math.cos(angle)*dz]
+  if(walk){
+   height=1.68+(Math.abs(z)>8.13?.157:0)
+   camera.position.set(x,height,z);camera.lookAt(...ahead(height+6*Math.tan(tilt),6));fov=70
+  }else if(view===2){
+   const p=Math.cos(a),q=Math.sin(a)
+   const hx=x+2.16*p,hz=z+2.16*q,y=truck?3.28:1.52
+   camera.position.set(hx,y,hz);camera.lookAt(hx+6*Math.cos(angle),y-.49+tilt*7,hz+6*Math.sin(angle))
+   fov=66
+  }else{
+   let wide=view===0
+   if(wide)angle-=.54
+   if(view===3)angle+=Math.PI-.58
+   const dist=(wide||view===3?7.45:7.07)+(truck?1.44:0)+zoom*3.22
+   const base=(wide||view===3?1.42:2.56)+elev*.77,up=clamp(base-tilt*9,.49,7.3)
+   let [cx,cy,cz]=ahead(up,-dist)
+   cx=clamp(cx,-103.23,103.23);cz=clamp(cz,-11.23,11.23)
+   camera.position.set(cx,cy,cz)
+   const k=view===1?3.6:1.42
+   camera.lookAt(...ahead((view===1?1.27:1.32)+elev*.57,k))
+   fov=view===1?54:41
+  }
+  // Keep the chase lens out of other vehicles and street furniture.
+  if(!walk&&view!==2){
+   const v=camera.position,tx=x,tz=z
+   function obscured(x,z){
+    return street.solids.some(([l,r,t,b])=>x>=l-.19&&x<=r+.19&&z>=t-.19&&z<=b+.19)
+   }
+   for(let k=.38;k<1.04;k+=.028){
+    if(!obscured(tx+(v.x-tx)*k,tz+(v.z-tz)*k))continue
+    if(k<.7){
+     v.set(clamp(x-Math.cos(a)*6.7,-102.7,102.7),4.1,clamp(z-Math.sin(a)*6.7,-7.95,7.95))
+     camera.lookAt(x,.94,z)
+    }else{
+     v.set(tx+(v.x-tx)*(k-.04),v.y+.8,tz+(v.z-tz)*(k-.04))
+     camera.lookAt(x,1.12,z);fov+=10
+    }
+    break
+   }
+  }
+  traffic.forEach((o,i)=>{
+   const m=s.cars[i],v=camera.position,dx=v.x-x,dz=v.z-z
+   const along=clamp(((m.x-x)*dx+(m.z-z)*dz)/(dx*dx+dz*dz+.001),0,1)
+   const overlap=Math.abs(m.x-x-dx*along)<m.half+.10&&Math.abs(m.z-z-dz*along)<m.width+.16
+   o.root.visible=!!walk||view===2||!overlap||along<.26||v.y*along>3.3
+  })
+  if(s.contact){
+   const {x:X,side}=s.contact
+   const compact=w/h<1.12
+   camera.position.set(X-side*.18,1.63,side*10.14)
+   camera.lookAt(X-side*(compact?.06:1.02),compact?.48:1.27,side*12.92)
+   fov=compact?71:44
+   for(const l of pools)if(l.position.z*side>0){l.position.set(X+.52,2.21,side*11.27);l.intensity=9}
+  }
+  camera.fov=fov+zoom*14;camera.updateProjectionMatrix()
+  finish(scene,camera,w,h,sky,high)
+ }
+ return {render,solids:street.solids,anchors:street.anchors,scene,camera,renderer}
+}

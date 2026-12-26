@@ -1,3 +1,4 @@
+import {fileURLToPath} from "node:url"
 import {build} from 'esbuild'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -29,8 +30,11 @@ async function wren(){
  const page=once(read('deck51.html'),'</style>',['operator52.css','long52.css','return60.css'].map(read).join('\n')+'\n</style>')
  return once(page,'/* PACK WREN */',license+'\n;'+js(res))
 }
+export async function packCoachView(market=false){
 const vessel=full?await wren():''
 const res=await build({...opts,entryPoints:['night63.mjs'],plugins:[{name:'compartment',setup(b){
+ if(market)b.onLoad({filter:/ride63\.mjs$/},()=>({contents:once(read('ride63.mjs'),' function update(){',
+   ' window.marketTicket64=()=>!menu&&g.s.done?ticket63(g):null\n function update(){'),loader:'js'}))
  b.onResolve({filter:/^service:wren$/},()=>({path:'west',namespace:'service'}))
  b.onLoad({filter:/.*/,namespace:'service'},()=>({contents:vessel,loader:'text'}))
 }}]})
@@ -41,6 +45,10 @@ page=once(page,'<div class="aisle">','<div id="service63"><div id="prop63"></div
 page=once(page,'<div id="transfer">','<div id="transfer"><button id="west63">Board Wren</button><button id="chart63" title="Play Wren using the 2D navigation chart">Wren · Chart</button>')
 page=once(page,'/* ROUTE FOUR */',license+'\n;'+once(js(res),'__FOUR_ART_63__','data:image/jpeg;base64,'+read('glass63.b64').trim()))
 page=page.replace(/[ \t]+$/gm,'').replace(/^(\t*) +\t/gm,'$1\t')
+return page
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+const page=await packCoachView()
 const file=full?'The_Ebb_Line_Night_Service_V63.html':'play/Route_Four_3D.html'
 if(check){
  if(read(file)!==page)throw Error('Release does not match the source')
@@ -49,3 +57,4 @@ if(check){
  writeFileSync(resolve(file),page)
 }
 console.log(file,page.length)
+}

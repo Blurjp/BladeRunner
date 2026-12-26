@@ -1,0 +1,227 @@
+// Local Web Audio foley. All impulses start with the same airborne noise
+// field, band-limited for the surface or body panel that was struck.
+// Nothing in this module asks the browser for audio on page load.
+const clip=(x,lo=0,hi=1)=>Math.max(lo,Math.min(hi,x))
+const rail=[
+ // Low motor pole, gearing, tread resonance, shell weight, high inverter.
+ [54,9.6,610,1,3.11], [62,8.9,715,1.07,2.83], [69,12.1,846,.88,3.58],
+ [48,7.1,498,1.21,2.46], [39,6.6,368,1.34,2.24], [51,7.9,559,1.12,2.69]
+]
+function makeBed(ctx){
+ const rate=ctx.sampleRate,n=Math.ceil(rate*3.71)
+ let seed=64091
+ const random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296)
+ const buffer=()=>ctx.createBuffer(1,n,rate)
+ const air=buffer(),road=buffer(),rain=buffer()
+ const white=air.getChannelData(0),low=road.getChannelData(0),water=rain.getChannelData(0)
+ let a=0,b=0
+ for(let i=0;i<n;i++){
+  const x=random()*2-1
+  white[i]=x
+  a=.948*a+.052*x;b=.975*b+.025*x
+  low[i]=clip(3.42*(a-.61*b),-1,1)
+  water[i]=.05*x
+ }
+ // Many short, unsynchronised drops rather than a repeating beat. Wrap
+ // tails to the loop start so there is no hard cut at the seam.
+ for(let i=0;i<872;i++){
+  const start=Math.floor(random()*n),size=random()**2
+  const duration=Math.ceil(rate*(.004+.026*size)),level=.03+.31*size
+  let body=0
+  for(let j=0;j<duration;j++){
+   body=.63*body+.37*(2*random()-1)
+   water[(start+j)%n]+=level*body*(1-j/duration)**4
+  }
+ }
+ return {air,road,rain,random}
+}
+function graph(ctx){
+ const {air,road,rain,random}=makeBed(ctx)
+ const master=ctx.createGain(),limiter=ctx.createDynamicsCompressor()
+ master.gain.value=0
+ limiter.threshold.value=-14;limiter.knee.value=12;limiter.ratio.value=6
+ limiter.attack.value=.003;limiter.release.value=.16
+ master.connect(limiter);limiter.connect(ctx.destination)
+ function filter(type,freq,Q){
+  const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=Q
+  return f
+ }
+ const adjust=(p,v,s=.065)=>p.setTargetAtTime(v,ctx.currentTime,s)
+ function channel(pan=0){
+  if(!ctx.createStereoPanner)return master
+  const p=ctx.createStereoPanner();p.pan.value=pan;p.connect(master);return p
+ }
+ const loops=[]
+ function line(buffer,type,frequency,q,out=master){
+  const src=ctx.createBufferSource(),amp=ctx.createGain(),f=filter(type,frequency,q)
+  src.buffer=buffer;src.loop=true;src.playbackRate.value=.96+.08*random()
+  amp.gain.value=0;src.connect(f);f.connect(amp);amp.connect(out)
+  src.start(0,random()*buffer.duration);loops.push({src,amp})
+  return (gain,hz=frequency)=>{
+   adjust(amp.gain,gain)
+   adjust(f.frequency,hz,.046)
+  }
+ }
+ const draft=line(road,'lowpass',298,.57)
+ const drive=line(road,'bandpass',67,8.5),inverter=line(air,'bandpass',220,17)
+ const tread=line(road,'bandpass',662,.714),spray=line(air,'highpass',2900,.47)
+ const drops=[-.8,.8].map(pan=>line(rain,'lowpass',4520,.64,channel(pan)))
+ const pass=Array.from({length:4},()=>{
+  const pan=channel()
+  return {id:-1,pan,hum:line(road,'bandpass',152,1.1,pan),hiss:line(air,'bandpass',1250,.76,pan)}
+ })
+ const active=new Set()
+ function impulse(base,duration,amount,frequency,q,pan,delay=0){
+  const time=ctx.currentTime+delay
+  const src=ctx.createBufferSource(),f=filter('bandpass',frequency,q),volume=ctx.createGain(),out=channel(pan)
+  src.buffer=base
+  const a=volume.gain
+  a.setValueAtTime(0,time);a.linearRampToValueAtTime(amount,time+.004)
+  a.exponentialRampToValueAtTime(.0001,time+duration)
+  src.connect(f);f.connect(volume);volume.connect(out)
+  active.add(src)
+  src.onended=()=>{
+   active.delete(src)
+   src.disconnect();f.disconnect();volume.disconnect()
+   if(out!==master)out.disconnect()
+  }
+  src.start(time,random()*(base.duration-duration-.031),duration+.011)
+ }
+ let last=null,stride=0,sole=1,speed=0,load=0,bump=-2,still=0
+ function silence(){
+  const now=ctx.currentTime
+  for(const {amp} of loops){
+   amp.gain.cancelScheduledValues(now)
+   amp.gain.setValueAtTime(0,now)
+  }
+  for(const source of active)try{source.stop()}catch{}
+  active.clear()
+  for(const p of pass)p.id=-1
+  master.gain.cancelScheduledValues(now);master.gain.setValueAtTime(0,now)
+  last=null;stride=0;speed=0;load=0;still=0
+ }
+ function impact(){
+  if(ctx.currentTime-bump<.28)return
+  bump=ctx.currentTime
+  const side=.42*random()-.21,weight=.76+.24*clip(speed/9)
+  impulse(road,.42,1.47*weight,89,.67,side)
+  impulse(air,.21,.6*weight,648,.78,-side,.013)
+  impulse(road,.28,.78*weight,294,1.03,side,.061)
+ }
+ function step(g,dt){
+  if(!g?.car||!Number.isFinite(dt)||dt<=0)return
+  const c=g.car,p=g.walk||c
+  if(![p.x,p.z,p.a,c.v].every(Number.isFinite))return
+  const walk=!!g.walk,wet=g.sky===0,fog=g.sky===1
+  const shelter=walk&&Math.abs(p.z)>12.43&&Math.abs(p.x)<=32
+  const movement=last&&last.walk===walk&&dt<=.31
+  const dx=movement?p.x-last.x:0,dz=movement?p.z-last.z:0
+  const jump=Math.hypot(dx,dz)
+  const pace=jump/dt
+  const running=walk&&pace>3.48
+  // Latch displacement in metres. Head turns and movement blocked by
+  // walls leave the soles silent. Entry, respawn and camera cuts reset it.
+  if(!walk||!movement||pace>7.1){stride=0;still=0}
+  else if(pace>.081){
+   still=0;stride+=jump
+   const long=running?1.202:.903
+   if(stride>=long){
+    stride%=long;sole=-sole
+    const side=sole*.16,k=(running?1.06:.82)*(.9+.17*random())
+    impulse(road,.178,.79*k,(shelter?197:143)+random()*31,1.03,side)
+    impulse(air,.107,.235*k,shelter?1191:1824,.72,side,.016)
+    if(wet&&!shelter)impulse(air,.207,.145*k,3984,.91,side,.035)
+   }
+  }else if((still+=dt)>.43)stride=0
+  const rate=Math.abs(c.v),[pole,gear,tire,mass,whine]=rail[c.variant]||rail[0]
+  const change=movement?clip(Math.abs(rate-speed)/dt/8):0
+  load+=(change-load)*(1-Math.exp(-dt*8))
+  const rpm=pole+gear*rate,roll=clip(rate/15),moving=clip(rate*.65)
+  const level=walk?0:moving
+  drive(level*mass*(.16+.21*load+.094*roll),rpm)
+  inverter(level*(.25+.31*load+.061*roll),rpm*whine*(c.brake?.94:1))
+  tread(level*mass*(.049+.097*roll+.047*(c.brake?1:0)),tire*(.67+.72*roll))
+  spray(wet?level*(.007+.039*roll):0,1981+roll*1401)
+  draft((shelter?.022:walk?.041:.025)+(fog?.023:0)+(walk?0:.066*roll),fog?219:351)
+  for(const f of drops)f(wet?(shelter?.13:walk?.518:.412):0,shelter?877:walk?5760:1350+roll*496)
+  // Keep each emitter attached to its vehicle when closer cars exchange
+  // places. Doppler is the signed relative speed along the line of sight.
+  const xv=walk?(pace<7?dx/dt:0):c.v*Math.cos(p.a)
+  const zv=walk?(pace<7?dz/dt:0):c.v*Math.sin(p.a)
+  const near=[]
+  for(let i=0;i<(g.cars?.length||0);i++){
+   const other=g.cars[i]
+   if(!other||other===c||![other.x,other.z,other.v,other.a].every(Number.isFinite))continue
+   const x=other.x-p.x,z=other.z-p.z,d=Math.max(.15,Math.hypot(x,z))
+   if(d<35)near.push({id:i,x,z,d,other})
+  }
+  near.sort((a,b)=>a.d-b.d)
+  if(near.length>pass.length)near.length=pass.length
+  for(const f of pass)if(!near.some(n=>n.id===f.id))f.id=-1
+  for(const n of near){
+   const f=pass.find(a=>a.id===n.id)||pass.find(a=>a.id<0)
+   f.id=n.id
+   const {other:o,x,z,d}=n
+   const angle=p.a+(walk?0:Number.isFinite(g.pan)?g.pan:0)
+   const pan=clip((z*Math.cos(angle)-x*Math.sin(angle))/d,-1,1)
+   if(f.pan.pan)adjust(f.pan.pan,.92*pan,.042)
+   const towards=((xv-o.v*Math.cos(o.a))*x+(zv-o.v*Math.sin(o.a))*z)/d
+   const shift=343/(343-clip(towards,-42,42))
+   const velocity=Math.abs(o.v),heavy=o.half>3
+   const cabin=shelter?.23:walk?1:.46
+   const fade=(1-d/35)**2/(1+.054*d*d)
+   const strength=clip(velocity/3)*fade*cabin
+   f.hum(strength*(heavy?.62:.42),(heavy?72+velocity*7:104+velocity*11)*shift)
+   f.hiss(strength*(wet?.31:.173),(walk?1230:818)*shift)
+  }
+  for(const f of pass)if(f.id<0){f.hiss(0);f.hum(0)}
+  last={x:p.x,z:p.z,walk};speed=rate
+ }
+ return {master,silence,step,impact}
+}
+export function makeStreetSound64(){
+ let ctx=null,mix=null,enabled=false,paused=false,live=false,failed=false
+ const doc=globalThis.document
+ function sync(){
+  const on=enabled&&!paused&&!doc?.hidden
+  if(!ctx||!mix||live===on)return
+  live=on
+  if(live){
+   ctx.resume()?.catch(()=>{})
+   mix.master.gain.setTargetAtTime(.72,ctx.currentTime,.037)
+  }else{
+   mix.silence()
+   ctx.suspend()?.catch(()=>{})
+  }
+ }
+ function enable(on){
+  enabled=!!on
+  if(enabled&&!ctx&&!failed){
+   const Audio=globalThis.AudioContext||globalThis.webkitAudioContext
+   if(!Audio){failed=true;return false}
+   try{
+    ctx=new Audio()
+    mix=graph(ctx)
+    doc?.addEventListener?.('visibilitychange',sync)
+    if(paused||doc?.hidden)ctx.suspend()?.catch(()=>{})
+   }catch{
+    failed=true
+    try{ctx?.close()?.catch(()=>{})}catch{}
+    ctx=null;mix=null
+   }
+  }
+  sync()
+  return enabled&&!!mix
+ }
+ return {
+  enable,
+  step(g,dt){if(live)mix.step(g,dt)},
+  impact(){if(live)mix.impact()},
+  pause(on){paused=!!on;sync()},
+  dispose(){
+   enabled=false;sync();doc?.removeEventListener?.('visibilitychange',sync)
+   if(ctx)ctx.close()?.catch(()=>{})
+   ctx=null;mix=null
+  }
+ }
+}

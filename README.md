@@ -2,6 +2,10 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V64 · Rain Market
+
+[**Rain_Market.html**](play/Rain_Market.html) opens on the kerb outside Pilot Marine. Download the raw HTML and open it locally with WebGL 2. Use **WASD** to drive, **V** for the fleet, **F** to step out and **G** for the first lead in *Waiting Time*. A completed Four ticket carries into the case. See [Rain Market](RAIN_MARKET.md) for controls, transfers, scope and tests.
+
 ## V63 · Night Service
 
 [**Route_Four_3D.html**](play/Route_Four_3D.html) takes the story from Wren to the first coach out of Last Lock. Download the raw file and open it locally. Choose a ticket or import a completed crossing. Press **U** for Ultra, **C** for camera views and **W/S** to walk. See [Night Service](ROUTE_FOUR.md) for the combined waterfront build, transfers, controls, tests and limitations. The full city campaign below remains on V61.
