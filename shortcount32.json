@@ -1,0 +1,187 @@
+{
+ "title": "The Short Count",
+ "brief": "Six households on Pier Six were paid to move. All six cheques came back as casino chips. Follow the violet punch marks and take your evidence to Precinct 12.",
+ "sites": [
+  [
+   "The Marlowe",
+   "Casino",
+   "Spin the wheel",
+   "Find the cashier who paid out a table that never opened."
+  ],
+  [
+   "Precinct 12",
+   "Police station",
+   "Power the monitor",
+   "Check the custody log, then file your report at the desk."
+  ],
+  [
+   "Pearl Heights",
+   "Luxury residence",
+   "Open the safe",
+   "Look inside the developer's private apartment."
+  ],
+  [
+   "Rook House",
+   "Gang headquarters",
+   "Light the map",
+   "Trace six routes on the Rooks' dispatch table."
+  ],
+  [
+   "Anchor Athletic",
+   "Gym",
+   "Strike the bag",
+   "Find what the night coach hid under the old canvas."
+  ],
+  [
+   "West Pier Foods",
+   "Supermarket",
+   "Run the belt",
+   "Follow the cashback receipts to the self-checkout."
+  ]
+ ],
+ "lots": [
+  [
+   -1,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   -2
+  ],
+  [
+   -3,
+   0
+  ],
+  [
+   -1,
+   -2
+  ],
+  [
+   3,
+   -1
+  ]
+ ],
+ "witnesses": [
+  [
+   9,
+   "I served one glass of water to an empty table. They needed an open tab to cash the chips. The tips went straight to a grocer."
+  ],
+  [
+   13,
+   "I watched the officer seal those bags. The camera lost a minute. The clock on my train didn't."
+  ],
+  [
+   10,
+   "He carried the safe in himself. The movers carried the empty one out. I know because it fell on my foot."
+  ],
+  [
+   16,
+   "The Rooks took a cut. They also took six families across the floodway before the water reached the stairs. Ask who closed the bridge."
+  ],
+  [
+   19,
+   "They weighed the money here. I could tell you how much stayed behind, down to the last gram."
+  ],
+  [
+   14,
+   "The voucher buys a week's food. The bottom half signs away your front door. I stopped tearing them apart."
+  ]
+ ],
+ "items": [
+  [
+   "Roulette",
+   "The wheel is clean. Under the rim is a violet notch, the same colour as the relocation stamps."
+  ],
+  [
+   "Cash cage",
+   "Six chip sleeves bear the same police evidence number. The cashier turned the date stamp upside down."
+  ],
+  [
+   "VIP slots",
+   "All six machines paid out at exactly 03:11. Five of them were unplugged."
+  ],
+  [
+   "Video desk",
+   "The captain left the evidence room a minute before he entered it. Watch the light on the bridge behind him."
+  ],
+  [
+   "Evidence locker",
+   "Bag 41 holds a paperweight in place of the chips. The broken seal is inside the bag."
+  ],
+  [
+   "Duty desk",
+   "A voucher signed by the precinct captain pays a salvage crew to keep the east bridge clear."
+  ],
+  [
+   "Wall safe",
+   "The false back holds the actual buyout price. Each family got less than a tenth of it."
+  ],
+  [
+   "Dining table",
+   "Dinner for six, one place used. A violet chip holds down a napkin with a list of ferry times."
+  ],
+  [
+   "Sky lounge",
+   "Six door keys tied with silk. One tag reads BELL. Under it is a deed dated tomorrow."
+  ],
+  [
+   "Dispatch map",
+   "The violet pins skip the casino. The route runs from a gym to a grocery loading dock via the police quay."
+  ],
+  [
+   "Counting bench",
+   "One stack of chips is marked RESCUE. The other five are marked RETAINER."
+  ],
+  [
+   "Club ledger",
+   "A Rook called Mercy signed for six trips. Beside each she recorded the height of the water on the stair."
+  ],
+  [
+   "Heavy bag",
+   "A receipt slides out of a patched seam. The weight on the slip is for six bags of casino chips."
+  ],
+  [
+   "Free weights",
+   "The plates are hollow. Someone uses the rack as storage for violet paper seals."
+  ],
+  [
+   "Corner stool",
+   "The coach's shift card is also a ferry ticket. It was punched after the bridge had already closed."
+  ],
+  [
+   "Checkout",
+   "The till printed two receipts. One pays for bread. The other sends a relocation payment to Pearl Heights."
+  ],
+  [
+   "Produce aisle",
+   "Six empty fruit cartons marked for the police quay. Under the bottom flap somebody wrote the real price of each flat."
+  ],
+  [
+   "Cold case",
+   "A carbon ledger is wedged behind the milk. It lists all six families, including the Bells, as both tenants and buyers."
+  ]
+ ],
+ "options": [
+  "File with Internal Affairs",
+  "Warn the tenants first",
+  "Release both ledgers"
+ ],
+ "outcomes": [
+  [
+   "Chain of custody",
+   "The captain is suspended. The Rooks still have the master key. A sealed summons appears in your locker."
+  ],
+  [
+   "A knock at six",
+   "The residents change their locks before the new deeds arrive. The captain clears the evidence room."
+  ],
+  [
+   "Public accounts",
+   "The ferry crews get paid. The developer's accounts are frozen. By noon every door at Pearl Heights has a queue outside it."
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+.sky28 button.key32{border-color:#56c9c3;color:#c4ffef;background:#0c282bd9}
+.sky28.docket32{background:linear-gradient(106deg,#07171efc,#08151bed);overflow:auto;pointer-events:auto;display:block;padding:3.7vh max(4%,(100vw - 1200px)/2)}
+.sky28.docket32 header{position:static;align-items:center;border-bottom:1px solid #ffa95869}
+.sky28.docket32 section{position:static;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:5.4%;width:100%;max-width:none;max-height:none;overflow:visible;padding:3vh 0 1vh;margin:0;background:none;border:0}
+.sky28.docket32 article{padding:0;min-width:0;background:none;border:none}
+.sky28.docket32 section button{display:flex;align-items:center;text-align:left;gap:1.1em;padding:.63em .95em;width:100%;margin:0 0 .38em;background:#18323db8}
+.sky28.docket32 section button:hover,.sky28.docket32 section button:focus-visible{background:#284143;border-color:#ffd099}
+.sky28.docket32 section strong{display:block;font:400 1.29em Georgia,serif;color:#fff3e2}
+.sky28.docket32 section i{margin-left:auto;font:.95em monospace;color:#fcba84}
+.sky28.docket32 section small{display:block;color:#a5c7cb;letter-spacing:.075em;font-size:.81em}
+.sky28.docket32 p{color:#d0dfdf;line-height:1.45;margin:.7em 0 1em;max-width:52em;font-size:1.01em}
+.sky28.docket32 .hint32,.route32{font-size:.96em;color:#f0c097}
+.sky28.docket32 .done32 i{color:#79e2c6}
+.sky28 .voice32{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);background:#071117e6;color:#fffaf1;padding:.64em 1em;max-width:74%;width:max-content;text-align:center;font:1.29em/1.25 Georgia,serif;z-index:3}
+.sky28 .voice32 b,.meter32,.countin32,.lift32{display:block;font:600 .71em/1.4 monospace;color:#f7ba7f;text-transform:uppercase;letter-spacing:.13em}
+.sky28 .meter32{font-size:1em;margin-bottom:.64em}
+.sky28.inside32 aside{top:19%;right:3.2%;left:auto;bottom:auto;transform:none;width:32%;max-height:51%;overflow:auto;pointer-events:auto;padding:1.24em;background:#07161dec;border-left:2px solid #efb671;margin:0}
+.sky28.inside32 aside p{line-height:1.46;font-size:1.06em;margin:0 0 .8em}
+.sky28.inside32 .advice32{color:#9fdfdf}
+.sky28.inspect32 .voice32{left:3.2%;bottom:25%;transform:none;text-align:left;max-width:53%}
+.countin32{position:absolute;left:4%;top:30%;font-size:1.3em}
+.lift32{position:fixed;inset:0;background:#081113;display:grid;place-items:center;font-size:1.4em;pointer-events:none;animation:fade32 .91s forwards;z-index:9999}
+@keyframes fade32{0%,35%{opacity:1}100%{opacity:0}}
+@media(max-width:900px),(max-height:610px){.sky28.inside32 aside{width:37%;padding:.85em;top:18%;max-height:52%}.sky28.inside32 .guide28{display:none}.sky28.inside32 footer{bottom:3.4%}.sky28 .voice32{font-size:1.1em}.sky28.docket32{font-size:11px}.sky28.docket32 section button{padding:.38em .8em}.sky28.docket32 p{margin:.6em 0}.sky28.docket32 section{gap:3%}}
+@media(max-width:640px){.sky28.docket32 section{grid-template-columns:1fr;gap:1em}.sky28.inside32 aside{width:43%}}

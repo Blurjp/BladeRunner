@@ -2,6 +2,77 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V32 · Night enquiries
+
+*The last vote to sell Pier Six sounds like a wedding toast.*
+
+Two investigations share the same streets. In **Room Tone**, find out how a bride's answer reached a property hearing six years after the wedding. In **The Short Count**, a night shift in a casino leaves six households with a handful of chips. The cases can be followed in either order. Keep an eye on the journal after filing both.
+
+![Six playable street locations around South Port](docs/The_Short_Count_V32.jpg)
+
+### Start a case
+
+Open **The_Ebb_Line_V32.html** locally with hardware acceleration in a desktop browser such as Chrome or Edge. Start **High Water**. Press **K** for the case directory. Press a number to travel or click an address. For a manual approach from flight, press **V** in the directory before choosing the destination. Take the controls outside the building or press **G** to land and enter. On foot, use **WASD**, drag to look around, **Shift** to run and **V** to switch between first and third person.
+
+| Key in directory | Destination | What to look for |
+|---|---|---|
+| 1 | The Orison | A bridal suite and a portable recorder |
+| 2 | St. Alden | A voice clinic, a test bench and a carbon copy |
+| 3 | Studio Nine | A mixing console, tape bench and live booth |
+| 4 | The Marlowe | A casino floor with a working roulette wheel |
+| 5 | Precinct 12 | A police video desk and evidence locker |
+| 6 | Pearl Heights | A private residence with a concealed safe |
+| 7 | Rook House | A gang's dispatch map and accounts |
+| 8 | Anchor Athletic | A boxing gym with practice bags and ring |
+| 9 | West Pier Foods | A supermarket with a moving checkout belt |
+
+- At an original lobby in the first three buildings, **I** changes floors with a short lift transition. **F** returns to the lobby. Each new street entrance in the other six buildings connects directly to its interior.
+- Use **1–3** inside to walk to each physical clue, **E** to inspect or dismiss, **R** to replay a clip or trigger the first prop, and **T** to speak with the local witness at street venues. Press **F** for the street, then **F** again to board.
+- For **Room Tone**, recover the wedding tape, inspect a hospital record and use **[** and **]** at the mixing console to compare the two channels. Inspect the live microphone and press **P** for a decision. All nine objects give a third option. Revisit the upper floors with **T** after the broadcast.
+- For **The Short Count**, collect at least one lead in each of six venues. Inspect the duty desk at Precinct 12 and press **P**. All 18 objects and six interviews open a third option. The two decisions combine into nine possible follow-up notes.
+- Use **Esc** to cancel guidance or open the pause menu. **Export save** on an older build and **Load save** here will move your progress between files. The older flight atlas, street investigations and night railway remain available under **M**, **J** and **U** in flight.
+
+![Flight and upper-room captures from the game](docs/Room_Tone_V32.jpg)
+
+### Flight, atmosphere and assets
+
+All 15 playable aircraft use the refit. From chase view press **V** twice to reach the instrument panel. **N** cycles between afterglow, night rain and first light. Architectural changes include the Orison sunburst, hospital lift shafts, Studio Nine radio equipment and six new street façades. The renderer uses depth for contact shading and close focus, with separate shadow and highlight grading. Pearl Heights uses a layered city mural. City windows in the upper rooms look onto the flight scene.
+
+The separate **South_Port_3D_V32.zip** includes five Blender projects and 21 GLBs. These cover three aircraft, nine building exteriors and nine interiors. Characters, speech, interactions, the cockpit display, weather and the final grade run in the WebGL game. The interior files are static studies with local lights. The two cases use 31 recorded English lines generated with the existing offline voice pipeline. Build inputs include the audio.
+
+### Reproduce V32
+
+Use Node 22+, Python 3.11+ and FFmpeg. The full Git bundle contains unpacked media. The compact GitHub checkout restores it from local packs. Run from the repository root.
+
+~~~sh
+npm ci
+python3 apply32.py
+~~~
+
+Open **D09.html**. To verify the media packs separately in the GitHub checkout, run **python3 unpack25.py --verify**. Install Python Playwright and point **CHROME_BIN** to Chromium for the browser checks. Run each separately to give the browser a fresh profile and avoid overlapping renderer memory.
+
+~~~sh
+node skyline32_test.mjs
+node rooms32_test.mjs
+node guideway31_test.mjs
+node service31_test.mjs
+TEST32=1 python3 review32.py
+TEST31=1 python3 review32.py
+TEST30=1 python3 review32.py
+TEST29=1 python3 review32.py
+python3 smoke32.py
+~~~
+
+Reproduce both galleries from the live game with these camera marks.
+
+~~~sh
+WIDTH=1024 CAP='air.0.1.0.112.124.10.0 air.2.0.9.105.116.7.0 deck.0.1.0.103.0.4.2 _book.1.1.0.0.0.0.0 room.3.1.-218.-83.83.-3.1 room.4.1.-218.-83.83.-3.1 room.5.1.150.614.64.-9.1 room.6.1.-210.-60.82.-1.1 room.7.1.-115.596.79.-12.1 room.8.1.210.435.-41.-9.1 room.0.0.38.465.43.-8.1 room.1.1.30.459.41.-9.1 room.2.1.-35.394.49.-7.1' python3 review32.py
+WIDTH=1024 CAP='room.3.1.-218.-83.83.-3.1 room.4.1.-218.-83.83.-3.1 room.5.1.79.568.57.-14.1 room.6.1.-218.-83.83.-3.1 room.7.1.-115.596.79.-12.1 room.7.1.-219.-83.83.-3.1 room.8.1.0.664.0.-13.1 room.8.1.-218.-83.83.-3.1 street.3.1.-1168.3980.-50.-24.1 _look.3.1.0.660.0.0.0 _book.1.1.0.0.0.0.0' python3 review32.py
+python3 capture32.py
+~~~
+
+The five export scripts include the Blender 4.3 commands in their headers or companion files. Start with [aircraft](aviator32_export.py) and [aircraft assembly](aviator32_blend.py), [landmarks](skyline32_export.py) and [landmark assembly](skyline32_blend.py), [upper rooms](suites32_export.py), [street façades](venuefront32_export.py) and [street interiors](venue_export32.py). Run **python3 collection32.py** after all exports to assemble and verify the collection.
+
 ## V31 · The Fourth Wheel
 
 *“Two trains on the scope. I can only see one.”*

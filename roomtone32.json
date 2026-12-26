@@ -1,0 +1,36 @@
+{
+ "title": "Room Tone",
+ "cast": {"8":"Vera Knox","3":"Rafi Hale","20":"Inez Ward","21":"Basil Moore","61":"Nora Bell","62":"Cal Bell"},
+ "brief": "A developer has the last vote it needs to empty Pier Six. The signature sounds like Nora Bell. Her husband says it came from their wedding.",
+ "sites": [
+  ["The Orison","Bridal suite","14","Find the original toast. The Bells booked the same room on their sixth anniversary."],
+  ["St. Alden","Voice rehabilitation","17","Find the limit Nora put on her replacement voice."],
+  ["Studio Nine","Live room","07","Check both tracks. Work out who cut the tape before you put anyone on air."]
+ ],
+ "items":[
+  ["The crystal pair","One glass has a flat spot on the rim. Four small chips in the silver tray match it.",62,"Six years ago I was so scared of the speech I tapped my glass four times. Now she does it to tell me she's still on the line."],
+  ["Brass key","A room key stamped 1408. The envelope says ONE QUIET HOUR. The same initials appear on the demolition order.",8,"He wanted the old room back for an hour. I let them up. Mr Bell had a split lip and a bag full of little pink labels."],
+  ["Wedding tape","The recorder still has its paper seal. Listen to the words after the pause.",61,"Do I take this ridiculous man home with me? I do. Even if we have to carry the whole house."],
+  ["Voice collar","There are two outputs. One feeds a speaker. The other runs to a lead marked TEST ONLY.",3,"Nora lost her voice in the dock fire. Cal sat in that chair for a month, reading her old letters to get the laughs in the right places."],
+  ["Breath test","A printout records a long, steady exhalation. The machine printed two words while the input was silent.",61,"I held my breath to see what it would do. It answered for me. I made him give me a switch."],
+  ["Carbon copy","Permission for speech assistance only. The box for property transfers is struck through. A torn corner reads WITNESS.",3,"I signed the bottom copy. The top one was already in the courier's hand. The line through that box didn't go through to him."],
+  ["Two channels","Left is the vote. Right is the wedding. A faint double tick follows the same syllable on both reels.",20,"The vote came in at three twelve. The studio logged it as live. Play it against the wedding reel and tell me what you hear."],
+  ["Pink splice","Cal's initials are on the splice. The cut joins the test lead to the live channel. There is a message under the reel.",62,"They gave me a choice. Keep the voice or keep the flat. I cut in the wedding tape. I thought they'd let her keep one of them."],
+  ["Live microphone","A private return line is open. Someone on the far end taps a glass four times.",61,"Cal thinks he bought my voice back. They sent the bill again this morning. Before you play anything, let me finish."]
+ ],
+ "vote":[61,"I do."],
+ "intro":[20,"Eli, the last vote to sell Pier Six just came in. It sounds like a wedding toast. I need the original."],
+ "gate":[20,"If you air the splice, the hearing stops. Cal goes on the record. If you hold it, we have until dawn to appeal."],
+ "private":[61,"You found my copy. Give me four beats of dead air. I'll use the switch. Don't let them fill the gap."],
+ "options":["Air the splice","Send a sealed appeal","Give Nora the line"],
+ "consequences":[
+  ["Open record","The hearing has been suspended. Cal's name is on every screen at the port.",62,"They put my name up in the lift. Vera cut the power so I could get downstairs."],
+  ["Sealed appeal","The recording stays private. Moving trucks are waiting at Pier Six while the appeal is read.",20,"The clerk took the sealed reel. There are six families down there sitting on their suitcases. I'm going to sit with them."],
+  ["Live objection","A live objection has forced a new roll call. For the first time the clerk is taking votes in person.",61,"My name is Nora Bell. I live at six West Pier. Send someone with a pencil. I'll be at the kitchen table."]
+ ],
+ "returns":[
+  [[8,"They asked for my register. I gave them the one from the year of the wedding."],[3,"I've had nine people in here today, all asking to hear their own test recordings."],[21,"It's public now. Every copy starts just before Cal says her name."]],
+  [[8,"A woman from the pier paid for the room in coins. I told her to keep the key."],[3,"The clerk asked for the original form. I brought the pad. You can still feel every word in it."],[21,"The reel is in the vault. I left a chair by the door for whoever has to sign it out."]],
+  [[8,"They came back for their anniversary. He ordered tea. She rang down herself to change it to champagne."],[3,"We took the automatic answer out of every unit. The waiting room is very quiet."],[21,"Four beats. That's the longest silence we've ever let out of this room."]]
+ ]
+}
