@@ -2,6 +2,41 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V56 preview · The Warm Side
+
+The night porter at the Merrow answers the second call first. Look at the pillowcase under her pencil. It has the guest’s room number on one side and four missing hours on the other.
+
+[**Get the standalone chapter**](play/The_Warm_Side_V56.html) from this branch. On GitHub choose **Download raw file**. Open the saved file locally. This is an illustrated, offline chapter with English subtitles and optional environmental sound. The larger 3D editions share its story, weather puzzle, lift timing and decisions. The new dialogue has no recorded voice track.
+
+### In the hotel
+
+* Choose a lead with **1–5**. Use **T** to see the other five. Each lead follows a complete history of *The Inside Seat*. To use your own history, press **O** and select a completed Coach 04 export, a world containing that ride, or a Merrow chapter file.
+* **E** investigates and continues. Use **1–3** for replies. **Esc** steps away. You can return to the same sentence later. On the landing **I** looks closer. **U** enters the lift. **7**, **8** and **9** select reception, the steam laundry and Room 206. **E** steps out. You can visit the two upper floors in either order.
+* **Z** changes weather. The condition of the first piece of linen stays as it was when you found it. Follow the physical clues on the press. A pencil mark helps after two unsuccessful attempts.
+* **K** opens the night register. Check it again after the shift. **M** toggles sound. **L** returns to the title. **P** exports the standalone chapter. If you imported a world, **B** exports a copy with the chapter attached. It retains your original world position. Keep the old file until you have opened the copy. Browser storage can be temporary.
+
+### In the 3D project
+
+On foot at Orchard Rise, walk east past Lark Baths or press **5**. Walk into the lift or press **U** to approach it. Level numbers use the same keys as the West Pier lift. Room 206 has a balcony above the pavement. You can explore before boarding the coach. To start Esther’s case, finish *The Inside Seat* and use **E** at the night desk. **5** follows the lead on your current floor or takes you to the lift. Choices alter the linen in the hotel and what you hear at the penny gate, café and aboard Wren. Earlier releases do not contain the hotel.
+
+### Build and verification
+
+Use Node 24. Rebuild the single file with `node packMerrow56.mjs`. For **Wren56.html** and **D09-V56.html** use the normal campaign dependencies. Each edition writes to its own save slot. Existing V54 and V55 slots are read as fallbacks.
+
+~~~sh
+node packMerrow56.mjs --check
+python3 unpack25.py --verify
+npm ci
+for f in *55_test.mjs *56_test.mjs
+do
+  node "$f" || exit 1
+done
+GOMAXPROCS=2 GOMEMLIMIT=2450MiB python3 apply56.py
+python3 prove56.py --wren
+~~~
+
+The standalone chapter, routing and story tests ran in V8. Input and sound tests used simulated DOM and Web Audio. The hotel mesh and Esther’s rig were checked with a Three.js test double. Native Three.js tests, Chromium playback, screenshots and the larger builds await the rendering host. The browser check requires Playwright and Chromium. Set **CHROME_BIN** to override the executable and **SCREENSHOT56** to a path pattern containing **{name}** and **{width}** for captures.
+
 ## V55 preview · The Inside Seat
 
 A passenger on the upper deck has the other half of the ticket. She has been paying for a window seat on a journey she has never made.

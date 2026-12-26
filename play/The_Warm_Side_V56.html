@@ -1,0 +1,2010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091317">
+<title>The Warm Side · The Ebb Line</title>
+<style>html,body{margin:0;height:100%;background:#081115;color:#f7e9d6}</style>
+</head>
+<body>
+<div id="merrow"></div>
+<noscript>Enable JavaScript to explore the Merrow.</noscript>
+<script>
+'use strict';
+;(()=>{
+// The Inside Seat. The game saves what Eli did. Playback rebuilds only
+// the words his seat and the passengers' switches allowed him to hear.
+const starts55=[
+ ['Open circuit','Rosa and Leon are covering the Thursday shift together. You went with June to the water.'],
+ ['After hours','Rosa pulled the pin. June asked for one chair and a lesson behind a closed blind.'],
+ ['The chain','Arthur has his name on lane four. The steps are closed. June sat with you beside the chain.']
+]
+const preset55=[
+ ['relay','sit','own','shut','coSign'],
+ ['quiet','call','carry','shut','seal'],
+ ['file','sit','own','live','amend']
+]
+const domains=[['relay','file','quiet'],['sit','call','waiting'],['own','carry'],['shut','live'],['amend','coSign','seal']]
+const okHistory=h=>Array.isArray(h)&&h.length===5&&domains.every((values,i)=>values.includes(h[i]))
+function history55(w){
+ const p=w?.pool54
+ if(!p?.done||!w.orchard53?.coda)return null
+ const h=[p.outcome,p.swim?p.help:'waiting',p.promise,p.channel,w.orchard53.outcome]
+ return okHistory(h)?h:null
+}
+const new55=h=>okHistory(h)?{version:55,h:[...h],log:[],setup:['aisle',false,'open',false]}:null
+const positions=['aisle','beth','graham','vestibule']
+const wires=['open','family','june']
+function arrangement(a,h){
+ return Array.isArray(a)&&a.length===4&&positions.includes(a[0])&&typeof a[1]==='boolean'&&wires.includes(a[2])&&
+  (a[2]!=='june'||h[0]==='relay')&&typeof a[3]==='boolean'
+}
+const stops55=['Lark Baths','Glass Viaduct','Cinder Bridge','The Spillway','Orchard Loop','Bridge Street']
+const labels={beth:'Beth Mercer',graham:'Graham Mercer',eli:'Eli',june:'June Price',rosa:'Rosa Flint',iris:'Iris Ward',stage:'Coach 04',radio:'Intercom',ruby:'Ruby Dale',ada:'Ada',lee:'Lee Porter'}
+const addresses55={walk:'Penn Shoe Repair',alone:'Night depot',shelter:'Lowmere Library',table:'Pool café',steps:'Lark Baths'}
+const seats55={aisle:'Centre aisle',beth:'Beside Beth',graham:'Beside Graham',vestibule:'Vestibule'}
+const choice=(id,text)=>[id,text]
+function write55(h,log){
+ const [shift,help,promise,channel,hearing]=h
+ let place='',token='',lead='',stage=0,seat='aisle',screen=false,wire='open',turn=false
+ let cursor=0,current=null,joined=false,heard=false,kept=false,price=false,trust=0
+ let lastCall=false,reason='',privateTalk=false,answer='',witness='',follow='',name='',ending=false
+ const journal=[],heardLines=[]
+ const next=choice('go','Continue')
+ // The four seats and three connections are set before the bus leaves
+ // each stop. Every decision consumes exactly one log entry.
+ function say(who,text,mood='quiet',choices=[next],prepare=false){
+  if(current)return ''
+  const row={who,speaker:who==='stage'&&place?addresses55[place]:labels[who],place,text,mood,choices,prepare,stage,seat,screen,wire,turn}
+  if(cursor===log.length){current=row;return ''}
+  const a=log[cursor++]
+  if(prepare){
+   if(!arrangement(a,h))throw Error('Invalid seat')
+   ;[seat,screen,wire,turn]=a
+   if(wire==='june'&&stage!==2)throw Error('The line is closed')
+   if(wire==='june'&&(seat==='vestibule'||!turn||screen))throw Error('No shared handset')
+   return 'ready'
+  }
+  if(typeof a!=='string'||!choices.some(o=>o[0]===a))throw Error('Invalid reply')
+  if(who!=='stage')heardLines.push([labels[who],text])
+  return a
+ }
+ const B=(t,m,c)=>say('beth',t,m,c),G=(t,m,c)=>say('graham',t,m,c)
+ const E=(t,m,c)=>say('eli',t,m,c),J=(t,m)=>say('june',t,m)
+ const S=t=>say('stage',t),note=t=>{if(!current)journal.push(t)}
+ const set=(t)=>say('stage',t,'quiet',[],true)
+ S('Coach 04 lowers its step at Lark Baths. A woman on the upper deck holds the other half of the ticket against the glass.')
+ B('You’re a bit old to be my responsible adult.','warm')
+ E('The slip came out of the gate while I was standing there.')
+ B('I know. I asked the driver for somebody who worked the lift. You’re the one who gave Rosa the key.')
+ E(hearing==='seal'?'I brought a piece of paper. She did the work.':'I brought a disc. She did the work.')
+ B('I was eleven. They sent me out to Lowmere with my coat on inside out so my name would show.')
+ B('One child out. Two seats back, when somebody came to fetch you. That slip gets the person meeting you on for the last loop.')
+ E('How long have they been keeping the seats?')
+ B('I’m twenty-eight. We’re about to find out.','warm')
+ G('There’s a catch on the underside of the seat, Beth. Mind your fingers.','listen')
+ B('My dad. I paid the extra for a window. He likes to have somewhere else to look.','guarded')
+ note('Beth claimed the return half of her evacuation fare. She brought her father with her.')
+ const ask=B('Can I ask you for something before we move?','quiet',[
+  choice('what','Ask what she needs.'),choice('seat','Offer to sit with her.'),choice('alone','Offer them the compartment.')])
+ if(ask==='what'){
+  E('Tell me what to do when he starts talking.')
+  if(help==='sit')B('June said you sat on the tiles with her. Just do that. Stay in the seat when he starts being nice.','hurt')
+  else if(help==='call')B('June said you got her a room to herself. Show me how to shut your handset off.','guarded')
+  else B('Show me how to get a little privacy in here. I might need it.','guarded')
+ }else if(ask==='seat'){
+  E('I can sit next to you.')
+  B('All right. But if I get up, don’t follow me.')
+ }else if(ask==='alone'){
+  E('I can wait by the doors.')
+  B('Thank you. Wait where I can see you.')
+ }
+ const request=ask==='seat'||ask==='what'&&help==='sit'?'stay':'space'
+ note(request==='stay'?'Beth asked me to stay beside her.':'Beth asked for a private channel.')
+ G('Could you turn the bench? All I get in this window is my own face.','guarded')
+ set('Choose a seat and set the listening loop. With the curtain drawn or the family channel selected, their conversation stays between them.')
+ stage=1
+ privateTalk=screen||wire==='family'||seat==='vestibule'
+ kept=request==='stay'?seat==='beth'&&!privateTalk:privateTalk
+ if(kept)trust++
+ if(privateTalk){
+  S('Two green lights burn above the seats. The glass carries the vibration of a voice, then the other voice.')
+  S(turn?'Beth has turned to face her father. He lays a hand on the table. She moves the sugar bowl between them.':
+   'In the window, Beth and Graham sit shoulder to shoulder. His reflection mouths the same word twice.')
+  note('I missed the first exchange. Neither microphone was routed to my seat.')
+  screen=false;wire='open';seat='aisle'
+  B('You can come back on. I’ve asked him. He said yes.','hurt')
+  E('Yes to what?')
+  B('He knew where I was. Friday morning, before they’d even found me a toothbrush.')
+ }else{
+  B('Which place did you try first?')
+  G('The old ice rink. They’d got people sleeping all the way up to the cheap seats.')
+  B('You told me you went to every shelter in South Port. How many was that?')
+  G('Thirteen. There were thirteen.','guarded')
+  if(seat==='graham'){
+   G('Don’t look at me like that. I kept the bus moving. You know what that means, don’t you?','guarded')
+   E('I know what it costs when you get it wrong.')
+  }
+  B('There were twelve. Thirteen was in Lowmere. As soon as you got to the rink they told you where I was. Didn’t they?','guarded')
+  G('Yes. Friday morning. I had the address on the back of my hand.','hurt')
+  B('I got up every time I heard a bus. For the first week the woman on nights put my chair by the door.','hurt')
+  if(turn){
+   S('Graham takes the lining out of his wallet. In a corner behind the bus pass is a school photograph.')
+   G('I drove past twice. I saw you on the front step in those blue plimsolls.')
+   heard=true
+   note('Graham saw Beth on the step. He drove on twice.')
+  }else{
+   G('The street was so narrow you could touch both sides from the top deck.')
+   B('How would you know that?','guarded')
+  }
+ }
+ note('Graham had the address by Friday morning.')
+ if(kept)B('You did what I asked. Hardly anybody does.','warm')
+ else B('I was pretty clear about where I wanted you. I’m going to finish this my way.','guarded')
+ G('Do you remember a man selling oranges in paper bags outside the gates?')
+ B('No.')
+ G('He had a daughter in the ward with your sister. We took turns sitting with them.','quiet')
+ B('Say that bit again. Just the two words.','hurt')
+ G('Your sister.')
+ S('The coach clears the glass roof of the market. The first light below is an ambulance turning into the service lane.')
+ const cut=say('stage','Beth turns her microphone towards Eli.','quiet',[
+  choice('back','Turn the microphone back to Beth.'),choice('date','Ask how old her sister was.'),choice('job','Ask about his shift on the bus.')])
+ if(cut==='back'){
+  trust++
+  B('What’s her name?')
+  G('Ada. She’s twenty now. Makes sets for the little theatre above the baths.','warm')
+  B('I painted those sets last year. The sea with the silver foil on it.','hurt')
+  name='Ada'
+ }else if(cut==='date'){
+  E('How old was she?')
+  G('Three. Already knew the names of all the nurses. Wouldn’t eat an orange unless I peeled it in one piece.')
+  B('He did that for me too. A little spiral. He called it a staircase.','quiet')
+  name='Ada'
+  G('Her name’s Ada.')
+ }else if(cut==='job'){
+  E('When did you finish driving that night?')
+  G('When the girl with the stars on her shoes got off. The lights were back on at the baths by then.')
+  B('That was June. She rode up with me, then she turned around and went all the way back.')
+  witness='driver'
+ }
+ note(cut==='date'?'Beth’s sister Ada was three that winter.':cut==='back'?'Beth and her sister Ada have both painted scenery above the baths.':'Graham drove June back from Lowmere. Beth learned she has a sister.')
+ stage=2
+ if(shift==='relay'){
+  say('rosa','Both ends are staffed. June’s here at the table, if you want her.','warm')
+  B('If she’s willing, I’d like her to hear something. Turn us face to face before you put her through. I want to see him when she answers.')
+ }else if(shift==='file'){
+  say('iris','The inspector took the handsets out of lane four. I can leave a message with June when I go up.','quiet')
+ }else{
+  say('iris','Rosa pulled the pin. Nothing from the pool goes live tonight. I can take a message if you want.','quiet')
+ }
+ set(shift==='relay'?'The third plug reaches June. Face the benches, keep the curtain open and stay inside to offer Beth the line.':'Choose where to listen for the next stretch. The pool line is off. A message can go back with Iris.')
+ stage=3
+ if(wire==='june'){
+  B('June? Do you want to be here for this? You can hang up any time.')
+  if(help==='waiting'){
+   J('No. Sorry, Beth. I haven’t got another night of this in me.','hurt')
+   wire='open'
+   note('June asked to sit this one out. Beth ended the call.')
+   B('That’s fine. I’ll call you about something else tomorrow.','tender')
+   witness='declined'
+  }else{
+   joined=true
+   J(help==='sit'?'I’m on the floor by the steps. Hang on. I want to hear you with my good ear.':'I’m in the little room with the one chair. I can hear you fine.','warm')
+   B('What was I wearing when we got off that bus?')
+   J('You kept your shoes on. I thought that meant somebody was coming.','quiet')
+   B('What colour?')
+   J('Blue. Mine had the little stars on them. You wanted to trade.','warm')
+   J('Your dad brought us back. When I told him we’d left you, he stopped at the lights and stayed there through three greens.','hurt')
+   G('June. You were sitting halfway down the stairs.')
+   J('I was sitting where I knew you’d have to see me.','guarded')
+   witness='june'
+   note('June chose to join us. She saw Graham on the return bus.')
+  }
+ }else if(screen||wire==='family'||seat==='vestibule'){
+  S('The curtain trembles on a bend. A hand comes round the edge with two orange peels folded into each other.')
+  note('I waited outside their second conversation.')
+  seat='aisle';screen=false;wire='open'
+  B('I’m ready for you to come back. He told me about the hospital. I’ll keep the rest.','quiet')
+  if(shift!=='relay'){
+   const msg=B('I’d like to tell June I remember her. I don’t want my dad on the message.','guarded',[choice('yes','Pass the handset to Beth.'),choice('later','Offer to wait until tomorrow.')])
+   if(msg==='yes'){B('June, it’s Beth. I’ve got a pair of shoes here I think you’ll like.');witness='message'}
+   else B('Tomorrow, then. I’ll go up the steps myself.')
+  }
+ }else{
+  if(turn&&!heard){
+   G('I drove past twice. You were on the step the second time, doing up a blue shoe.','hurt')
+   heard=true
+   note('Graham admits he drove past the shelter twice.')
+  }
+  if(shift!=='relay'){
+   const offer=B('I’d like to leave June a message. Could I have the handset?','quiet',[choice('hand','Pass it to Beth.'),choice('wait','Ask whether she wants to wait.')])
+   if(offer==='hand'){B('June. The shoes with the stars. I never did get to try them on. Call me.','warm');witness='message'}
+   else B('You’re right. She deserves to have this conversation in person.')
+  }else B('We can manage without June. She’s already done this once.','guarded')
+ }
+ screen=false;seat='aisle';if(!joined)wire='open'
+ B('Can I have everyone back in the room? Both switches up. There’s one more thing.')
+ if(!name)G('Her name’s Ada. She knows about you now.')
+ if(cut==='back'){
+  G('She came home with a bag of silver scales. Stuck them on the wall above her bed.')
+  B('I used to cut them out on the last bus. I’d give them to the girl at the stage door.')
+  G('Red hair? About here?')
+  B('No. A shaved head. An earring shaped like a little fish.')
+  G('She had it done for her birthday. I went and held her coat.','hurt')
+  S('Beth smooths a thumb over the small hole in her own ear.')
+  note('Beth met Ada at the stage door last year. Neither knew who the other was.')
+ }
+ note('Graham’s other daughter is called Ada.')
+ G('I told my wife I was taking extra shifts. If I’d brought you in, she’d have known why I kept going back to South Port.','guarded')
+ G('I knew where you were. I didn’t know how to come in.','hurt')
+ B('There was a bell.','hurt')
+ S('A glass of water slides the length of the table. Graham catches it, one finger inside the rim.')
+ if(heard||joined){
+  G('I’d like to say I panicked. But I went back on the Sunday and did the same thing again.','hurt')
+  price=true
+  note('There was a Sunday visit too. He volunteered that himself.')
+ }
+ stage=4
+ if(hearing==='coSign')B('June said you put your name beside hers. Would you do that for me?','listen')
+ else if(hearing==='seal')B('June said you knew how to keep something between two people. Can you still do that?','listen')
+ else B('I heard you went back and corrected a mistake. Did you have to get somebody to stand beside you?','listen')
+ if(promise==='own')E('I stayed while a son said something he’d been putting off for years. I can stay again.')
+ else E('I carried a message for someone tonight. I’m still not sure I got his voice right.')
+ const opts=[choice('stay','Stay as a witness for Beth.'),choice('leave','Give Beth back both handsets.')]
+ if((heard||joined)&&trust>0)opts.push(choice('ride','Offer to walk with her to the old shelter.'))
+ answer=B('I want him to tell Ada himself. If he leaves here thinking I’ll do it, I’ll spend the next year doing it.','guarded',opts)
+ if(answer==='stay'){
+  G('I’m sorry. You can tell her that, can’t you?','hurt')
+  const act=say('stage','Graham looks straight at Eli.','quiet',[choice('face','Move out of his sightline.'),choice('speak','Answer for yourself.')])
+  if(act==='face'){
+   E('She’s in the inside seat.')
+   G('Beth. I let you spend a winter thinking you were lost. I knew better. I’m sorry.','hurt')
+   B('I needed to know if you’d use my name. You did.','quiet')
+   reason='direct';trust++
+  }else{
+   E('She heard you. I did too.')
+   B('I asked him to tell my sister. You’ve just let him get away with telling a stranger.','hurt')
+   reason='proxy';trust--
+  }
+ }else if(answer==='leave'){
+  E('Take mine as well. The little switch cuts me out.')
+  if(joined)J('I’ll be downstairs. Give me a shout when you get in.','warm')
+  lastCall=joined
+  seat='vestibule';screen=true;wire='family'
+  S('Three dark sockets. The reflection in the glass goes on talking all the way across the spillway.')
+  seat='aisle';screen=false;wire='open'
+  B('I’m keeping the last part. Can you live with that?','guarded')
+  E('Yes.')
+  reason='private';trust++
+ }else{
+  B('I want to try the bell. I don’t know what I expect to happen.','quiet')
+  if(joined)J('Somebody opens a door, if it still works. If it doesn’t, knock.','warm')
+  G('Do you want me to come too?')
+  B('I want you to go home and talk to Ada. I’m taking the long way round.','guarded')
+  reason='door';trust++
+ }
+ stage=5;seat='aisle';screen=false;wire=joined&&!lastCall?'june':'open'
+ S('Bridge Street again. The doors open under a sign for shoe repairs. Beth waits for her father to get off first.')
+ if(reason==='proxy'){
+  B('I’ve got a walk ahead of me. I’d like to do it alone.','guarded')
+  follow='alone'
+ }else if(reason==='door'){
+  B('Walk on my right, will you? You’ve got the umbrella on the wrong side.','warm')
+  follow='shelter'
+ }else if(witness==='message'){
+  B('I’ll be at the little table when June gets my message. I can wait for somebody who asked me to.','warm')
+  follow='table'
+ }else if(joined){
+  if(lastCall)S('At the foot of the steps, June lifts one hand and points to the middle landing.')
+  else J('I’m still here. I can meet you halfway down the steps.','warm')
+  B('Halfway sounds good. I’ll bring the oranges.','warm')
+  follow='steps'
+ }else if(trust>0){
+  B('It’s funny. I thought I’d know what to do with my hands when this was over.')
+  E('Hold the umbrella. Mine keeps turning inside out.')
+  follow='walk'
+ }else{
+  B('Leave the rest to me. I know where I’m going now.','quiet')
+  follow='alone'
+ }
+ if(channel==='shut'&&reason==='private')say('iris','You’ve come back with less of the story twice in one night. I think that might be all right.','warm')
+ if(shift==='relay'&&!joined)note('The line was available. We left June’s account in her own hands.')
+ note(({alone:'Beth asked to leave alone.',shelter:'We are walking to the old shelter.',table:'Beth is waiting at the table for June.',steps:'June and Beth will meet on the steps.',walk:'I promised Beth a walk to the next corner.'})[follow])
+ place=follow
+ seat='aisle';turn=false;screen=false;wire='open'
+ const R=(t)=>say('ruby',t),L=(t)=>say('lee',t)
+ const action=(t,a,b)=>say('stage',t,'quiet',[a,b])
+ if(follow==='walk'){
+  S('The man at Penn Shoe Repair is heating a boot over a kettle. Beth puts down a blue shoe small enough to fit under his palm.')
+  L('Haven’t seen a sole like that in years. Left one in the bag?')
+  B('Just the right. A woman at the home sent it after me. There was a penny in it.')
+  L('I’ll have to peel the insole back. Could take the writing off.')
+  B('I used to think the writing on the bottom was my bed number. Have a look.','listen')
+  const how=action('The leather has gone stiff. A loose thread runs under the heel.',choice('steam','Use the steam from the kettle.'),choice('pencil','Make a rubbing on the fare.'))
+  if(how==='steam'){
+   S('Lee sets a cold spoon against the warm leather. A little strip of cloth rolls out of the heel.')
+   L('Somebody had you down for a fitting every two months. Look. That last size is in a woman’s hand.')
+   B('I was seventeen by the time I wore a six. Who kept going back to have me measured?','hurt')
+   token='cloth';lead='Penn’s fitting book'
+   note('Beth has the cloth strip. Lee will look for the fitting book when he opens tomorrow.')
+  }else{
+   S('Graphite darkens the paper around the letters S. PENN and a half moon of punched holes.')
+   L('That’s my mum. She used to visit the homes with her case. She kept her rounds in the lid.')
+   B('I’d like to know if she remembers me. Is she still here?')
+   L('Upstairs. Starts her day at four. Come back for breakfast.')
+   token='rubbing';lead='Breakfast at Penn’s'
+   note('Beth has the rubbing. Lee’s mother used to visit Lowmere with a case of shoes.')
+  }
+  B('I’ve got the umbrella. You can have your sleeve back now.','warm')
+ }else if(follow==='alone'){
+  S('Eli stays on the platform. Under the bench, a tiny silver fish catches the sweep of a headlight.')
+  R('That’ll be my fault. I put the cushions out to dry. Everything falls through.')
+  E('Who had this seat before Beth?')
+  R('You want me to start telling strangers when you ride my bus?')
+  E('Fair enough.')
+  const give=action('Ruby holds out a tray of keys, rings and folded notes.',choice('tray','Leave the fish with Ruby.'),choice('ticket','Pay to register a lost item.'))
+  if(give==='tray'){
+   R('I’ll put it in the window on the first run. People watch for their things.')
+   S('She clips it up beside a picture of a child with a gap between her teeth.')
+   E('Your daughter?')
+   R('Me. I waited here once too.')
+   token='window';lead='Ruby’s first run'
+   note('Ruby kept the fish for the first run. She was one of the children at the depot.')
+  }else{
+   R('Don’t write a name on it. Just tell me which way the fish is looking.')
+   E('Left.')
+   R('Right, then. The person wearing it sees the other side.')
+   S('Ruby tears off a counterfoil. The box marked FOUND BY is already full of names.')
+   token='counterfoil';lead='Night lost property'
+   note('The depot kept the silver fish. I have the counterfoil, already signed by three other finders.')
+  }
+  S('The next coach pulls out with both inside seats empty. Eli lets it go.')
+ }else if(follow==='steps'){
+  S('June is halfway up the tiled steps. Beth puts an orange beside her foot and backs off one stair.')
+  J('You still peel them all in one go?')
+  B('I can’t get it started. You do the first bit.')
+  J('My hands keep doing this. It’ll stop in a minute.')
+  const helpOut=action('A little window is open above the steps. The lobby can hear every word.',choice('window','Go up and close the window.'),choice('noise','Run the hand dryer below it.'))
+  if(helpOut==='window'){
+   S('A folded attendance card holds the sash up. Eli catches it before it hits the water.')
+   E('June. Which side do I put this back?')
+   J('Inside. Please.')
+   S('The names stay folded in. June slips her hand through the gap and takes the card.')
+   J('There’s one name I want you to see. Tomorrow. When I can ask her.')
+   token='sash';lead='June’s morning class'
+   note('June kept the attendance card. She wants to ask somebody in the morning class for an introduction.')
+  }else{
+   S('The dryer fills the stairwell. Beth draws the shape of a star in the steam. June draws a second one, six points instead of five.')
+   J('There. You can turn it off.')
+   B('It’s the laundry mark. The little pool at the hotel used the same one.')
+   E('Who did the washing?')
+   J('A night crew. I can take you in before they finish.')
+   token='star';lead='The night laundry'
+   note('June recognised a six-point laundry mark. The hotel’s night crew still uses it.')
+  }
+  S('The two women pass the orange back and forth until the peel hangs all the way to the drain.')
+ }else if(follow==='table'){
+  S('A phone rings on the little table. Beth lets it ring twice before she answers.')
+  B('Hello, June. Yes. I’ll wait.')
+  B('She’s getting her shoes. She’s worried I’ll be gone by the time she gets here.','hurt')
+  E('How long do we have?')
+  B('Long enough to make this look less like a meeting.')
+  const wait=action('Rosa has left a box of things beneath the counter.',choice('draughts','Set up a game of draughts.'),choice('paper','Fold the paper menu into a boat.'))
+  if(wait==='draughts'){
+   S('Two red counters have been replaced with brass discs. Both carry the number of the coach.')
+   B('If we’re playing for the bus, I want to be red.','warm')
+   J('That’s what you said the first time.')
+   B('You were the one who taught me?')
+   J('You owe me sixpence. And I’ve still got the board we used to play on.')
+   token='board';lead='June’s old board'
+   note('June still has the board from Lowmere. The missing pieces look like coach tokens.')
+  }else{
+   S('Beth pushes the boat between the salt and the sugar. A wet finger stops it.')
+   J('That boat owes me a penny.')
+   B('You remember?','warm')
+   J('We sent them down the overflow. They came out under the hotel. You could walk along there at low tide.')
+   E('Can you still get through?')
+   J('Ask the night porter. He used to race them with us.')
+   token='paper';lead='The hotel overflow'
+   note('June raced paper boats with the night porter. The channel beneath the hotel once led straight to the baths.')
+  }
+  B('Eli, would you mind taking your coffee over there for a bit?','warm')
+  E('Take as long as you like.')
+ }else if(follow==='shelter'){
+  S('Across the footbridge, the old home has a glass extension. LOWMERE LIBRARY. The bell pull is still at a child’s height.')
+  B('I used to come down after lights out and get my ear as close as I could. In case he rang quietly.')
+  E('Do you want me to stand here?')
+  B('Just hold the umbrella.','listen')
+  S('Beth pulls the cord. Light comes through a strip of stained glass the colour of weak tea.')
+  B('There’s a reply. Can you feel it?')
+  const listen=action('The cord twitches twice. Somewhere in the building a book drops.',choice('hold','Keep the cord taut for her.'),choice('glass','Shade the glass with the umbrella.'))
+  if(listen==='hold'){
+   S('A child’s voice comes thinly down the speaking tube. Beth lets go of the cord.')
+   B('All right. I won’t ring again. Go back to bed.','quiet')
+   E('I thought it was a library.')
+   B('It is. He wants us to come back when they open the reading room. He said to bring a pillow.')
+   token='cord';lead='The reading room'
+   note('Someone is sleeping above the library. Beth has an invitation for opening time.')
+  }else{
+   S('A hand behind the glass turns a card round. RETURNS AFTER MIDNIGHT. The last line is in blue crayon.')
+   B('I made that sign. We used to sit by the door for anybody who got here late.')
+   E('How did you know who to let in?')
+   B('We didn’t. We let everybody in.','warm')
+   S('A blank library card slides through the book slot. On the back is a drawing of an open door.')
+   token='card';lead='After-hours returns'
+   note('The night desk sent Beth a new library card. Her old sign is still in the door.')
+  }
+  B('I think I can walk the rest on my own. Will you wait until I turn the corner?','warm')
+  E('I’ll be right here.')
+ }
+ if(cursor!==log.length)throw Error('Extra input')
+ if(current)({place,stage,seat,wire,screen,turn}=current)
+ else ending=true
+ return {row:current,journal,heardLines,ending,place,stage,seat,wire,screen,turn,
+  result:ending?{token,lead,reason,follow,witness,kept,heard,joined,price,trust}:null}
+}
+function inspect55(r){
+ if(!r||Object.keys(r).length!==4||r.version!==55||!okHistory(r.h)||!Array.isArray(r.log)||r.log.length>110||!arrangement(r.setup,r.h))return null
+ try{
+  const s=write55(r.h,r.log)
+  if(s.row?.prepare){
+   if(r.setup[2]==='june'&&s.stage!==2)return null
+   ;[s.seat,s.screen,s.wire,s.turn]=r.setup
+  }else if(r.setup[0]!==s.seat||r.setup[1]!==s.screen||r.setup[2]!==s.wire||r.setup[3]!==s.turn)return null
+  return s
+ }catch{return null}
+}
+function advance55(r,k){
+ const s=inspect55(r)
+ if(!s?.row)return false
+ if(s.row.prepare){
+  if(positions.includes(k)){r.setup[0]=k;return true}
+  if(k==='screen'){r.setup[1]=!s.screen;return true}
+  if(k==='turn'){r.setup[3]=!s.turn;return true}
+  if(wires.includes(k)){
+   if(k==='june'&&(s.stage!==2||r.h[0]!=='relay'))return false
+   r.setup[2]=k;return true
+  }
+  if(k!=='ready'||s.wire==='june'&&(s.seat==='vestibule'||s.screen||!s.turn))return false
+ }else if(!s.row.choices.some(o=>o[0]===k))return false
+ r.log.push(s.row.prepare?r.setup.slice():k)
+ const after=write55(r.h,r.log)
+ r.setup=[after.seat,after.screen,after.wire,after.turn]
+ return true
+}
+function validRide55(r,w){
+ if(!r)return false
+ const h=history55(w)
+ return !!h&&!!inspect55(r)&&h.every((v,i)=>v===r.h[i]||i===1&&r.h[1]==='waiting'&&!!w.pool54.swim)
+}
+
+// The Inside Seat / Lowmere to South Port. A window-sized, repeatable
+// strip for each depth. Haze and the passenger-side glass stay in place.
+// Pass a distinct uid for each simultaneous window in the document.
+function city55(weather=0,uid='sky'){
+ const mode=Number.isInteger(weather)&&weather>=0&&weather<=4?weather:0
+ const prefix='eb55'+Array.from(String(uid),c=>c.codePointAt(0).toString(36)).join('_')+'-'
+ const id=name=>prefix+name,fill=name=>'url(#'+id(name)+')'
+ const mist=mode===1,snow=mode===3,wind=mode===2,wet=mode===0
+ let seed=854055
+ const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*n/4294967296)}
+ const rect=(x,y,w,h,c,a=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+a+'"/>'
+ const path=(d,c,a=1)=>'<path fill="'+c+'" opacity="'+a+'" d="'+d+'"/>'
+ const line=(d,c,w=1,a=1,dash='')=>'<path fill="none" d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+a+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'
+ const use=(k,x=0,y=0)=>'<use href="#'+id(k)+'" x="'+x+'" y="'+y+'"/>'
+ const group=(x,y,kids,transform='')=>'<g transform="translate('+x+' '+y+') '+transform+'">'+kids+'</g>'
+ const lit=(x,y,rx,ry,c,a=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill(c)+'" opacity="'+a+'"/>'
+ const words=(x,y,size,c,str,spacing=2)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="Arial, sans-serif" font-weight="700" font-size="'+size+'" letter-spacing="'+spacing+'">'+str+'</text>'
+ let defs='',style=''
+ const define=(k,inner)=>{defs+='<g id="'+id(k)+'">'+inner+'</g>'}
+ function gradient(name,stops,type='v'){
+  const tag=type==='r'?'radialGradient':'linearGradient'
+  defs+='<'+tag+' id="'+id(name)+'"'+(type==='v'?' x2="0" y2="1"':'')+'>'+
+   stops.map(([u,c,a=1])=>'<stop offset="'+u+'" stop-color="'+c+'" stop-opacity="'+a+'"/>').join('')+'</'+tag+'>'
+ }
+ const ink='#07151e',deep='#102631',blue='#213f50',cold='#82e4ed',frost='#d6ffff',honey='#ffba64',fire='#ff6930'
+ gradient('sky',[[0,snow?'#213448':'#071524'],[.27,'#204159'],[.54,'#3a7887'],[.8,'#182f3f'],[1,ink]])
+ gradient('face',[[0,'#102732'],[.09,'#234553'],[.17,'#122b39'],[.96,'#091b29'],[1,'#315968']],'h')
+ gradient('side',[[0,'#08131e'],[.56,'#101f2d'],[1,'#132838']],'h')
+ gradient('bay',[[0,'#163546'],[.47,'#30606a'],[.57,'#1a4451'],[1,'#091e2f']])
+ gradient('shaft',[[0,'#b0f5ff',.29],[1,'#7cc9ec',0]])
+ gradient('metal',[[0,'#54727a'],[.08,'#253841'],[.87,'#0f202d'],[1,'#3b525c']])
+ gradient('rail',[[0,'#86ffff',0],[.36,'#94f2ff',.26],[.88,'#adefff',.86],[1,'#ffffff',0]],'h')
+ gradient('sunset',[[0,'#ff833f',0],[.26,'#ff9756',.42],[.93,'#ffad72',1],[1,'#feedbc',0]],'h')
+ gradient('vignette',[[.36,ink,0],[.8,'#030d16',.15],[1,'#020a11',.41]],'r')
+ gradient('veil',[[0,'#1d435b',0],[.34,'#91c7cc',.42],[.56,'#69c3ca',.94],[.85,'#294b5e',.55],[1,'#132637',0]])
+ gradient('base',[[0,'#0a1d29',0],[1,'#050d18',.91]])
+ for(const [key,c] of [['aqua','#42dbea'],['amber','#ff722b'],['haze','#9cd8e6'],['ruby','#ff432c']])
+  gradient(key,[[0,c,.94],[.11,c,.69],[.39,c,.29],[.7,c,.09],[1,c,0]],'r')
+ function drift(k,dx,dy,seconds,lag=0){
+  const name=id(k)
+  style+='.'+name+'{animation:'+name+' '+seconds+'s linear -'+lag+'s infinite}@keyframes '+name+
+   '{from{transform:translate(0,0)}to{transform:translate('+dx+'px,'+dy+'px)}}'+
+   '@media(prefers-reduced-motion:reduce){.'+name+'{animation:none}}'
+ }
+ function ribbon(k,body,seconds,right=false){
+  const stride=right?-1440:1440
+  define(k,body)
+  drift(k+'Track',-stride,0,seconds)
+  return '<g class="'+id(k+'Track')+'">'+[-1,0,1,2].map(i=>use(k,stride*i)).join('')+'</g>'
+ }
+ // Consolidating the lights by tint keeps the moving strips small.
+ function windows(k,pitch,rows,palette){
+  const w=pitch*9,h=rows*9,layers=palette.map(()=>'')
+  for(let i=0;i<9;i++)for(let j=0;j<9;j++){
+   const t=rand(13),index=t<4?0:t<7?1:t<8?2:t===12?3:-1
+   if(index>=0)layers[index]+='M'+(i*pitch+1)+' '+(j*rows+1)+'h'+(pitch-2)+'v'+Math.max(1,Math.floor(rows*.44))+'h-'+(pitch-2)+'z'
+  }
+  defs+='<pattern id="'+id(k)+'" patternUnits="userSpaceOnUse" width="'+w+'" height="'+h+'">'+
+   layers.map((d,i)=>path(d,palette[i])).join('')+'</pattern>'
+ }
+ windows('homes',6,8,['#294857','#3b7782','#9dcecf','#ea985e'])
+ windows('office',4,5,['#396275','#538491','#f9bb85','#bbf4eb'])
+ windows('loft',12,13,['#1a3949','#31515a','#7dc0bd','#d38a61'])
+ define('mast',path('M-8 0L-1-12V-49H1V-12L8 0Z',deep)+
+  line('M-4-25H4M-5-20H5M-3-32H3','#456878',1.7)+lit(0,-49,11,8,'ruby')+rect(-1,-50,2,2,'#ffb099'))
+ define('lamp',path('M0 0V-22L7-25H19V-23H8L2-21V0Z',ink)+
+  path('M10-23H19L34 1H-4Z',fill('shaft'))+lit(15,-23,46,24,'amber',.63)+rect(9,-24,11,2,'#ffe5ae'))
+ define('pad',path('M0 0L21 12H76L99 0Z',deep)+line('M1 0H98',cold,1.4,.85,'10 2 2 2')+
+  line('M8 2L22 9H74L89 2M26 5H70','#537781',1.5)+rect(14,-3,3,2,fire)+rect(84,-3,3,2,fire))
+ let horizon='',block='',front=''
+ for(let layer=0;layer<2;layer++){
+  let mass=''
+  for(let x=0;x<1440;){
+   const w=15+rand(54),y=96+97*layer+rand(174)+Math.floor(39*Math.sin(x*.014))
+   let tower=rect(0,0,w,550-y,layer?'#254558':'#2c5364')+
+    rect(4,7,w-8,448-y,fill('office'),.31)+rect(0,0,2,488-y,'#b6e9ec',.15)
+   if(rand(3))tower+=rect(5,-13,w-8,13,blue)+use('mast',Math.floor(w*.62),-12)
+   else tower+=line('M3 5h'+(w-4),rand(2)?frost:honey,2,.63,'7 2')
+   mass+=group(x,y,tower)
+   x+=w+rand(6)
+  }
+  horizon+='<g opacity="'+(layer?.77:.63)+'">'+mass+'</g>'
+ }
+ // The orange heat exchanger hangs from an old pump stack. Twin rails
+ // below its lantern give the distant city a persistent point of reference.
+ let stack=path('M-61 510L-34 99L-18 67L-11 4H14L25 64L45 113L70 510Z',fill('face'))+
+  path('M14 4L25 64L45 113L70 510H7L4 4Z',fill('side'))+
+  line('M-47 376L-21 117V78L-13 65V6M-35 364L-12 104V65',cold,2,.71,'47 9 1 6')+
+  line('M21 114L31 426M27 129L38 444M34 139L46 429','#4e785f',2,.75,'6 6')+
+  use('mast',0,7)+use('mast',-20,79)+lit(1,104,242,183,'amber',.55)
+ for(const h of [69,84,112,161,224])stack+=group(-50,h,use('pad'))
+ for(let j=0;j<6;j++){
+  const y=78+8*j
+  stack+='<ellipse cx="1" cy="'+y+'" rx="94" ry="14" stroke="'+(j===1||j===5?'#ffe7ad':fire)+'" fill="none" stroke-width="'+(j===1?3:1.6)+'"/>'
+ }
+ stack+=lit(0,104,160,81,'amber',.68)+lit(-84,103,44,13,'amber')+
+  rect(-32,135,65,13,deep)+words(-28,145,10,'#ffd6a8','P  /  09',2)
+ horizon+=group(762,40,stack)
+ let pipes=''
+ for(let i=0;i<3;i++)pipes+=line('M0 '+(345+i*6)+'H1440',blue,4)
+ for(let i=0;i<23;i++)pipes+=rect(i*64,347,4,140,blue)
+ horizon+=pipes+line('M0 341H1440',honey,1.8,.86,'11 53')
+ function highrise(x,y,w,n){
+  const r=w-19,c=n%2?cold:honey
+  let b=rect(0,0,w,564-y,fill('face'))+rect(r,0,19,564-y,fill('side'))+
+    rect(4,-10,w-19,11,deep)+rect(9,-21,17,12,blue)+use('mast',r-6,-6)+
+    rect(4,11,r-9,499-y,fill(n%2?'homes':'office'),.78)+
+    line('M5 6H'+r+'V'+(483-y),c,1,.7)+line('M'+(r+4)+' 4v'+(457-y),cold,1,.56,'12 18')
+  for(let i=29;i<503-y;i+=39){
+   b+=rect(-3,i,w+6,6,fill('metal'))+rect(-1,i+6,w+3,4,ink,.6)
+   if(rand(4)===0)b+=rect(2,i+1,r-2,1.5,c,.81)
+  }
+  for(let i=22;i<r-5;i+=24)b+=rect(i,0,4,511-y,deep,.86)
+  if(n===2||n===9){
+   b+=rect(r-18,26,34,167,ink)+rect(r-15,29,28,160,n===2?'#81372e':'#145562')+
+    line('M'+(r-16)+' 29h30v161h-30z',c,1.5)+lit(r,105,66,174,n===2?'amber':'aqua',.64)
+   const name=n===2?'HOTEL':'BATHS'
+   for(let j=0;j<5;j++)b+=words(r-10,51+31*j,20,frost,name[j])
+  }
+  if(n===3||n===8)b+=group(-20,37,use('pad'),'scale(1.6 1.4)')
+  return group(x,y,b)
+ }
+ const towers=[[26,134,87],[122,221,78],[205,50,116],[331,205,137],[474,277,76],[555,318,69],
+  [649,369,76],[827,351,91],[943,241,122],[1102,113,99],[1215,194,124],[1351,196,82]]
+ towers.forEach(([x,y,w],n)=>block+=highrise(x,y,w,n))
+ // Pontoon transit, reflected in breaks across the water.
+ block+=rect(0,441,1440,121,fill('bay'))+rect(0,431,1440,11,fill('metal'))+
+  line('M0 430H1440',honey,2,.9,'7 31 22 5')+line('M0 420H1440',deep,1.2)
+ let pavement=''
+ for(let i=0;i<30;i++){
+  const x=15+i*48
+  pavement+='M'+x+' 419v14'
+  if(i%3!==0)block+=lit(x,443,4+rand(14),148,rand(2)?'amber':'aqua',.56)
+ }
+ block+=line(pavement,deep,2)
+ for(let i=0;i<130;i++)block+=rect(rand(1440),448+rand(100),5+rand(58),1,i%3?ink:frost,.29)
+ let bus=path('M-34 0L-23-6H11L24-4L35 2L19 6H-25Z',ink)+path('M-16-5H11L26 0H-18Z','#75d6da')+
+  line('M-14-5V0M-7-5V0M0-5V0M7-5V0M14-5V0',deep,2)+rect(-28,3,47,1,fire)+
+  rect(-97,-1,64,2,fill('sunset'))+lit(-33,0,18,9,'amber')+rect(28,1,8,2,frost)+lit(32,1,38,11,'aqua')
+ for(const x of [-21,16])bus+=rect(x,6,8,2,cold)+path('M'+x+' 8h8l4 16h-16z',fill('shaft'))
+ define('cab',bus)
+ const convoy=group(398,168,use('cab'),'scale(.61)')+group(602,161,use('cab'),'scale(.34)')+
+  group(1300,117,use('cab'),'scale(.47)')+group(58,105,use('cab'),'scale(.32)')
+ const local=group(917,278,use('cab'),'scale(-1.04 1.04)')+group(1186,283,use('cab'),'scale(-.65 .65)')+
+  group(219,359,use('cab'),'scale(-.71 .71)')
+ // The elevated line below the coach. Its repeated supports stay below
+ // eye level so the street never obscures the low central skyline.
+ front+=rect(0,480,1440,30,fill('metal'))+rect(0,520,1440,7,ink)+rect(0,494,1440,3,fire)+
+  line('M0 461H1440M0 470H1440',ink,1.5)
+ let rail=''
+ for(let i=0;i<40;i++)rail+='M'+i*36+' 459v24M'+i*36+' 509l28 13'
+ front+=line(rail,ink,3)
+ for(let i=0;i<6;i++){
+  const x=240*i
+  front+=group(x+34,0,path('M-41 510H89L49 554L40 695H3L-1 554Z',ink)+
+   path('M-27 517H78L41 547H7Z',blue)+rect(8,549,9,113,deep)+use('lamp',21,479))+
+   use('lamp',x+175,479)+lit(x+96,496,173,21,'amber',.64)
+ }
+ front+=rect(0,580,1440,100,ink)+rect(0,578,1440,4,blue)+rect(0,590,1440,64,fill('loft'))+
+  line('M0 559Q240 630 480 559Q720 630 960 559Q1200 630 1440 559',ink,4)
+ const weatherVeil=[.28,.73,.11,.45,.075][mode]
+ let out=rect(0,0,1440,680,fill('sky'))+lit(680,187,873,260,'haze',.46)+lit(1088,107,288,203,'amber',.37)+
+  lit(332,319,478,307,'aqua',.22)+ribbon('distant',horizon,wind?106:162)+
+  rect(0,0,1440,680,fill('veil'),weatherVeil+.22)+ribbon('air',convoy,22,true)+
+  ribbon('quay',block,52)+rect(0,25,1440,681,fill('veil'),weatherVeil)+
+  ribbon('express',local,9.2)+ribbon('road',front,16)+rect(0,460,1440,220,fill('base'))
+ if(wet||wind||snow){
+  const dx=wind?-248:snow?-45:-106,dy=snow?238:308
+  for(let row=0;row<2;row++){
+   let d=''
+   const count=snow?104:wind?17:56
+   for(let i=0;i<count;i++){
+    const k=1+rand(3)+row
+    d+='M'+rand(1800)+' '+rand(dy)+'l'+(snow?'0 1':wind?'-'+(11*k)+' '+(4*k):'-'+k+' '+(3*k))
+   }
+   const name='weather'+row
+   define(name,line(d,frost,snow?row+1.5:row*.4+.55,snow?.54:wind?.11:.25))
+   drift(name+'Track',dx,dy,snow?7.2-row*3.1:wind?.79-row*.22:.66-row*.27)
+   out+='<g stroke-linecap="round" class="'+id(name+'Track')+'">'
+   for(let n=-1;n<4;n++)out+=use(name,0,n*dy)
+   out+='</g>'
+  }
+ }
+ if(wet){
+  let beads=''
+  for(let i=0;i<80;i++){
+   const x=rand(1440),y=rand(680),r=1+rand(3)
+   beads+='M'+x+' '+y+'q-'+r+' '+r+' -'+(2*r)+' 0'
+  }
+  out+=line(beads,frost,1.1,.24)
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'+
+  '<defs>'+defs+'<style>'+style+'</style></defs>'+out+rect(0,0,1440,680,fill('vignette'))+'</svg>'
+}
+
+const timing56=(a,b)=>1.35+1.28*Math.abs(b-a)
+const ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x))
+function liftPose56(w){
+ const motion=w.car56
+ if(!motion)return {height:(w.p.level56??0),door:1,level:(w.p.level56??0),occupied:false}
+ const {from,to,time}=motion,total=timing56(from,to)
+ const height=from+(to-from)*ease((time-.58)/(total-1.16))
+ const door=1-ease(Math.min(time,total-time)/.50)
+ return {height,door,level:from,occupied:true}
+}
+
+// A return receipt is a chain of decisions, not a player-supplied outcome.
+
+
+const names56={desk:'Night reception',press:'Steam laundry',room:'Room 206'}
+const floors56=['desk','press','room']
+const weather56=['Rain','Fog','Gale','Snow','Clear']
+const first56=()=>({v:56,log:[]})
+const leads56={
+ cloth:['Lee rang about a strip of cotton. He says you measured a girl who grew out of a shoe six years after she left.','Nobody measured her. The laundry sent us the sizes as she grew. Somebody kept ordering the next pair.','Three sizes in a steady hand. The fourth has been written over the stitching.','A shoebox in the bottom drawer is marked SIX. The tissue still holds the shape of two feet.'],
+ rubbing:['Lee’s mother sketched your sign on a napkin at breakfast. She made me finish the toast before she’d hand it over.','Sylvia. She could fit a child for shoes while they slept. Once she came here at two in the morning with a case full of socks.','There’s a split in the last letter. The same split shows through the graphite on Lee’s rubbing.','A case lid has been used to mend the bedside cabinet. Penn’s old rounds are still pencilled inside.'],
+ window:['Ruby put a silver fish in the window of the first coach. A man from this hotel came out and tapped on the glass.','My son. He’s been looking out for it since he gave his sister a pair. She said the other one swam off.','The laundry uses a wire fish to draw a loose thread back into the seam. A small silver scale still clings to it.','There are two fine holes high in the curtain. A night guest used a pin to close the gap.'],
+ counterfoil:['This fish has been handed in four times. Your name is on the counterfoil twice.','It gets away. My daughter uses it to pin her collar. Her brother keeps trying to get her a clasp that holds.','Four rows of buttonholes have been let out in the same uniform. The last one is fastened with a safety pin.','A collar with a pinhole in it hangs behind the door. The name tape says PIKE.'],
+ sash:['June found the woman she wanted me to meet. She sent me here with an attendance card folded the long way.','I told her she could use my name. Keep the card closed. Somebody else signed the back.','A card fits exactly in the hem. The old-timers sewed pockets there so the ink wouldn’t run.','There’s a register propping up the short leg of the bed. Every page of names has been cut out.'],
+ star:['June drew me a six-point star in the steam. She said somebody on nights would recognise it.','I taught her that. Turn it over and there’s another pattern. She was too small to reach the other side.','Five points are sewn by machine. The sixth is a hand stitch, long on one side and short on the other.','A red star in the pillowcase has a long sixth point. A white one beneath it points the other way.'],
+ board:['June let me turn the draughts board over. There’s a brass plate underneath with this address.','Our tea tray. I used to give them a red counter to hold while they waited. Some days I ran out of red.','A brass counter is jammed in the lint trap. Both faces are stamped KING.','A carpet square has thirty-two dark patches. There’s a white counter under the radiator.'],
+ paper:['A boat came out of the hotel overflow with a fresh menu for a sail. Somebody had added a full stop to the soup.','My son Cal. He corrects the menu every night. He used to send the boats back with biscuits until he found out where the water went.','A paper hull rests against the grille. In pencil on the keel, a time, four forty.','An enamel basin under the window is full of paper boats. Every sail has a different time.'],
+ cord:['The boy at the library says to bring a pillow. He sent me here when I asked what sort.','The long kind. You put it down the middle and two people get the same amount of bed. His mother works our first shift.','Two unfamiliar initials share one seam. A child’s pencil has joined them with a line.','There are two small dents on opposite sides of the pillow. A library bookmark lies between them.'],
+ card:['Beth asked me to show you the door on the back of this library card.','That’s my drawing. I can do a door with my eyes shut. She used to make me draw her a different house every night.','A door with three steps has been sewn into the hem. The thread changes colour at the sill.','There’s a charcoal door behind the mirror. When you swing the glass back, you’re standing in it.']
+}
+const actors={68:'Eli',78:'Esther Pike',79:'Cal Pike',80:'Night register',81:'Beth Mercer',82:'June Price',83:'Ruby Dale'}
+const environments=[
+ ['Water beads on the plate. The little fan rattles under a flap marked EXHAUST.','vent','The steam clears in one long breath.'],
+ ['Cold fog seeps around the vent. A clean blotter is clipped to the handle.','blot','A reversed letter comes away on the blotter.'],
+ ['Air from the open vent lifts the corner of the cloth. The blotter flutters against its clip.','shut','The cloth settles flat and the pencil marks meet.'],
+ ['Melting snow runs down the cold flue. A strip of blotting paper is already dark at one end.','blot','The dry end takes up the last of the meltwater.'],
+ ['The cloth crackles in the dry air. The vent is pulling the inked sheet out of line.','shut','The draft dies away. For a moment the two sheets cling together.']
+]
+const remedies=[['vent','Open the exhaust.'],['blot','Blot the damp edge.'],['shut','Close the vent.']]
+const next56=[['go','Continue']]
+const where56={desk:0,press:1,room:2}
+const levelFor56=place=>where56[place]
+function* night(trip,book){
+ const {token,reason,joined,follow,witness,kept}=trip.result
+ const [intro,answer,pressMark,roomMark]=leads56[token]
+ let place='',n=0,first='',call='',cover='',signature='',returnTo='',ending='',weather=-1,faults=0
+ const enter=(...places)=>({walk:true,choices:places.map(p=>[p,names56[p]]),place:'',at:'merrow-stop-'+n})
+ function say(actor,text,choices=next56,emotion='quiet',gesture='rest',shot=''){
+  const frame=shot||(place!=='desk'?place:actor===78?'portrait':actor===80?'linen':'medium')
+  return {place,actor,speaker:actors[actor],at:'merrow-'+(++n),walk:false,text,choices,emotion,gesture,shot:frame}
+ }
+ const E=(t,c)=>say(68,t,c),P=(t,m,g,c)=>say(78,t,c,m,g)
+ const C=(t,c)=>say(79,t,c),S=(t,c)=>say(80,t,c,'quiet','rest',place==='desk'?'desk':place)
+ const note=t=>book.push(t)
+ place=yield enter('desk')
+ yield S('Two calls ring at the Merrow. The woman at the desk answers the second one first.')
+ yield P('Yes, I’m still here. Do you need the light on? All right. I’ll tell him.','warm','listen')
+ yield P('Now. Which one are you?','guarded','work')
+ yield E(intro)
+ yield P(answer,'quiet','mark')
+ yield S('On the blotter lies a pillowcase. Esther works a red pencil into a seam and lifts a single thread.')
+ yield P('This came down the chute at six. Still warm on one side. The guest who paid for it died in February.','quiet','fold')
+ yield E('Which February?')
+ yield P('Seventeen years ago. The one with the water.','guarded','listen')
+ yield S('Room 206. A night rate has been charged to the same account every Thursday since the flood.')
+ yield E('If you’re going to tell me the building made a mistake, I’m going to need another cup.')
+ yield P('My son’s been changing the bed. I’ve been signing his sheets. The mistake was letting him see the bill.','hurt','work')
+ yield P('At seven he’ll take it to the city. They’ll come for a list of everybody who’s slept up there.')
+ if(reason==='private')yield P('The driver said you know how to leave a pair of people alone. I’d be glad if you still did.','quiet','listen')
+ if(reason==='proxy')yield P('I heard you answer for a woman on that bus. My son’s on the house phone. Let him finish.','guarded','listen')
+ if(reason==='door')yield E('I stood outside a door tonight. It mattered which side of it I was on.')
+ if(reason==='direct')yield E('If you want to tell him something, I’ll move out of the way.')
+ yield C('Mum? I can hear the bell going. Is that somebody about the wages?')
+ yield E('What wages?')
+ yield C('Four hours a night for a bed that’s never been empty. My mother’s been working them without pay.')
+ yield P('Put the receiver down, Cal. You’ve got a clean shirt in the drawer.','guarded','mark')
+ const ask=yield P('Do you need the names?','guarded','listen',[
+  ['promise','Promise to leave the names upstairs.'],['audit','Ask for proof of the hours.']])
+ cover=ask
+ if(ask==='promise'){
+  yield E('The names stay in the room. I’ll tell you before I take anything else out.')
+  yield P('The light in there is on a timer. If it goes out, keep talking. It’ll come on again.','warm','offer')
+ }else{
+  yield E('I’ll need a record of who worked, when they started and what they were paid.')
+  yield P('I can give you two of those.','quiet','offer')
+ }
+ note(cover==='promise'?'I promised Esther the guest names would stay in 206.':'I asked Esther to account for the night hours.')
+ note('Check the steam laundry and Room 206. The same bed is billed every Thursday.')
+ for(let i=0;i<2;i++){
+  const dest=i?[first==='room'?'press':'room']:['press','room']
+  const options=enter(...dest)
+  options.weather=dest.includes('press')
+  const pick=yield options
+  place=pick.slice(0,5)==='press'?'press':'room'
+  if(!first)first=place
+  if(place==='press'){
+   weather=Number(pick.at(-1))
+   yield S(pressMark)
+   yield E(first==='room'?'The warm patch in 206 was exactly this size.':'Somebody put carbon paper in the press.')
+   yield S('The sheet is folded over itself. One side reads HOURS. Underneath it, backwards, the edge of a word.')
+   const [clue,key,success]=environments[weather]
+   while(true){
+    const row=S(faults===0?clue:faults===1?'The corners slip. '+clue:'Esther has pencilled a small arrow on the handle. '+clue,
+      faults<2?remedies:[...remedies.filter(r=>r[0]===key),['guide','Follow Esther’s mark.']])
+    row.pressure=true
+    const method=yield row
+    if(method===key||method==='guide')break
+    faults++
+   }
+   yield S(success)
+   yield S('A line of times appears along the seam. 00:40 to 04:40. Under the fold, four letters. OWED.')
+   yield C('Did the paper hold? My mum puts the carbon in before she irons it. She can write out the whole shift while she’s folding.')
+   yield E('How many copies?')
+   yield C('Two. One goes to payroll. The other one you sleep on.')
+   if(first==='room'){
+    yield E('The woman on the phone said you never came in. Who was making the beds?')
+    yield C('My mother. I’d go at four forty to change the linen and find her already there, sitting on the floor.')
+   }else{
+    yield C('Go up and sit on the bed a minute. Somebody always calls if you put enough weight on it.')
+   }
+   note('The iron copied four unpaid hours into the linen. Cal changes the bed at 04:40.')
+  }else{
+   yield S(roomMark)
+   yield S('The air above the bed smells of hot starch. The mattress is warm in a rectangle no bigger than a folded towel.')
+   yield E(first==='press'?'Forty past midnight. That’s when they put the iron down.':'There’s a wooden board under the pillow.')
+   yield S('Eli sits. A green light wakes in the skirting board. The telephone rings.')
+   const how=yield S('A small card by the receiver reads HOUSE LINE. The brass button below it is labelled LISTEN TOGETHER.',[
+    ['private','Lift the receiver.'],['share','Invite Cal onto the line first.']])
+   call=how
+   if(call==='share'){
+    yield E('I’m putting Cal on. Is that all right with you?')
+    yield say(83,'That depends. Cal, do you still have those awful little biscuits?')
+    yield C('They stopped sending them up.')
+    yield say(83,'Good. I’ve got the first run in twenty minutes. That leaves us nineteen.')
+   }else{
+    yield E('Eli here. I’m on my own.')
+    yield say(83,'Ruby Dale. I’ve got a bus full of people about to get off in the dark. Can you see the cord by the pillow?')
+   }
+   yield say(83,'I called every Thursday. He never came in, you know. Cal waited on the landing so we’d have the room to ourselves.')
+   yield E('We?')
+   yield say(83,'People who went back for someone. There was a bed for the children. Nobody thought about where to put the person who turned up late.')
+   if(follow==='alone')yield say(83,'You stayed where she left you tonight. That was a good thing to do.')
+   else if(joined)yield say(83,'June used to sit on the bottom stair and spell out the room numbers from the brass keys.')
+   else if(witness==='message')yield say(83,'A message for June used to mean a whole bus waiting at the kerb. She always wanted to answer straight away.')
+   yield say(83,'If the bed was warm, we knew somebody was on duty. You could stay till you’d worked out how to knock.')
+   if(call==='share'){
+    yield C('I thought we were waiting for them to go to sleep.')
+    yield say(83,'Most of us were trying to stay awake, love.')
+   }else{
+    yield say(83,'Tell Cal I knew he was there. I could see the shadow of his shoes under the door.')
+   }
+   yield S('A cardboard collar slides out from under the pillow. Somebody has traced the outline of a small hand on the back.')
+   note(call==='share'?'Ruby invited Cal into the call. People spent the night here before going to meet their children.':'Ruby saw Cal waiting outside. She asked me to tell him.')
+  }
+ }
+ place=yield enter('desk')
+ yield S('Esther has set out three cups. The one nearest the switchboard is sitting upside down.')
+ yield P('My husband was the guest. He died on a Tuesday. On Thursday the council sent the first payment for his room.','quiet','fold')
+ yield E('You kept billing them.')
+ yield P('I did. His card held the room. My wages covered the shortfall.','hurt','work')
+ yield E('Why take the money if you were going to give it straight back?')
+ yield P('A room with a paying guest can’t be sold. I’d take his cheque downstairs and pay it back as a laundry charge. Once a month I’d go to the bank and make up the difference.','quiet','mark')
+ yield C('That’s why the envelope was always empty.')
+ yield P('When they paid me more, the room went up. First time you asked for a pair of boots I told you we’d have to wait till April.','hurt','listen')
+ yield C('I remember. I went to school in yours.')
+ if(call==='private'){
+  yield E('Ruby wanted you to know she could see your shoes under the door.')
+  yield C('She knew I was waiting?')
+  yield E('Yes.')
+ }else{
+  yield C('Ruby told me what it was for. I still want the four hours back. You could have been at home.')
+ }
+ if(first==='room')yield P('You went to the room before you read the money. So did I.','quiet','fold')
+ else yield C('You saw the hours first. That’s how it started for me too.')
+ yield P('I used to pay for my own room when I came off shift. Then I’d lie there and think of all the rest of them, still out there on the stairs.','hurt','fold')
+ yield S(cover==='promise'?'Cal slides a payroll claim under the glass. Loose ends of white thread trail from the back. The guest list is still upstairs.':'Cal slides a payroll claim under the glass. The guest list is stitched to the back in white thread.')
+ const alternatives=[['repair',cover==='promise'?'File only the hours.':'Unpick the names. File only the hours.'],['store','Lock both sheets away until the guests meet.']]
+ if(cover==='audit')alternatives.push(['send','Ask the guests to send their own statements.'])
+ signature=yield P('It’s my signature on both pieces. Which one do you want me to live with?','guarded','offer',alternatives)
+ if(signature==='repair'){
+  yield E('Take the top sheet. I’ll sign for the impression I saw in the press.')
+  yield C('Without a witness for each shift, they’ll only count this month.')
+  yield P('Then I’ll have a month. I want my first Sunday off to start at midnight.','warm','mark')
+  note('Cal filed for one month with no names attached. Esther asked for Sunday off.')
+  returnTo='press'
+ }else if(signature==='store'){
+  yield E('Lock them up in 206. Let everyone who used the room have a say in what comes out.')
+  yield P('They’ll want the money again on Thursday.','guarded','work')
+  yield C('I’ll take Thursday. Just the one. And tomorrow morning you and I are going to have a row about those boots.')
+  yield P('Good. Bring an extra chair.','warm','offer')
+  note('The two sheets are sealed together. Cal took one shift while the guests decide.')
+  returnTo='room'
+ }else{
+  yield E('Put a blank claim in every envelope. Let each guest decide what they’re willing to sign.')
+  yield C('By the time those come back, the hotel could have cleared the floor.')
+  yield P('One more night, then. I know a few people who’d like to see it in daylight.','quiet','mark')
+  note('Statements went out individually. Room 206 may close before the replies come back.')
+  returnTo='press'
+ }
+ place=yield {...enter(returnTo),repeat:true}
+ if(signature==='repair'){
+  yield S('A clean strip of linen feeds through the rollers. It is four hours long. Cal has left two needles on the drum.')
+  yield C('I’d like to mend this one myself. Where do I start?')
+  ending=yield E('Here.',[['teach','Show him the six-point stitch.'],['leave','Leave him Esther’s pencil.']])
+  if(ending==='teach'){
+   yield S('Cal puts the first stitch in backwards. Eli starts to correct it, then turns the cloth over. It’s right.')
+   note('Cal knows the stitch. He will open the laundry to the night class.')
+  }else{
+   yield S('He writes SUNDAY on the fresh cotton and leaves the rest of the square empty.')
+   note('Cal reserved Sunday for his mother. He kept the red pencil.')
+  }
+ }else if(signature==='store'){
+  yield S('A hotel key lies on the warm side of the bed. A paper sleeve gives two addresses for its return.')
+  ending=yield S('The front desk is closing. The first coach has just turned the corner.',[['ruby','Send the spare key with Ruby.'],['drawer','Leave the key in the bedside drawer.']])
+  if(ending==='ruby'){
+   yield say(83,'I’ll keep it on the long ring. If they can find a bus, they can find a bed.')
+   note('Ruby holds the spare key on the first coach.')
+  }else{
+   yield S('Eli leaves the drawer open a finger’s width. The next person in the room can decide who gets a key.')
+   note('The key stayed in Room 206. Only someone inside can hand it on.')
+  }
+ }else{
+  yield S('Cal has set out a stack of envelopes. Someone has already written the first address. E. PIKE, NIGHT DESK.')
+  ending=yield S('There’s room for a short note above the stamp.',[['time','Write the time her shift ends.'],['boots','Draw a pair of boots.']])
+  if(ending==='time'){
+   yield P('Four forty. I’ll try to be ready a little before.','warm','listen')
+   note('Esther agreed to come off duty at 04:40. She kept her own statement.')
+  }else{
+   yield C('That’s the first thing I’ve ever seen her put up on the board that wasn’t a duty rota.')
+   note('Cal pinned the boots above the clock. The first person to sign was Esther.')
+  }
+ }
+ if(follow==='alone')yield say(83,'I saw Beth take the long way home. I let her walk.')
+ else if(kept)yield say(81,'I went past the hotel on my way back. You can see that little square of light from my street.')
+ else if(joined)yield say(82,'I’ve put the room number in the back of the beginners’ book. Just in case.')
+ yield S('Upstairs, a light goes out. Three seconds later somebody speaks, and it comes on again.')
+ return {first,cover,call,signature,returnTo,ending,weather,faults,token}
+}
+
+function inspectNight56(d,r){
+ if(!d||d.v!==56||Object.keys(d).length!==2||!Array.isArray(d.log)||d.log.length>100)return null
+ const trip=inspect55(r)
+ if(!trip?.ending)return null
+ const book=[],it=night(trip,book)
+ let step=it.next()
+ for(const key of d.log){
+  if(step.done||typeof key!=='string')return null
+  const q=step.value,k=q.weather&&/^press[0-4]$/.test(key)?'press':key
+  if(!q.choices.some(([id])=>id===k)||q.weather&&key==='press')return null
+  step=it.next(key)
+ }
+ const done=step.done
+ const row=done?null:step.value
+ return {row,book,done,result:done?step.value:null,token:trip.result.token,mark:d.log.find(k=>['repair','store','send'].includes(k))||'',targets:row?(row.walk?row.choices.map(a=>a[0]):[row.place]):[]}
+}
+function moveNight56(d,r,key,weather=0){
+ const s=inspectNight56(d,r)
+ if(!s?.row?.choices.some(([id])=>id===key)||!Number.isInteger(weather)||weather<0||weather>4)return false
+ d.log.push(key==='press'&&s.row.weather?'press'+weather:key)
+ return true
+}
+
+// Keep the callbacks in public places. Nobody repeats a guest name or
+// words spoken in the private compartment on the way here.
+const callbacks56={
+ teach:[
+  'Ruby has taped a cotton star over the tear in the driver’s seat. The first stitch goes the wrong way.',
+  'Rosa has put out six needles and a saucer of chalk. Cal’s first pupil sits on the steps with a shirt across his knees.',
+  'Iris runs her thumb along a star on the tiller cover. “He showed me how to do the back. You can see it from the water.”'],
+ leave:[
+  'On the Sunday timetable, somebody has left a square of white cotton where the first departure used to be.',
+  'Rosa is cutting a fat slice of cake. “She’s asked me to put her down for something on Sunday that doesn’t involve a uniform.”',
+  'Iris is holding a red pencil. “Cal made me write the date of my next day off. Stood there until I did.”'],
+ ruby:[
+  'The coach driver has a new brass key. It knocks the corner of the gate each time she leans out to speak.',
+  'There’s a new question on the café noticeboard. “Need a bed before you go home? Ask on the first coach.”',
+  '“The first coach is making an extra stop,” Iris says. “We can get a passenger from the night boat straight to a bed.”'],
+ drawer:[
+  'Ruby has a blank square on her ring. When a passenger asks about it, she says, “Some keys only work from the inside.”',
+  'Rosa has taken the hotel address off the board. There is a card in its place. “Knock once and wait.”',
+  '“I tried the room,” Iris says. “Somebody came to the door, asked me my name, then went back to get the key.”'],
+ time:[
+  'The clock at the gate has a new pencil line at 04:40. Two people are waiting for the first coach.',
+  'Rosa sets down an extra cup. “Esther was ten minutes early. I didn’t know she knew how to do that.”',
+  '“A woman came down at four forty,” Iris says. “Took a long look at the river. Said she’d been missing it for years.”'],
+ boots:[
+  'A child has added yellow laces to the pair of boots on the new shift notice.',
+  'Rosa has left a box under the table. “Work boots. All sizes. Cal said he could use a pair someone had worn in.”',
+  'Iris puts two envelopes beside the radio. Both have a pair of boots in the corner. “They want to tell it themselves.”']
+}
+function returnLine56(s,location){
+ if(!s?.done)return ''
+ const index=['gate','rosa','helm'].indexOf(location)
+ return index<0?'':callbacks56[s.result.ending][index]
+}
+
+// Backfill a complete playable history from public choices only.
+// No synthetic outcome fields are written to the save.
+
+function ticket56(i=0,alternative=false,h=null){
+ const seed=[0,2,0,1,0][i]
+ const r=new55(h||preset55[seed])
+ const paths=[
+  ['seat','back','stay','face'],
+  ['what','job','stay','speak'],
+  ['seat','date','ride'],
+  ['alone','back','hand','yes','leave'],
+  ['seat','back','stay','face']
+ ]
+ for(let n=0;n<110;n++){
+  const s=inspect55(r)
+  if(s.ending)return r
+  const row=s.row,go=k=>{if(!advance55(r,k))throw Error('Invalid route '+k)}
+  if(row.prepare){
+   go(i===3?'vestibule':i===1?'graham':'beth')
+   if(i===3)go('family')
+   if((i===2||i===4)&&!s.turn)go('turn')
+   if(s.stage===2&&i===4&&r.h[0]==='relay')go('june')
+   go('ready')
+  }else{
+   const picked=row.choices.find(([k])=>paths[i].includes(k))
+   go((s.place&&alternative?row.choices.at(-1):picked||row.choices[0])[0])
+  }
+ }
+ throw Error('Return fare incomplete')
+}
+
+
+
+
+
+const duplicate56=s=>JSON.parse(JSON.stringify(s))
+const merrowParent=data=>data?.west56??data?.west55??data?.west54??data?.sky28?.cross41?.fare48?.wren51
+const weatherOK56=x=>Number.isInteger(x)&&x>=0&&x<=4
+const arrivals56=[
+ ['The last fitting','A shoe came back from Lowmere without its owner.'],
+ ['First run','Ruby found something beneath a bench.'],
+ ['The reading room','A bell rang at the old home after midnight.'],
+ ['The little table','June and Beth stayed past closing time.'],
+ ['Halfway up','Two people met on the pool steps.']
+]
+function begin56(index,alt=false,weather=0){
+ return {v:56,ride55:ticket56(index,alt),night56:first56(),weather,floor:0,mode:'floor',car:null}
+}
+function resume56(input){
+ if(!input||typeof input!=='object'||Array.isArray(input))return null
+ const world=merrowParent(input)?input:input.world||null
+ const parent=merrowParent(world)
+ const data=world===input?parent:input
+ if(!data||!inspect55(data.ride55)?.ending||world&&(!parent||!validRide55(data.ride55,parent)))return null
+ const expanded=data.v===56&&world!==input
+ const night56=data.night56===undefined?first56():data.night56
+ const s=inspectNight56(night56,data.ride55)
+ if(!s)return null
+ const d={v:56,ride55:duplicate56(data.ride55),night56:duplicate56(night56),weather:data.weather??0,
+  floor:expanded?data.floor:s.row&&!s.row.walk?floors56.indexOf(s.row.place):0,
+  mode:expanded?data.mode:'floor',car:expanded?data.car:null}
+ if(!weatherOK56(d.weather)||![0,1,2].includes(d.floor)||!['floor','lift','talk'].includes(d.mode))return null
+ if(d.mode==='talk'&&(!s.row||s.row.walk||s.row.place!==floors56[d.floor]))return null
+ if(d.car!==null){
+  const c=d.car
+  if(!c||d.mode!=='lift'||c.from!==d.floor||c.to===c.from||![0,1,2].includes(c.to)||
+     !Number.isFinite(c.time)||c.time<0||c.time>=timing56(c.from,c.to)||Object.keys(c).length!==3)return null
+  d.car=duplicate56(c)
+ }
+ if(world)d.world=duplicate56(world)
+ return d
+}
+function hotelWorld56(d){
+ if(!d.world||!inspectNight56(d.night56,d.ride55))return null
+ const data=duplicate56(d.world),w=merrowParent(data)
+ if(!w||!validRide55(d.ride55,w))return null
+ // Preserve the parent's physical location and unrelated conversations.
+ // A hotel conversation resumes from its new prompt, wherever the player parked.
+ if(w.talk&&w.p?.area==='orchard'&&w.p.x>1520&&w.p.z< -39.2)w.talk=false
+ w.ride55=duplicate56(d.ride55)
+ w.night56=duplicate56(d.night56)
+ w.weather=d.weather
+ if(data.west54||data.west55){
+  delete data.west54;delete data.west55;data.west56=w
+ }
+ return data
+}
+function poseVisit56(d){
+ return liftPose56({p:{level56:d.floor},car56:d.car})
+}
+function advanceVisit56(d,seconds){
+ if(!d.car||seconds<=0||!Number.isFinite(seconds))return false
+ d.car.time+=seconds
+ if(d.car.time>=timing56(d.car.from,d.car.to)){
+  d.floor=d.car.to;d.car=null
+  return true
+ }
+ return false
+}
+function visit56(d,key){
+ if(!d||d.car)return false
+ const place=floors56[d.floor],s=inspectNight56(d.night56,d.ride55)
+ if(!s)return false
+ if(key==='weather'){d.weather=(d.weather+1)%5;return true}
+ if(d.mode==='talk'){
+  if(key==='back'){d.mode='floor';return true}
+  if(!moveNight56(d.night56,d.ride55,key,d.weather))return false
+  const next=inspectNight56(d.night56,d.ride55)
+  if(!next.row||next.row.walk)d.mode='floor'
+  return true
+ }
+ if(d.mode==='lift'){
+  if(key==='exit'||key==='back'){d.mode='floor';return true}
+  const to=floors56.indexOf(key)
+  if(to<0||to===d.floor)return false
+  d.car={from:d.floor,to,time:0}
+  return true
+ }
+ if(key==='lift'){d.mode='lift';return true}
+ if(key==='enter'&&s.targets.includes(place)){
+  if(s.row.walk&&!moveNight56(d.night56,d.ride55,place,d.weather))return false
+  d.mode='talk'
+  return true
+ }
+ return false
+}
+function objective56(s){
+ if(s.done)return s.book.at(-1)
+ const targets=s.targets.map(k=>names56[k]).join(' or ')
+ return (s.row.walk?'Investigate ':'Resume at ')+targets+'.'
+}
+
+// The Merrow, after midnight. The windows are transparent to the moving
+// city in the layer below. Props stay above the lower caption rail.
+function hotelArt56(place='desk',weather=0,level=0,mark='',uid='merrow'){
+ const scene=['desk','press','room','lift'].includes(place)?place:'desk'
+ const wx=Number.isInteger(weather)&&weather>=0&&weather<5?weather:0
+ const floor=[0,1,2].includes(level)?level:0
+ const job=['repair','store','send'].includes(mark)?mark:''
+ const scope='mh56-'+scene+'-'+wx+'-'+floor+'-'+(job||'plain')+'-'+String(uid).replace(/[^a-zA-Z0-9_-]/g,'_')+'-'
+ const id=k=>scope+k,fill=k=>'url(#'+id(k)+')'
+ const each=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const r=(x,y,w,h,c,a=1,rx=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" opacity="'+a+'" rx="'+rx+'"/>'
+ const e=(x,y,w,h,c,a=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'" opacity="'+a+'"/>'
+ const p=(d,c,a=1)=>'<path fill="'+c+'" opacity="'+a+'" d="'+d+'"/>'
+ const l=(d,c,w=1,a=1,dash='')=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+a+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' d="'+d+'"/>'
+ const g=(x,y,b,tr='')=>'<g transform="translate('+x+' '+y+') '+tr+'">'+b+'</g>'
+ const t=(x,y,v,size,c=ivory,spacing=3,font='Arial, sans-serif')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="'+font+'" font-size="'+size+'" font-weight="600" fill="'+c+'" letter-spacing="'+spacing+'">'+v+'</text>'
+ const moving=(name,b)=>'<g class="'+id(name)+'">'+b+'</g>'
+ const use=(k,x,y)=>'<use href="#'+id(k)+'" x="'+x+'" y="'+y+'"/>'
+ let defs='',b=''
+ function paint(name,stops,dir='x'){
+  const tag=dir==='r'?'radialGradient':'linearGradient'
+  const list=stops.split(' ')
+  defs+='<'+tag+' id="'+id(name)+'"'+(dir==='y'?' x2="0%" y2="100%"':dir==='d'?' x2="88%" y2="64%"':'')+'>'+
+   list.map((v,i)=>{const [c,a='1']=v.split('/');return '<stop offset="'+(i/(list.length-1))+'" stop-color="#'+c+'" stop-opacity="'+a+'"/>'}).join('')+'</'+tag+'>'
+  return fill(name)
+ }
+ const ink='#040c15',blue='#0a1d2b',slate='#294755',jade='#24666e',ice='#99edeb',white='#e0ffff',
+  ivory='#fff0cb',gold='#d69045',honey='#ffca77',rust='#783827',ox='#8a1726',teal='#64c6cd'
+ const brass=paint('brass','4d3026 c77d36 ffe2a3 f1af60 a25828 6e3726 341e23 ffd290')
+ const steel=paint('steel','263239 81b1b4 edfff6 688086 314256 182431 809999')
+ const copper=paint('copper','2b1721 7e3826 da6431 ffa45a ffe7a3 ce5922 812c20 421c24 df8238')
+ const velvet=paint('velvet','0b1824 283847 273042 0c1722 081019','y')
+ const edge=paint('edge','dcb376 684433 322631 0a151e','y')
+ const wood=paint('wood','82553a 502c26 31202a 181a24','y')
+ const tile=paint('tile','1d404c 142d3a 19404a 0b1d2b','y')
+ const linen=paint('linen','d4e9d8 f9efd2 f5deba c7b49c 718485','d')
+ const fold=paint('fold','e8c29e 9e9389 4b6575','y')
+ const lamp=paint('lamp','fff0a6/.94 ffa530/.45 ff6405/.16 fd5700/.055 ff5200/0','r')
+ const neon=paint('neon','bbffff/.75 4bf4ff/.28 14b6d5/.08 0085ac/0','r')
+ const cone=paint('cone','ffcb76/.57 e99536/.14 e79340/0','y')
+ const shade=paint('shade','030917/0 030c17/.18 020a12/.94','y')
+ const glow=(x,y,w,h,c=lamp,a=1)=>e(x,y,w,h,c,a)
+ const star=(x,y,k=1)=>g(x,y,p('M0 -18L4 -7L15 -9L8 0L15 9L4 7L0 18L-4 7L-15 9L-8 0L-15 -9L-4 -7Z',ox)+
+  l('M-8 -5L8 5M-8 5L8 -5M0 -11V11','#cc3841',1.7),'scale('+k+')')
+ const studs=(x,y)=>g(x,y,e(1,2,5,5,ink)+e(0,0,4,4,brass)+l('M-2 1L2 -1',rust,1))
+ function windowPane(x,y,w,h){
+  // Weather sits on the far side of the glass, away from the actors.
+  const wet=wx===0,mist=wx===1,wind=wx===2,snow=wx===3
+  let glass=r(0,0,w,h,mist?'#95b7bd':snow?'#80bfd2':wind?'#395566':'#196674',mist?.38:snow?.22:.11)
+  glass+=p('M0 0H'+(.56*w)+'L0 '+(.94*h)+'Z',ice,.06)+p('M'+(.57*w)+' 0H'+(.65*w)+'L'+(.04*w)+' '+h+'H0Z',ice,.055)
+  glass+=glow(w*.28,h*.39,w*.55,h*.67,neon,mist?.74:.26)
+  if(wet||snow||wind)glass+=each(wind?16:52,i=>{
+   const u=22+i*191%(w-60),v=12+(i*i*59+i*11)%(h-65)
+   if(snow)return e(u,v,1+i%4,1+i%4,white,.19+i%5*.1)
+   if(wind)return g(u,v,p('M0 0Q12 -7 30 -3Q14 5 0 0Z',i%2?ivory:teal,.48),'rotate('+(i%7*7-8)+')')
+   return g(u,v,l('M0 0v'+(5+i%6*7),ice,1,.24)+e(0,6+i%6*7,1+i%2,2,white,.42))
+  })
+  if(snow)glass+=r(0,h-6,w,7,white,.72)
+  if(mist)glass+=glow(.78*w,.52*h,w*.6,h*.71,neon,.48)
+  return g(x,y,glass)
+ }
+ function frame(x,y,w,h){
+  return g(x,y,r(0,0,w,h,blue)+r(0,0,6,h,steel,.65)+r(w-5,0,3,h,jade,.7)+r(10,0,4,h,ink,.78))
+ }
+ function pendant(x,y,s=1){
+  return g(x,y,l('M0 -350V0',ink,6)+l('M-1 -350V0',gold,1)+r(-14,-12,28,30,brass,1,5)+
+   p('M-15 4Q-68 8 -84 64H84Q66 5 15 4Z',tile)+l('M-81 59Q-66 10 -24 8',teal,3,.74)+
+   p('M-77 64L-215 440H215L77 64Z',cone,.62)+glow(0,79,220,115)+
+   e(0,64,84,13,brass)+e(0,66,79,9,honey)+e(0,66,53,7,ivory),'scale('+s+')')
+ }
+ // Three distinct treatments stay visible as the same linen moves rooms.
+ function parcel(x,y,s=1,angle=0){
+  let cloth=e(0,21,194,24,ink,.62)+
+   each(3,i=>g(0,-i*18,p('M-157 -13Q-182 0 -160 14Q-54 21 145 13Q181 2 161 -13Z',fold)+
+    l('M-157 -10Q-173 1 -155 8Q-85 14 49 10',ivory,2,.69)+
+    l('M127 -8Q144 0 135 9',slate,2,.41)))+
+   p('M-168 -45L-99 -99L165 -92L169 -47Q155 -36 130 -36Q-10 -40 -168 -45Z',linen)+
+   l('M-154 -46L-90 -93L153 -87',slate,1.6,.73,'4 4')+
+   l('M-94 -95Q-57 -77 -60 -54M121 -87Q129 -75 163 -58',rust,2,.23)+star(-108,-56,.78)
+  if(job==='repair')cloth+=p('M-54 -79L40 -84L59 -48L-40 -51Z','#f1cca0')+
+   l('M-54 -79L40 -84L59 -48L-40 -51Z',ox,2,.8,'3 4')+
+   l('M-38 -72L-21 -61L-10 -74L6 -62L15 -75L31 -63',ox,2.6)+
+   l('M31 -63Q85 -99 106 -61Q119 -32 155 -49',ox,1.6)
+  if(job==='store')cloth+=p('M-48 -98L-71 -44L-69 18L-24 18L-25 -41L-4 -97Z',wood)+
+   r(-70,-13,47,20,brass,1,2)+r(-65,-9,36,12,rust)+
+   p('M76 -94L65 -38L65 17L103 16L101 -37L114 -93Z',wood)
+  if(job==='send')cloth+=l('M-47 -98L-70 -44L-68 17M75 -94L67 -38V14M-136 -71L164 -66',ox,5)+
+   p('M-27 -98L93 -85L75 -38L-44 -51Z',ivory)+
+   l('M-27 -96L15 -60L92 -84M-42 -51L0 -70M76 -39L40 -66',rust,1.7)+e(14,-63,10,7,ox)
+  const tag=({repair:'REPAIR',store:'STORE',send:'SEND'})[job]||'206'
+  return g(x,y,cloth+g(105,-38,r(-42,0,99,38,ink,.4,4)+r(-44,-3,99,38,ivory,1,4)+
+   e(-36,15,4,4,rust)+t(12,23,tag,job?15:21,ox,1.8),'rotate(5)'),'rotate('+angle+') scale('+s+')')
+ }
+ function porter(){
+  // The night porter looks over her near lens, pencil still on the sheet.
+  const skin=paint('skin','eda261 c87a45 a45532 77382c 54272a 372131 335063','d')
+  const deep=paint('deep','92482d 5d2c26 361e29 271a28','d')
+  const suit=paint('suit','327c82 154253 0e2e41 0a1b2a 0d2735 216374','d')
+  const braid=paint('braid','6799a6 b4c2be 727886 3f414f 1d2436 778597','d')
+  const pale='#f5ae72',cool='#76cbd9',lip='#391925'
+  let a=p('M-199 458L-183 345Q-179 313 -140 302L-75 276L-61 250L52 243L73 268L154 294Q197 310 205 352L220 458Z',suit)+
+   p('M-184 360L-174 323Q-162 308 -77 279L-134 318L-160 380L-160 432Z',jade)+
+   l('M-196 397L-182 333Q-176 306 -91 285M78 270L163 298Q200 310 206 365',cool,2.6)+
+   p('M-53 216Q-46 258 -65 277L-18 355L54 286L51 190Z',deep)+
+   p('M-52 233L46 221L-32 274L-50 261Z',ink,.43)+
+   p('M-60 264L-15 305L58 259L47 329L-12 415L-73 304Z',linen)+
+   p('M-57 274L-14 306L-37 325L-69 290L-54 316L-14 392L29 319L-4 338L-19 314Z',slate,.52)+
+   p('M-17 308L55 266L12 331Z',ivory)+p('M-29 318L-14 306L0 321L-9 332L0 396L-26 392L-20 333Z',ox)+
+   p('M-62 252L-111 290L-95 312L-115 318L-22 436L-14 412Z',tile)+
+   p('M59 247L115 293L95 315L125 321L-17 441L-28 416Z',suit)+
+   l('M-62 254L-110 291L-95 312L-114 319L-38 418M58 252L116 294L96 315L124 323L-9 434',gold,2)+
+   l('M60 255L-26 422M-61 257L-20 382M163 310Q128 348 150 411',slate,3)+
+   g(98,358,r(-41,-10,82,21,brass,1,3)+r(-38,-7,76,15,blue)+t(1,4,'MERROW',10,honey,1.3),'rotate(-7)')+
+   l('M65 389L145 380',ink,7)+l('M65 385L144 376',teal,1,.6)+
+   g(80,322,p('M-9 0L0 -13L9 0L0 14Z',brass)+e(0,0,3,3,ox))
+  a+=e(2,118,101,102,ink)+e(18,79,77,63,braid)+
+   p('M-74 59Q-103 98 -88 166Q-85 212 -43 239Q-24 253 -2 247Q61 228 76 181L84 96Q60 20 -9 31Z',skin)+
+   p('M11 242Q52 210 58 172L38 159L63 127L52 88L74 95L80 164Q68 221 11 242Z',deep,.74)+
+   p('M-84 111Q-85 61 -40 53Q5 45 37 96Q-25 73 -84 111Z',pale,.28)+
+   p('M-85 159Q-79 148 -58 153L-75 183ZM-10 169Q7 149 39 155L12 177Z',pale,.39)+
+   l('M-74 94Q-60 85 -37 91M-23 89Q-4 80 20 89M-61 83Q-36 77 -20 81',lip,1.4,.32)+
+   p('M63 145Q79 118 93 137Q102 159 81 181Q69 190 62 177Z',skin)+
+   l('M71 148Q86 131 88 148Q82 163 72 164L74 173',lip,3,.68)+
+   e(75,183,6,6,brass)+e(73,181,2,2,ivory)+
+   l('M76 191Q91 203 76 213Q64 206 76 191',honey,3)
+  // A short, crossed pair of locks repeated around the braided crown.
+  const lock=p('M-18 1Q-13 -21 9 -16Q24 -10 17 7Q4 23 -18 1Z',braid)+
+   l('M-15 -1Q-6 -5 4 -15M-12 4Q-1 2 10 -11M-7 8Q4 6 13 -6','#ecdfc8',1.5,.78)+
+   l('M-5 11Q8 9 15 -2',ink,2,.72)
+  defs+='<g id="'+id('lock')+'">'+lock+'</g>'
+  a+=p('M-89 137Q-120 76 -86 42Q-64 5 -5 6Q117 6 85 131L68 148Q71 111 39 94Q4 67 -16 51Q-48 81 -74 84Z',ink)+
+   each(8,i=>l('M'+(3+i*10)+' 39Q'+(23+i*11)+' 91 71 '+(106+i*5),i%2?slate:'#737988',3,.8))+
+   each(11,i=>g(-85+i*12,81-i*4.2,use('lock',0,0),'rotate(-23) scale(.62)'))+
+   each(19,i=>{
+    const u=-.13+i*.188
+    return g(Math.round(3-96*Math.cos(u)),Math.round(114-93*Math.sin(u)),use('lock',0,0),'rotate('+Math.round(u*57.3-90)+')')
+   })+
+   each(13,i=>g(-72+i*13,56-Math.round(24*Math.sin(i*.25)),use('lock',0,0),'rotate('+(i*6-40)+') scale(.72)'))+
+   l('M-106 110Q-106 62 -78 36M66 31Q110 56 111 112',cool,2.1,.79)
+  function eye(x,y,s=1){
+   return g(x,y,p('M-24 1Q-8 -18 20 -2Q4 13 -24 1Z','#dfc3a6')+
+    e(-5,-2,9,8,'#482921')+e(-6,-2,5.7,6.3,ink)+e(-9,-5,2.3,2.2,white)+
+    l('M-24 1Q-8 -18 21 -2L26 -5',lip,4)+l('M-19 4Q-4 12 15 2',deep,2)+
+    l('M-19 10Q-2 18 17 7M0 17Q10 16 19 10',lip,1.5,.57)+
+    l('M-19 -12Q-1 -22 20 -9',lip,2,.68),'scale('+s+' 1)')
+  }
+  a+=p('M-83 114Q-69 95 -40 111L-42 116Q-64 108 -83 114M-18 108Q10 89 43 108L54 118Q24 100 -14 115Z',lip)+
+   l('M-78 110L-67 105M-66 110L-56 106M-6 108L8 102M5 106L21 101M21 105L36 105',ivory,1.2,.54)+
+   eye(-60,130,.83)+eye(11,128,1.13)+
+   l('M35 132L49 128M34 135L47 137M-77 134L-85 131',lip,1.4,.57)+
+   p('M-29 123L-20 132L-24 159Q-3 161 -10 174Q-20 184 -39 178Q-61 176 -49 164L-39 161Z',skin)+
+   p('M-29 133L-31 160L-42 169L-49 166Z',pale,.61)+
+   l('M-49 174Q-46 170 -40 176M-30 177Q-23 171 -14 173',lip,3.6)+
+   l('M-55 176Q-68 183 -61 206M-9 172Q8 176 15 202M17 180Q24 188 22 194',lip,1.9,.53)+
+   p('M-58 196Q-44 194 -35 191L-29 193Q-19 188 10 194Q-24 226 -58 196Z','#863d37')+
+   p('M-53 198Q-17 197 7 195Q-19 220 -46 205Z','#b25e4b')+
+   l('M-57 196Q-17 201 9 194',lip,2.7)+l('M-39 204L-26 205',pale,2,.73)+
+   l('M-43 217Q-31 212 -14 217',lip,2,.44)+l('M-85 155Q-85 216 -37 240',honey,2,.52)
+  const lens='M-35 -7Q-33 -11 28 -11Q36 -11 35 -4Q36 22 21 24Q-8 32 -25 19Q-34 13 -35 -7Z'
+  const glasses=(x,y,s)=>g(x,y,p(lens,ice,.13)+l(lens,lip,5)+l(lens,brass,2.2)+
+   p('M-30 -6L-7 -7L-25 13Z',white,.32)+l('M-9 -6L-24 14',ice,1.3,.63),'scale('+s+' 1)')
+  a+=l('M-32 142Q-26 133 -18 141M55 139L80 130',lip,5)+l('M-32 142Q-26 133 -18 141M55 139L80 130',honey,2)+
+   glasses(-62,148,.87)+glasses(20,146,1.09)
+  return g(1210,70,a,'rotate(2 0 210) scale(1.13)')
+ }
+ function reception(){
+  const key=l('M0 -15V-5',honey,2)+e(0,-5,8,8,brass)+e(0,-5,4,4,blue)+
+   l('M0 4V31H5M0 23H5',honey,4)+
+   p('M-3 -4L-11 5L-10 24L-27 24L-27 2L-20 -5Z',jade)+e(-18,1,2,2,honey)+
+   l('M-22 11H-14M-21 16H-15',ivory,1.6,.75)
+  defs+='<g id="'+id('key')+'">'+key+'</g>'
+  let a=windowPane(0,0,708,580)+each(3,i=>frame(30+i*307,0,32,600))+
+   r(0,116,690,21,blue)+r(0,141,688,2,teal)+pendant(175,78,.89)+
+   r(670,0,930,560,velvet)+each(22,i=>r(674+i*44,0,6,546,ink,.55))+
+   r(665,0,20,580,brass)+r(688,0,6,540,ink)+
+   r(726,113,828,393,wood,1,14)+r(739,123,801,362,ink,1,8)+
+   r(746,132,787,342,tile)+each(5,i=>g(746,132+i*68,r(0,58,787,10,edge)+
+    each(10,j=>g(40+78*j,25,r(-38,-25,76,54,ink,.24)+r(-39,-25,4,56,edge)+
+     e(0,-14,4,4,brass)+(((i*7+j*5)%9>1||i===2&&j===1)?g(0,0,use('key',0,0),'rotate('+((i*39+j*53)%19-8)+')'):'')+
+     r(-22,32,44,13,ink)+t(0,43,101+i*100+j,11,honey,1.5)))))+
+   r(745,106,786,20,edge)+r(752,105,778,3,gold)+
+   t(1074,64,'MERROW HOTEL',41,honey,12,'Georgia, serif')+
+   l('M743 52H813M1342 52H1515',gold,2)+glow(969,81,430,135,lamp,.4)+
+   glow(1242,185,349,397,neon,.29)+pendant(1521,52,.78)+porter()
+  a+=p('M0 518L673 492H1600V620H0Z',wood)+r(0,614,1600,186,velvet)+
+   r(0,605,1600,16,edge)+r(0,602,1600,4,gold)+r(0,643,1600,3,gold,.66)+
+   each(12,i=>r(i*149,647,5,153,brass,.35))+
+   l('M756 590L1073 569L1042 579L1519 551M699 534L1197 505',gold,2,.22)+glow(1186,548,477,104,lamp,.44)
+  // Push bell, flared cast base and a contact reflection in the varnish.
+  a+=g(808,547,e(3,13,104,18,ink,.7)+e(0,6,82,13,brass)+r(-83,-1,166,10,edge)+
+   e(0,0,83,12,ink)+r(-6,-66,12,28,brass)+e(-1,-65,19,6,brass)+
+   p('M-71 -1Q-64 -53 0 -53Q62 -53 71 -1Q17 11 -71 -1Z',brass)+
+   l('M-65 -12Q-2 0 66 -12M-58 -27Q-44 -45 -12 -48',ivory,2)+
+   e(-27,-34,9,6,ivory,.72)+e(0,21,66,4,gold,.31)+glow(-30,-40,86,55,lamp,.64))
+  a+=parcel(1208,575,.96,-3)+
+   g(1330,501,p('M88 -51L154 -69L186 -7L100 12Z',fill('suit'))+
+    p('M79 -40L100 -53L128 4L93 16Z',linen)+
+    p('M104 -27Q79 -43 50 -48Q18 -51 -5 -38L-27 -25L-46 -3Q-50 9 -38 8L-26 -1L-34 10Q-34 22 -17 16Q-20 24 -7 23L10 15Q18 24 37 17L83 11Q96 12 106 1Z',skinHand)+
+    p('M-66 22L-42 9L24 -81L15 -87L-51 3Z',gold)+
+    p('M-66 22L-59 12L-54 17Z',ink)+l('M-45 2L17 -81',ivory,2,.78)+
+    l('M13 -83L21 -77',ox,8)+
+    p('M34 -26L-7 -32L-30 -18Q-43 -4 -29 0L-9 -11L9 -9L-10 2Q-21 8 -14 14L8 6L29 -2Z',skinHand)+
+    l('M-24 -3L-10 -13L9 -10M-16 13L9 3L25 -2M-4 20L15 12L34 8M29 18L42 13',lipInk,2.4,.83)+
+    l('M41 -42Q23 -43 2 -36M-29 -18L-37 -9M-15 5L-19 10','#ffc075',2)+
+    e(2,9,5,8,brass))+
+   l('M1148 525l20 -6l-8 9l19 -6l8 3l14 -6l-3 5l17 -6l8 5l16 -5M1148 534L1254 528',ox,1.9,.86)
+  return a
+ }
+ const skinHand=paint('hand','e09056 ab5633 7a382c 522329 261b29','d'),lipInk='#3c1720'
+ function laundry(){
+  const enamel=paint('enamel','739594 365b67 254755 102636','d')
+  const fire=paint('fire','fff1af ffb247 eb541d 913120 3d1922','y')
+  function dryer(x,n){
+   const drum=e(0,0,114,114,blue)+
+    each(3,i=>g(0,0,p('M-109 -11Q-100 -87 -35 -102L-12 -75Q-61 -65 -76 -13Z',i===1?jade:slate)+
+     l('M-103 -23Q-83 -89 -36 -95',steel,8),'rotate('+(120*i)+')'))+
+    p('M-96 23Q-113 -20 -67 -26Q-12 -63 10 -40Q48 -66 67 -26Q104 -32 97 21Q80 96 19 102Q-61 118 -96 23Z',fold)+
+    p('M-89 33Q-4 -7 18 -39Q12 -5 55 -20Q74 -21 85 -6Q34 9 43 47L4 80L-41 68Z',linen)+
+    l('M-86 27Q-75 18 -52 30Q-18 55 -3 18T66 -16M23 67Q26 44 57 40',jade,5,.61)+
+    star(-30,19,1.08)+star(47,60,.77)
+   return g(x,379,r(-164,-228,329,523,ink,1,16)+r(-159,-223,318,484,enamel,1,15)+
+    r(-146,-204,292,56,blue,1,6)+t(-100,-167,'0'+n,31,ice,3)+
+    each(6,i=>r(-45+i*16,-183,11,14,i===4?gold:teal,.9,2))+
+    e(104,-175,20,20,steel)+e(104,-175,14,14,ink)+l('M104 -176L112 -184',ivory,3)+
+    e(0,5,142,142,ink)+e(0,0,139,139,steel)+e(0,0,124,124,ink)+
+    moving(n===1?'drum1':'drum2',drum)+e(0,0,114,114,'#103852',.46)+
+    p('M-109 -16Q-86 -108 -17 -110L18 -109L-85 64Z',ice,.16)+
+    l('M-86 -53Q-49 -111 30 -99M-101 -14L-90 -45',white,5,.74)+
+    r(108,-33,29,70,steel,1,9)+r(113,-25,19,56,slate,1,6)+
+    each(7,i=>r(-117,166+i*9,234,6,ink,.8,2))+studs(-144,243)+studs(141,243))
+  }
+  let a=r(0,113,1600,687,tile)+r(670,0,930,113,tile)+each(27,i=>r(i*64,0,2,606,ink,.5))+
+   each(14,i=>r(0,45*i,1600,2,ink,.5))+
+   windowPane(20,15,651,111)+
+   r(0,126,1600,20,edge)+r(20,109,641,7,steel)+
+   each(9,i=>frame(20+i*80,0,17,111))+
+   l('M34 -10V45Q34 73 54 73H970Q1000 73 1000 90V304',ink,37)+
+   l('M34 -10V45Q34 73 54 73H970Q1000 73 1000 90V304',rust,26)+
+   l('M23 -10V45Q24 68 54 67H970Q1000 67 1000 90V304',honey,5,.67)+
+   each(6,i=>r(105+i*153,53,21,39,copper,1,3))+
+   r(1114,0,56,346,copper)+r(1120,85,130,37,wood)+r(1211,0,45,341,copper)+
+   each(4,i=>r(1107,32+i*77,69,23,edge,1,4)+r(1205,52+i*77,58,16,edge,1,4))+
+   g(1371,108,e(0,0,83,83,ink)+e(0,0,77,77,copper)+e(0,0,65,65,linen)+
+    each(21,i=>g(0,0,l('M0 -56V-46',i>16?ox:ink,i%5===0?4:2),'rotate('+(-110+i*11)+')'))+
+    l('M-11 9L41 -28',ox,4)+e(0,0,7,7,brass)+t(0,32,'BAR',13,ink))+
+   t(824,112,'LAUNDRY',22,honey,7)+dryer(200,1)+dryer(548,2)
+  a+=r(831,185,93,414,copper,1,12)+r(1412,98,117,511,copper,1,18)+
+   each(6,i=>r(1402,145+i*70,135,25,wood,1,6))+
+   l('M1450 288L1403 128L1259 190L1249 265M1364 146L1180 269',ink,45)+
+   l('M1450 282L1403 126L1259 190L1249 265M1364 146L1180 269',steel,28)+
+   e(1403,128,34,34,brass)+e(1403,128,19,19,ink)+studs(1403,128)+
+   p('M804 327Q810 261 866 254L1002 218L1336 212Q1432 221 1466 324L1433 353H851Z',copper)+
+   l('M822 307Q825 269 887 259L1012 229L1333 223',honey,6,.77)+
+   each(13,i=>r(976+i*23,249,12,51,ink,.61,6))+
+   r(804,321,668,30,edge,1,11)+r(830,345,616,31,fire,1,6)+
+   glow(1130,374,531,217)+p('M838 375L755 482H1527L1444 375Z',cone)+
+   r(786,460,721,91,edge,1,16)+r(805,452,682,27,copper,1,11)+
+   p('M857 424Q962 418 1083 432L1386 420L1441 460Q1243 470 1044 469L1022 577Q963 587 844 576L854 464L813 456Z',linen)+
+   each(4,i=>star(1088+i*84,445,.8))+star(938,519,1.78)+
+   l('M854 460Q934 470 1042 465M854 562Q950 572 1015 565',ox,2,.74,'7 5')
+  const vapour=each(5,i=>g(858+i*135,447,p('M-6 0Q31 -40 -3 -74T-7 -138Q-60 -99 -23 -61Q4 -27 -6 0Z',white,.15)+
+   l('M9 -13Q29 -44 -4 -74T-7 -136',ivory,3,.18),'scale(1 '+(.6+i%3*.21)+')'))
+  a+=moving('steam',vapour)+p('M0 629L1600 557V800H0Z',velvet)+
+   l('M0 629L1600 557',steel,7)+
+   g(1337,573,r(-174,-38,356,100,wood,1,5)+r(-175,-38,351,10,brass))+
+   parcel(1337,534,1.04,-1)+pendant(775,24,.72)
+  return a
+ }
+ function suite(){
+  const pleat=paint('pleat','111825 24475a 306070 173444 0b1729')
+  const quilt=paint('quilt','61929c 356974 274f5c 173447 0c1927','d')
+  const silk=paint('silk','fff9cd ffc776 e4823a 743625','y')
+  const curtain=(x,d)=>g(x,0,each(6,i=>g(i*29,0,
+   p('M0 0H48L17 366L49 658L-10 663L-14 361Z',pleat)+
+   l('M9 0L-8 357L6 646',teal,1.5,.47)))+
+   p('M-20 331L174 350L165 379L-19 356Z',wood)+l('M-18 336L174 354',gold,3)+
+   l('M39 344Q15 425 65 388V478',honey,3)+r(55,443,21,43,brass,1,8),'scale('+d+' 1)')
+  let a=windowPane(18,15,883,568)+each(4,i=>frame(94+i*248,0,24,592))+
+   r(0,89,878,17,blue)+r(0,102,876,3,teal,.6)+
+   r(0,503,905,18,blue)+r(0,508,900,4,jade)+r(0,573,930,35,steel)+
+   r(879,0,721,618,velvet)+each(16,i=>r(885+i*47,0,3,600,ink,.56))+
+   r(0,600,1600,200,velvet)+r(0,0,911,37,wood)+
+   curtain(12,1)+curtain(921,-1)+
+   g(1199,98,r(-135,-48,270,83,brass,1,10)+r(-131,-44,262,75,blue,1,9)+
+    t(-63,3,'ROOM',16,honey,3)+t(49,14,'206',52,ivory,8,'Georgia, serif')+studs(-121,-7)+studs(121,-7))
+  // Carved headboard with a row of individually buttoned leather panels.
+  a+=r(1052,197,592,347,wood,1,51)+r(1064,210,560,327,brass,1,42)+r(1074,220,546,313,blue,1,36)+
+   each(9,i=>g(1086+i*59,232,r(0,0,55,267,tile,1,26)+
+    l('M6 120V29Q6 6 25 6',teal,2,.32)+studs(26,72)))+
+   l('M1062 214L1066 500M1083 210H1600',gold,3)+
+   g(933,499,r(-135,-22,273,171,wood,1,11)+r(-155,-27,309,18,edge)+
+    r(-117,6,239,51,ink,.6,6)+r(-114,9,233,44,wood,1,5)+r(-48,24,96,9,brass,1,4))
+  const light=e(0,0,102,16,ink,.8)+e(0,-7,86,16,brass)+r(-16,-154,32,147,brass)+
+   e(0,-88,34,39,brass)+e(0,-115,31,8,edge)+r(-22,-158,44,34,brass)+
+   p('M-120 -142L-226 11H225L120 -142Z',cone)+glow(0,-155,378,314,lamp,.82)+
+   p('M-82 -279Q-3 -290 82 -279L129 -142Q0 -122 -129 -142Z',silk)+
+   each(17,i=>l('M'+(-79+i*10)+' -278L'+(-124+i*15.5)+' -141',rust,2,.35))+
+   e(0,-277,84,8,brass)+e(0,-140,130,14,honey)+e(0,-141,119,9,ivory)+
+   e(0,-289,12,17,brass)+l('M79 -132V-33',gold,3,.94,'3 5')+e(79,-29,5,8,brass)
+  a+=g(933,463,light)+glow(948,466,213,62,lamp,.62)
+  a+=p('M1103 436L1600 445V800H519L564 681Z',wood)+
+   p('M1062 424Q1241 410 1600 424V762L562 689Q594 617 1062 424Z',linen)+
+   p('M592 657L1600 681V757L554 705Z',fold)+
+   g(1316,383,e(10,46,217,34,ink,.53)+
+    p('M-205 36Q-181 -7 -163 -68Q-121 -48 -72 -67Q-26 -86 90 -65Q140 -61 183 -69Q182 -4 215 47Q155 35 101 52Q-6 69 -136 45Z',linen)+
+    l('M-180 24Q-154 2 -152 -52Q-100 -35 -64 -54Q2 -66 155 -55L192 36',rust,2,.42)+
+    l('M-169 30Q-129 6 -115 13M-142 -54L-113 -26M158 -51Q105 -26 82 -30M199 36Q139 12 123 26',slate,3,.25)+
+    p('M-47 -31L56 -27L72 26L-49 22Z','#d7b385',.65)+
+    l('M-48 -31L55 -27L72 26L-49 22Z',rust,2.4,.81,'4 5')+
+    l('M-32 -4L-13 -9L-5 -2L12 -7L24 -3L51 -10',ox,1.8)+
+    each(9,i=>l('M'+(-29+i*9)+' -11l4 13',ox,2))+star(131,4,.95),'rotate(-3)')+
+   p('M940 480L1600 493V800H433L478 669Q671 553 940 480Z',quilt)+
+   each(11,i=>l('M'+(951+i*62)+' 496L'+(505+i*112)+' 708',slate,5,.94))+
+   each(4,i=>l('M'+(778-i*101)+' '+(542+i*45)+'L1600 '+(548+i*52),teal,2.4,.29))+
+   p('M957 471Q1243 482 1600 482V533Q1129 524 862 503Z',linen)+
+   l('M899 496L1600 521',rust,2,.58,'5 5')+
+   parcel(1242,644,1.07,2)
+  return a
+ }
+ function elevator(){
+  const panel=paint('panel','101425 171f29 16404e 092531 18222a')
+  const mirror=paint('mirror','0d1c29/.24 83cecd/.13 7bd7e1/.05 1e353c/.3')
+  const door=(x,d)=>g(x,0,r(0,0,489,720,panel)+frame(437,0,48,720)+r(430,0,10,720,brass)+
+   each(8,i=>r(i*19+16,0,5,728,brass,.44))+
+   l('M185 0V164L291 277V650M206 0V157L311 268V650M402 0V169L333 243V654',gold,3,.85)+
+   l('M162 0V175L270 286V661M379 0V158L320 223M275 0V156L315 197L353 156V0',honey,1.5,.79)+
+   p('M314 29L338 140L314 180L290 140Z',brass)+
+   each(5,i=>g(315,418,p('M-4 0L-10 -128L0 -149L10 -128L4 0Z',brass,.86),'rotate('+(i*18-36)+')'))+
+   g(315,417,e(0,0,44,44,ink)+e(0,0,36,36,brass)+e(0,0,31,31,blue)+
+    l('M-15 11V-12L0 3L15 -12V11',honey,4))+
+   r(448,171,12,384,ivory,1,3)+glow(454,346,71,360,lamp,.78)+
+   r(471,0,12,719,brass)+r(486,0,8,721,ink),'scale('+d+' 1)')
+  let a=windowPane(475,94,653,556)+r(474,92,654,565,mirror)+
+   p('M507 424L721 95H778L518 497ZM710 605L1010 115H1062L765 605Z',white,.065)+
+   g(0,[0,94,188][floor],r(467,230,656,16,blue,.81)+r(468,231,659,3,teal,.62))+
+   r(466,508,672,23,brass)+r(464,530,673,6,ink)+r(486,603,634,51,tile)+
+   each(17,i=>r(502+i*36,622,27,11,ink,.87,2))+
+   door(0,1)+door(1600,-1)+r(0,0,1600,32,edge)+
+   p('M377 23H1223L1124 157H476Z',velvet)+l('M400 32L487 147H1113L1200 32M447 58H555L616 132H984L1045 58H1152',gold,2.5)+
+   l('M491 84H1111',brass,7)+r(486,155,627,6,brass)
+  a+=each(3,i=>{
+   const on=i===floor
+   return g(642+i*158,83,(on?glow(0,0,138,95):'')+e(0,0,55,55,ink)+e(0,0,52,52,brass)+
+    e(0,0,46,46,blue)+e(0,0,41,41,on?honey:tile)+
+    (on?e(0,-6,35,31,ivory,.43):'')+t(1,18,i,54,on?ink:'#90acae',1,'Georgia, serif'))
+  })
+  a+=r(1342,130,177,385,ink,1,11)+r(1350,138,161,369,brass,1,8)+r(1361,146,139,353,velvet,1,6)+
+   t(1431,188,'MERROW',18,honey,3,'Georgia, serif')+l('M1375 205H1487',gold,1)+
+   each(3,i=>g(1430,254+i*85,e(0,3,33,33,ink)+e(0,0,31,31,brass)+e(0,0,26,26,floor===2-i?honey:blue)+
+    t(0,8,2-i,23,floor===2-i?ink:ivory,1)+each(1+i,j=>e(-5+j*5,15,1.4,1.4,gold))))+
+   each(4,i=>studs(1356+i%2*151,145+(i>>1)*356))+
+   r(0,649,1600,151,velvet)+r(0,653,1600,12,brass)+r(0,676,1600,8,edge)+
+   p('M448 667L1150 667L1500 800H100Z',tile,.62)+glow(808,668,342,30,neon,.45)+
+   g(1312,607,l('M-176 44V-60Q-177 -77 -155 -77H196Q211 -77 211 -54V45',ink,16)+
+    l('M-176 44V-60Q-177 -77 -155 -77H196Q211 -77 211 -54V45',brass,9)+
+    r(-184,14,403,26,edge,1,8))+parcel(1315,598,.92,1)
+  return a
+ }
+ const style=scene==='press'?'<style>@media (prefers-reduced-motion:no-preference){.'+id('drum1')+',.'+id('drum2')+
+  '{transform-box:fill-box;transform-origin:center;animation:'+id('roll')+' 8s linear infinite}.'+id('drum2')+
+  '{animation-duration:11s;animation-direction:reverse}.'+id('steam')+'{animation:'+id('rise')+' 4s ease-in-out infinite}}'+
+  '@keyframes '+id('roll')+'{to{transform:rotate(360deg)}}@keyframes '+id('rise')+
+  '{0%{opacity:0;transform:translateY(7px)}35%{opacity:.92}100%{opacity:0;transform:translateY(-49px)}}</style>':''
+ b=({desk:reception,room:suite,press:laundry,lift:elevator})[scene]()
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none" aria-hidden="true" focusable="false" width="100%" height="100%">'+
+  '<defs>'+defs+'</defs>'+style+b+r(0,588,1600,212,shade)+'</svg>'
+}
+
+// The Merrow at night. All beds, cloth and contacts are synthesized locally.
+// No audio context, timers or DOM listeners until the player opts in.
+function makeMerrowAudio56(bus=null){
+ const rate=24000
+ const beds={duct:2.795,wind:4.621,rain:4.139,clock:3.98,drum:3.493,pipes:5.541,motor:2.61,doors:1.236}
+ const impacts={phone:.496,press:1.518,catch:.501,paper:.731,depart:.694,arrive:1.081}
+ const weatherGain=[[.5,.93],[.18,.08],[1,0],[.35,.013],[.21,0]]
+ const state={weather:0,place:'desk',level:0,moving:false,height:0,door:1}
+ const clips=new Map(),loops=new Map(),effects=new Set()
+ let ctx=null,mix=null,on=false,dead=false,travel=null
+ function clip(id){
+  if(clips.has(id))return clips.get(id)
+  const loop=Object.hasOwn(beds,id),length=loop?beds[id]:impacts[id]
+  const samples=Math.round(rate*length),overlap=loop?Math.round(rate*.076):0
+  const n=samples+overlap
+  const buffer=ctx.createBuffer(1,samples,rate),dst=new Float32Array(n)
+  let seed=61567
+  for(const c of id)seed=(Math.imul(seed,31)+c.charCodeAt(0))|0
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+  const noise=()=>rand()*2-1
+  // Two one-pole filters bound each little patch of air or fabric.
+  // Long strokes sway slightly as the cylinder picks up wet cloth.
+  function brush(start,length,volume,low,high,wobble=0,attack=.12){
+   const a=Math.max(0,Math.round(start*rate)),len=Math.round(length*rate)
+   const b=Math.min(a+len,n),l=1-Math.exp(-6.283185*low/rate),h=1-Math.exp(-6.283185*high/rate)
+   let narrow=0,broad=0,gust=0,target=0,next=0
+   for(let i=a;i<b;i++){
+    if(i>=next){target=noise();next=i+Math.round(rate*(.032+rand()*.15))}
+    gust+=.0012*(target-gust)
+    const u=(i-a)/len,v=noise()
+    narrow+=l*(v-narrow);broad+=h*(v-broad)
+    const env=Math.min(1,u/attack,(1-u)/(loop?.003:.44))
+    dst[i]+=volume*(broad-narrow)*env*(1+wobble*gust)
+   }
+  }
+  // Energy from a single impact decays in the panel. Vary the
+  // resonances for water on glass, a spring catch and a wheel stop.
+  function hit(start,gain,frequency,decay){
+   const a=Math.round(start*rate),b=Math.min(n,a+Math.ceil(rate*decay*6))
+   const f=6.283185*frequency/rate,d=Math.exp(-1/(rate*decay)),c=2*d*Math.cos(f)
+   let y=0,z=gain*Math.sin(f)
+   for(let i=a;i<b;i++){
+    const v=c*z-d*d*y
+    dst[i]+=z
+    y=z;z=v
+   }
+  }
+  function catchAt(t,g,body){
+   brush(t,.027,g*.43,840,7800,.06,.027)
+   hit(t,g*.78,body,.021)
+   hit(t+.0007,g*.32,body*3.773,.008)
+   hit(t+.006,g*.22,body*1.51,.023)
+  }
+  const bed=(level,lo,hi,drift=.4)=>brush(0,n/rate,level,lo,hi,drift,.002)
+  switch(id){
+   case 'duct':
+    bed(.8,46,283)
+    bed(.074,649,2051,.58)
+    break
+   case 'wind':
+    bed(.82,88,420,.9)
+    bed(.15,333,1316,.5)
+    break
+   case 'rain':
+    bed(.076,674,4400,.63)
+    for(let i=0;i<350;i++){
+     const t=.016+rand()*(length-.042),v=.02+.08*rand()**3
+     hit(t,v,520+1880*rand(),.0014+rand()*.003)
+     brush(t,.008,v*.74,862,7120,.22,.01)
+    }
+    break
+   case 'clock':
+    // At the desk a small electric escapement shifts against its pawl.
+    bed(.033,225,1180,.27)
+    for(let j=0;j<4;j++){
+     const t=.24+j*.995
+     catchAt(t,j%2?.17:.204,j%2?769:626)
+     hit(t+.018,.032,164,.028)
+    }
+    break
+   case 'drum':
+    bed(.58,71,231,.31)
+    for(let j=0;j<4;j++){
+     const t=.018+length*.25*j
+     brush(t,.793,.294,129,622,.64,.39)
+     brush(t+.21,.42,.15,425,1576,.48,.28)
+     hit(t+.603,.14,63,.052)
+     hit(t+.644,.051,178,.033)
+    }
+    break
+   case 'pipes':
+    // Above the laundry the radiator gurgles, then its casing contracts.
+    bed(.21,110,456,.75)
+    for(let j=0;j<28;j++){
+     const t=1.12+rand()*1.28
+     hit(t,.026+.042*rand(),178+rand()*215,.009)
+     brush(t,.041,.083,364,1633,.35)
+    }
+    catchAt(3.76,.086,244)
+    hit(3.758,.061,117,.045)
+    break
+   case 'motor':
+    // A deep band of cable vibration and the sheave's irregular contact.
+    bed(1,33,145,.23)
+    bed(.154,182,414,.29)
+    for(let j=0;j<60;j++)brush(j*length/60,.031,.092,210,1040,.13)
+    break
+   case 'doors':
+    bed(.594,84,732,.44)
+    bed(.173,760,2935,.31)
+    for(let i=0;i<19;i++)catchAt(.024+i*.063,.039+rand()*.027,146+rand()*51)
+    break
+   case 'phone':
+    catchAt(.016,.44,347)
+    hit(.018,.24,130,.034)
+    catchAt(.068,.26,604)
+    brush(.071,.309,.135,433,2530,.85,.02)
+    catchAt(.298,.108,399)
+    break
+   case 'press':
+    catchAt(.006,.21,115)
+    brush(.037,.917,.214,732,6400,.66,.088)
+    brush(.132,.732,.27,141,1026,.48,.17)
+    brush(.37,.463,.138,2634,7950,.32)
+    // Steam cuts off. The stamp lands before the cloth settles.
+    hit(.825,.45,64,.067)
+    hit(.833,.27,132,.039)
+    catchAt(.821,.44,272)
+    catchAt(.914,.17,181)
+    brush(.914,.484,.13,165,698,.5)
+    break
+   case 'catch':
+    // Rubber damper takes the first contact. Then the spring catches.
+    brush(.008,.207,.331,92,530,.21,.176)
+    hit(.078,.47,69,.048)
+    catchAt(.127,.399,215)
+    catchAt(.152,.19,368)
+    break
+   case 'paper':
+    brush(.012,.224,.17,1020,6619,.9,.21)
+    brush(.096,.34,.28,242,1513,.78,.33)
+    for(let j=0;j<8;j++)brush(.175+rand()*.253,.013,.2,841,6570,.34)
+    brush(.309,.338,.121,342,2835,.69,.26)
+    hit(.554,.116,187,.027)
+    break
+   case 'depart':
+    catchAt(.016,.34,173)
+    catchAt(.071,.22,339)
+    brush(.08,.496,.334,59,309,.61,.24)
+    hit(.146,.154,78,.056)
+    break
+   case 'arrive':
+    brush(.003,.687,.472,44,473,.61,.16)
+    hit(.196,.382,55,.093)
+    hit(.228,.129,129,.068)
+    catchAt(.244,.21,153)
+    brush(.361,.61,.074,472,3036,.74,.036)
+    break
+  }
+  if(!loop)for(const delay of [407,658,997]){
+   for(let i=n-1;i>=delay;i--)dst[i]+=dst[i-delay]*.091
+  }
+  // Blend a wrapped tail into each loop instead of dipping its gain at
+  // the seam. The first sample follows the last one in the source PCM.
+  const out=buffer.getChannelData(0)
+  let peak=.001
+  for(let i=0;i<samples;i++){
+   const t=i<overlap?i/overlap:1
+   out[i]=i<overlap?dst[samples+i]*(1-t)+dst[i]*t:
+    loop?dst[i]:dst[i]*Math.min(1,i/32,(samples-1-i)/48)
+   peak=Math.max(peak,Math.abs(out[i]))
+  }
+  for(let i=0;i<samples;i++)out[i]*=.76/peak
+  clips.set(id,buffer)
+  return buffer
+ }
+ function release(v){
+  if(v.ended)return
+  v.ended=true;effects.delete(v)
+  v.src.onended=null
+  try{v.src.stop()}catch{}
+  v.src.disconnect();v.vol.disconnect();v.pan?.disconnect()
+ }
+ function start(id,loop,level,side){
+  const buf=clip(id),src=ctx.createBufferSource(),vol=ctx.createGain()
+  const pan=ctx.createStereoPanner?.()
+  const v={src,vol,pan,ended:false}
+  src.buffer=buf;src.loop=loop;vol.gain.value=level
+  src.connect(vol)
+  if(pan){pan.pan.value=side;vol.connect(pan);pan.connect(mix)}
+  else vol.connect(mix)
+  if(!loop){
+   if(effects.size>=4)release(effects.values().next().value)
+   effects.add(v)
+   src.onended=()=>release(v)
+  }
+  try{src.start()}catch(error){release(v);throw error}
+  return v
+ }
+ function mute(){
+  on=false;travel=null
+  for(const v of loops.values())release(v)
+  loops.clear()
+  for(const v of effects)release(v)
+ }
+ function enable(active){
+  if(dead)return false
+  if(!active){mute();return false}
+  try{
+   if(!ctx||ctx.state==='closed'){
+    const Context=globalThis.AudioContext||globalThis.webkitAudioContext
+    if(!Context&&!bus?.ctx)return false
+    mute();mix?.disconnect();clips.clear()
+    ctx=bus?.ctx??new Context()
+    mix=ctx.createGain();mix.gain.value=.56;mix.connect(bus?.master??ctx.destination)
+   }
+   if(ctx.state!=='running')ctx.resume()?.catch?.(()=>{})
+   if(!on){
+    for(const id of Object.keys(beds))loops.set(id,start(id,true,0,0))
+    on=true
+    step()
+   }
+   return on
+  }catch{mute();return false}
+ }
+ const limit=(x,hi=1)=>Math.max(0,Math.min(hi,x))
+ function step(update={}){
+  if(dead||!update)return
+  if(['desk','room','press','lift'].includes(update.place))state.place=update.place
+  if([0,1,2].includes(update.level))state.level=update.level
+  if(Number.isInteger(update.weather)&&weatherGain[update.weather])state.weather=update.weather
+  if(typeof update.moving==='boolean')state.moving=update.moving
+  if(Number.isFinite(update.height))state.height=limit(update.height,2)
+  else if(!state.moving)state.height=state.level
+  if(Number.isFinite(update.door))state.door=limit(update.door)
+  if(!on)return
+  const {place,weather,moving,height,door}=state
+  const lift=place==='lift',now=ctx.currentTime
+  function set(param,key,v,target,tau){
+   if(!param)return
+   const x=Math.round(target*1000)/1000
+   if(v[key]===x)return
+   v[key]=x
+   param.setTargetAtTime(x,now,tau)
+  }
+  function ease(id,gain,side,time=.125,rate=1){
+   const v=loops.get(id)
+   set(v.vol.gain,'gain',v,gain,time)
+   set(v.pan?.pan,'side',v,side,.105)
+   set(v.src.playbackRate,'rate',v,rate,.055)
+  }
+  // Sample the *actual* smoothstep cabin position rather than assuming a
+  // fixed trip length. A through ride never slows at the middle landing.
+  let speed=0
+  if(lift&&moving&&travel){
+   const dt=now-travel.t,delta=Math.abs(height-travel.h)
+   if(dt>=0&&dt<.42)speed=limit(delta/Math.max(1/144,dt)/1.23)
+  }
+  travel=lift?{t:now,h:height}:null
+  const powered=lift&&moving,slide=lift?Math.sqrt(4*door*(1-door)):0
+  const [wind,rain]=weatherGain[weather]
+  const exposure=lift?1.03+height*.18:place==='room'?1.06:place==='desk'?.57:.23
+  const fromFloor=(n,room)=>lift?limit(1-Math.abs(height-n))*(.055+.66*door):place===room?1:0
+  const desk=fromFloor(0,'desk'),press=fromFloor(1,'press'),room=fromFloor(2,'room')
+  ease('duct',lift?.062:.052+press*.03,-.24,.25,lift?.94:1+press*.05-room*.08)
+  ease('wind',.108*wind*exposure,lift?.32:-.55,.36)
+  ease('rain',.093*rain*exposure,lift?-.33:-.62,.32)
+  ease('clock',.068*desk,.44)
+  ease('drum',.121*press+.007*desk+.014*room,-.39)
+  ease('pipes',.069*room+.025*press,.49)
+  ease('motor',powered?(.045+.156*speed)*(1-door):0,.22-.21*height,.063,.69+.72*speed)
+  ease('doors',.132*slide,(door-.5)*1.21,.034,.71+.47*slide)
+ }
+ function play(id){
+  if(!on||dead||typeof id!=='string'||!Object.hasOwn(impacts,id))return
+  const side={phone:.46,press:.34,catch:-.26,paper:.18,depart:-.23,arrive:.28}[id]
+  const gain={phone:.201,press:.321,catch:.278,paper:.142,depart:.251,arrive:.293}[id]
+  try{
+   const event=start(id,false,gain,side)
+   if(id==='paper'&&event.pan)event.pan.pan.setTargetAtTime(-.37,ctx.currentTime+.04,.125)
+  }catch{mute()}
+ }
+ function dispose(){
+  if(dead)return
+  mute();dead=true;clips.clear()
+  try{mix?.disconnect();if(!bus)ctx?.close()?.catch?.(()=>{})}catch{}
+  ctx=mix=null
+ }
+ return {enable,step,play,dispose}
+}
+
+
+
+
+
+
+
+
+function lobby56(root,style,doc,win){
+ const get=q=>root.querySelector(q)
+ const storage='ebb-merrow56-1',audio=makeMerrowAudio56()
+ const copy=value=>JSON.parse(JSON.stringify(value))
+ const clean=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const button=(id,text,k='',hot=false)=>'<button data-id="'+id+'"'+(hot?' class="strong"':'')+'>'+(k?'<kbd>'+k+'</kbd>':'')+text+'</button>'
+ const floorName=['Ground','First','Second'],letters=['G','1','2']
+ const details=[
+  'One hook has two paper tags. The bottom one is smooth from turning. Room 206 has a night key and a morning key.',
+  'An arrow scratched in the iron points to the vent. The clean blotter is folded in thirds. Someone has written “try the corner first” in red.',
+  'A yellow safety pin holds up the curtain hem. The window opens above the night entrance, just far enough to hear the brass bell at the desk.'
+ ]
+ root.innerHTML='<style>'+style+'</style><main class="frame"><header><span class="logo tag"><i></i>The Ebb Line</span><nav class="tools"></nav></header>'+
+ '<section class="scene" id="windows"><div id="horizon" class="sky"></div><div class="walls"></div><div class="noteKey"></div>'+
+ '<div id="door"><span></span><span></span></div><div id="cabin"></div><div class="falloff"></div><div class="shade"></div>'+
+ '<div class="hero"><small>Bridge Street &nbsp; / &nbsp; 06:12</small><h1>The Warm Side</h1><p>The guest has been dead for seventeen years. One side of his pillow is still warm.</p></div>'+
+ '<div class="route"></div></section><footer><div class="panel" aria-live="polite"></div></footer><input type="file" hidden accept=".json,application/json"></main>'+
+ '<aside class="notes" role="dialog" aria-modal="true" aria-labelledby="title56" hidden></aside>'
+ const frame=get('.frame'),book=get('.notes'),file=get('input'),scene=get('.scene')
+ let mode='intro',d=null,slot=null,prepared=null,notes=false,alt=false,sound=false,exam=false,wx=0
+ let msg='',lastFrame=null,frameId=0,readOnly=false,sky=-1,wall='',pendingTitle='',lastSaved=-1
+ try{slot=resume56(JSON.parse(win.localStorage.getItem(storage)))}catch{}
+ if(slot)wx=slot.weather
+ function store(){
+  if(!d)return
+  slot=copy(d)
+  try{win.localStorage.setItem(storage,JSON.stringify(slot));readOnly=false}catch{readOnly=true}
+ }
+ function exportFile(world){
+  const data=world?hotelWorld56(slot):{...slot,world:undefined}
+  if(!data)return
+  const link=doc.createElement('a'),url=win.URL.createObjectURL(new win.Blob([JSON.stringify(data)],{type:'application/json'}))
+  link.href=url;link.download=world?(data.west56?'EbbLine-Wren-V56.json':'EbbLine-Campaign-V56.json'):'EbbLine-Merrow-V56.json'
+  frame.appendChild(link);link.click();link.remove()
+  win.setTimeout(()=>win.URL.revokeObjectURL(url),3500)
+ }
+ function showBook(){
+  notes=!notes
+  frame.inert=notes
+  book.hidden=!notes
+  lastFrame=null
+  if(notes){
+   const s=inspectNight56(d.night56,d.ride55),prior=inspect55(d.ride55)
+   book.innerHTML='<nav><h2 id="title56">Night register</h2>'+button('notes','Close','K')+'</nav>'+
+    '<small>Current lead</small><p>'+clean(objective56(s))+'</p><small>Merrow Hotel</small><ol>'+
+    s.book.map(item=>'<li>'+clean(item)+'</li>').join('')+'</ol>'+(s.done?'<small>After the shift</small>'+['gate','rosa','helm'].map((location,i)=>'<p><b>'+['Penny gate','Pool café','Aboard Wren'][i]+'</b>'+clean(returnLine56(s,location))+'</p>').join(''):'')+'<small>From Coach 04</small><ol>'+
+    prior.journal.map(item=>'<li>'+clean(item)+'</li>').join('')+'</ol><small>Controls</small>'+
+    '<p>Use E to investigate or continue and 1–3 to reply. Use Esc to step away and U to enter the lift. Use 7, 8 or 9 to choose a floor. E takes you out. Inspect a floor with I. Z changes the weather. M toggles sound.</p>'+
+    '<p>P exports the chapter. B exports a copy of your parent world if you imported it. A chapter file keeps its own progress.</p>'
+   book.scrollTop=0;book.querySelector('button').focus()
+  }else{book.innerHTML='';get('[data-id="notes"]')?.focus({preventScroll:true});if(d.car)loop()}
+ }
+ function motion(){
+  const pose=d?poseVisit56(d):{level:0,height:0,door:1}
+  scene.style.setProperty('--gap',pose.door)
+  scene.style.setProperty('--drift',(15-pose.height*14)+'%')
+  get('#door').style.opacity=d?.car?'1':'0'
+  const dial=get('#dial')
+  if(dial&&d?.car)dial.textContent=letters[Math.round(pose.height)]+'   '+(d.car.to>d.car.from?'↑':'↓')+'   '+letters[d.car.to]
+  audio.step({...pose,moving:!!d?.car,place:d?.mode==='lift'?'lift':floors56[pose.level],weather:d?.weather??wx})
+ }
+ function loop(){
+  if(!d?.car||notes||frameId||doc.hidden)return
+  frameId=win.requestAnimationFrame(t=>{
+   frameId=0
+   if(!d?.car||notes||doc.hidden){lastFrame=null;return}
+   const elapsed=lastFrame===null?0:Math.min(.12,(t-lastFrame)/1000)
+   lastFrame=t
+   if(advanceVisit56(d,elapsed)){
+    lastFrame=null
+    store();audio.play('arrive');draw()
+   }else{
+    motion()
+    const band=Math.floor(d.car.time*3)
+    if(lastSaved!==band){lastSaved=band;store()}
+    loop()
+   }
+  })
+ }
+ function draw(){
+  const s=d?inspectNight56(d.night56,d.ride55):null
+  const f=d?.floor??0,place=d?.mode==='lift'?'lift':floors56[f],w=d?.weather??wx
+  const controls=button('weather',weather56[w],'Z')+button('sound',sound?'Sound on':'Sound off','M')
+  const exports=slot?button('save','Export chapter','P')+(slot.world?button('world','Export world','B'):''):''
+  const top=(who,sub)=>'<div class="topline"><span class="who">'+who+'</span><span class="status">'+sub+'</span></div>'
+  const prompt=t=>'<p class="caption">'+clean(t)+'</p>'
+  const choices=t=>'<div class="choices">'+t+'</div>'
+  const links=t=>'<div class="links">'+t+'</div>'
+  const old=root.activeElement?.dataset?.id
+  get('.tools').innerHTML=controls+(d?button('notes','Notes','K')+button('title','Title','L'):'')
+  if(w!==sky){get('.sky').innerHTML=city55(w,'merrow-view');sky=w}
+  const stamp=[place,f,w,s?.mark].join('|')
+  if(stamp!==wall){get('.walls').innerHTML=hotelArt56(place,w,f,s?.mark);wall=stamp}
+  frame.className='frame'+(d?'':' title')+(exam?' examining':'')
+  get('.route').innerHTML='<span>Merrow Hotel &nbsp; / &nbsp; '+(place==='lift'?'Service lift':names56[place])+'</span><label>'+floorName[f]+' floor</label>'
+  get('#cabin').innerHTML=d?.car?'<span id="dial"></span>':''
+  motion()
+  let html=''
+  if(mode==='intro'){
+   html=top('Begin with a lead',alt?'Second set of leads':'After Coach 04')+
+   '<div class="histories">'+arrivals56.map(([name,line],i)=>{
+    const prior=inspect55(ticket56(i,alt))
+    return button('story'+i,'<small>0'+(i+1)+' &nbsp; / &nbsp; '+name+'</small><strong>'+clean(prior.result.lead)+'</strong><em>'+line+'</em>')
+   }).join('')+'</div>'+links((slot?button('resume','Resume','E',true):'')+button('toggle',alt?'First five leads':'Five more leads','T')+
+    button('import','Import V55 or V56','O')+exports)
+  }else if(mode==='confirm'){
+   html='<div class="intro">'+top('The Warm Side','Merrow Hotel')+'<h2>'+clean(pendingTitle)+'</h2><p>'+clean(inspect55(prepared.ride55).journal.at(-1))+
+   (slot?' Beginning here replaces this chapter’s local save. Export it to keep a copy.':' Your original file stays unchanged.')+'</p></div>'+
+    links(button('start','Begin','E',true)+button('back','Back','Esc')+exports)
+  }else if(d.mode==='talk'){
+   const row=s.row
+   html=top(row.speaker,row.pressure?'Steam press  /  Read the cloth':names56[place])+prompt(row.text)+choices(row.choices.map(([,label],i)=>
+    button('reply'+i,label,row.choices.length===1?'E':String(i+1),row.choices.length===1)).join(''))+links(button('back','Step away','Esc'))
+  }else if(d.mode==='lift'){
+   html=top('Service lift',d.car?'In motion':'Doors open')+prompt(d.car?'Going to '+names56[floors56[d.car.to]]+'.':objective56(s))
+   if(!d.car)html+=choices(floors56.map((id,i)=>i===f?button('exit','Step out · '+names56[id],'E',true):
+    button('floor'+i,names56[id],i+7,s.targets.includes(id))).join(''))
+  }else{
+   const available=s.targets.includes(place)
+   html=top(s.done?'End of shift':names56[place],exam?'A closer look':'The Warm Side')+
+    '<div class="keyFacts"><b>'+letters[f]+'</b>'+prompt(exam?details[f]:objective56(s))+'</div>'+
+    choices((available?button('enter',s.row.walk?'Investigate':'Resume conversation','E',true):'')+
+    button('examine',exam?'Look up':'Look closer','I')+
+    button('lift','Enter the lift','U',!available&&!s.done)+(s.done?button('notes','Read the register','K',true):''))+
+    links(exports+(s.done?button('title','Return to title','L'):''))
+  }
+  const notice=msg||(readOnly?'This browser has blocked saving. Press P to export before leaving.':'')
+  get('.panel').innerHTML=html+(notice?'<p role="status" class="hint">'+clean(notice)+'</p>':'')
+  if(old&&/^[a-z0-9]+$/.test(old))get('[data-id="'+old+'"]')?.focus({preventScroll:true})
+  if(d?.car)loop()
+ }
+ function start(record){
+  d=copy(record);prepared=null;mode='play';exam=false;lastFrame=null;lastSaved=-1
+  store();audio.play('catch')
+ }
+ function action(id){
+  if(!id)return
+  if(notes){if(['back','notes'].includes(id))showBook();return}
+  msg=''
+  if(id==='sound'){
+   const requested=!sound
+   sound=audio.enable(requested)
+   if(!sound&&requested)msg='This browser could not start audio.'
+   if(sound)audio.play('catch')
+  }else if(id==='weather'){
+   if(d){if(!d.car){visit56(d,'weather');store()}else return}
+   else if(prepared){prepared.weather=(prepared.weather+1)%5;wx=prepared.weather}
+   else wx=(wx+1)%5
+  }else if((id==='world'||id==='save')&&slot){exportFile(id==='world');return}
+  else if(mode==='intro'){
+   if(id==='import'){file.click();return}
+   if(id==='toggle')alt=!alt
+   else if(id==='resume'&&slot)start(slot)
+   else if(/^story[0-4]$/.test(id)){
+    prepared=begin56(Number(id.at(-1)),alt,wx);pendingTitle=inspect55(prepared.ride55).result.lead;mode='confirm'
+   }else return
+  }else if(mode==='confirm'){
+   if(id==='back'){prepared=null;mode='intro'}
+   else if(id==='start')start(prepared)
+   else return
+  }else if(id==='notes'){showBook();return}
+  else if(id==='title'||id==='back'&&d.mode==='floor'){
+   if(id==='back'&&exam)exam=false
+   else{
+    store();wx=d.weather;d=null;mode='intro';exam=false
+    if(frameId)win.cancelAnimationFrame(frameId)
+    frameId=0;lastFrame=null
+   }
+  }else if(id==='examine'&&d.mode==='floor'){exam=!exam;audio.play('paper')}
+  else{
+   const row=inspectNight56(d.night56,d.ride55).row
+   let key=id
+   if(/^reply[0-2]$/.test(id)&&d.mode==='talk')key=row.choices[Number(id.at(-1))]?.[0]
+   if(/^floor[0-2]$/.test(id)&&d.mode==='lift')key=floors56[Number(id.at(-1))]
+   if(!key||!visit56(d,key))return
+   exam=false
+   if(d.car){lastFrame=null;lastSaved=-1;audio.play('depart')}
+   else if(row?.pressure)audio.play('press')
+   else if(key==='enter'||key==='lift'||key==='exit')audio.play('catch')
+   else if(['share','private'].includes(key))audio.play('phone')
+   else if(['repair','store','send'].includes(key))audio.play('paper')
+   store()
+  }
+  draw()
+ }
+ async function upload(){
+  const upload=file.files?.[0]
+  file.value=''
+  if(!upload)return
+  let record
+  try{if(upload.size<=8000000)record=resume56(JSON.parse(await upload.text()))}catch{}
+  if(mode!=='intro')return
+  if(!record)msg='Choose a completed Coach 04 export or a Merrow save.'
+  else{
+   msg='';prepared=record;pendingTitle=inspect55(prepared.ride55).result.lead
+   wx=record.weather;mode='confirm'
+  }
+  draw()
+ }
+ root.addEventListener('click',event=>{
+  const b=event.target.closest?.('button[data-id]')
+  if(b&&!b.disabled)action(b.dataset.id)
+ })
+ win.addEventListener('keydown',event=>{
+  if(event.metaKey||event.ctrlKey||event.altKey)return
+  const k=event.key.toLowerCase()
+  if(k==='tab'||(k==='enter'||k===' ')&&root.activeElement?.tagName==='BUTTON')return
+  const enter=['enter','e',' '].includes(k)
+  let id=({z:'weather',m:'sound',k:'notes',escape:'back',b:'world',p:'save',l:'title',t:'toggle',o:'import',u:'lift',i:'examine'})[k]
+  if(mode==='intro'){
+   if(enter)id='resume'
+   if(/^[1-5]$/.test(k))id='story'+(Number(k)-1)
+  }else if(mode==='confirm'){if(enter)id='start'}
+  else if(d.mode==='lift'){
+   if(/^[789]$/.test(k))id='floor'+(Number(k)-7)
+   if(enter)id='exit'
+  }else if(d.mode==='talk'){
+   if(/^[123]$/.test(k))id='reply'+(Number(k)-1)
+   if(enter&&inspectNight56(d.night56,d.ride55).row.choices.length===1)id='reply0'
+  }else if(enter)id='enter'
+  if(!id)return
+  event.preventDefault()
+  if(!event.repeat)action(id)
+ })
+ file.addEventListener('change',upload)
+ function rest(){
+  if(d)store()
+  lastFrame=null
+  if(sound){sound=audio.enable(false);draw()}
+ }
+ win.addEventListener('pagehide',rest)
+ doc.addEventListener('visibilitychange',()=>{if(doc.hidden)rest();else{lastFrame=null;loop()}})
+ draw()
+}
+
+lobby56(document.getElementById('merrow').attachShadow({mode:'open'}),":host{all:initial;position:fixed;inset:0;z-index:2147483646;display:block;background:#080f13;color:#faf1dc;color-scheme:dark;font:16px/1.45 \"Avenir Next\",system-ui,sans-serif;isolation:isolate}\n*{box-sizing:border-box}\n.frame{--cream:#f5ebd7;--paper:#e2d7c3;--dim:#a2b4b8;--amber:#ffbc73;--warm:#eb9952;--teal:#83e4db;--gutter:clamp(16px,4vw,76px);height:100%;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:#080f13;color:var(--cream)}\nh1,h2,p,ol,figure{margin:0} h1,h2{font-weight:450;letter-spacing:-.04em;line-height:1.05;font-family:Georgia,serif}\nh1{font-size:clamp(42px,6vw,102px);text-shadow:0 3px 24px #07111b;letter-spacing:-.065em}\nh2{font-size:clamp(25px,3.6vw,52px)}\nsmall,.tag,.who,dt,.status,.route,kbd{font:600 clamp(10px,.88vw,13px)/1.3 \"SFMono-Regular\",Consolas,monospace;text-transform:uppercase;letter-spacing:.12em}\nbutton{font:inherit;line-height:1.4;color:inherit;text-align:left;display:inline-flex;align-items:center;gap:.55em;background:#111e23;border:1px solid #304248;border-radius:5px;padding:.85em 1em;cursor:pointer;min-height:42px;transition:color .2s,background .2s,border-color .2s;touch-action:manipulation}\nbutton:focus-visible,button:hover{border-color:var(--teal);background:#152c30;color:white;outline:none}\nbutton:focus-visible{outline:2px solid var(--teal);outline-offset:1px}\nbutton[data-on=true]{border-color:#519790;background:#123235;color:#bcfff4}\nbutton.strong{border-color:#ffc58a;background:#ffbe7c;color:#271d12;font-weight:650}\nbutton.strong:hover{background:#ffe5b8}\nbutton:disabled{opacity:.47;cursor:default}button:disabled:hover{background:#131a1b}\nkbd{letter-spacing:0;display:inline-grid;place-items:center;min-width:1.8em;padding:.24em .34em;border:1px solid #c5d0cf40;border-radius:4px;color:var(--dim);pointer-events:none}\n.strong kbd{color:#41270d;border-color:#5e340b66}\nheader,.tools,.controls,.topline,.route,.track,.links{display:flex;align-items:center;gap:9px}\nheader{background:#091317;min-height:64px;justify-content:space-between;flex:none;position:relative;padding:9px var(--gutter);border-bottom:1px solid #ffffff20}\nheader .tag,.speaker{color:var(--amber)}\n.logo{display:inline-flex;align-items:center;gap:11px;letter-spacing:.2em;font-weight:700;white-space:nowrap}\n.logo i{display:inline-block;width:25px;height:12px;border:solid var(--amber);border-width:1px 0;transform:skewX(-30deg)}\n.logo i:after{content:\"\";display:block;height:5px;width:75%;border-bottom:2px solid var(--amber)}\n.tools{justify-content:flex-end;gap:5px;flex-wrap:wrap}\n.tools button,.links button{padding:6px 9px;min-height:34px;font-size:13px;background:transparent;border-color:transparent;color:#c0d1d2}\n.tools button:hover,.links button:hover{background:#172429;color:#fff}\n.scene{position:relative;flex:1 0 clamp(215px,32vh,435px);isolation:isolate;background:#143341;overflow:hidden}\n.sky,.walls,.cast,.falloff,.shade{position:absolute;inset:0;pointer-events:none}\n.sky svg,.walls svg,.person svg{display:block;width:100%;height:100%}\n.sky{background:#17323e;filter:saturate(.93);transform:scale(1.015)}\n.stationary .sky g[class$=\"Track\"]:not([class*=\"weather\"]):not([class*=\"air\"]){animation-play-state:paused!important}\n.walls{filter:drop-shadow(0 6px 9px #00121e84)}\n.cast{transition:filter .45s,opacity .45s}\n.person{position:absolute;height:92%;bottom:-5%;width:43%;left:28%;transform:translateX(-50%);transform-origin:bottom center;filter:brightness(.73) saturate(.83) drop-shadow(0 1px 10px #02151fa8);transition:filter .32s,transform .7s,left .75s,opacity .5s}\n.graham{left:72%}\n.person.lit{filter:brightness(1.08) drop-shadow(0 0 16px #09273a);transform:translateX(-50%) scale(1.04)}\n.graham.near{left:64%;transform:translateX(-50%) scale(1.16)}\n.beth.near{left:36%;transform:translateX(-50%) scale(1.16)}\n.person svg{transform-origin:center bottom;animation:breathing 6.5s ease-in-out infinite alternate}\n.graham svg{animation-delay:-3s}\n.masked .person{transform:translateX(-50%) scale(.78);opacity:.52;filter:blur(2px) brightness(.51)}\n.arrived .person{left:27%;height:95%}\n.arrived .graham,.empty .person{opacity:0}\n@keyframes breathing{to{transform:translateY(1.4px) scaleY(.996)}}\n.falloff{background:linear-gradient(90deg,#060c1159,transparent 20%,transparent 80%,#060c1159),linear-gradient(0deg,#081014f2 0%,#07101717 22%,transparent 54%,#06101644)}\n.shade{display:none}\n.hero{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:var(--gutter);padding-bottom:6vh}\n.title .hero{display:flex}\n.title .shade{display:block;background:linear-gradient(90deg,#030b10f7,#040f15b8 34%,transparent 70%)}\n.title .person{left:60%;width:31%;height:91%}.title .graham{left:83%;height:88%}\n.hero p{font:italic clamp(16px,1.6vw,25px)/1.45 Georgia,serif;max-width:25em;color:#f0ddbd}\n.hero small,.who,.intro small{color:var(--amber)}\n.route{position:absolute;left:var(--gutter);right:var(--gutter);bottom:16px;justify-content:space-between;text-shadow:0 1px 5px #010608;color:#fcf1d9}\n.track{gap:0;display:inline-flex}\n.track i{background:#3d5056;border-radius:50%;width:7px;height:7px}\n.track i.past{background:#73c6bb}.track i.now{background:var(--amber);box-shadow:0 0 12px #fab368}\n.track b{width:clamp(8px,2vw,38px);height:1px;background:#607675}\n.route .status{color:#b2e5df}\nfooter{flex:none;background:linear-gradient(155deg,#101d22,#081115 60%);padding:clamp(16px,2.4vh,32px) var(--gutter);border-top:1px solid #e7dbbf20}\n.panel{max-width:1320px;width:100%;margin:0 auto}\n.topline{justify-content:space-between;flex-wrap:wrap;margin-bottom:11px}\n.status{color:var(--dim);font-weight:400;letter-spacing:.04em}\n.caption{font:clamp(21px,2.25vw,35px)/1.27 Georgia,serif;text-wrap:pretty;max-width:58em;min-height:2.55em;letter-spacing:-.012em}\n.direction{font-style:italic;color:var(--paper)}\n.controls,.choices,.links{flex-wrap:wrap}\n.controls,.choices{display:flex;gap:10px;margin-top:17px}\n.choices button{flex:1 1 210px;min-height:54px}\n.choices button:only-child{flex:0 1 240px;justify-content:space-between}\n.choices button:only-child:after{content:\"→\";padding-left:12px}\n.controls button{font-size:14px;padding:.56em .84em}\n.ready{margin-left:auto}\n.hint{margin:11px 0 0;color:#ffd09f;font-size:14px}\n.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}\n.cards button{align-items:flex-start;gap:14px;padding:16px 17px}\n.cards strong{display:block;font:400 clamp(20px,1.7vw,28px)/1.1 Georgia,serif;color:var(--cream);margin:0 0 5px}\n.cards span span,.intro p,.notes p,.notes li{font-size:clamp(14px,1.08vw,17px);color:#b7c8c7}\n.intro p{margin:12px 0;max-width:60em}\n.links{margin-top:15px;gap:5px}\n.links .hint{margin:0 0 0 auto}\n.notes{position:absolute;inset:0 0 0 auto;width:min(680px,100%);background:#0b191efc;z-index:6;box-shadow:-100vw 0 0 100vw #02090e99;padding:0 clamp(20px,4vw,56px) 40px;overflow:auto;overscroll-behavior:contain}\n.notes[hidden]{display:none}\n.notes nav{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#0b191e;padding:24px 0 15px;border-bottom:1px solid #445252}\n.notes small{color:var(--amber);display:block;margin:28px 0 15px}\n.notes p,.notes li{color:#c2d1ce;line-height:1.6;margin:.6em 0}\n.notes b{color:#7fd3c7;font-size:13px;display:block}\n.notes ol{padding-left:1.3em}\n@media(max-width:800px){\n .title .graham{left:86%;height:76%}.title .beth{left:63%}.title .person{width:40%}\n .hero p{max-width:44vw}.logo i{display:none}\n .tools button{padding:5px;font-size:12px}.tools{gap:1px}.tools kbd{display:none}\n .cards{gap:7px}.cards button{padding:11px;gap:8px}.cards kbd{display:none}\n .choices{gap:7px}.choices button{min-height:41px;padding:9px 12px;flex:1 1 44%;font-size:15px}\n .controls{gap:6px;margin-top:10px}.controls button{font-size:13px;padding:8px}\n .ready{margin-left:0}.route .status{display:none}.route{bottom:9px}\n .person{width:49%;left:25%}.graham{left:75%}\n}\n@media(max-width:595px){\n .logo{letter-spacing:.1em;font-size:10px}\n header{padding-top:4px;padding-bottom:4px;min-height:46px;gap:5px}\n .tools button{font-size:12px;min-height:33px}.tools{max-width:75%}\n .cards{grid-template-columns:1fr}.cards button{padding:10px 12px}.cards strong{font-size:19px;margin-bottom:2px}.cards span span{display:block;font-size:13px}\n .scene{flex-basis:clamp(155px,25vh,235px)}.caption{font-size:20px;min-height:0}\n .title .hero{padding:0 var(--gutter) 20px;gap:7px}.hero p{font-size:15px;max-width:53vw}\n h1{font-size:clamp(32px,7vw,42px)}\n .controls button{padding:.52em .65em}.controls kbd,.links kbd{display:none}\n .links{margin-top:8px}.choices{margin-top:13px}.choices button{flex:1 1 100%}\n .topline{margin-bottom:7px}.topline .status{font-size:10px}.route{font-size:10px}\n .arrived .person{width:60%}\n}\n@media(max-height:550px) and (min-width:596px){\n header{min-height:42px;padding-block:3px}.scene{flex-basis:142px}.hero p{display:none}h1{font-size:40px}\n .caption{font-size:18px;min-height:auto}.controls,.choices{margin-top:7px}footer{padding-block:9px}.cards button{padding:8px}\n}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}\n.frame{--amber:#ffcb8c;--teal:#98eadc}\n.title .shade{background:linear-gradient(90deg,#031014ee,#031014ad 34%,transparent 66%)}\n.title .hero{padding-right:47%;gap:9px}.hero p{max-width:24em}\n#horizon{position:absolute;inset:-36% 0;transform:translateY(var(--drift,15%))}\n.sky g[class$=\"Track\"]:not([class*=\"weather\"]):not([class*=\"air\"]):not([class*=\"express\"]){animation-play-state:paused!important}\n#windows{isolation:isolate}.scene{min-height:clamp(190px,31vh,460px)}\n#door{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0}\n#door span{position:absolute;inset:0 50% 0 0;background:linear-gradient(95deg,#0f191d,#345053,#293836 44%,#101e24 99%);border-inline:2px solid #c2a164;box-shadow:inset 0 0 0 8px #0f1b21,inset 0 0 0 9px #bfa05e87;transform:translateX(calc(-102% * var(--gap,1)))}\n#door span+span{inset:0 0 0 50%;transform:translateX(calc(102% * var(--gap,1))) scaleX(-1)}\n#cabin{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none}\n#dial{background:#0f1a1dd9;text-shadow:1px 1px #000;padding:.4em 1em;color:var(--amber);border:1px solid #bb8a59;border-radius:6px;font:clamp(18px,2vw,32px)/1.36 Georgia,serif;letter-spacing:.08em}\n#windows .route{gap:16px}.route label{padding:6px 8px;background:#081519bd;border-radius:4px}\n.histories{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}\n.histories button{display:block;padding:14px;align-content:start;background:linear-gradient(135deg,#17282c,#101d22)}\n.histories button:hover{background:#234148}\n.histories strong{color:#ffdfb0;font:clamp(18px,1.6vw,26px)/1.25 Georgia,serif;display:block;margin-bottom:7px}\n.histories small{color:var(--dim);display:block;margin-bottom:8px}\n.histories em{display:block;font-size:14px;font-style:normal;color:#b4c7c8}\n.caption{font-size:clamp(20px,2vw,32px)}.frame .intro p{color:#d3d9d5}\n.keyFacts{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}\n.keyFacts b{color:var(--amber);font:clamp(35px,4vw,62px)/1 Georgia,serif}\n.links button{border:1px solid #c0caca35}\n.noteKey{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 36% 50%,#ffc26c25,transparent 58%);opacity:0}\n.examining .noteKey{opacity:1}\n@media(max-width:900px){.histories{grid-template-columns:repeat(3,1fr)}.histories em{display:none}.histories strong{margin:0;font-size:18px}.histories button{padding:11px}.histories small{margin-bottom:4px}}\n@media(max-width:595px){.histories{grid-template-columns:repeat(2,1fr)}.histories small{display:none}.title h1{font-size:36px}.title .hero{padding:0 40% 28px 14px}.title .hero small{font-size:9px}.route label{display:none}.title .scene{min-height:225px}.links button{font-size:12px}.keyFacts{gap:10px}.panel button{min-height:37px}.frame .links{gap:5px}.tools button{min-height:32px}}\n@media(max-height:550px){#windows{min-height:152px}.histories em,.histories small{display:none}.histories{grid-template-columns:repeat(5,1fr)}.histories button{padding:9px}.histories strong{font-size:15px}}\n",document,window)
+})()
+</script>
+</body>
+</html>
