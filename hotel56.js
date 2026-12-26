@@ -109,7 +109,7 @@ export function makeHotel56(){
  for(let x=-11.42;x<8;x+=1.2)bar(ink,x,.57,-35.62,.067,1.15)
  for(const y of [.18,.57,1.08]){
   bar(y>1?gold:iron,-1.79,y,-35.62,.067,19.66,0,h)
-  bar(iron,7.92,y,-37.35,.067,3.56,h)
+  // The north parapet now continues east along the Crown frontage.
  }
  for(const x of [-9.36,-4,2,7.93]){
   box(ink,x,-6.22,-36.39,.74,11.42,.83)

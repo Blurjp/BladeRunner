@@ -24,7 +24,7 @@ function start(k){
  for(const [,keys,,load] of chapters)if(k.length===1&&keys.includes(k))return load(keys.indexOf(k))
 }
 function title(g,preview,old){
- const intro='<small>The Ebb Line &nbsp; / &nbsp; Lark Baths &nbsp; · &nbsp; Merrow Hotel</small><h1>The Far Wall</h1>'
+ const intro='<small>The Ebb Line &nbsp; / &nbsp; Lark Baths &nbsp; · &nbsp; Merrow Hotel &nbsp; · &nbsp; Crown Theatre</small><h1>The Far Wall</h1>'
  if(preview){
   const ready=ready54(preview)
   const status=preview.x52?.done&&!preview.orchard53?starts53[["stay","boat","lease"].indexOf(preview.x52.outcome)][1]:
@@ -39,13 +39,13 @@ function title(g,preview,old){
  }).join('')
  const actions='<nav>'+(old?g('e','Resume',true)+g('p','Export'):'')+g('o','Import save')+'</nav>'
  return '<section>'+intro+'<p>Two cities have punched the same crew number. One ticket says Thursday. The other says Friday.</p>'+
-  (old?actions:'')+'<small>Bridge Street · Choose a history</small>'+cards+(old?'':actions)+'<p>Standalone · Four chapters · Keyboard and mouse</p></section>'
+  (old?actions:'')+'<small>Bridge Street · Choose a history</small>'+cards+(old?'':actions)+'<p>Wren · Four starting points · Keyboard and mouse</p></section>'
 }
 function notes(g,w){
- const chapter=w.night56?'The Warm Side':ready54(w)?w.pool54?.done&&!w.pool54?.swim?'One Shoe':'The Far Wall':w.x52?.done?'Dry Weight':w.a.done?'The Long Ring':'Change of Watch'
+ const chapter=w.show57?'House Lights':w.night56?'The Warm Side':ready54(w)?w.pool54?.done&&!w.pool54?.swim?'One Shoe':'The Far Wall':w.x52?.done?'Dry Weight':w.a.done?'The Long Ring':'Change of Watch'
  return '<section class="notes"><small>Field notes &nbsp; / &nbsp; Wren</small><h2>'+chapter+'</h2>'+
   notes54(w).map(([k,v])=>'<article><small>'+k+'</small><p>'+v+'</p></article>').join('')+
-  '<p>WASD moves. Drag to look. Shift runs. G follows a lead. At the helm G sets off, T changes course and E lets you get up. H returns to the wheel. At Orchard Rise, 5 leads to the Merrow and 6 to Coach 04 after The Far Wall. U walks to the nearest lift. Choose 7, 8 or 9 for a floor. Z changes the weather.</p>'+
+  '<p>WASD moves. Drag to look. Shift runs. G follows a lead. At the helm G sets off, T changes course and E lets you get up. H returns to the wheel. At Orchard Rise, 5 leads to the Merrow and 6 to Coach 04 after The Far Wall. X walks to the Crown box office. After the hotel shift, G and J follow the theatre leads. U walks to the nearest lift. Choose 7, 8 or 9 for a floor. Z changes the weather.</p>'+
   '<nav>'+g('k','Back',true)+g('p','Export')+g('l','Save & exit')+'</nav></section>'
 }
 export function playWest54(extra={}){

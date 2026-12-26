@@ -116,7 +116,7 @@ export function playWest53(deck=defaultDeck){
  scale()
  window.addEventListener('resize',scale)
  const confirm=v=>v&&readCase53({[deck.schema||'west53']:v})
- try{old=confirm(JSON.parse(localStorage.getItem(slot)||(deck.prior&&localStorage.getItem(deck.prior))||(deck.earlier&&localStorage.getItem(deck.earlier))||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
+ try{old=confirm(JSON.parse(localStorage.getItem(slot)||(deck.prior&&localStorage.getItem(deck.prior))||(deck.earlier&&localStorage.getItem(deck.earlier))||(deck.lark&&localStorage.getItem(deck.lark))||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
  function save(){
   if(mode==='intro'||!validCase53(w))return
   old=JSON.parse(JSON.stringify(w));saved=0
@@ -134,7 +134,8 @@ export function playWest53(deck=defaultDeck){
  }
  const voice=Object.keys(audio52).length?narration51(q,message,deck.audio):localVoice52(q,message)
  function speak(replay=false){
-  voice.sync(mode!=='intro'&&cue53(w),spoken,replay)
+  const row=mode!=='intro'&&cue53(w)
+  voice.sync(row&&!/^(house|merrow)-/.test(row.at)?row:null,spoken,replay)
  }
  function pause(x){
   mode=x;q.paused=mode!=='play';q.keys={};q.walk=null;hide=false;stamp=''

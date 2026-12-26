@@ -12,7 +12,7 @@ from time import monotonic
 from playwright.sync_api import sync_playwright
 
 
-def smoke():
+def smoke(slot="ebb09en54", follow_up=None):
     game = Path(os.getenv("CAMPAIGN54", "D09.html")).resolve(strict=True)
     clock = float(os.getenv("CLOCK54", "12"))
     stride = int(os.getenv("DRAW_STRIDE54", "650"))
@@ -68,7 +68,7 @@ def smoke():
             return el.first
 
         def fare():
-            raw = p.evaluate("localStorage.getItem('ebb09en54')")
+            raw = p.evaluate("k=>localStorage.getItem(k)", slot)
             assert raw, "No campaign save"
             return json.loads(raw)["sky28"]["cross41"]["fare48"]
 
@@ -119,6 +119,9 @@ def smoke():
             assert wren()["x52"] == w["x52"]
             assert not errors, errors[:3]
             log("PASS · Bay 2, Bridge Street and the new chapter save")
+            if follow_up:
+                follow_up(p, visible, key, wren, log)
+                assert not errors, errors[:3]
         except Exception:
             if not p.is_closed():
                 log("Last visible UI", p.locator("body").inner_text(timeout=5000)[-1200:])

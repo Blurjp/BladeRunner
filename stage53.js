@@ -33,6 +33,7 @@ function support53(b,x,z,level=0){
  return 2.1-(.7-b.heave)*(3.4-v)/1.81
 }
 function covered53(x,z){
+ if(x>1542&&x<1566&&z< -39.25&&z>= -70)return true
  if(x>1521&&x<1537&&z< -39.33&&z> -53)return true
  return x>=1496.4&&x<=1517.5&&z< -39.1||x>1478.75&&z< -38.76&&z> -42.99||
   z< -44.3&&x>1465.9||z< -48.88
@@ -505,7 +506,7 @@ export function stage53(performer=null,annex=null){
   const insert=annex?.step(t,w,q,dt,mark,feet)
   if(insert){
    take=insert.name
-   fov=cut(insert.view)
+   fov=cut(c.aspect<.82&&insert.narrow||insert.view)
    if(insert.move)eye.lerp(aim,insert.move*(1-Math.exp(-.43*clock)))
    if(insert.panel&&c.aspect<1.36)eye.lerp(aim,-(1.36/c.aspect-1))
   }else if(story53){

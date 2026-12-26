@@ -76,7 +76,7 @@ def chapter(browser, size, work):
             else:
                 page.keyboard.press("e")
         assert not errors, errors
-    assert not replies and "End of shift" in page.locator(".panel").inner_text()
+    assert not replies and "End of shift" in page.locator(".panel").text_content(), (replies, page.locator(".panel").inner_text())
     page.keyboard.press("k")
     assert "boots" in page.locator(".notes").inner_text()
     page.keyboard.press("Escape")
@@ -88,7 +88,7 @@ def chapter(browser, size, work):
     click("title")
     page.locator("input[type=file]").set_input_files(path)
     click("start")
-    assert "End of shift" in page.locator(".panel").inner_text()
+    assert "End of shift" in page.locator(".panel").text_content()
     assert not errors, errors
     page.close()
     print("Merrow browser", size, "passed")

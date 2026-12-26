@@ -1,3 +1,8 @@
+import {climate57} from './weather57.mjs'
+import {makePrints57} from './prints57.js'
+import {makeCrown57,ada57,crownViews57,lens57} from './crown57.js'
+import {makeAda57,adaViews57} from './ada57.js'
+import {inspectShow57} from './house57.mjs'
 import {makeMerrowAudio56} from './merrowAudio56.mjs'
 import {makeHotel56,hotelViews56,porter56} from './hotel56.js'
 import {makeEsther56,estherViews56} from './esther56.js'
@@ -45,7 +50,10 @@ function annex54(){
  const hotel=makeHotel56(),esther=makeEsther56(),e=porter56
  esther.root.position.set(e.x,e.y,e.z)
  esther.root.rotation.y=e.yaw
- root.add(baths.root,hotel.root,esther.root)
+ const crown=makeCrown57(),ada=makeAda57(),prints=makePrints57()
+ ada.root.position.set(ada57.x,ada57.y,ada57.z);ada.root.rotation.y=ada57.yaw
+ root.add(baths.root,hotel.root,esther.root,crown.root,ada.root,prints.root)
+ let paper=null,count=-1,show=null
  let lastRide=null,actions=-1,night=null
  let ambience=null,context=null,master=null,played=null
  function roomTone(w,q,pose){
@@ -62,8 +70,8 @@ function annex54(){
   }
   ambience??=makeMerrowAudio56(bus)
   if(!ambience.enable(true))return
-  const lift=!!w.car56||w.p.x>1532&&w.p.z< -46.8
-  ambience.step({...pose,weather:w.weather,place:lift?'lift':['desk','press','room'][pose.level],moving:!!w.car56})
+  const lift=!!w.car56||w.p.x>1532&&w.p.x<1537&&w.p.z< -46.8
+  ambience.step({...pose,weather:climate57(w.weather),place:lift?'lift':['desk','press','room'][pose.level],moving:!!w.car56})
   if(fresh)ambience.play(event56.id)
  }
  const junior={x:1511.86,y:12.27,z:-46.48,yaw:.86}
@@ -103,15 +111,33 @@ function annex54(){
   }
   const atHotel=w.p.area==='orchard'&&w.p.x>1510
   hotel.root.visible=w.b.x>1300
-  if(hotel.root.visible)hotel.step(t,{...pose,weather:w.weather,token:night?.token,choice:night?.mark})
+  if(hotel.root.visible)hotel.step(t,{...pose,weather:climate57(w.weather),token:night?.token,choice:night?.mark})
   esther.root.visible=atHotel&&!w.p.level56
-  const visitor=talking56(w)
+  const theatre=!!w.inShow57
+  const visitor=talking56(w)||theatre&&line?.place==='desk'
+  if(paper!==w.show57||count!==w.show57?.acts.length){
+   paper=w.show57;count=paper?.acts.length
+   show=paper?inspectShow57(w):null
+  }
+  crown.root.visible=w.b.x>1360
+  const projection=!!(theatre&&line?.shot==='beam'&&!show?.curtain)
+  if(crown.root.visible)crown.step(t,{...show,projection,weather:climate57(w.weather)})
+  prints.step(t,{beam:show?.beam??1,active:projection})
+  ada.root.visible=atHotel&&w.p.x>1534&&!w.p.level56
+  if(ada.root.visible)ada.step(t,{line:theatre?line:null,dt,speaking:false,look:mark})
   if(esther.root.visible)esther.step(t,{line:visitor?line:null,dt,speaking:visitor&&line?.actor===78&&q.speaking,
    mouth:line?.actor===78?q.mouth:null,look:mark})
   if(w.car56){
    const view=hotelViews56.lift.slice()
    view[1]+=4*pose.height;view[4]+=4*pose.height
    return {name:'Merrow / lift',view,move:0}
+  }
+  if(theatre&&line){
+   name=line.shot
+   const view=projection?lens57(show.beam):line.place==='stage'&&adaViews57[name]?v(adaViews57[name],ada57):
+    line.place==='desk'&&estherViews56[name]?v(estherViews56[name],e):
+    crownViews57[name]||hotelViews56[name]||crownViews57.stage
+   return {name:'Crown / '+name,view,narrow:projection?lens57(show.beam,true):name==='house'?crownViews57.narrowHouse:null,move:.022}
   }
   if(visitor&&line){
    name=line.shot
@@ -128,7 +154,16 @@ function annex54(){
   return {name:'Lark / '+name,view:shot[name],move:fixed?0:.052,panel:name==='panel'}
  }
  function light(w,q,key,rim){
-  if(talking56(w)){
+  if(w.inShow57&&q.line53?.place!=='desk'){
+   if(q.line53?.place==='stage'){
+    key.position.set(ada57.x-.6,ada57.y+1.93,ada57.z+.91)
+    key.color.set(0xffd4a5);key.intensity=2.05
+    rim.position.set(ada57.x+.72,ada57.y+1.83,ada57.z-.43)
+    rim.color.set(0x6adfdc);rim.intensity=1.91
+   }
+   return
+  }
+  if(talking56(w)||w.inShow57){
    if(!w.p.level56){
     key.position.set(e.x-.54,e.y+1.95,e.z+.79)
     key.intensity=1.83;key.color.set(0xffdaa5)
@@ -153,7 +188,7 @@ function annex54(){
  }
  return {root,step,positionJune,light,dispose(){
   ambience?.dispose()
-  for(const a of [audio,baths,rosa,panel,hotel,esther])a.dispose()
+  for(const a of [audio,baths,rosa,panel,hotel,esther,crown,ada,prints])a.dispose()
   root.removeFromParent();root.clear()
  }}
 }

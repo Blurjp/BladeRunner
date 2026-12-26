@@ -1,3 +1,4 @@
+import {climate57} from './weather57.mjs'
 import {context53,walkTo53} from './pilot53.mjs'
 import {points56,links56} from './hotel56.js'
 import {first56,inspectNight56,moveNight56,levelFor56,floors56,names56} from './night56.mjs'
@@ -8,7 +9,7 @@ export const pointsInn56=Object.fromEntries([...floors56.map((key,i)=>[key,spot(
  ...[0,1,2].map(i=>[cabin(i),spot(points56.lift,i)])])
 export const linksInn56=links56.map(p=>spot(p))
 export const nearInn56=w=>w?.p?.area==='orchard'&&w.b.dock==='orchard'&&!w.seated
-export const talking56=w=>!!(w?.talk&&nearInn56(w)&&w.p.x>1520&&w.p.z< -39.2)
+export const talking56=w=>!!(w?.talk&&!w.inShow57&&nearInn56(w)&&w.p.x>1520&&w.p.x<1537&&w.p.z< -39.2)
 export const nightState56=w=>w.ride55?inspectNight56(w.night56??first56(),w.ride55):null
 export const stopsInn56={...names56,merrowLift0:'Merrow lift',merrowLift1:'Merrow lift',merrowLift2:'Merrow lift'}
 import {timing56,liftPose56} from './car56.mjs'
@@ -59,7 +60,7 @@ export function actInn56(w,q,k){
   if(!row||row.walk)return false
   const index=use&&row.choices.length===1?0:/^[123]$/.test(k)?Number(k)-1:-1
   const id=row.choices[index]?.[0]
-  if(!id||!moveNight56(w.night56,w.ride55,id,w.weather))return false
+  if(!id||!moveNight56(w.night56,w.ride55,id,climate57(w.weather)))return false
   if(row.pressure)q.event56={id:'press'}
   else if(['private','share'].includes(id))q.event56={id:'phone'}
   else if(['send','repair','store'].includes(id))q.event56={id:'paper'}
@@ -82,7 +83,7 @@ export function actInn56(w,q,k){
  if(use&&s?.targets.includes(near)){
   stop()
   const d=w.night56??=first56()
-  if(s.row.walk&&!moveNight56(d,w.ride55,near,w.weather))return false
+  if(s.row.walk&&!moveNight56(d,w.ride55,near,climate57(w.weather)))return false
   q.event56={id:'catch'};w.talk=true
   return true
  }
@@ -102,11 +103,11 @@ export function notesInn56(w){
  return [['The Warm Side',text],...s.book.map((v,i)=>['Night register '+(i+1),v]),...lines]
 }
 export function panelInn56(w,q,g,solo=false){
- const f=level(w.p),inside=nearInn56(w)&&w.p.x>=1517.04
- if(!nearInn56(w)||!inside&&!Object.hasOwn(stopsInn56,q.walk?.id))return null
+ const f=level(w.p),inside=nearInn56(w)&&w.p.x>=1517.04&&w.p.x<1537
+ if(w.inShow57||!nearInn56(w)||!inside&&!Object.hasOwn(stopsInn56,q.walk?.id))return null
  const {near}=context53(w),s=nightState56(w)
  let tag='Merrow Hotel &nbsp; / &nbsp; '+['Ground floor','First floor','Second floor'][f]
- const head=g('k','Notes')+g('z','Weather')+(solo?g('l','Save & exit'):'')
+ const head=(w.car56?'':g('x','Crown Theatre'))+g('k','Notes')+g('z','Weather')+(solo?g('l','Save & exit'):'')
  const ui=(heading,line,actions,sub='The Warm Side')=>({tag,head,heading,line,insert:'',actions,sub})
  if(w.car56){
   const r=liftPose56(w),to=w.car56.to

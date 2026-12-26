@@ -1,3 +1,6 @@
+import {floor57,links57,points57} from './crown57.js'
+import {goodCrown57,talking57,actCrown57,showState57} from './crownCase57.mjs'
+export {talking57,showState57}
 import {floor56} from './hotel56.js'
 import {linksInn56,pointsInn56,rising56,actInn56,goodInn56,rideLift56,nightState56,talking56} from './inn56.mjs'
 import {extendQuay53,walkTo53,context53} from './pilot53.mjs'
@@ -6,13 +9,13 @@ import {caseContext53,validCase53,readCase53,upgradeCase53,actCase53,tickCase53,
 import {first54,goal54,active54,valid54,replies54,move54} from './time54.mjs'
 import {validRide55} from './inside55.mjs'
 import {wallLine54} from './wall54.mjs'
-extendQuay53({floor:(x,z,f)=>f?floor56(x,z,f):floor54(x,z)??floor56(x,z,0),
- points:{...points54,...pointsInn56},links:[...links54,...linksInn56],rising:rising56})
+extendQuay53({floor:(x,z,f)=>f?floor56(x,z,f):floor54(x,z)??floor56(x,z,0)??floor57(x,z),
+ points:{...points54,...pointsInn56,...points57},links:[...links54,...linksInn56,...links57],rising:rising56})
 
 export const ready54=w=>!!w.orchard53?.coda
 export const in54=w=>w.talk&&ready54(w)&&w.p.area==='orchard'
-export const cue54=w=>talking56(w)?nightState56(w)?.row:in54(w)?wallLine54(w.pool54):cue53(w)
-export const beat54=w=>talking56(w)?cue54(w)?.at:in54(w)?'lark/'+w.pool54.at:beat53(w)
+export const cue54=w=>talking57(w)?showState57(w)?.row:talking56(w)?nightState56(w)?.row:in54(w)?wallLine54(w.pool54):cue53(w)
+export const beat54=w=>talking57(w)||talking56(w)?cue54(w)?.at:in54(w)?'lark/'+w.pool54.at:beat53(w)
 export function caseContext54(w){
  if(!ready54(w)||w.b.dock!=='orchard')return caseContext53(w)
  const d=w.pool54||first54()
@@ -24,23 +27,25 @@ export function validCase54(w){
  if(!w?.p||!w.b||!validCase53(resting(w)))return false
  if(w.pool54!==undefined&&!valid54(w.pool54,w))return false
  if(w.ride55!==undefined&&(!w.pool54?.done||!validRide55(w.ride55,w)))return false
- if(!goodInn56(w))return false
- if(talking56(w)||!in54(w))return true
+ if(!goodInn56(w)||!goodCrown57(w))return false
+ if(talking57(w)||talking56(w)||!in54(w))return true
  return w.talk===true&&!!w.pool54?.at&&context53(w).near===w.pool54.place
 }
 export function upgradeCase54(w){
- if(!w?.p||!w.b||in54(w))return null
+ if(!w?.p||!w.b)return null
+ if(talking57(w))return validCase54(w)?w:null
+ if(in54(w))return null
  return upgradeCase53(w)&&validCase54(w)?w:null
 }
 export function readCase54(data){
  if(!data||typeof data!=='object')return null
- const key=['west56','west55','west54','west53','west52','west51'].find(k=>Object.hasOwn(data,k))
+ const key=['west57','west56','west55','west54','west53','west52','west51'].find(k=>Object.hasOwn(data,k))
  const f=data.sky28?.cross41?.fare48
  const source=key?data[key]:f?.wren51
  if(!source?.p||!source.b)return null
  const talking=in54(source)
  const raw=resting(source)
- const w=readCase53(key?{[['west54','west55','west56'].includes(key)?'west53':key]:raw}:{sky28:{cross41:{fare48:{...f,wren51:raw}}}})
+ const w=readCase53(key?{[['west54','west55','west56','west57'].includes(key)?'west53':key]:raw}:{sky28:{cross41:{fare48:{...f,wren51:raw}}}})
  if(!w)return null
  if(talking)w.talk=source.talk
  return validCase54(w)?w:null
@@ -48,6 +53,8 @@ export function readCase54(data){
 export const targets54={1:'gate',2:'rosa',3:'clock',4:'lane',7:'graft',8:'shelter',9:'store',0:'watch'}
 export function actCase54(w,q,key){
  const k=key==='esc'?'escape':key,use=k==='e'||k==='enter'
+ const crown=actCrown57(w,q,k)
+ if(crown!==null)return crown
  const hotel=actInn56(w,q,k)
  if(hotel!==null)return hotel
  if(!ready54(w)||w.b.dock!=='orchard'||w.seated)return actCase53(w,q,k)

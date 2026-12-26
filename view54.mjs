@@ -1,3 +1,5 @@
+import {notesCrown57,panelCrown57,showState57,leads57} from './crownCase57.mjs'
+import {afterShow57} from './house57.mjs'
 import {returnLine56} from './night56.mjs'
 import {nightState56} from './inn56.mjs'
 import {notesInn56,panelInn56} from './inn56.mjs'
@@ -46,14 +48,22 @@ export function notes54(w){
  if(d.done)n.push(['The fare','A return to South Port. Someone used the outward half on the night of the flood.'])
  if(d.help)n.push(['June Price',d.help==='sit'?'She let me come to the water with her.':'She asked for one chair and a private lesson.'])
  if(d.done&&w.ride55&&inspect55(w.ride55)?.ending)n.unshift(...notesInn56(w))
+ if(showState57(w))n.unshift(...notesCrown57(w))
+ else n.push(...notesCrown57(w))
  return [...n,...old.filter(([k])=>k!=='Dry Weight')]
 }
-export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55,w.p.level56,w.car56?.time.toFixed(1),w.night56?.log.length,w.p.area==='orchard'&&w.p.x>1517.04].join('/')
+export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55,w.p.level56,w.car56?.time.toFixed(1),w.night56?.log.length,w.show57?.acts.length,w.inShow57,w.p.x>=1537,w.p.area==='orchard'&&w.p.x>1517.04].join('/')
 export function panel54(w,q,g,solo=false,spoken=false){
+ const crown=panelCrown57(w,q,g,solo)
+ if(crown)return crown
  const merrow=panelInn56(w,q,g,solo)
  if(merrow)return merrow
  const old=()=>panel53(w,q,g,solo,spoken)
- if(!ready54(w))return old()
+ if(!ready54(w)){
+  const ui=old()
+  if(w.b.dock==='orchard'&&!w.talk&&!w.seated&&!q.walk)ui.actions+=g('x','Crown Theatre')
+  return ui
+ }
  const d=w.pool54||first54()
  if(w.b.dock!=='orchard'||w.seated){
   const ui=old()
@@ -97,16 +107,23 @@ export function panel54(w,q,g,solo=false,spoken=false){
   ui.line=trip?.ending?trip.journal.at(-1):trip?'Your seat is still yours.':'A night coach pulls up outside the baths. The driver nods at your ticket.'
   actions=g('e',label,true)
  }else if(coach55)actions+=g('6','Coach 04',!use)
+ const show=aboard?null:showState57(w)
  if(!aboard)actions+=g('5','Merrow Hotel')
- if(goal!==near)actions+=g('g',stops[goal],!use&&!coach55)
- for(const [k,id] of Object.entries(targets54)){
-  if(+k>=1&&+k<=4&&!(coach55&&id==='gate')&&id!==goal&&id!==near)actions+=g(k,stops[id])
+ if(!show?.targets.includes('boxoffice'))actions+=g('x','Crown Theatre')
+ if(show?.targets.length){
+  actions+=leads57(show,g,near)
+  if(goal==='graft'&&near!==goal)actions+=g('7',stops[goal])
  }
- if(near!=='helm'&&goal!=='helm')actions+=g('h','Helm')
+ else if(goal!==near)actions+=g('g',stops[goal],!use&&!coach55)
+ for(const [k,id] of Object.entries(targets54)){
+  if(+k>=1&&+k<=4&&!(coach55&&id==='gate')&&(id!==goal||show?.targets.length)&&id!==near)actions+=g(k,stops[id])
+ }
+ if(near!=='helm'&&(goal!=='helm'||show?.targets.length))actions+=g('h','Helm')
  if(!q.walk&&!here&&w.night56){
-  const message=returnLine56(nightState56(w),near)
+  const message=afterShow57(show||showState57(w),near)||returnLine56(nightState56(w),near)
   if(message)ui.line=message
  }
+ if(q.walk?.id==='boxoffice')ui.sub='Walking to Crown box office · WASD to take over'
  ui.actions=q.walk?'':actions
  return ui
 }
