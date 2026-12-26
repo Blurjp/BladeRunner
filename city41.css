@@ -1,0 +1,10 @@
+.sky28 .stop41{font:1.12em Georgia,serif;align-self:center;color:#ffcc93;margin:0 .55em}
+.sky28 .speed41{font:1.06em monospace;display:block;margin-top:.4em;color:#fff}
+.sky28.concourse39.casebook41{background:linear-gradient(120deg,#041522fc,#0e1d24ed)}
+.casebook41 section{position:absolute;inset:21% 7% 5%;display:grid;grid-template-columns:1fr 1fr;gap:1em 2.6em;pointer-events:auto;overflow:auto}
+.casebook41 article{border-top:1px solid #6899a1a8;padding:.86em 0}
+.casebook41 article h3{font:1.75em Georgia,serif;margin:.25em 0;color:#fff0d9}
+.casebook41 article p{font:1.15em Georgia,serif;margin:.4em 0}
+.casebook41 article small{display:block;color:#b8d4d7;text-transform:none;letter-spacing:0}
+.casebook41 article button{margin-top:.8em}
+@media(max-height:570px){.casebook41 section{inset:18% 5% 3%;font-size:11px;gap:.32em 1.8em}.casebook41 article h3{font-size:1.4em}.casebook41 article p{font-size:1em}.casebook41 article button{margin-top:.34em}.sky28.concourse39.casebook41 small{font-size:.9em}.casebook41 article{padding:.48em 0}}

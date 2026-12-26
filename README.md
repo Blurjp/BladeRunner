@@ -2,6 +2,62 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V41 · Borrowed Names
+
+Rafi knows the sound of his father's hand. He filed the catch himself. This week he heard it on three different patients. The hospital wants two of them charged with theft.
+
+Open the standalone HTML in a hardware-accelerated desktop browser. Choose **High Water** and press **O → 0** (letter O, then zero) to enter Station Six. Press **U** to walk across Crosswind Bridge to Mercy General or **Y** to head to the platform. If you have a portable V40 save, use **Load save** on the title screen.
+
+![Eighteen frames from the playable route through Crown Market and Northlight](docs/Borrowed_Names_V41.jpg)
+
+### Along the river
+
+| Location | Open doors |
+| --- | --- |
+| Crown Market | Mercy General, Red Finch, Glasshouse, Parcel Nine, Crown Grand, West Precinct |
+| Northlight | Moonrise, Blue Hour, Palmer Gym, Northlight News, The Assembly, Skyline 8 |
+
+On foot, **N** opens the street map. **Z** and **X** change districts. Choose an address to walk there. **WASD** takes back control, **Shift** runs, dragging or the arrow keys turns the camera, and **V** changes perspective. **E** talks to someone or examines evidence. **8** outside the map walks back to Station Six from the expansion.
+
+**Y** walks to the nearest River Line platform. Press **E** to call or board the car, then choose **1** for Station Six, **2** for Crown Market or **3** for Northlight. Walk the aisle while the car moves. After the doors open, **E** takes you out onto the platform.
+
+**B** walks to the nearest Nightjar pad. Press **E** to recall the ship if necessary and **E** at the parked ship to fly. Use **W/S** for thrust, **A/D** to turn, **E/Q** for height, **Shift** to boost and **X** to brake. **V** switches between the chase and nose cameras. Pick a pad with **1–3** for a continuous approach, landing and disembarkation. Above 12 m, **Esc** cancels the approach.
+
+### Four cases
+
+Open **I** to pick a case. Follow a lead with **G** in the new districts. You can leave a conversation with **Esc** and ask around before filing. Try a return visit after the ride. **L** saves and exits, **P** exports a portable save and **M** mutes sound.
+
+* **Hand to Hand** follows the same serial number from the ward to a repair bench.
+* **Room for One** starts with a hotel key left in a tip jar every Sunday.
+* **Down for Eight** asks why a fighter lowered her guard before the bell.
+* **A Minute of Air** tracks a missing minute in a radio broadcast. Two other filings can open another option here.
+
+Eight residents from the existing cast have new scenes. Four other witnesses appear on recordings. The streets have six additional passing pedestrians. The 76 synthetic English clips run for 7 minutes 46 seconds in total across alternative choices. Each case has two initial outcomes and a third that depends on what you have learned.
+
+The public hall, old streets, new blocks, twelve additional ground floors, three platforms, one moving car and three pads share a continuous WebGL scene. The local ship reuses a scaled Nightjar with an exterior camera transition at boarding. It can land at the three pads. The skyline beyond the river districts remains scenic. The older story train and full-size Nightjar missions still load their own scenes. This release leaves the Unreal project unchanged.
+
+### Build and verify
+
+On the compact GitHub branch, run **python3 unpack25.py --verify** first. The full Git bundle includes the expanded assets. See the V34 prerequisites below and set **CHROME_BIN** to your Chromium executable. The production build produces **D09.html**.
+
+~~~sh
+npm ci
+python3 apply41.py
+for f in *41_test.mjs case40_test.mjs half39_test.mjs
+do
+    node "$f" || exit 1
+done
+STRESS41=1 node paths41_test.mjs
+TEST41=1 python3 review41.py
+TEST40=1 python3 review41.py
+DPR41=.4 python3 smoke41.py
+WIDTH=1056 CAP="$(python3 capture41.py --list)" python3 review41.py
+python3 capture41.py
+~~~
+
+The browser integration run checks movement between districts, a walk down a moving aisle, two mid-trip reloads, case progress, a manual flight and a landing. The standalone check opens the built HTML, follows the platform route, saves during transit, resumes and selects Blue Hour from the Northlight map.
+
+
 ## V40 · Request Stop
 
 A cold cup of coffee has been keeping a bus stop open. At the Last Cup, Mika asks you to leave the saucer alone. The light across the water used to mean that anyone left behind could come upstairs. Tomas remembers the night he turned it off.
