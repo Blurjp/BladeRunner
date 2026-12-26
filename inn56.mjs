@@ -1,3 +1,4 @@
+import {stop59,outsideLift59,cradleFloors59} from './landings59.mjs'
 import {climate57} from './weather57.mjs'
 import {context53,walkTo53} from './pilot53.mjs'
 import {points56,links56} from './hotel56.js'
@@ -16,11 +17,11 @@ import {timing56,liftPose56} from './car56.mjs'
 export {timing56,liftPose56}
 export const rising56=w=>w.car56?12.27+4*liftPose56(w).height:null
 export function goodInn56(w){
- const p=w.p,car=w.car56
+ const p=w.p,car=w.car56,anchor=outsideLift59(w.p)?stop59:points56.lift
  if(p.level56!==undefined&&(!nearInn56(w)||![0,1,2].includes(p.level56)))return false
  if(car!==undefined&&(!car||Object.keys(car).length!==3||!nearInn56(w)||w.talk||level(p)!==car.from||
     ![0,1,2].includes(car.to)||car.to===car.from||!Number.isFinite(car.time)||car.time<0||car.time>=timing56(car.from,car.to)||
-    p.x!==points56.lift.x||p.z!==points56.lift.z))return false
+    p.x!==anchor.x||p.z!==anchor.z))return false
  if(w.night56!==undefined){
   const s=nightState56(w)
   if(!w.night56||!s)return false
@@ -111,7 +112,7 @@ export function panelInn56(w,q,g,solo=false){
  const ui=(heading,line,actions,sub='The Warm Side')=>({tag,head,heading,line,insert:'',actions,sub})
  if(w.car56){
   const r=liftPose56(w),to=w.car56.to
-  return ui('Merrow lift',r.door>.1?(w.car56.time<.6?'Doors closing.':'Doors opening.'):'Next stop · '+names56[floors56[to]],'','Level '+r.height.toFixed(1))
+  return ui(outsideLift59(w.p)?'Window cradle':'Merrow lift',r.door>.1?(w.car56.time<.6?'Doors closing.':'Doors opening.'):'Next stop · '+(outsideLift59(w.p)?cradleFloors59[to]:names56[floors56[to]]),'','Level '+r.height.toFixed(1))
  }
  if(talking56(w)){
   const row=s.row

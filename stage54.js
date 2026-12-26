@@ -2,10 +2,13 @@ import {climate57} from './weather57.mjs'
 import {makePrints57} from './prints57.js'
 import {makeCrown57,ada57,crownViews57,lens57} from './crown57.js'
 import {makeAda57,adaViews57} from './ada57.js'
-import {arc58} from './delivery58.mjs'
+import {arc59} from './outside59.mjs'
+import {annex59,exteriorView59,rideView59,ground59} from './annex59.js'
+import {outsideLift59,behind59} from './landings59.mjs'
+import {worker59} from './yard59.js'
 import {annex58,view58} from './annex58.js'
 import {sylvie58} from './florist58.js'
-import {makeMerrowAudio56} from './merrowAudio56.mjs'
+import {makeYardSound59} from './yardSound59.mjs'
 import {makeHotel56,hotelViews56,porter56} from './hotel56.js'
 import {makeEsther56,estherViews56} from './esther56.js'
 import {liftPose56,talking56,nightState56} from './inn56.mjs'
@@ -49,13 +52,13 @@ function annex54(){
  for(const [obj,p] of [[rosa,r],[panel,h]]){
   obj.root.position.set(p.x,p.y,p.z);obj.root.rotation.y=p.yaw;root.add(obj.root)
  }
- const hotel=makeHotel56(),esther=makeEsther56(),e=porter56
+ const alley=annex59(root),hotel=makeHotel56(true),esther=makeEsther56(),e=porter56
  esther.root.position.set(e.x,e.y,e.z)
  esther.root.rotation.y=e.yaw
  const crown=makeCrown57(true),ada=makeAda57(),shops=annex58(root,ada),prints=makePrints57()
  ada.root.position.set(ada57.x,ada57.y,ada57.z);ada.root.rotation.y=ada57.yaw
  root.add(baths.root,hotel.root,esther.root,crown.root,ada.root,prints.root)
- let paper=null,count=-1,show=null,ticket=null,rows=-1
+ let paper=null,count=-1,show=null,ticket=null,rows=-1,outside=null,events=-1
  let lastRide=null,actions=-1,night=null
  let ambience=null,context=null,master=null,played=null
  function roomTone(w,q,pose){
@@ -66,14 +69,14 @@ function annex54(){
    ambience?.dispose();ambience=null
    context=bus?.ctx;master=bus?.master
   }
-  if(q.paused||q.mute||context?.state!=='running'||!master||w.p.area!=='orchard'||w.p.x<1519||w.p.z> -38.8){
+  if(q.paused||q.mute||context?.state!=='running'||!master||w.p.area!=='orchard'||w.p.x<1517.5||w.p.z> -38.8){
    ambience?.enable(false)
    return
   }
-  ambience??=makeMerrowAudio56(bus)
+  ambience??=makeYardSound59(bus)
   if(!ambience.enable(true))return
   const lift=!!w.car56||w.p.x>1532&&w.p.x<1537&&w.p.z< -46.8
-  ambience.step({...pose,weather:climate57(w.weather),place:lift?'lift':['desk','press','room'][pose.level],moving:!!w.car56})
+  ambience.step({...pose,weather:climate57(w.weather),place:outsideLift59(w.p)?'cradle':behind59(w.p)?'yard':lift?'lift':['desk','press','room'][pose.level],moving:!!w.car56})
   if(fresh)ambience.play(event56.id)
  }
  const junior={x:1511.86,y:12.27,z:-46.48,yaw:.86}
@@ -113,15 +116,18 @@ function annex54(){
   }
   const atHotel=w.p.area==='orchard'&&w.p.x>1510
   hotel.root.visible=w.b.x>1300
-  if(hotel.root.visible)hotel.step(t,{...pose,weather:climate57(w.weather),token:night?.token,choice:night?.mark})
+  const rear=outsideLift59(w.p)
+  if(hotel.root.visible)hotel.step(t,{...(rear?ground59:pose),weather:climate57(w.weather),token:night?.token,choice:night?.mark})
   esther.root.visible=atHotel&&!w.p.level56
   const theatre=!!w.inShow57
   const visitor=talking56(w)||theatre&&line?.place==='desk'
-  if(paper!==w.show57||count!==w.show57?.acts.length||ticket!==w.delivery58||rows!==w.delivery58?.log.length){
+  if(paper!==w.show57||count!==w.show57?.acts.length||ticket!==w.delivery58||rows!==w.delivery58?.log.length||outside!==w.outside59||events!==w.outside59?.log.length){
+   outside=w.outside59;events=outside?.log.length
    ticket=w.delivery58;rows=ticket?.log.length
    paper=w.show57;count=paper?.acts.length
-   show=paper?arc58(w):null
+   show=paper?arc59(w):null
   }
+  alley.step(t,dt,w,theatre?line:null,show,climate57(w.weather),pose,mark,w.b.x>1360&&(!atHotel||w.p.x<1543))
   crown.root.visible=w.b.x>1360
   const projection=!!(theatre&&line?.shot==='beam'&&!show?.curtain)
   if(crown.root.visible)crown.step(t,{...show,projection,weather:climate57(w.weather)})
@@ -133,13 +139,14 @@ function annex54(){
   if(esther.root.visible)esther.step(t,{line:visitor?line:null,dt,speaking:visitor&&line?.actor===78&&(!!cast.mouth||q.speaking),
    mouth:line?.actor===78?cast.mouth||q.mouth:null,look:mark})
   if(w.car56){
+   if(rear)return {name:'Ash Lane / cradle',view:rideView59(pose),move:0,showEli:true}
    const view=hotelViews56.lift.slice()
    view[1]+=4*pose.height;view[4]+=4*pose.height
    return {name:'Merrow / lift',view,move:0}
   }
   if(theatre&&line){
    name=line.shot
-   const shopView=blocking?.view||view58(line,aspect<1.12)
+   const shopView=blocking?.view||exteriorView59(line)||view58(line,aspect<1.12)
    if(shopView){
     const fixed=name==='check'||name==='gift'
     return {name:'Morning / '+name,view:shopView,fixed,move:fixed?0:.018}
@@ -171,6 +178,12 @@ function annex54(){
    return
   }
   if(w.inShow57&&q.line53?.place!=='desk'){
+   if(q.line53?.place==='shed'){
+    key.position.set(worker59.x-.56,worker59.y+2.12,worker59.z+.91)
+    key.color.set(0xffd4a5);key.intensity=1.91
+    rim.position.set(worker59.x+.75,worker59.y+1.81,worker59.z-.52)
+    rim.color.set(0x6adfdc);rim.intensity=1.83
+   }
    if(q.line53?.place==='florist'){
     key.position.set(sylvie58.x-.58,sylvie58.y+2.03,sylvie58.z+.92)
     key.color.set(0xffd3a1);key.intensity=2.04
@@ -210,7 +223,7 @@ function annex54(){
  }
  return {root,step,positionJune,light,dispose(){
   ambience?.dispose()
-  for(const a of [audio,baths,rosa,panel,hotel,esther,crown,ada,prints,shops])a.dispose()
+  for(const a of [audio,baths,rosa,panel,hotel,esther,crown,ada,prints,shops,alley])a.dispose()
   root.removeFromParent();root.clear()
  }}
 }

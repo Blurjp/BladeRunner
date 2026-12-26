@@ -1,6 +1,8 @@
 import {expression58} from './speech58.mjs'
 import {Vector3} from 'three'
 import {ada57} from './crown57.js'
+import {worker59} from './yard59.js'
+import {marks59} from './marks59.js'
 import {blocking58} from './blocking58.js'
 import {makeGift58,giftView58,giftNarrow58} from './gift58.js'
 import {makeCheck58,checkView58,checkNarrow58} from './check58.js'
@@ -15,6 +17,7 @@ export function view58(row,narrow=false){
  return floralViews58[row?.shot]
 }
 export function annex58(parent,ada){
+ const mechanic=new Vector3(worker59.x,worker59.y+1.63,worker59.z)
  const speech=expression58(),aEye=new Vector3(),sEye=new Vector3()
  function stand(person,p,eyes,height){
   person.root.position.set(p.x,p.y,p.z)
@@ -30,14 +33,14 @@ export function annex58(parent,ada){
   if(visible)shop.step(t,{weather,stock:s?.stock??weather,bouquet:s?.bouquet||'white',ticket:!!s?.ticket})
   check.step(t,{active:row?.shot==='check',face:s?.face,angle:s?.angle,weather,narrow})
   gift.step(t,{active:row?.shot==='gift',gift:s?.gift,narrow})
-  const marks=blocking58(row,s),mouth=speech(row,t)
-  const together=marks&&(row.place==='florist'||row.place==='stage')
+  const marks=marks59(row,s)||blocking58(row,s),mouth=speech(row,t)
+  const together=!!(marks?.ada&&marks?.sylvie),partner=row?.place==='shed'?mechanic:mark
   stand(ada,marks?.ada||ada57,aEye,1.53)
   stand(sylvie,marks?.sylvie||sylvie58,sEye,1.55)
-  sylvie.root.visible=!!(onsite||together)
-  if(marks)ada.root.visible=true
-  if(sylvie.root.visible)sylvie.step(t,{dt,line:together?row:null,look:together&&(row.actor===84||row.place==='stage')?aEye:mark,speaking:!!(mouth&&together&&row.actor===88),mouth})
-  if(ada.root.visible)ada.step(t,{dt,line:row,look:together&&row.actor!==68?sEye:mark,speaking:!!(mouth&&row.actor===84),mouth})
+  sylvie.root.visible=!!(onsite||marks?.sylvie)
+  if(marks?.ada)ada.root.visible=true
+  if(sylvie.root.visible)sylvie.step(t,{dt,line:marks?.sylvie?row:null,look:together&&(row.actor===84||row.place==='stage')?aEye:partner,speaking:!!(mouth&&marks?.sylvie&&row.actor===88),mouth})
+  if(ada.root.visible)ada.step(t,{dt,line:row,look:together&&row.actor!==68?sEye:partner,speaking:!!(mouth&&row.actor===84),mouth})
   return {marks,mouth:row?.actor===78?mouth:null}
  }
  function dispose(){for(const a of [sylvie,shop,check,gift])a.dispose()}

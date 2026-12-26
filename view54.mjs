@@ -1,5 +1,5 @@
 import {notesCrown57,panelCrown57,storyState58,leads57} from './crownCase57.mjs'
-import {echo58} from './delivery58.mjs'
+import {echo59 as echo58} from './outside59.mjs'
 import {returnLine56} from './night56.mjs'
 import {nightState56} from './inn56.mjs'
 import {notesInn56,panelInn56} from './inn56.mjs'
@@ -52,7 +52,7 @@ export function notes54(w){
  else n.push(...notesCrown57(w))
  return [...n,...old.filter(([k])=>k!=='Dry Weight')]
 }
-export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55,w.p.level56,w.car56?.time.toFixed(1),w.night56?.log.length,w.show57?.acts.length,w.delivery58?.log.length,w.inShow57,w.p.x>=1537,w.p.area==='orchard'&&w.p.x>1517.04].join('/')
+export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55,w.p.level56,w.car56?.time.toFixed(1),w.night56?.log.length,w.show57?.acts.length,w.delivery58?.log.length,w.outside59?.log.length,w.inShow57,w.p.x>=1537,w.p.area==='orchard'&&w.p.x>1517.04].join('/')
 export function panel54(w,q,g,solo=false,spoken=false){
  const crown=panelCrown57(w,q,g,solo)
  if(crown)return crown

@@ -55,7 +55,7 @@ for(let j=0;j<3;j++)route(j,[-3,-43.35],[-3,-45.7],[-5.23,-45.95],[-5.52,-40.41]
  [2.32,-40.41],[2.32,-43.45],[2.32,-46.05],[2.32,-49.18],[2.75,-52],
  [5.5,-43.52],[5.5,-45.7],[5.5,-46.8],[5.5,-48.5])
 
-export function makeHotel56(){
+export function makeHotel56(openYard=false){
  const root=new T.Group(),assets=new Set(),own=g=>(assets.add(g),g)
  root.name='Merrow Hotel'
  root.position.set(X,Y,0)
@@ -118,9 +118,11 @@ export function makeHotel56(){
   put(tube,shine,warm,x,2.24,-35.64,.23,.33,.23)
   for(const y of [2.07,2.421])bar(gold,x,y,-35.64,.32,.06)
  }
- box(ink,-9.72,1.88,-39.24,3.56,3.81,.26)
- for(let j=0;j<13;j++)metal(iron,-9.7,.19+.289*j,-39.095,3.42,.049,.09)
- sign(-9.7,1.64,-39.035,2.29,.93,'MERROW   >','RECEPTION   /   ALL NIGHT')
+ if(!openYard){
+  box(ink,-9.72,1.88,-39.24,3.56,3.81,.26)
+  for(let j=0;j<13;j++)metal(iron,-9.7,.19+.289*j,-39.095,3.42,.049,.09)
+  sign(-9.7,1.64,-39.035,2.29,.93,'MERROW   >','RECEPTION   /   ALL NIGHT')
+ }
  // Copper crown, balcony and double marquee visible on approach.
  parent=area('Facade')
  box(pine,0,-6,-46,16,11.51,13.9)

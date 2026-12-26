@@ -2,6 +2,43 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V59 · The Outside Room
+
+Ada remembers the window of Room 206. She was on the wrong side of the glass.
+
+[**The_Outside_Room_V59.html**](play/The_Outside_Room_V59.html) is the offline Bridge Street edition. Download the raw HTML and open it in a WebGL 2 browser. Map play is available without WebGL. This story follows *Morning Delivery*. Who walks down the lane with you depends on what you told Ada at the theatre.
+
+### Start in Ash Lane
+
+- Choose one of six histories and press **E**. To bring your own decisions, use **O** to load a JSON export taken after the Merrow night shift. An unfinished case at the Crown or florist continues before the new one. Export any current playthrough before confirming a different one.
+- **G** follows the lead, **J** takes a second lead when available and **E** investigates. Use **1–3** for decisions, **Esc** to step away and **K** for field notes. You can visit the two platforms in either order. Only the weather at first inspection counts for your observation at the pane. The lamps remember released catches if you step away or miss a signal.
+- Use **WASD** to walk, **Shift** to run and drag to turn. The hotel lift and the exterior window cradle both serve three levels. At the controls press **7** for ground, **8** for the laundry level or **9** for the level of Room 206. Switch cars through the lane at ground level. Follow **G** again after a ride. Walking, both cars, conversations and saves also work with touch controls.
+- In the offline chapter **Y** leads to the lane, **R** to the bicycle shed, **H** to the cradle, **I** to the bell and **N** to the window. **U** approaches the hotel lift from indoors. **Z** cycles the weather and **M** toggles sound. The outdoor wind changes with height. The guide cable responds to the moving car. The lock, failed catch, glass and sliding tray each have a distinct sound.
+- Use **P** to export the chapter. If you imported a Wren or campaign file, **B** exports a copy for the larger game with its original position and your new decisions. Preset histories remain standalone. The browser save has a separate V59 slot. A fresh file URL may need a JSON import.
+- In **Wren59.html** and **D09-V59.html**, visit the yard on foot at Orchard Rise. Use **−** for Ash Lane, **=** for the shed, **/** for the cradle, **[** for the bell and **]** for the pane. **H** still leads to the helm and **N** operates the boat lights. Return to the yard, the gate, the desk and the helm after the round.
+- The chapter uses English subtitles and animated expressions timed to the dialogue. There are no new recorded voices. This is a bounded, real-time Three.js environment. The Wren and campaign editions include the surrounding waterfront.
+
+### Build and verify V59
+
+Use Node 24 and Python 3. Install Python Playwright and set **CHROME_BIN** to the Chromium executable for the browser checks. The campaign and Wren builds need the repository asset packs.
+
+```sh
+npm ci
+node pack59.mjs --check
+for test in *59_test.mjs; do node "$test" || exit 1; done
+python3 unpack25.py --verify
+python3 apply59.py
+python3 prove59.py
+FULL59=1 python3 outsideJourney59.py
+python3 entry59.py
+python3 transfer59.py
+```
+
+Run **node pack59.mjs** to rebuild the small edition alone. For software rendering, the standalone check supports **CLOCK59** and **DRAW_STRIDE59**, Wren uses **CLOCK57** and **DRAW_STRIDE57**, and the campaign uses **CLOCK54** and **DRAW_STRIDE54**. Set each to 1 for full draws at normal speed. Accelerated tests validate interactions and selected rendered frames. They do not measure real-time performance.
+
+Use the archived [morning-delivery-v58](https://github.com/Blurjp/BladeRunner/tree/morning-delivery-v58) branch to reproduce the preceding street, shared controls and builds.
+
+
 ## V58 · Morning Delivery
 
 A box from the Crown has thirty-one names on the bottom. On the handle there is a request to return it empty. The shop that wants it back is still open.

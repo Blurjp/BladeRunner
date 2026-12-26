@@ -661,7 +661,7 @@ export function makeAda57(){
   piece.position.copy(torn?grip:tab)
   const bend=g.fold*1.48*motion+.61*pinch+.59*rip+.07*beat
   piece.quaternion.copy(scales.quaternion).multiply(rotation.setFromAxisAngle(rightAxis,bend))
-  const offDuty=!!line?.at?.startsWith('morning-')
+  const offDuty=/^(morning|outside)-/.test(line?.at)
   brush.visible=piece.visible=scales.visible=!offDuty
   for(const move of arms)move(g,beat,offDuty)
   last=t

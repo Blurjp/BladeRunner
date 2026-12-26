@@ -4,19 +4,21 @@ import {points56,links56,floor56} from './hotel56.js'
 import {points57,links57,floor57} from './crown57.js'
 import {liftPose56,timing56} from './car56.mjs'
 import {advanceShow57,inspectShow57} from './house57.mjs'
-import {arc58,advanceArc58,places58 as locations57,floors58 as leadFloor57} from './delivery58.mjs'
+import {arc58,advanceArc58} from './delivery58.mjs'
+import {arc59,advanceArc59,sound59,places59 as locations57,floors59 as leadFloor57} from './outside59.mjs'
+import {yardLinks59,yardFloor59,yardStops59,outsideLift59,leaveCradle59,elevator59,routeLeg59,labelRoute59} from './landings59.mjs'
 import {points58,links58,floor58} from './florist58.js'
-const localStory=w=>w?.v===58?arc58(w):inspectShow57(w)
-const advanceLocal=(w,k)=>w.v===58?advanceArc58(w,k,w.weather):advanceShow57(w,k)
-export const walkable57=(x,z,f=0)=>floor56(x,z,f)??(f===0?floor57(x,z)??floor58(x,z):null)
-export const stops57={...points57,...points56,...points58}
+const localStory=w=>w?.v===59?arc59(w):w?.v===58?arc58(w):inspectShow57(w)
+const advanceLocal=(w,k)=>w.v===59?advanceArc59(w,k,w.weather):w.v===58?advanceArc58(w,k,w.weather):advanceShow57(w,k)
+export const walkable57=(x,z,f=0)=>floor56(x,z,f)??yardFloor59(x,z,f)??(f===0?floor57(x,z)??floor58(x,z):null)
+export const stops57={...points57,...points56,...points58,...yardStops59}
 export const level57=w=>w.p.level56??0
 const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 const yaw=t=>Math.atan2(Math.sin(t),Math.cos(t))
 export const pose57=w=>liftPose56(w)
 export function near57(w){
  const f=level57(w)
- return Object.keys(stops57).find(k=>(k==='lift'||f===leadFloor57[k])&&gap(stops57[k],w.p)<.84)||''
+ return Object.keys(stops57).find(k=>(elevator59(k)||f===leadFloor57[k])&&gap(stops57[k],w.p)<.84)||''
 }
 export function validLocal57(w){
  const p=w?.p,s=localStory(w)
@@ -25,7 +27,7 @@ export function validLocal57(w){
  if(w.talk&&(!s.row||s.row.walk||s.row.place!==near57(w)))return false
  if(w.car56!==undefined){
   const car=w.car56
-  if(!car||Object.keys(car).length!==3||w.talk||gap(p,stops57.lift)>.00001||car.from!==level57(w)||
+  if(!car||Object.keys(car).length!==3||w.talk||gap(p,outsideLift59(p)?stops57.cradle:stops57.lift)>.00001||car.from!==level57(w)||
     ![0,1,2].includes(car.to)||car.from===car.to||!Number.isFinite(car.time)||car.time<0||car.time>=timing56(car.from,car.to))return false
  }
  return true
@@ -39,6 +41,7 @@ function clear(a,b,f){
 function graph(f){
  if(graphs.has(f))return graphs.get(f)
  const list=links56.filter(v=>v.level===f)
+ list.push(...yardLinks59.filter(v=>(v.level??0)===f))
  if(!f)list.push(...links57,...links58)
  const edges=list.map(()=>[])
  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
@@ -73,8 +76,8 @@ export function path57(start,target,f=0){
 export function route57(w,q,id){
  if(w.talk||w.car56||!Object.hasOwn(stops57,id)&&id!=='exit')return false
  const f=level57(w)
- if(id!=='exit'&&id!=='lift'&&leadFloor57[id]!==f)id='lift'
- const end=id==='exit'?{x:1534.5,z:-45.7,yaw:Math.PI/2}:stops57[id]
+ if(id!=='exit')id=routeLeg59(w.p,id)
+ const end=id==='exit'?(outsideLift59(w.p)?leaveCradle59:{x:1534.5,z:-45.7,yaw:Math.PI/2}):stops57[id]
  const path=path57(w.p,end,f)
  if(!path)return false
  q.keys={};q.walk={id,path};w.pitch=-.08
@@ -139,31 +142,29 @@ export function actLocal57(w,q,k){
   if(!row.choices[i]||!advanceLocal(w,row.choices[i][0]))return false
   const next=localStory(w)
   if(next.done||next.row.walk)w.talk=false
-  if(next.row?.shot==='beam'||next.row?.shot==='check')q.sound='catch'
-  else if(next.row?.actor===81&&row.actor!==81)q.sound='phone'
-  else if(next.done)q.sound='paper'
+  q.sound=sound59(s,next)||q.sound
   return true
  }
- if(near==='lift'&&/^[789]$/.test(k)){
+ if(elevator59(near)&&/^[789]$/.test(k)){
   const to=Number(k)-7
   if(to===f)return false
   q.keys={};q.walk=null
-  Object.assign(w.p,{x:stops57.lift.x,z:stops57.lift.z,yaw:Math.PI})
+  Object.assign(w.p,{x:stops57[near].x,z:stops57[near].z,yaw:Math.PI})
   w.car56={from:f,to,time:0};q.sound='depart'
   return true
  }
- if(use&&near==='lift')return route57(w,q,'exit')
+ if(use&&elevator59(near))return route57(w,q,'exit')
  if(use&&s.targets.includes(near)){
   if(row.walk&&!advanceLocal(w,near))return false
   q.keys={};q.walk=null;w.talk=true;q.sound='catch'
   return true
  }
- const id=({g:s.targets[0],j:s.targets[1],u:'lift',f:'florist',c:'cold',t:'cloak','1':'boxoffice','2':'stage','3':'booth','4':'desk','5':'press','6':'room'})[k]
+ const id=({g:s.targets[0],j:s.targets[1],u:outsideLift59(w.p)?'cradle':'lift',h:'cradle',y:'alley',r:'shed',i:'bell',n:'pane',f:'florist',c:'cold',t:'cloak','1':'boxoffice','2':'stage','3':'booth','4':'desk','5':'press','6':'room'})[k]
  return id?route57(w,q,id):false
 }
-export function guide57(s,f=0){
+export function guide57(s,f=0,p=null){
  if(s.done)return s.book.at(-1)
  const objective=s.targets.map(p=>locations57[p]).join(' or ')
  const levels=s.targets.map(p=>leadFloor57[p])
- return (s.row.walk?'Go to ':'Continue at ')+objective+'.'+(levels.includes(f)?'':' Take the lift to '+['reception','the first floor','the second floor'][levels[0]]+'.')
+ return (s.row.walk?'Go to ':'Continue at ')+objective+'.'+(labelRoute59(s,p)||(levels.includes(f)?'':' Take the lift to '+['reception','the first floor','the second floor'][levels[0]]+'.'))
 }

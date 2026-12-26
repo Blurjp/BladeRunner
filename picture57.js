@@ -1,3 +1,6 @@
+import {annex59,exteriorView59,rideView59,ground59} from './annex59.js'
+import {outsideLift59,sheltered59} from './landings59.mjs'
+import {worker59} from './yard59.js'
 import {annex58,view58} from './annex58.js'
 import {sylvie58} from './florist58.js'
 import {makePrints57} from './prints57.js'
@@ -17,7 +20,7 @@ const camera57=row=>row.place==='stage'&&adaViews57[row.shot]?shift(adaViews57[r
 const V=T.Vector3
 export function set57(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1.7,.032,440)
- const hotel=makeHotel56(),crown=makeCrown57(true),ada=makeAda57(),shops=annex58(scene,ada),porter=makeEsther56(),eli=makeEli51(T)
+ const alley=annex59(scene,true),hotel=makeHotel56(true),crown=makeCrown57(true),ada=makeAda57(),shops=annex58(scene,ada),porter=makeEsther56(),eli=makeEli51(T)
  const sky=makeSouthSky57(scene),prints=makePrints57()
  scene.add(prints.root)
  for(const [obj,p] of [[ada,ada57],[porter,porter56]]){
@@ -43,18 +46,21 @@ export function set57(){
  function step(w,s,night,t,dt,speed=0,title=false,first=false){
   const p=w.p,f=level57(w),pose=pose57(w),y=12.27+4*pose.height
   const row=!title&&w.talk?s.row:null
-  const inside=!title&&p.z< -39.24
+  const inside=!title&&(sheltered59(p.x,p.z)??p.z< -39.24)
   const street=!inside
   const story=!!row
   const tag=title?'title':row?row.at:w.car56?'car':first?'eyes':'walk'
   const changed=tag!==current
   current=tag;clock=changed?0:clock+dt
-  hotel.step(t,{...pose,weather:w.weather,choice:night.mark,token:night.token})
+  const rear=outsideLift59(p)
+  hotel.step(t,{...(rear?ground59:pose),weather:w.weather,choice:night.mark,token:night.token})
   const projection=!!(row?.shot==='beam'&&!s.curtain&&!title)
   crown.step(t,{...s,projection,weather:w.weather,curtain:title?false:s.curtain})
   prints.step(t,{beam:s.beam,active:projection})
   mark.set(p.x,y+1.55,p.z)
   const check=row?.shot==='check'||row?.shot==='gift'
+  if(title)mark.set(1522.22,13.36,-63.85)
+  alley.step(t,dt,title?{p:{area:'orchard',x:1522,z:-63}}:w,row,s,w.weather,pose,mark,title||p.x<1543)
   ada.root.visible=!title&&p.x>1536&&!f
   const {marks:blocking,mouth}=shops.step(t,dt,row,s,w.weather,mark,camera.aspect<1.12,!title&&!f&&p.x>1525&&p.x<1555)
   porter.root.visible=!title&&p.x<1541&&!f
@@ -63,16 +69,18 @@ export function set57(){
   eli.update(t,{pace:speed})
   let fov=56,visible=false,subject=null
   if(title){
-   eye.set(1541.1+Math.sin(.09*t)*1.64,14.06+.28*Math.sin(.13*t),-30.14)
-   look.set(1552,16.65,-40.1)
-   fov=52
+   const wide=camera.aspect>1
+   eye.set(1522.09+Math.sin(.09*t)*.17,13.76+.035*Math.sin(.13*t),-62.58)
+   look.set(wide?1520.55:1521.4,13.49,-64.75)
+   subject=worker59
+   fov=wide?43:52
   }else if(row||w.car56){
-   const view=projection&&!first?lens57(s.beam,camera.aspect<.82):row?.shot==='house'&&camera.aspect<.82?crownViews57.narrowHouse:row?blocking?.view||view58(row,camera.aspect<1.12)||camera57(row):hotelViews56.lift
+   const view=projection&&!first?lens57(s.beam,camera.aspect<.82):row?.shot==='house'&&camera.aspect<.82?crownViews57.narrowHouse:row?blocking?.view||exteriorView59(row)||view58(row,camera.aspect<1.12)||camera57(row):rear?rideView59(pose):hotelViews56.lift
    eye.fromArray(view);look.fromArray(view,3)
-   if(!row){eye.y+=4*pose.height;look.y+=4*pose.height}
+   if(!row){visible=rear;if(!rear){eye.y+=4*pose.height;look.y+=4*pose.height}}
    fov=view[6]+(row?.shot==='portrait'?5:0)
    if(blocking?.light||row&&['portrait','medium','hands','scales','linen'].includes(row.shot)){
-    subject=blocking?.light?blocking.light:row.place==='florist'?sylvie58:row.place==='desk'?porter56:ada57
+    subject=blocking?.light?blocking.light:row.place==='shed'?worker59:row.place==='florist'?sylvie58:row.place==='desk'?porter56:ada57
     eye.lerp(look,.034*(1-Math.exp(-clock*.57)))
    }
    if(row?.shot==='beam'||row?.shot==='house')eye.x+=.036*Math.sin(.46*clock)
@@ -120,7 +128,7 @@ export function set57(){
   if(check&&scene.fog)scene.fog.density=0
  }
  function dispose(){
-  for(const v of [ada,porter,eli,hotel,crown,prints,shops,sky])v.dispose()
+  for(const v of [ada,porter,eli,hotel,crown,prints,shops,alley,sky])v.dispose()
   pool.shadow.dispose();foot.geometry.dispose();foot.material.dispose();scene.clear()
  }
  return {scene,camera,step,resize,dispose}

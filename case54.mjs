@@ -1,3 +1,4 @@
+import {yardFloor59,outsideStops59,outsideLinks59} from './landings59.mjs'
 import {floor58,points58,links58} from './florist58.js'
 import {floor57,links57,points57} from './crown57.js'
 import {goodCrown57,talking57,actCrown57,showState57,storyState58} from './crownCase57.mjs'
@@ -10,8 +11,8 @@ import {caseContext53,validCase53,readCase53,upgradeCase53,actCase53,tickCase53,
 import {first54,goal54,active54,valid54,replies54,move54} from './time54.mjs'
 import {validRide55} from './inside55.mjs'
 import {wallLine54} from './wall54.mjs'
-extendQuay53({floor:(x,z,f)=>f?floor56(x,z,f):floor54(x,z)??floor56(x,z,0)??floor57(x,z)??floor58(x,z),
- points:{...points54,...pointsInn56,...points57,...points58},links:[...links54,...linksInn56,...links57,...links58],rising:rising56})
+extendQuay53({floor:(x,z,f)=>f?floor56(x,z,f)??yardFloor59(x,z,f):floor54(x,z)??floor56(x,z,0)??floor57(x,z)??floor58(x,z)??yardFloor59(x,z),
+ points:{...points54,...pointsInn56,...points57,...points58,...outsideStops59},links:[...links54,...linksInn56,...links57,...links58,...outsideLinks59],rising:rising56})
 
 export const ready54=w=>!!w.orchard53?.coda
 export const in54=w=>w.talk&&ready54(w)&&w.p.area==='orchard'
@@ -40,13 +41,13 @@ export function upgradeCase54(w){
 }
 export function readCase54(data){
  if(!data||typeof data!=='object')return null
- const key=['west58','west57','west56','west55','west54','west53','west52','west51'].find(k=>Object.hasOwn(data,k))
+ const key=['west59','west58','west57','west56','west55','west54','west53','west52','west51'].find(k=>Object.hasOwn(data,k))
  const f=data.sky28?.cross41?.fare48
  const source=key?data[key]:f?.wren51
  if(!source?.p||!source.b)return null
  const talking=in54(source)
  const raw=resting(source)
- const w=readCase53(key?{[['west54','west55','west56','west57','west58'].includes(key)?'west53':key]:raw}:{sky28:{cross41:{fare48:{...f,wren51:raw}}}})
+ const w=readCase53(key?{[['west54','west55','west56','west57','west58','west59'].includes(key)?'west53':key]:raw}:{sky28:{cross41:{fare48:{...f,wren51:raw}}}})
  if(!w)return null
  if(talking)w.talk=source.talk
  return validCase54(w)?w:null
