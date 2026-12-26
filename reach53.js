@@ -1,5 +1,6 @@
 // The two builds share one channel, one narrative, one walking controller
 // and one boat. In the full game, keep the original Eli and speech layer.
+import {board55} from './stop55.mjs'
 import {stage53} from './stage53.js'
 import {embark51} from './crossing51.mjs'
 import {caseContext53,validCase53,actCase53,upgradeCase53,tickCase53,cue53,beat53} from './case53.mjs'
@@ -27,7 +28,7 @@ function dragReach51(q,w,e,grab){
 }
 function keyReach51(r,q,f,k){
  const w=f.wren51,j=q.journey51
- if(!j)return true
+ if(!j||j.riding55)return true
  if(k==='←')k='arrowleft'
  if(k==='→')k='arrowright'
  const quiet=()=>{j.voice='';q.clock=0;quiet33(r)}
@@ -47,6 +48,10 @@ function keyReach51(r,q,f,k){
  else if(k==='escape'&&!w.talk&&!j.walk){
   w.active=false;keys={};quiet();q.stamp48=q.stamp49='';q.auto48=null
  }else{
+  if(board55(w,j,k,caseContext53,save,open=>{
+   keys={};quiet();j.stamp=''
+   if(!open)refresh()
+  }))return true
   const before=beat53(w)
   j.keys=keys
   if(!actCase53(w,j,k))return true
@@ -58,7 +63,7 @@ function keyReach51(r,q,f,k){
 }
 function hudReach51(r,g,q,f){
  const j=q.journey51,w=f.wren51
- if(!j)return
+ if(!j||j.riding55)return
  if(j.paused){
   const notes=notes53(w).map(([k,v])=>'<li><small>'+k+'</small><p>'+v+'</p></li>').join('')
   ui.innerHTML='<div class="sky28 reach51"><section class="notes51"><small>Field notes &nbsp; / &nbsp; West Pier</small><h2>'+(w.x52?.done?'Dry Weight':w.a.done?'The Long Ring':'Change of Watch')+'</h2><ul>'+notes+'</ul><nav>'+g('k','Close','gold28')+g('p','Export')+'</nav></section></div>'

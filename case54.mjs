@@ -2,6 +2,7 @@ import {extendQuay53,walkTo53,context53} from './pilot53.mjs'
 import {floor54,points54,links54} from './baths54.js'
 import {caseContext53,validCase53,readCase53,upgradeCase53,actCase53,tickCase53,cue53,beat53} from './case53.mjs'
 import {first54,goal54,active54,valid54,replies54,move54} from './time54.mjs'
+import {validRide55} from './inside55.mjs'
 import {wallLine54} from './wall54.mjs'
 extendQuay53({floor:floor54,points:points54,links:links54})
 
@@ -12,12 +13,14 @@ export const beat54=w=>in54(w)?'lark/'+w.pool54.at:beat53(w)
 export function caseContext54(w){
  if(!ready54(w)||w.b.dock!=='orchard')return caseContext53(w)
  const d=w.pool54||first54()
- return {...context53(w),goal:goal54(d),active:active54(d)}
+ const coach55=!!d.done&&!d.at&&!w.talk&&!w.seated&&w.p.area==='orchard'
+ return {...context53(w),goal:goal54(d),active:active54(d),coach55}
 }
 function resting(w){return in54(w)?{...w,talk:false}:w}
 export function validCase54(w){
  if(!w?.p||!w.b||!validCase53(resting(w)))return false
  if(w.pool54!==undefined&&!valid54(w.pool54,w))return false
+ if(w.ride55!==undefined&&(!w.pool54?.done||!validRide55(w.ride55,w)))return false
  if(!in54(w))return true
  return w.talk===true&&!!w.pool54?.at&&context53(w).near===w.pool54.place
 }
@@ -27,13 +30,13 @@ export function upgradeCase54(w){
 }
 export function readCase54(data){
  if(!data||typeof data!=='object')return null
- const key=['west54','west53','west52','west51'].find(k=>Object.hasOwn(data,k))
+ const key=['west55','west54','west53','west52','west51'].find(k=>Object.hasOwn(data,k))
  const f=data.sky28?.cross41?.fare48
  const source=key?data[key]:f?.wren51
  if(!source?.p||!source.b)return null
  const talking=in54(source)
  const raw=resting(source)
- const w=readCase53(key?{[key==='west54'?'west53':key]:raw}:{sky28:{cross41:{fare48:{...f,wren51:raw}}}})
+ const w=readCase53(key?{[key==='west54'||key==='west55'?'west53':key]:raw}:{sky28:{cross41:{fare48:{...f,wren51:raw}}}})
  if(!w)return null
  if(talking)w.talk=source.talk
  return validCase54(w)?w:null
@@ -69,7 +72,8 @@ export function actCase54(w,q,key){
   if(!d.at){w.talk=false;stop()}
   return true
  }
- const {near,goal,active}=caseContext54(w)
+ const {near,goal,active,coach55}=caseContext54(w)
+ if(k==='6'&&coach55)return near!=='gate'&&walkTo53(w,q,'gate')
  if(use&&active.includes(near)){
   const d=w.pool54??=first54()
   if(!d.at&&!move54(d,w,near))return false

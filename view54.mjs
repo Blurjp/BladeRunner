@@ -2,6 +2,7 @@ import {panel53,stamp53,notes53} from './view53.mjs'
 import {stops53} from './case53.mjs'
 import {caseContext54,ready54,in54,cue54,targets54} from './case54.mjs'
 import {first54,baths54,replies54} from './time54.mjs'
+import {inspect55} from './inside55.mjs'
 import {relayRead54} from './relay54.js'
 export {dial53 as dial54} from './view53.mjs'
 
@@ -25,6 +26,13 @@ export function notes54(w){
  const d=w.pool54||first54()
  const n=[[title(d),w.b.dock==='orchard'?next(d):'Plot 5 for Orchard Rise. At the helm, G starts the crossing.'],
   ['Lark Baths','1  Penny gate.  2  Pool café.  3  Clock room.  4  Lane four.  7  Nursery.  8  Dry Room.  9  Stock & Scion.  0  Motor house.  H  Helm.']]
+ if(d.done){
+  const trip=w.ride55&&inspect55(w.ride55)
+  const hint=trip?.ending?'Return to the coach to read your journal.':trip?'Your seat is still yours.':'Your ticket is good for the night coach.'
+  const where=d.at?'Finish the conversation first.':'On foot at Orchard Rise, press 6 for the penny gate, then E.'
+  n.unshift(['Coach 04 · The Inside Seat',hint+' '+where])
+  if(trip?.journal.length)n.splice(1,0,[trip.result?.lead||'On board',trip.journal.at(-1)])
+ }
  if(d.gate)n.push(['The carbon','South Port stamped the ticket on Thursday at 23:52. Lowmere was already on Friday at 00:52.'])
  if(d.book)n.push(['Thursday beginners','A. F. signed every week. Two little feet on the bottom step.'])
  if(d.met)n.push(['Rosa Flint','A short tap, a short tap and a long press. Arthur used to call her to the deep end.'])
@@ -36,7 +44,7 @@ export function notes54(w){
  if(d.help)n.push(['June Price',d.help==='sit'?'She let me come to the water with her.':'She asked for one chair and a private lesson.'])
  return [...n,...old.filter(([k])=>k!=='Dry Weight')]
 }
-export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id].join('/')
+export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55].join('/')
 export function panel54(w,q,g,solo=false,spoken=false){
  const old=()=>panel53(w,q,g,solo,spoken)
  if(!ready54(w))return old()
@@ -68,16 +76,24 @@ export function panel54(w,q,g,solo=false,spoken=false){
   }
   return {tag,heading:l.speaker,head,insert:'',line,actions,sub}
  }
- const {near,goal,active,aboard}=caseContext54(w)
+ const {near,goal,active,aboard,coach55}=caseContext54(w)
+ const gate=coach55&&near==='gate'
  const ui=old(),here=active.includes(near),use=near==='helm'||here
  ui.heading=aboard?'Wren':stops[near]||(w.p.x>1488?'Lark Baths':'Bridge Street')
  ui.tag=title(d)+' &nbsp; / &nbsp; '+(w.p.x>1488?'Lark Baths':'Orchard Rise')
  ui.line=next(d)
  ui.sub=q.walk?'Walking to '+stops[q.walk.id]+' · WASD to take over':use?'E · '+stops[near]:'Bridge Street   /   Orchard Rise   /   Lark Baths'
  let actions=use?g('e',here?d.at?'Resume':'Investigate':'Take the wheel',true):''
- if(goal!==near)actions+=g('g',stops[goal],!use)
+ if(gate){
+  const trip=w.ride55&&inspect55(w.ride55)
+  const label=!trip?'Board Coach 04':trip.ending?'Revisit Coach 04':'Resume Coach 04'
+  ui.sub='The Inside Seat   /   Penny gate   /   E or 6'
+  ui.line=trip?.ending?trip.journal.at(-1):trip?'Your seat is still yours.':'A night coach pulls up outside the baths. The driver nods at your ticket.'
+  actions=g('e',label,true)
+ }else if(coach55)actions+=g('6','Coach 04',!use)
+ if(goal!==near)actions+=g('g',stops[goal],!use&&!coach55)
  for(const [k,id] of Object.entries(targets54)){
-  if(+k>=1&&+k<=4&&id!==goal&&id!==near)actions+=g(k,stops[id])
+  if(+k>=1&&+k<=4&&!(coach55&&id==='gate')&&id!==goal&&id!==near)actions+=g(k,stops[id])
  }
  if(near!=='helm'&&goal!=='helm')actions+=g('h','Helm')
  ui.actions=q.walk?'':actions

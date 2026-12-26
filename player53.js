@@ -1,3 +1,4 @@
+import {board55} from './stop55.mjs'
 import {panel53,stamp53,notes53,dial53} from './view53.mjs'
 import * as THREE from 'three'
 import {presets51,embark51} from './crossing51.mjs'
@@ -115,7 +116,7 @@ export function playWest53(deck=defaultDeck){
  scale()
  window.addEventListener('resize',scale)
  const confirm=v=>v&&readCase53({[deck.schema||'west53']:v})
- try{old=confirm(JSON.parse(localStorage.getItem(slot)||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
+ try{old=confirm(JSON.parse(localStorage.getItem(slot)||(deck.prior&&localStorage.getItem(deck.prior))||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
  function save(){
   if(mode==='intro'||!validCase53(w))return
   old=JSON.parse(JSON.stringify(w));saved=0
@@ -175,6 +176,7 @@ export function playWest53(deck=defaultDeck){
   ui.innerHTML='<header><div><small>'+tag+'</small><h2>'+heading+'</h2></div><nav>'+head+'</nav></header>'+insert+'<footer><small>'+sub+'</small>'+(line?'<p>'+line+'</p>':'')+'<nav>'+actions+'</nav></footer>'
  }
  function action(k){
+  if(q.riding55)return
   message('')
   if(k==='p'){
    const state=mode==='intro'?old:w
@@ -207,6 +209,10 @@ export function playWest53(deck=defaultDeck){
   }else if(k==='r'&&w.talk){q.clock=0;speak(true)}
   else if(k==='f'&&!w.talk){hide=!hide}
   else{
+   if(board55(w,q,k,caseContext53,save,open=>{
+    drag=null;hide=false;stamp='';triggerAudio();speak()
+    if(!open){save();paint()}
+   }))return
    const before=beat53(w)
    if(!actCase53(w,q,k))return
    if(before!==(beat53(w))){q.clock=0;speak()}
@@ -229,7 +235,7 @@ export function playWest53(deck=defaultDeck){
   }catch{message('Choose a Wren save, or a campaign export after Room Tone.')}
  }
  window.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey||e.key==='Tab')return
+  if(q.riding55||e.ctrlKey||e.altKey||e.metaKey||e.key==='Tab')return
   const k=e.key.toLowerCase()
   if(k==='enter'&&e.target.tagName==='BUTTON')return
   e.preventDefault()
@@ -240,7 +246,7 @@ export function playWest53(deck=defaultDeck){
  window.addEventListener('pagehide',()=>{save();voice.stop()})
  document.addEventListener('visibilitychange',()=>{
   last=performance.now()
-  if(document.hidden&&mode==='play'){save();pause('notes');paint()}
+  if(!q.riding55&&document.hidden&&mode==='play'){save();pause('notes');paint()}
  })
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
  canvas.onpointerup=canvas.onpointercancel=()=>{drag=null}
@@ -253,6 +259,7 @@ export function playWest53(deck=defaultDeck){
  }
  function frame(now){
   const dt=Math.min(.125,Math.max(0,(now-last)/1000));last=now
+  if(q.riding55){requestAnimationFrame(frame);return}
   const elapsed=q.paused?0:dt
   const feet=elapsed?tickCase53(w,q,dt):0
   saved+=elapsed;q.clock+=elapsed

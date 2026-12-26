@@ -48,8 +48,8 @@ function notes(g,w){
   '<p>WASD moves. Drag to look. Shift runs. G follows a lead. At the helm G sets off, T changes course and E lets you get up. H returns to the wheel. U boards the West Pier lift. Choose 7, 8 or 9 for a floor. Z changes the weather.</p>'+
   '<nav>'+g('k','Back',true)+g('p','Export')+g('l','Save & exit')+'</nav></section>'
 }
-export function playWest54(){
+export function playWest54(extra={}){
  playWest53({opening,start,title,notes,audio:audio54,slot:'ebb-west-54-e1',schema:'west54',download:'Ebb-Line-Lark-Baths.json',
   panel53:panel54,stamp53:stamp54,notes53:notes54,dial53:dial54,caseContext53:caseContext54,validCase53:validCase54,
-  readCase53:readCase54,actCase53:actCase54,tickCase53:tickCase54,cue53:cue54,beat53:beat54,stage53:stage54})
+  readCase53:readCase54,actCase53:actCase54,tickCase53:tickCase54,cue53:cue54,beat53:beat54,stage53:stage54,...extra})
 }
