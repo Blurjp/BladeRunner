@@ -1,0 +1,86 @@
+{
+ "voice": [
+  65,
+  "Eli, I've got a picture of you. Mostly your sleeve. Can I borrow a minute before the night mail goes?"
+ ],
+ "kit": [
+  65,
+  "He spent his last penny on your dinner. Wouldn't take the change from me. Then I found the photo booth token in his shoe."
+ ],
+ "share": [
+  65,
+  "Threepence gets you four photographs in the booth. He worked it out before he ever asked you to supper."
+ ],
+ "eli": [
+  65,
+  "You sent back enough for two strips of pictures. I could hear him in there, trying to make his laugh come out right."
+ ],
+ "sign": [
+  65,
+  "On the last one you can see your name. He was holding the card up, trying to get both of you in the frame."
+ ],
+ "draw": [
+  65,
+  "He balanced the picture of the chairs on the mirror. If you squint, it looks as if he's sitting in one."
+ ],
+ "echo": [
+  65,
+  "The registrar offered me good money once for a picture of two children on a bus. I told you what I remembered. I didn't tell him."
+ ],
+ "near": [
+  65,
+  "You left your cup by mine. I've got both of them here. He asked me which was yours, and I got it wrong."
+ ],
+ "far": [
+  65,
+  "I was over by the window. In the reflection, it looks as if we're all at one table."
+ ],
+ "offer": [
+  65,
+  "He wants one above the till. You can say no, Eli. He already has. He crossed out the bit on the form that says forever."
+ ],
+ "why": [
+  65,
+  "He wants proof that somebody came when he asked. I said you came. He said that's what I mean."
+ ],
+ "terms": [
+  65,
+  "The cook will give it back on Monday. He's written that down. Would you put your name under it?"
+ ],
+ "public": [
+  65,
+  "He took his school ruler out to measure the space. Now the cook's got to move his first aid certificate."
+ ],
+ "private": [
+  65,
+  "He's cut the strip in half. He says you get to choose first. You'd better be quick. He's very fond of the blurred one."
+ ],
+ "empty": [
+  65,
+  "Just the chairs? Hang on. He's gone to get his shoes. Apparently the chairs have to be just as you left them."
+ ],
+ "reply0": [
+  33,
+  "He came in to check it was up there. Didn't look at it once. Just watched everybody else's faces."
+ ],
+ "reply1": [
+  33,
+  "There's a picture in the tin. He's marked yours with a cross. Don't turn it over. There's a second cross on the back."
+ ],
+ "reply2": [
+  33,
+  "We took that one after closing. Two chairs and a bowl of cold stew. I've had five people ask me for that table."
+ ],
+ "later0": [
+  65,
+  "He's asked me to stand by the till on Monday. He likes the idea of somebody coming to collect the picture."
+ ],
+ "later1": [
+  65,
+  "He keeps his half behind the clock. Makes me lift him up there to check it's still there."
+ ],
+ "later2": [
+  65,
+  "Someone left two chairs outside our flat this morning. One of them is a very nice chair."
+ ]
+}

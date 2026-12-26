@@ -1,8 +1,8 @@
 // The Ebb Line · Eleven Seconds
 // Standalone quest rules. Read live roof numbers from the existing pier. No
 // taxes on flight time, global pause or changes to earlier investigation flags.
-const roof46={start:69,room:118,run:132,end:69}
-const deck46={start:'C34',room:'F03',run:'P05',end:'C34'}
+const roof46={start:69,room:118,run:132,end:69,lounge:105}
+const deck46={start:'C34',room:'F03',run:'P05',end:'C34',lounge:'G30'}
 const endings46=Object.freeze(['Crew report','Equipment report','Joint check flight'])
 const lamps46=[
   'Lights out. Our two ice porters were waiting at the platform when she brought the plane in.',
@@ -11,12 +11,12 @@ const lamps46=[
   'They change the lens order twice a shift. I wrote down the time. Forgot to write the colour.'
 ]
 const evidence46=[
- ['CABIN    04.11.06','The pilot takes one long breath. The room mic at Dispatch cuts out.'],
- ['CABIN    04.11.10','A voice says “Lou, left a little.” A metal click. Another click.'],
+ ['CABIN    04.11.06','Lou draws breath. The radio hiss cuts out.'],
+ ['CABIN    04.11.10','A low, clear voice says “Lou, left a little.” A click. Another click.'],
  ['CABIN    04.11.17','The right skid touches down. Somebody behind the pilot starts clapping.'],
  ['ROOM     04.11.09','A spoon drops into a mug. The red ON AIR lamp on the desk goes out.'],
- ['ROOM     04.11.13','A man at the window says “Lou, left a little.” Two taps on the glass.'],
- ['ROOM     04.11.20','The spoon is still rattling. The desk mic comes on. A man gives the wind speed.']
+ ['ROOM     04.11.13','Low voice, by the glass. “Lou, left a little.” Two taps on the window.'],
+ ['ROOM     04.11.20','A switch snaps. “Lou, wind east.” A faint whistle on the L.']
 ]
 const voices46={
  page:['Caleb Wren','Can I borrow eleven seconds of your aircraft? I need to hear what a woman on a roof could hear last night.'],
@@ -27,7 +27,7 @@ const voices46={
  bench:['Lucas Wren','You found my teaching set. One jack for what was said on the ground. One for what got into the plane. Listen to both ears.'],
  interpret:['Eli','Two clocks. Same instant. What got into her cabin?'],
  wrongClock:['Lou Mercer','Try the start again. You can hear me breathing on one track. I promise it wasn’t me breathing in his office.'],
- wrongVoice:['Lucas Wren','Caleb whistles through a gap in his teeth when he says Lou. Does that sound anything like him?'],
+ wrongVoice:['Lucas Wren','Play the wind report. Hear how Caleb whistles when he says Lou? Now try the window.'],
  tap:['Lucas Wren','I could see the girl drifting. I said it to the glass. I knew I shouldn’t. I do it at horse races too.'],
  chair:['Caleb Wren','Lucas was in the room. I wrote “alone” on the form. There isn’t a box for a brother getting his shoes.'],
  receiver:['Lou Mercer','You hear the spoon? It should take a thumb on the big switch to get that noise to you.'],
@@ -38,12 +38,13 @@ const voices46={
  return:['Caleb Wren','The training line’s supposed to go dead when a pupil gets her wings. For a year I’ve been ticking the box that says it does.'],
  sign:['Lou Mercer','Will you read that back before you sign it? I’ve heard quite a few people do my voice today.'],
  consent:['Lou Mercer','I’ll sit the check if he will. Not the young one. Get the one who dresses up for court.'],
+ agree:['Lucas Wren','I’ll sit in the back. She does the flying. If she’s willing, I’d like her to tell me when to keep quiet.'],
  crew:['Lou Mercer','They’ve put my name on a spare locker. Same one I had as a pupil. Somebody left me a very small bar of soap.'],
  hardware:['Caleb Wren','They sealed every lesson dial. Half past four and I can still hear Lucas filling the kettle.'],
  joint:['Lucas Wren','My shoes squeak. In a quiet room like this they’re absolutely deafening. Is she here yet?'],
  crewLater:['Lucas Wren','She gets her seat back Friday. I’ve got two days to find a better way to say left.'],
- hardwareLater:['Lou Mercer','Flew a new plane tonight. I missed them so badly I put the wheels down early, just for the company.'],
- jointLater:['Lou Mercer','We flew the approach twice. On the way back I told him when to turn. You could have heard those shoes from the ground.']
+ hardwareLater:['Lou Mercer','I called in early tonight. Told them I needed the wind again. I had it written on my hand.'],
+ jointLater:['Lou Mercer','I flew it twice. On the way home he asked me which way to turn. You could have heard those shoes from the ground.']
 }
 const reread46=[
  'Lou kept a training receiver open. Her seat will be held for review. Lucas’s name will stay off the sheet.',
@@ -57,6 +58,9 @@ function first46(d){
   weather:null,quote:false,answer:null,ending:null}
 }
 function destination46(b){
+ if(b.at==='crewLater')return 'room'
+ if(b.at==='hardwareLater')return 'run'
+ if(b.at==='jointLater')return 'lounge'
  if(['bench','strip','sync','interpret','wrongClock','wrongVoice','tap','chair'].includes(b.at))return 'room'
  if(['approach','monitor','receiver','silence','proof','ask','call'].includes(b.at))return 'run'
  if(['page','lamp','statement','foot','passenger','order'].includes(b.at))return 'start'
@@ -65,9 +69,9 @@ function destination46(b){
 function location46(b,d){
  const dest=destination46(b)
  const id=roof46[dest],a=d?.ship
- const parked=a?.phase==='park'&&a.roof===id
+ const parked=a?.phase==='park'&&!a.pilot&&!a.hatch&&a.roof===id&&d.level===id
  const present=!!parked&&!d.elevator&&!d.deck44&&!d.line45&&!d.atTable45&&!d.phone44&&!d.hearing44&&
-  (a.pilot?d.board?.phase==='air':d.level===id&&d.board?.phase==='foot')
+  ['seat','foot'].includes(d.board?.phase)
  return {id,code:deck46[dest],present:!!present}
 }
 function words46(b){
@@ -76,8 +80,11 @@ function words46(b){
   return ['Twin spool','CABIN   04.11.10   /   Two clicks.     ROOM   04.11.'+read+'   /   Two taps.     '+
    (t===10?'The sounds land exactly on top of one another.':'Move the room track until you hear one pair of taps.')]
  }
+ if(b.at==='crewLater'&&b.pilot==='foot')return ['Lucas Wren','She gets her seat back Friday. She made me put a boot on the pedal and close my eyes. You can feel it right through the heel.']
+ if(b.at==='hardwareLater'&&b.weather===5)return ['Lou Mercer','That storm knocked the weather mast sideways. I asked for the wind twice anyway. I wanted to hear a human voice.']
+ if(b.at==='jointLater'&&b.known)return ['Lou Mercer','He sat in the back with his eyes closed. He forgot about the glass. I could see him smiling the whole way home.']
  if(b.at==='lamp')return ['Caleb Wren',lamps46[b.signal]]
- if(b.at==='strip')return b.side===null?['Training set','Touch a time on each track. Compare the two sounds at the same second.']:
+ if(b.at==='strip')return b.side===null?['Training set','The clocks disagree. Find a sound you recognise on both strips.']:
   evidence46[b.side].slice()
  if(b.at==='approach'){
   const sight=['No pilot lamps. I’ve hung my yellow coat on the rail.','Mind the blue dot in the glass. I’m under the one that moves when you wave.',
@@ -86,11 +93,12 @@ function words46(b){
  }
  if(b.at==='monitor')return ['Lesson return',b.dial===null?'Main transmitter off. The lesson dial is still at one.':
   b.dial?'A teaspoon rattles on the far roof. The main switch is dark.':'Only the fan in your own cabin.']
- if(b.at==='read')return ['Eli',(b.quote?'Lou kept her foot on the pedal throughout. ':'Lou reports one passenger on board. ')+reread46[b.answer]]
+ if(b.at==='read')return ['Eli',(b.quote?'Lou says she felt the pedal through her heel. ':'Lou reports one passenger on board. ')+reread46[b.answer]]
+ if((b.at==='chair'||b.at==='lateChair')&&b.signal===2)return ['Caleb Wren','I’ve been telling people he talked her down. He was talking to the glass. I put “alone” on the sheet.']
  if(b.at==='lateChair')return voices46.chair.slice()
  if(b.at==='lateAsk')return voices46.ask.slice()
  if(b.at==='lateCall')return voices46.call.slice()
- if(b.at==='order'&&b.known)return ['Caleb Wren','I told you my brother had to sell his furniture. He kept the piano stool. He sat on it last night, polishing a pair of shoes.']
+ if(b.at==='order'&&b.known)return ['Caleb Wren','You remember what I said about the glass? I saw Lucas in it before I heard him come in. He’d come for his court shoes.']
  if(b.at==='proof'&&b.weather===5)return ['Lou Mercer','Even with that wind you could hear the spoon. I had the lesson dial at one. It brings back the sound of the room.']
  if(b.at==='sign'&&b.quote)return ['Lou Mercer','You wanted to put my foot in the report. Would you mind reading back what you wrote?']
  return voices46[b.at].slice()
@@ -99,7 +107,7 @@ function actions46(b){
  const step=(text,to,data)=>({text,to,data})
  const one=(to,text='Listen')=>[step(text,to)]
  switch(b.at){
- case 'statement':return [step('Tell me about your foot.','foot',{pilot:'foot',quote:true}),
+ case 'statement':return [step('Who had the pedals?','foot',{pilot:'foot',quote:true}),
   step('Who else was on board?','passenger',{pilot:'passenger'})]
  case 'foot':case 'passenger':return one('order')
  case 'order':return one('bench','Take the cabin strip to F03')
@@ -140,10 +148,11 @@ function actions46(b){
   }
   return options
  }
- case 'consent':return [step('Read the joint request aloud.','read',{answer:2}),step('Look at the other reports.','sign')]
+ case 'consent':return [step('Ask Lucas if he agrees.','agree'),step('Look at the other reports.','sign')]
+ case 'agree':return [step('Read the joint request aloud.','read',{answer:2}),step('Look at the other reports.','sign')]
  case 'read':return [step('Sign in my own name.', ['crew','hardware','joint'][b.answer],{ending:b.answer}),
    step('Cross it out.','sign',{answer:null})]
- case 'crew':case 'hardware':case 'joint':return one(b.at+'Later','End the shift')
+ case 'crew':case 'hardware':case 'joint':return one(b.at+'Later','Check for a return call')
  case 'crewLater':case 'hardwareLater':case 'jointLater':return []
  default:{
   const to={page:'lamp',lamp:'statement',receiver:'silence',ask:'call'}[b.at]
@@ -168,7 +177,7 @@ function act46(b,index,d,mode){
  return true
 }
 function valid46(b){
- if(!b||typeof b!=='object'||!Number.isInteger(b.signal)||b.signal<0||b.signal>3||
+ if(!b||typeof b!=='object'||Array.isArray(b)||typeof b.at!=='string'||!Number.isInteger(b.signal)||b.signal<0||b.signal>3||
     typeof b.known!=='boolean'||typeof b.heard!=='boolean'||typeof b.reason!=='boolean'||
     ![null,'foot','passenger'].includes(b.pilot)||b.quote!==(b.pilot==='foot')||
     ![null,0,1].includes(b.challenge)||![null,0,1].includes(b.dial)||![null,0,1,2].includes(b.answer)||
@@ -178,7 +187,7 @@ function valid46(b){
  const tag=b.at
  const groups=[['page','lamp','statement'],['foot','passenger','order','bench'],['strip','sync'],
   ['interpret','wrongClock','wrongVoice','tap','chair','approach'],['monitor','receiver','silence'],
-  ['proof','ask','call','return','sign','lateAsk','lateCall','lateChair','consent','read'],
+  ['proof','ask','call','return','sign','lateAsk','lateCall','lateChair','consent','agree','read'],
   ['crew','hardware','joint','crewLater','hardwareLater','jointLater']]
  const phase=groups.findIndex(list=>list.includes(tag))
  if(phase<0||!!b.pilot!==(phase>0)||(['foot','passenger'].includes(tag)&&b.pilot!==tag))return false
@@ -192,7 +201,7 @@ function valid46(b){
     ['receiver','silence'].includes(tag)&&b.dial!==1||(b.weather===null)!==(b.dial===null))return false
  if((phase<5||['proof','ask','lateAsk'].includes(tag))&&b.heard||
     ['call','lateCall'].includes(tag)&&!b.heard||
-    (tag==='consent'||b.answer===2)&&!(b.heard&&b.reason))return false
+    (tag==='consent'||tag==='agree'||b.answer===2)&&!(b.heard&&b.reason))return false
  if(phase===6)return b.ending===groups[6].indexOf(tag)%3&&b.answer===b.ending
  return b.ending===null&&(tag==='read')===(b.answer!==null)
 }

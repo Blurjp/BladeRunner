@@ -1,7 +1,7 @@
 // Run with node channel46_test.mjs. The test never needs a flight sim or DOM.
 import {first46,words46,location46,actions46,act46,valid46} from './channel46.mjs'
 function assert46(ok,message){if(!ok)throw Error(message)}
-function flight46(id){return {ship:{phase:'park',roof:id,pilot:true},level:id,board:{phase:'air'}}}
+function flight46(id){return {ship:{phase:'park',roof:id,pilot:false,hatch:0},level:id,board:{phase:'seat'}}}
 function check46(){
  let routes=0,steps=0,refusals=0
  const heard=new Set(),closed=new Set(),roofs=new Set()
@@ -20,7 +20,8 @@ function check46(){
    assert46(actions.every(x=>x.text&&x.text.trim()),'Blank control')
    if(!actions.length)return
    const was=JSON.stringify(b)
-   for(const bad of [flight46(-1),{...d,ship:{...d.ship,phase:'lift'}},{...d,line45:'voice'},{...d,elevator:{}}]){
+   for(const bad of [flight46(-1),{...d,level:-1},{...d,board:{phase:'air'}},{...d,board:{phase:'open'}},
+    {...d,ship:{...d.ship,hatch:1}},{...d,ship:{...d.ship,pilot:true}},{...d,ship:{...d.ship,phase:'lift'}},{...d,line45:'voice'},{...d,elevator:{}}]){
     assert46(!act46(b,index,bad,wind)&&was===JSON.stringify(b),'Moved from wrong pad')
     refusals++
    }
@@ -65,20 +66,21 @@ function check46(){
     if(b.at==='lateAsk'){run('lateAsk');run('lateCall')}else run('lateChair')
    }
    run('sign',2);run('consent',1)
-   run('sign',2);run('consent')
+   run('sign',2);run('consent');run('agree',1)
+   run('sign',2);run('consent');run('agree')
   }else run('sign',ending)
   run('read')
   assert46(b.ending===ending,'Incorrect signature')
   const key=b.at
   run(key);run(key+'Later')
-  assert46(!act46(b,0,flight46(69),wind)&&valid46(b),'Repeated filing')
+  assert46(!act46(b,0,flight46(location46(b,{}).id),wind)&&valid46(b),'Repeated filing')
   closed.add(key)
   for(const bad of [{ending:null},{at:'read'},{answer:null},{weather:null},{listened:64},{offset:0},{dial:1},{known:''},{side:-1}]){
    assert46(!valid46({...b,...bad}),'Bad save accepted '+JSON.stringify(bad))
   }
   routes++
  }
- assert46(closed.size===3&&roofs.size===3,'Unreachable finale or roof')
+ assert46(closed.size===3&&roofs.size===4,'Unreachable finale or roof')
  console.log('Eleven Seconds', {routes,steps,refusals,cues:heard.size,closed:closed.size})
 }
 check46()
