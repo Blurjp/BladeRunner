@@ -2,6 +2,45 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V37 · The Relief
+
+Fourteen minutes after Nina Cole got her mother out of the Orison, someone clocked Nina out on the ninth floor. A crane operator saw an empty window. A dispatcher kept a copy of the call. A ferry pilot held an empty berth for forty seconds.
+
+Download the standalone HTML, open it in a hardware-accelerated desktop browser and choose **High Water**. Press **O** then **9** to take Nina’s call. For the longer story, finish **O → 8** first. The rescue changes how Nina opens the conversation. A fresh save has its own opening.
+
+![The Relief aboard Nightjar, captured in the game](docs/The_Relief_V37.jpg)
+
+### Working the night line
+
+Visit Felix Dunn, Lena Ortiz and Rosa Lane in any order. Return to a witness when another account raises a question. A request for a signed statement can close off a more personal answer. The three possible filings depend on whom the crew trusts. Check the line after filing to hear what happened on the next shift.
+
+| Key | In the interview |
+| --- | --- |
+| E or Enter | Advance a single response. |
+| Number keys | Pick a question, witness or action. |
+| J / R / M | Open or close notes, replay the line, toggle audio. |
+| T / Y | At the evidence prompt, play the city copy or an uncut copy if obtained. Waveforms and sound captions also work with sound off. |
+| Esc / O | Leave for the cabin or the flight list. Reopen **O → 9** to continue. |
+| S / P | Save and exit to the title, or export the save. |
+
+The chapter includes 55 synthetic English lines across five voices, about 5 minutes 41 seconds across all routes. Felix, Lena and Rosa have in-cabin performances with timed mouth shapes and hand gestures. Nina appears on the phone with her portrait. Ruth Cole is heard over the line. Close views of the phone and three personal objects use real-time geometry. The chapter runs in the existing WebGL build.
+
+### Build and check
+
+On the compact GitHub branch, run **python3 unpack25.py --verify** first. The full Git bundle already contains the audio and models. Use the V34 prerequisites. The build embeds the existing MP3 files and timing data. No speech service is required. Point CHROME_BIN at Chromium for browser tests.
+
+~~~sh
+npm ci
+python3 apply37.py
+node relief37_test.mjs
+node phone37_test.mjs
+node people37_test.mjs
+TEST37=1 python3 review37.py
+python3 smoke37.py
+WIDTH=1056 CAP="$(python3 capture37.py --list)" python3 review37.py
+python3 capture37.py
+~~~
+
 ## V36 · The Ninth Bell
 
 Eight hotel guests call for help after a courier hits the Orison. The ninth bell rings inside a stalled lift. Nina Cole is on the radio. She knows the voice on the other end.
