@@ -1,0 +1,31 @@
+.sky28.radio46{pointer-events:auto;display:grid;align-items:center;justify-items:end;padding:4vh 4vw;color:#f9f1e3;background:linear-gradient(95deg,#01141f0a 0%,#04141dc7 72%);font-size:clamp(13px,1.13vw,21px);text-shadow:none}
+.sky28.radio46 section{width:min(96%,44em);display:grid;gap:1.12em;max-height:92vh;overflow:auto;background:linear-gradient(125deg,#0c252df5,#061319fa);border:1px solid #84c0c34a;border-top:3px solid #efb377;box-shadow:0 1.4em 3em #0007;padding:1.7em 2em 1.25em;scrollbar-width:thin}
+.sky28.radio46 .meta46{display:flex;gap:1em;align-items:start;flex-wrap:wrap;justify-content:space-between}
+.sky28.radio46 .meta46 nav,.sky28.radio46 .answers46{display:flex;flex-wrap:wrap;gap:.42em}
+.sky28.radio46 .meta46 nav{font-size:.81em}
+.sky28.radio46 button{margin:0;white-space:normal;min-width:0;max-width:100%;cursor:pointer;font-size:.97em}
+.sky28.radio46 .meta46 small,.sky28.radio46 .voice46 b,.sky28.radio46 .trans46,.sky28.radio46 .foot46,.sky28.radio46 .dial46{font:500 .79em/1.36 monospace;text-transform:uppercase;letter-spacing:.1em;color:#fec28a}
+.sky28.radio46 .meta46 h2{padding:0;font:2.42em/1.1 Georgia,serif;color:#ffedd7;letter-spacing:-.04em;margin:.12em 0 0}
+.sky28.radio46 .voice46{border-top:1px solid #97d1c73d;padding-top:1em}
+.sky28.radio46 .voice46 b{color:#80e3d8;font-size:.91em}
+.sky28.radio46 .voice46 p{font:1.42em/1.35 Georgia,serif;margin:.28em 0 .1em;color:#f9efe2;position:static;width:auto;max-width:100%}
+.sky28.radio46 .answers46 button{text-align:left;flex:1 1 40%;padding:.82em .92em}
+.sky28.radio46 .answers46 button:only-child{flex:none}
+.sky28.radio46 .answers46 button:focus-visible{outline:2px solid #a9fff0;outline-offset:1px}
+.sky28.radio46 .strips46{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font:1em/1.2 monospace}
+.sky28.radio46 .strips46 button:nth-child(-n+3){color:#84ded7}
+.sky28.radio46 .strips46 button:nth-child(7){grid-column:1/-1}
+.sky28.radio46 .foot46{color:#bed3d2;letter-spacing:.05em}
+.sky28.radio46 .trace46{display:block;position:static;width:100%;height:auto;max-height:25vh;background:#021015;border:1px solid #99dddd33;font:13px monospace}
+.sky28.radio46 .dial46{display:flex;align-items:center;justify-content:space-evenly;gap:1.3em;padding:1.5em .8em;background:#020f14;color:#bad2cf}
+.sky28.radio46 .dial46 i{display:inline-block;vertical-align:middle;width:.86em;height:.86em;border-radius:50%;background:#2f4549;box-shadow:0 0 0 .24em #172b33;margin:0 .8em}
+.sky28.radio46 .dial46 .on46 i{background:#ffb272;box-shadow:0 0 .9em #fa7923,0 0 0 .24em #632e18}
+@media(max-height:590px),(max-width:700px){
+ .sky28.radio46{padding:1.7vh 2vw;font-size:clamp(11px,1.58vw,14px)}
+ .sky28.radio46 section{gap:.63em;padding:1em 1.2em;max-height:96vh;width:min(100%,54em)}
+ .sky28.radio46 .meta46 h2{font-size:1.78em}
+ .sky28.radio46 .voice46{padding-top:.52em}
+ .sky28.radio46 .voice46 p{font-size:1.23em}
+ .sky28.radio46 .answers46 button{padding:.54em}
+}
+@media(max-width:470px){.sky28.radio46 .strips46{grid-template-columns:repeat(2,minmax(0,1fr))}}

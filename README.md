@@ -2,6 +2,82 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V46 · Eleven Seconds
+
+A pilot came in low with one paying passenger and a voice in her ear. Dispatch says the channel was closed. The company will fix the skid if Lou will sign its version of the landing.
+
+This release includes **The One Who Pays** below. Both stories can begin at Station Six. Both are optional, and either can be left open while you follow another lead.
+
+### Take the night flight
+
+1. Open **High Water**. Press **O** (letter), **0** (zero), **K**, then **6**. Read the dispatch card and press **F** to mark C34 on your chart.
+2. Back on foot at Station Six, press **B** to reach Nightjar. Follow **E** at the ramp, the seat and the controls. After vertical launch, **G** flies to the marked roof. You can also fly manually. **V** changes camera, **W/S** control thrust, **A/D** turn, **E/Q** climb and descend and **X** brakes.
+3. Wait for the hatch to open after touchdown. **Q** opens the case radio from the pilot seat or on foot at the assigned roof. **F** stands you up when the radio is closed. You can walk the cabin, exit, explore the tower and return. **Q** in the air still descends.
+4. Press **E** to continue a single line. Choose numbered responses or click. On the twin spool, inspect both recordings. Move the room clock with the arrow keys. You can use the captions, the two waveform markers or the sound of the taps. **R** replays. **M** mutes. Close with **Esc**. **K**, **6** reopens the file outside the aircraft.
+5. Press **F** inside each new route card to mark the next roof. Close the canopy and take off with **E**, then press **G** in free flight. The route visits Dispatch, a training set and a check flight before returning to Dispatch. The final flight is optional.
+6. **L** saves and exits. Use **Resume** in the same browser and file. An unconfirmed draft can be withdrawn. A signature lasts. You can still visit witnesses and pick up the return call after filing.
+
+### The two recordings
+
+The clocks start out of sync. Cabin and room taps have different timbres and positions in stereo. The marks show relative onset times on a compressed scale. The sound design also includes a switch, a skid, clapping, radio hiss and a spoon hitting a mug. All of these are generated in the browser. No microphone or network connection is needed.
+
+Caleb and Lucas Wren return alongside pilot Lou Mercer. The **Blue Window** investigation changes the light at the marked landing site and the testimony at Dispatch. Previous cases are optional. If you haven't met them, the brothers introduce their circumstances in the current case. Calls are delivered by radio with 40 synthetic English voice clips. There is no new on-foot character model for Lou. The case links existing towers with a new illuminated landing stencil. The earlier filing itself is never changed by this story.
+
+![Scenes from Eleven Seconds and The One Who Pays](docs/Eleven_Seconds_V46.jpg)
+
+## V45 · The One Who Pays
+
+Simon has promised to keep one chair pushed in. The person who booked the table couldn't quite remember your name.
+
+Select **High Water**. Press **O** (the letter), **0** (zero), **K**, then **5**. The invitation is available as soon as you reach Station Six. You can leave the other cases open.
+
+### Finding the table
+
+* **G** follows the walk to Lamplight on Copper Bank. Take over with **WASD**. If you arrive on your own, **Q** inside C15 on the ground floor walks to the booth. **E** starts the scene at Table Four. The same key at the counter still opens Simon's earlier case.
+* Or press **F** on the invitation to mark the roof, then **B** at the station. Follow the **E** prompts to board Nightjar, sit down and take off. **G** in free flight flies to the marked roof. Once landed, leave via the hatch or press **R**. Press **G** on the roof to use the lift and walk to your table.
+* Choose with the number keys. **E** continues. Hold **E** or drag the slip to the right to tear it. At the till, drag, tap a numbered button or use the arrow keys to preview the split. **E** confirms. The pennies are part of this encounter, separate from your wallet.
+* **T** toggles auto-advance on regular lines. **R** replays a line and **M** mutes the sound. **Esc** gets up without clearing the table. **L** saves and exits. Use **Resume** in the same browser and file. Saves from another downloaded file may live in a different browser storage area.
+* After supper, **K**, **5**, **N** leads back to the night line at Station Six. **Q** at the phone answers. **Esc** puts the caller on hold. Visit again through **K**, **5**, **G**.
+
+### What carries over
+
+Eve North and Simon Holt remember earlier choices. The first sit-down takes a snapshot of the bus fare and two Night Register files so the conversation stays coherent if you leave to finish another lead. The bill, pencil marks, seating and last few coins change on the 3D table. A second decision at the station changes the next call, the print you find on your return and what Simon says about it. The call is optional.
+
+There are 51 new voiced lines at the table and 21 for the follow-up and return, including a press recording from Alice Hartwell. They use the existing synthetic English voices. Kit is present through objects and handwriting. No new walking character or live actor performance was added. The table animation is staged prop motion without articulated hands. Physical sounds come from movement of the lid, paper, coins and seat.
+
+### Street and flight
+
+With the chart closed, use **C** on foot or **Z** in flight to cycle weather. **Electrical storm** is opt-in. The automatic forecast keeps its old cycle. In a storm, watch the wind indication on the panel. Gusts affect speed, roll and vertical motion in manual flight away from the ground. Braking, hover, navigation and landing stay assisted. Wind, precipitation, canopy trails, reflected light and visibility change together. This is still a WebGL game with stylized models, not a native Unreal build. Nightjar is the existing flyable aircraft.
+
+### Build and test both stories
+
+The GitHub source uses compact asset packs. Run **python3 unpack25.py --verify** before the first build. A Git bundle already contains the expanded assets. The bundle is a Git repository archive, not an application installer. Use the existing project dependencies and Python 3.10 or newer. A normal build uses the included MP3s. Optional speech rendering uses the offline project setup in renderlines30.py.
+
+~~~sh
+npm ci
+python3 apply46.py
+for f in *44_test.mjs *45_test.mjs *46_test.mjs
+do
+  node "$f" || exit 1
+done
+~~~
+
+Open **D09.html** locally in a desktop browser with WebGL 2 and hardware acceleration. It is a large offline file. Earlier save versions are recognized when available in the same storage area. Local browser storage can be separate for different filenames.
+
+For browser checks install Python Playwright and set **CHROME_BIN** to Chromium. The native tests use the finished file. The developer harness runs the same controllers with an unbundled asset loader so it can inspect story state and capture selected scenes.
+
+~~~sh
+LEGS46=5 python3 smoke46.py
+DIALOGUE_RELOAD45=1 python3 smoke45.py
+WIDTH=880 TEST45=1 python3 review46.py
+WIDTH=944 CAP="$(python3 capture46.py --list)" python3 review46.py
+python3 capture46.py
+WIDTH=864 MOVIE46=/tmp/film46 MIX46=/tmp/tea46.raw python3 review46.py
+ffmpeg -framerate 10 -i /tmp/film46/%04d.jpg -f s16le -ar 24000 -ac 2 -i /tmp/tea46.raw -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -movflags +faststart The_Invitation_V46.mp4
+~~~
+
+Use **DRAW_STRIDE46=120 DPR46=.32** or **DRAW_STRIDE45=120 DPR45=.27** for a software renderer. These options sample draw submissions while leaving the simulation and input clock in place. Screenshots and the fixed-step 10 Hz scene capture use the regular renderer. The latter starts at the booth with the first reply selected and mixes the game sounds against the frame clock. It does not measure live frame rate.
+
 ## V44 · The Night Register
 
 Alice buried her mother on Tuesday. This morning she lifted a fresh copy of her mother's signature off the press.

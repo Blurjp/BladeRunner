@@ -1,0 +1,38 @@
+.sky28.supper45{position:absolute;inset:0;color:#f4ecdb;background:linear-gradient(180deg,#030d18cd,transparent 22%,transparent 58%,#060d15d9 88%,#020a13ee);pointer-events:none;font:clamp(11px,1.06vw,19px)/1.35 system-ui}
+.sky28.supper45 header,.sky28.supper45 footer{position:absolute;left:5%;right:5%;display:flex;padding:0;gap:.54em;justify-content:space-between}
+.sky28.supper45 header{top:4.4%;align-items:start}
+.sky28.supper45 footer{bottom:4.4%;flex-direction:column;align-items:start}
+.sky28.supper45 label,.sky28.supper45 small,.sky28.invite45 span{font:500 .84em/1.5 monospace;text-transform:uppercase;color:#ffd29a;letter-spacing:.12em}
+.sky28.supper45 h2{font:normal 2.15em/1.16 Georgia,serif;margin:0;color:#fff3dd}
+.sky28.supper45 footer p{font:normal 1.36em/1.28 Georgia,serif;color:#fff5e2;margin:0;width:min(52em,98%);text-shadow:0 2px 4px #02080e;text-wrap:pretty}
+.sky28.supper45 nav{display:flex;flex-wrap:wrap;gap:.41em;pointer-events:auto}
+.sky28.supper45 header nav{justify-content:flex-end;max-width:63%}
+.sky28.supper45 button{font:500 .92em/1.25 system-ui;padding:.58em .86em;border:1px solid #80a8ad55;border-radius:2px;color:#f1ece4;background:#06141fe6;cursor:pointer;white-space:normal;pointer-events:auto;text-transform:none;letter-spacing:normal}
+.sky28.supper45 button kbd{font:600 .96em monospace;color:#ffd39c;margin-right:.18em}
+.sky28.supper45 button:hover,.sky28.supper45 button:focus-visible,.sky28.supper45 button[aria-pressed=true]{background:#205359;color:white;border-color:#8ed1c6}
+.sky28.supper45 button.gold28,.sky28.supper45 .gold28 kbd{background:#f0c48f;color:#252229}
+.sky28.supper45 header .time39{margin-top:.48em;position:relative;width:100%;height:2px;background:#97b0b670}
+.sky28.supper45 header .time39 i{display:block;inset:0;position:absolute;background:#eac68d;transform-origin:left;transform:scaleX(0)}
+.sky28.supper45 .action45{display:flex;width:100%;align-items:center;gap:1.5em;font:1.03em/1.3 monospace;color:#ffe0bd}
+.sky28.supper45 .slide45{position:relative;height:1.9em;width:32%;flex-shrink:0;pointer-events:auto;cursor:ew-resize;touch-action:none;user-select:none}
+.sky28.supper45 .slide45:before{content:'';position:absolute;left:0;right:0;top:45%;height:12%;background:linear-gradient(to right,#ffd28e var(--progress),#72a5b7a6 var(--progress))}
+.sky28.supper45 .slide45 i{position:absolute;top:20%;bottom:20%;width:.6em;background:#fff2c9;left:var(--progress);transform:translateX(-50%);box-shadow:0 0 10px #ffa552}
+.sky28.supper45 .slide45:focus-visible{outline:1px solid #ffe0bd;outline-offset:.3em}
+.sky28.register44.cases44 main nav{flex-wrap:wrap}
+.sky28.invite45 main{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sky28.invite45 .bill45{display:grid;grid-template-columns:minmax(0,1fr) 29%;width:min(56em,95%);background:#ebdfc5;color:#29363e;transform:rotate(-1deg);box-shadow:0 1.6em 4em #0005}
+.sky28.invite45 .bill45>div{padding:2.1em 2.4em;position:static;min-width:0;width:100%;box-sizing:border-box;white-space:normal}
+.sky28.invite45 .bill45 .stub45{background:#ddcba9;border-left:2px dashed #76685780;overflow-wrap:anywhere}
+.sky28.invite45 .bill45 span,.sky28.invite45 .bill45 small{font:1em/1.45 monospace;color:#954e32;letter-spacing:.1em}
+.sky28.invite45 .bill45 b,.sky28.invite45 .bill45 strong{display:block;font:3.2em/1.2 Georgia,serif;letter-spacing:-.04em;margin:.16em 0}
+.sky28.invite45 .bill45 p{width:100%;max-width:100%;white-space:normal;color:#1b282c;font:1.37em/1.32 Georgia,serif;margin:.5em 0 0}
+.sky28.invite45 .hint45{font:1.03em/1.5 system-ui;color:#c3d1d2;margin-top:2.6em;width:min(53em,94%)}
+@media(max-width:790px),(max-height:478px){
+ .sky28.supper45 header nav{gap:.22em}
+ .sky28.supper45 header button{font-size:.86em;padding:.46em .52em}
+ .sky28.supper45 footer p{font-size:1.18em}
+ .sky28.supper45 footer{gap:.38em}
+ .sky28.invite45 .bill45>div{padding:1em 1.4em}
+ .sky28.invite45 .bill45 p{font-size:1.28em}
+ .sky28.invite45 .hint45{margin-top:1.5em}
+}
