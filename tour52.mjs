@@ -4,8 +4,8 @@ import {arrive52} from './start52.mjs'
 import {order52,walkTime52,context52,cue52,checkCrossing52} from './crossing52.mjs'
 import {choices52} from './long52.mjs'
 
-export function tour52(route=2){
- const w=arrive52(route),q={keys:{},clock:0,pulse:0,mute:true,focus52:'wide'}
+export function tour52(route=2,source=null){
+ const w=arrive52(route,source),q={keys:{},clock:0,pulse:0,mute:true,focus52:'wide'}
  let frames=0,actions=0
  function expect(v,n){if(!v)throw Error(n+' / '+w.x52?.at+' / '+JSON.stringify(w.p))}
  function tick(){

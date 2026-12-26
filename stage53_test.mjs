@@ -5,6 +5,7 @@ import * as T from 'three'
 import {stage53} from './stage53.js'
 import {stage52} from './stage52.js'
 import {tour52} from './tour52.mjs'
+import {tour53} from './tour53.mjs'
 import {cue52} from './crossing52.mjs'
 import {order53,walkTime53,deck53,checkCrossing53,upgrade53} from './pilot53.mjs'
 import {points53,floor53} from './orchard53.js'
@@ -19,7 +20,7 @@ const assets=new Set(),freed=new Set()
 let houses=0,frames=0,sightlines=0,original=0,sequences=0,steps=0
 scene.traverse(o=>{if(o.name==='Orchard Rise / glasshouse')houses++})
 assert.equal(houses,1)
-for(const root of [orchard,june,ramp])root.traverse(o=>{
+for(const root of [orchard,june,ramp,find('Dry Weight / evidence')])root.traverse(o=>{
  if(!o.isMesh)return
  assets.add(o.geometry);assets.add(o.material)
  if(o.material.map)assets.add(o.material.map)
@@ -180,7 +181,60 @@ for(const id of ['stay','boat','lease']){
 }
 w.x52.outcome=outcome
 walk('h');key('e');travel('west')
+// Follow each new ending using the same inspector as the live player.
+// Check lens placement, the opening costs and the physical aftermath.
+const clips=new Set()
+const expected={
+ borrowed:'coat',sleeve:'cuff',mark:'marks',brass:'lining',empty:'inventory',
+ weigh:'scale',thirty:'scale',heavy:'pouch',number:'disc',firstVisit:'offer',
+ visitBoat:'wide',thursday:'portrait',broken:'evidence',cup:'cup',
+ phone:'receiver',friend:'mouthpiece',me:'mouthpiece',count:'valves',
+ bunkSeal:'shirt',bunkCoat:'cuff',bunkBoth:'plates'
+}
+for(const [i,end] of ['amend','seal','coSign'].entries()){
+ const t=tour53(i,end,i!==1,i===2)
+ for(const at of t.play){
+  if(!t.w.talk)continue
+  const snap=JSON.stringify(t.w)
+  s.step(t.w,t.q,.9,0)
+  assert.equal(JSON.stringify(t.w),snap)
+  clips.add(at)
+  assert(c.matrixWorld.elements.every(Number.isFinite))
+  if(expected[at])assert.equal(c.userData.shot,expected[at],at)
+  if(at==='brass'||at==='heavy'||at==='broken'){
+   assert(find('Dry Weight / Victoria plum').visible)
+   checkPoint('Dry Weight / Victoria plum')
+  }
+  if(at==='weigh'){
+   const hand=find('Scale / red needle'),cursor=find('Scale / brass cursor')
+   assert(!cursor.visible&&hand.rotation.z>1.7)
+   const a=structuredClone(t.w)
+   a.orchard53.zero=true
+   s.step(a,{...t.q,mass53:12},.9,0)
+   assert(cursor.visible&&Math.abs(hand.rotation.z)<.001)
+   const angle=cursor.rotation.z
+   s.step(a,{...t.q,mass53:18},.9,0)
+   assert(angle>cursor.rotation.z)
+  }
+  if(at==='number'){
+   assert(find('Dry Weight / brass disc').visible)
+   checkPoint('Dry Weight / brass disc')
+  }
+  if(at==='leave')assert(!find('Dry Weight / brass disc').visible)
+  if(at==='phone'||at==='friend'){
+   assert(find('Telephone / open line').visible)
+   checkPoint('Motor house / black telephone')
+  }
+  if(at==='bunkCoat'||at==='bunkBoth'||at==='bunkSeal'){
+   for(const [name,result] of [['pinned sleeve','amend'],['Thursday','seal'],['little stars','coSign']]){
+    assert.equal(find('Dry Room / '+name).visible,result===end)
+    if(result===end)checkPoint('Dry Room / '+name)
+   }
+  }
+ }
+}
+for(const k in expected)assert(clips.has(k),k)
 s.dispose();s.dispose()
 assert.equal(scene.children.length,0)
 assert.equal(assets.size,freed.size)
-console.log('Orchard Rise camera and gangway passed',{original,frames,sightlines,steps,released:freed.size})
+console.log('Orchard Rise camera and gangway passed',{original,frames,sightlines,steps,cues:clips.size,released:freed.size})
