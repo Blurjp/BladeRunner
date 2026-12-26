@@ -3676,7 +3676,7 @@ const {view63,step63,choose63,rolling63,restore63,ticket63,board63Game}=$coach63
 const {cases63,reach63,aim63,alignment63}=$glass63
 const {render63}=$street63
 
-function ride63(doc,win){
+function ride63(doc,win,extra=null){
  const el=id=>doc.getElementById(id)
  const canvas=el('scene'),ctx=canvas.getContext('2d')
  const art=doc.createElement('img')
@@ -3703,6 +3703,7 @@ function ride63(doc,win){
   dirty=false
  }
  function update(){
+  extra?.refresh?.(g,menu)
   const row=g.s.row,rolling=rolling63(g)
   const lock=menu||g.s.done||(g.s.origin.repair&&rolling)
   for(const id of ['slider','left','right'])el(id).disabled=lock
@@ -3821,6 +3822,12 @@ function ride63(doc,win){
   if(reduced){g.i=k;g.walk=null}else g.walk=k
   dirty=true;detail()
  }
+ if(extra)extra.connect(art,data=>{
+  if(!menu||!data)return
+  const incoming=board63Game(4,readPassenger63(data))
+  if(!incoming){el('fileError').textContent='Your place aboard Wren is saved here. Finish The Last Three Windows to bring a passenger aboard the Four.';return}
+  pending=incoming;update()
+ })
  el('load').addEventListener('click',()=>el('file').click())
  el('continue').addEventListener('click',()=>{if(menu&&slots[4])start(4)})
  el('file').addEventListener('change',async e=>{
@@ -3854,9 +3861,10 @@ function ride63(doc,win){
   el(id).addEventListener('click',fn)
  win.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return
-  const k=e.key.toLowerCase()
+  const raw=e.key.toLowerCase()
+  const k=extra&&raw==='w'?'arrowright':extra&&raw==='s'?'arrowleft':raw
   if(k==='arrowleft'||k==='arrowright'){
-   if(e.target===el('slider'))return
+   if(e.target===el('slider')&&raw===k)return
    e.preventDefault();held=k==='arrowleft'?-1:1
    if(!e.repeat&&!el('slider').disabled){g.walk=null;g.i=Math.max(0,Math.min(200,g.i+held));dirty=true}
    return
@@ -3869,10 +3877,11 @@ function ride63(doc,win){
   if(k==='v'&&rolling63(g)&&!menu){forward=!forward;update()}
   if(k==='escape')back()
  })
- win.addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))held=0})
+ win.addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')||extra&&['w','s'].includes(e.key.toLowerCase()))held=0})
  win.addEventListener('blur',()=>{held=0;write()})
  win.addEventListener('pagehide',write)
  function frame(now){
+  if(extra?.away()){last=now;win.requestAnimationFrame(frame);return}
   const dt=last?Math.min(.12,Math.max(0,(now-last)/1000)):0
   last=now
   if(!reduced)clock+=dt
@@ -3884,13 +3893,13 @@ function ride63(doc,win){
    else if(walking&&g.walk===null)write()
   }
   if(dirty&&now-lastSave>900){write();lastSave=now}
-  if(now-prev>=30||prev===-1){
+  if(now-prev>=(extra?.fast?.()?15:30)||prev===-1){
    prev=now
    const scale=Math.min(2,win.devicePixelRatio||1,1900/Math.max(1,canvas.clientWidth))
    const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale))
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
    if(!menu)detail()
-   render63(ctx,g,clock,!menu&&forward,art)
+   if(!extra?.render(g,clock,menu,forward))render63(ctx,g,clock,!menu&&forward,art)
   }
   win.requestAnimationFrame(frame)
  }
