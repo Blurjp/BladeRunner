@@ -2,6 +2,38 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V55 preview · The Inside Seat
+
+A passenger on the upper deck has the other half of the ticket. She has been paying for a window seat on a journey she has never made.
+
+[**Open the chapter file**](play/The_Inside_Seat_V55.html) and choose **Download raw file** on GitHub. Open the saved HTML in a browser. It runs offline with keyboard or touch and uses no third-party scripts. This illustrated chapter has English subtitles, two expressive portraits, an animated city, five street locations and optional environmental sound. The new dialogue is unvoiced.
+
+* Choose one of three histories with **1–3** and use **E** to board, or use **O** to import a Wren or campaign JSON save after *The Far Wall*. Earlier progress determines which people are available. A phone connection gives the other passenger a choice.
+* **E** advances a line. Numbered replies are deliberate choices. At a stop, **1–4** change seats, **T** turns the bench and **C** draws the curtain. Use **F** for open audio, **V** for family only or **J** to offer a call when the pool line is staffed. Press **E** to set off.
+* **M** switches ambient sound, **Z** changes weather, **K** opens field notes and **L** returns to the title. Eli’s notebook remembers the lines he could hear. There is another decision after the coach stops.
+* **P** exports a chapter save. If you brought a Wren or campaign save, **B** exports a copy of that world with the journey attached. Keep the original save. The chapter has its own browser slot. File-based storage can be temporary.
+
+### Enter from Orchard Rise
+
+In a build from this branch, finish *The Far Wall* and leave the conversation. On foot at Orchard Rise press **6** to go to the penny gate, then **E** to board, resume or revisit your notebook. **L** returns to the quay. You can visit June before or after this trip. The previous V54 release does not include this entrance.
+
+### Reproduce the preview
+
+The standalone version needs only Node to rebuild. Run `node packCoach55.mjs` after editing, then `node packCoach55.mjs --check`. For the two larger builds, restore the repository packs, install dependencies and build with the existing toolchain.
+
+~~~sh
+python3 unpack25.py --verify
+npm ci
+for f in *55_test.mjs
+do
+  node "$f" || exit 1
+done
+GOMAXPROCS=2 GOMEMLIMIT=2450MiB python3 apply55.py
+python3 prove55.py
+~~~
+
+The larger outputs are **Wren55.html** and **D09-V55.html**. They read the previous local save as a fallback and use independent slots for new checkpoints. The browser check needs Python Playwright and Chromium. Set **CHROME_BIN** if needed. The standalone script, navigation, chapter logic, state transfers and simulated input were exercised in V8. Live Chromium, sound playback and the full WebGL builds still need verification.
+
 ## V54 · The Far Wall
 
 Rosa Flint has her back to the pool. She knows which lane is occupied by the sound the water makes against the steps.
