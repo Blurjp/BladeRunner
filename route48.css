@@ -1,0 +1,11 @@
+
+.sky28.salt48 .journey48{height:3px;width:100%;bottom:0;position:absolute;left:0;background:#66868842}
+.sky28.salt48 .mile48{display:block;background:#f3bf7f;width:100%;height:100%;transform-origin:left}
+.sky28.salt48 header nav{max-width:72%;gap:.29em}
+.sky28.salt48 header button{font-size:.8em;padding:.46em .65em;background:#071823b9}
+.sky28.salt48 .legs48 span{font:500 .86em monospace;color:#a8cdd1}
+.sky28.salt48 .legs48 button:disabled{opacity:.45}
+.sky28.salt48 footer small{text-shadow:0 1px 5px #000}
+.sky28.salt48.quay48 footer p{max-width:47em;font-size:1.18em;line-height:1.37}
+.sky28.salt48.quay48{background:linear-gradient(180deg,#030b13d4,transparent 20%,transparent 42%,#030d18d9 94%)}
+@media(max-width:880px){.sky28.salt48 header nav{max-width:64%}.sky28.salt48 .legs48 button{font-size:.84em;padding:.49em .64em}.sky28.salt48 header h2{font-size:1.71em}}

@@ -2,6 +2,54 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V48 · Salt Bend
+
+“Two close together by the drain. I could find those holes in the dark.”
+
+Mika Frost is trying to get a hot breakfast to a clinic driver on the far side of the salt wall. Take the first bus. There is a choice to make on the crossing, and three places to visit when you reach the other side.
+
+### Catch the first service
+
+1. Start **High Water**. Press **O** (letter), **0** (zero), **K**, **8**, then **G**. Wait until Eli arrives at the yellow 07 sign. Press **8** again. Start on foot in Station Six. In a continuing game you can also walk to the bench and press **8**. **E** stays available to meet Lou if you have signed a report.
+2. Use **WASD** to board or press **E** for assistance. Press **E** again for the folding seat. Wait for the door to close. While riding, use **F** to stand up or sit back down. The arrow keys look around. **V** changes perspective. **C** switches between the rider’s view and the framed scene. During the rescue the camera can follow the action outside.
+3. **E** advances a single reply. Use number keys or click a choice for a decision. **R** replays speech, **M** toggles sound and **Z** changes local weather. The driver waits at the crossing while you decide. Dialogue near the crossing and the destination waits for the coach to physically arrive.
+4. At the last stop press **E** to get off, or stand and walk down the aisle to the open door. At North Apron use **WASD** and mouse drag or the arrow keys. **1**, **2** and **3** walk to the radio desk, lookout and west rack respectively. Press **E** to investigate. It can be worth going back to a place you visited earlier.
+5. **Esc** closes an inspection, cancels a guided walk or returns to the Station Six bench. **8** resumes the trip at the same point. **L** saves and exits. The local save slot reads older editions in the same storage area. For separate local files, export using **P** and use **Load save** from the chapter tools.
+
+This episode is playable on a new save. Finishing the supper or the second morning with Lou first changes lines on the coach. Prior decisions are read once when you start the trip. Reaching the far end opens an investigation. The main story continues beyond it.
+
+### What the simulation covers
+
+* The coach follows a fixed 420-metre route. Eli can move inside it in first or third person. Selecting 07 at Bay 2 switches to a dedicated road scene. The bench and its surroundings retain their position. The exit at North Apron connects directly to three walkable locations.
+* The crossing is staged with animated cables, moving barriers, a separately moving axle and a detachable wheelchair lift. The decision changes the parts that fail and the passengers' later accounts. The sequence uses scripted part motion and does not simulate general crash damage.
+* Mika uses her street performance rig with timed speech. Tomas and Lou can be heard over the radio or telephone. The 89 English cues are synthetic. This WebGL build includes material, lighting and rain changes, with no dependency on a network service at runtime.
+
+![Salt Bend, captured in the WebGL game](docs/Salt_Bend_V48.jpg)
+
+### Build and verify
+
+On the compact GitHub branch run **python3 unpack25.py --verify** before building. The portable Git bundle includes the expanded assets. Use a current Node runtime and Python 3.10 or later.
+
+~~~sh
+npm ci
+python3 apply48.py
+for f in *44_test.mjs *45_test.mjs *46_test.mjs *47_test.mjs *48_test.mjs
+do
+  node "$f" || exit 1
+done
+~~~
+
+Open **D09.html** with WebGL 2 and hardware acceleration in a desktop browser. For browser tests install Python Playwright and set **CHROME_BIN** to Chromium. **review48.py** uses real game code and a controlled clock for captures. **smoke48.py** uses native keys and visible controls in the standalone build. It defaults to a faster clock with sampled draws for software rendering. Use **DRAW_STRIDE48=1 CLOCK48=1** for real-time rendering. These checks do not measure performance on a gaming PC.
+
+~~~sh
+RESUME48=1 python3 smoke48.py
+WIDTH=928 python3 review48.py
+python3 capture48.py
+~~~
+
+The chapters below describe earlier builds and how to find the previous encounters.
+
+
 ## V47 · The Standby Seat
 
 “This end’s dry. I tried them both.”
@@ -22,7 +70,7 @@ Lou is a new stylized, seated 3D character with a sculpted face, animated mouth,
 
 ![The Standby Seat, in-engine views](docs/The_Standby_Seat_V47.jpg)
 
-### Build the latest version
+### Build V47
 
 On the compact GitHub branch first run **python3 unpack25.py --verify**. The downloadable Git bundle already contains the expanded resources. Use a recent Node runtime and Python 3.10 or later.
 
