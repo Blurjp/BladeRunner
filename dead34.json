@@ -1,0 +1,26 @@
+{
+ "title":"Dead Letter",
+ "radio":[
+  [18,"That red Kestrel has the names of everyone on board. Get close. I can burn their copy from here."],
+  [18,"One channel down. Stay on him through the turn."],
+  [18,"One more. I can hear somebody breathing on the line."],
+  [18,"They brought an escort. Drop decoys when you see the warning."],
+  [18,"I've got the bridge frequency. Hit the Kestrel again."],
+  [17,"Aft door's off the rail. Three on the carpet. Eli, hold them there. I've got people in here."],
+  [12,"They left a recorder in the mail cage. Listen. It's your voice authorising the search."],
+  [18,"The pilot's seat still remembers you. Ease her out over the rooftops. She's heavy on the turn."],
+  [18,"Port lift is bleeding pressure. Easy on the turns."],
+  [18,"Starboard fan is throwing metal. Get us somewhere flat."],
+  [18,"Brace! Heads down!"],
+  [17,"They got through. Seal the bridge!"],
+  [12,"The dispatcher's been awake for thirty hours. If I give her that tape, she's going to recognise the voice."],
+  [18,"Good. Hand her over. I'll keep us right here until you're back."],
+  [12,"That's all the names gone, Eli. One voice left on the tape. Yours."],
+  [17,"There's a light on at West Pier. Somebody was waiting to see which way we'd turn."]
+ ],
+ "options":["Send the tape to dispatch","Erase the voice with the names"],
+ "results":[
+  ["Open channel","Dispatch logs a second captain under Eli's name. A patrol car passes beneath the ferry, then switches off its lights."],
+  ["Blank cylinder","The passenger list goes quiet. Under the empty spool, Lena finds a return ticket punched for the following morning."]
+ ]
+}

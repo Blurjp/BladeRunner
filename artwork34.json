@@ -1,0 +1,21 @@
+{
+  "provider": "Higgsfield",
+  "model": "Muse Image 2.0",
+  "generation_id": "4a1c941e-5621-4848-9fab-c0fad2ef0496",
+  "source_size": [
+    1024,
+    1024
+  ],
+  "plate": "alloy.jpg",
+  "sha256": "a47d06c9f19c4cccd8c28305afb7d366c5bf9e3b97b16273485ebfe019cb084c",
+  "subject": "Brushed gunmetal aerospace skin",
+  "application": [
+    "Nightjar hull bump, grain and roughness",
+    "Cockpit hardware",
+    "Kestrel and Harrier",
+    "Facade reflection breakup and sign surrounds"
+  ],
+  "archive": [
+    "Existing portraits from V18 and architectural plates from V24 in the game. See their original manifests in the source tree."
+  ]
+}

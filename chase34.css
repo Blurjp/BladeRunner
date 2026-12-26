@@ -1,0 +1,15 @@
+#scope34{position:fixed;inset:0;pointer-events:none;color:#ffcb85;text-shadow:0 1px 6px #040910}
+#scope34 .markK34,#scope34 .ordnance34,#scope34 .alertK34{position:absolute;transform:translate(-50%,-50%);font:600 clamp(10px,.85vw,16px)/1.13 "DejaVu Sans Mono",monospace;letter-spacing:.087em;text-align:center;white-space:pre}
+#scope34 .markK34{min-width:46px;max-width:20vw;aspect-ratio:1.54;--charge:0%;filter:drop-shadow(0 0 3px #001018dd)}
+#scope34 .markK34:before,#scope34 .markK34:after,#scope34 .markK34 i:before,#scope34 .markK34 i:after{content:"";position:absolute;width:19%;height:21%;border:solid currentColor}
+#scope34 .markK34:before{top:0;left:0;border-width:2px 0 0 2px}
+#scope34 .markK34:after{top:0;right:0;border-width:2px 2px 0 0}
+#scope34 .markK34 i:before{bottom:0;left:0;border-width:0 0 2px 2px}
+#scope34 .markK34 i:after{bottom:0;right:0;border-width:0 2px 2px 0}
+#scope34 .markK34 span{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);padding:.32em .53em;background:#081621e0;box-shadow:0 1px 8px #07101548}
+#scope34 .markK34 span:after{position:absolute;content:"";bottom:0;left:0;height:2px;width:var(--charge);background:currentColor}
+#scope34 .markK34.onK34{color:#98fff2}
+#scope34 .markK34.offK34{color:#ffa988}
+#scope34 .ordnance34{width:31px;height:31px;border-radius:50%;border:2px solid #ff7358;box-shadow:0 0 21px #ff37197d}
+#scope34 .alertK34{left:50%;top:32%;color:#fff0ce;font-size:clamp(12px,1vw,18px);padding:.61em 1.26em;background:#611c1af2;border:1px solid #ffb084;box-shadow:0 0 20px #fa5b2b54}
+#scope34.strikeK34{box-shadow:inset 0 0 80px #ff5c3550}

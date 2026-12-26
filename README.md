@@ -2,6 +2,55 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V34 · Dead Letter
+
+*The red Kestrel is transmitting the passenger list. Rosa can cut the signal if you keep her close enough. Halfway through the turn, someone starts breathing on the line.*
+
+Download the complete HTML and open it locally in a desktop browser with hardware acceleration. Choose **High Water**. Press **O** for flights. To transfer progress between local files, export a save from the previous build and import it at the new title screen.
+
+![Nightjar in flight, the bridge and the emergency recorder in the game](docs/Dead_Letter_V34.jpg)
+
+### Take command
+
+- **O → 4** puts you at the helm. **W / S** thrust and reverse, **A / D** turn, **Z / X** strafe, **E / Q** climb and descend. Hold **Shift** to boost. **Space** brakes. **L** begins a vertical landing. Pick a clear street and press **E** to lift off. Turning and side drift take time to settle.
+- **V** cycles chase, wing and cockpit views. Drag to look around outside. **N** changes the weather, **H** hides the flight display, **Esc** opens the flight log.
+- **B** brakes to a hover, then puts Eli on deck. Walk the same passenger cabins used by *Return Address*. **B** takes the helm again. **T** at the helm returns control to the Petrel and puts Nightjar back on the mail route.
+- **O → 5** or **J** from the helm starts *Dead Letter*. Flight guidance follows the mail circuit. Steering takes over immediately. **G** toggles guidance. Follow the Kestrel, keep a clear line of sight and pulse with **F** when locked. Launch decoys with **R** on a missile warning. Losing lift sends the aircraft into a fall. A successful intercept leads into an attack on the cabin.
+- **O → 6** practises just the boarding encounter. Protect the passenger lock against three boarders. Move with **WASD**, drag to aim or face a threat with **Q**. Hold **Space** to stun, use **R** to reload and **E** for a temporary shield. Watch the beams and break line of sight with cover. The copilot maintains the route during a boarding near the corridor and holds position away from it.
+- **R** retries a crash or a failed defence. In the main mission a successful defence unlocks a decision. The choice and flight record persist. Loading a free flight restores the position and hull condition at rest. Chase and combat saves restart the encounter. Debris and individual dents are transient.
+
+### Simulation and artwork
+
+Flight uses 17 hull volumes and substeps through the city's collision proxies. An off-centre hit can damage one lift fan. Impact direction, closing speed and lever arm affect the response. Hard crashes switch to a local Rapier world with 27 rigid sections sharing 28 tonnes, 48 glass fragments and 16 pieces of trim. The sections inherit linear and angular motion. Contacts, breakable connections, local mesh dents, smoke and sparks vary by strike. The recorder reports simulated values. Rigid sections with local deformation approximate a breakup. There is no structural soft-body solver, passenger injury model, tower collapse or general traffic impact simulation. Interceptors use mission-specific guidance and weapon checks.
+
+The new Higgsfield gunmetal plate drives surface detail on the Nightjar, chase craft, cockpit hardware and city materials. The city uses existing facade imagery and portraits for lit panels. Character close-ups use existing 3D rigs with adjusted skin response, clothing fittings and cabin lighting. The mission adds 16 English voice clips and procedural effects. See **artwork34.json** for asset provenance. These changes run in the WebGL game. They do not modify an Unreal project.
+
+**Nightjar_3D_V34.zip** contains the assembled Nightjar and cabin cutaway, both interceptors, a 6-second impact bake and three GLBs. In the impact scene use frames 1–181 at 30 fps. First contact occurs on frame 22. This is an editable record of a specific simulation. The game computes each crash at runtime.
+
+### Build and test
+
+Use Node 22+, Python 3.11+ and FFmpeg. Run these commands from the repository root. The compact GitHub checkout restores the local packs. The full Git bundle contains the expanded files.
+
+~~~sh
+npm ci
+python3 apply34.py
+node pursuit34_test.mjs
+node fight34_test.mjs
+node break34_test.mjs
+~~~
+
+Open **D09.html**. With Python Playwright installed and **CHROME_BIN** pointing to a Chromium executable, run each test separately.
+
+~~~sh
+TEST34=1 python3 review34.py
+TEST33=1 python3 review34.py
+python3 smoke34.py
+WIDTH=1088 CAP="$(python3 capture34.py --list)" python3 review34.py
+python3 capture34.py
+~~~
+
+For Blender, first create the V33 complete vessel as described below. Run **nightjar34_blend.py** in Blender 4.3.2, then follow the headers of **pursuit34_export.py** and **wreck34_export.py**. Run **collection34.py** with **PACK34** set to a new ZIP path. The HTML uses the same procedural geometry without depending on any of these external files.
+
 ## V33 · Return Address
 
 *Eleven years ago Conrad Shaw buried his daughter. Tonight her piano lesson comes through on a disconnected number.*
