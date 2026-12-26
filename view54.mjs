@@ -1,3 +1,4 @@
+import {notes60,panel60,near60} from './manifest60.mjs'
 import {notesCrown57,panelCrown57,storyState58,leads57} from './crownCase57.mjs'
 import {echo59 as echo58} from './outside59.mjs'
 import {returnLine56} from './night56.mjs'
@@ -50,10 +51,12 @@ export function notes54(w){
  if(d.done&&w.ride55&&inspect55(w.ride55)?.ending)n.unshift(...notesInn56(w))
  if(storyState58(w))n.unshift(...notesCrown57(w))
  else n.push(...notesCrown57(w))
- return [...n,...old.filter(([k])=>k!=='Dry Weight')]
+ return [...notes60(w),...n,...old.filter(([k])=>k!=='Dry Weight')]
 }
-export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55,w.p.level56,w.car56?.time.toFixed(1),w.night56?.log.length,w.show57?.acts.length,w.delivery58?.log.length,w.outside59?.log.length,w.inShow57,w.p.x>=1537,w.p.area==='orchard'&&w.p.x>1517.04].join('/')
+export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55,w.p.level56,w.car56?.time.toFixed(1),w.night56?.log.length,w.show57?.acts.length,w.delivery58?.log.length,w.outside59?.log.length,w.inShow57,w.return60?.log.length,w.return60?.dial,w.return60?.miss,w.inReturn60,w.outside59&&near60(w),w.return60&&w.seated?Math.round(w.b.speed*1.9438):'',w.p.x>=1537,w.p.area==='orchard'&&w.p.x>1517.04].join('/')
 export function panel54(w,q,g,solo=false,spoken=false){
+ const transfer=panel60(w,q,g,solo)
+ if(transfer)return transfer
  const crown=panelCrown57(w,q,g,solo)
  if(crown)return crown
  const merrow=panelInn56(w,q,g,solo)

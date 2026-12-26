@@ -1,3 +1,4 @@
+import {quay60} from './quay60.js'
 import {climate57} from './weather57.mjs'
 import {makePrints57} from './prints57.js'
 import {makeCrown57,ada57,crownViews57,lens57} from './crown57.js'
@@ -52,7 +53,7 @@ function annex54(){
  for(const [obj,p] of [[rosa,r],[panel,h]]){
   obj.root.position.set(p.x,p.y,p.z);obj.root.rotation.y=p.yaw;root.add(obj.root)
  }
- const alley=annex59(root),hotel=makeHotel56(true),esther=makeEsther56(),e=porter56
+ const quay=quay60(root),alley=annex59(root),hotel=makeHotel56(true),esther=makeEsther56(),e=porter56
  esther.root.position.set(e.x,e.y,e.z)
  esther.root.rotation.y=e.yaw
  const crown=makeCrown57(true),ada=makeAda57(),shops=annex58(root,ada),prints=makePrints57()
@@ -99,6 +100,7 @@ function annex54(){
   name=''
   root.visible=w.b.x>1060
   if(!root.visible)return
+  const extra=quay.step(t,dt,w,q,mark,aspect)
   const d=w.pool54,line=in54(w)?q.line53:null,at=line?.at
   const actor=line?.actor===76,near=mark.distanceTo(rosa.root.position)<4
   baths.step(t,w,q)
@@ -161,6 +163,7 @@ function annex54(){
    const view=estherViews56[name]?v(estherViews56[name],e):hotelViews56[name]||hotelViews56.desk
    return {name:'Merrow / '+name,view,move:.027}
   }
+  if(extra)return extra
   if(!line)return
   if(d.place==='graft'){
    name=juneShots[at]||'portrait'
@@ -171,6 +174,7 @@ function annex54(){
   return {name:'Lark / '+name,view:shot[name],move:fixed?0:.052,panel:name==='panel'}
  }
  function light(w,q,key,rim){
+  if(quay.light(w,q,key,rim))return
   if(w.inShow57&&blocking?.light){
    const {x,y,z}=blocking.light
    key.position.set(x-.48,y+2,z+.56);key.intensity=1.22;key.color.set(0xffdab2)
@@ -223,7 +227,7 @@ function annex54(){
  }
  return {root,step,positionJune,light,dispose(){
   ambience?.dispose()
-  for(const a of [audio,baths,rosa,panel,hotel,esther,crown,ada,prints,shops,alley])a.dispose()
+  for(const a of [quay,audio,baths,rosa,panel,hotel,esther,crown,ada,prints,shops,alley])a.dispose()
   root.removeFromParent();root.clear()
  }}
 }

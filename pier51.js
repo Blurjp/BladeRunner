@@ -63,7 +63,7 @@ function walkPier51(side,x,z){
   if(bank>r[0]-.286&&bank<r[1]+.286&&z>r[2]-.286&&z<r[3]+.286)return false
  return true
 }
-function makePier51(){
+function makePier51(returns=false){
  const T=THREE
  const root=new T.Group(),resources=new Set(),own=o=>(resources.add(o),o)
  root.name='West reach / patients and passengers'
@@ -281,7 +281,7 @@ function makePier51(){
   slab(iron,(l+r)/2,D-.642,22.81,r-l-.112,.562,22.345)
   parapet(l+.087,11.57,x0+.045,11.57)
   parapet(x0+6.956,11.57,r-.087,11.57)
-  parapet(l+.087,11.57,l+.087,33.893)
+  parapet(l+.087,isWest&&returns?14.07:11.57,l+.087,33.893)
   parapet(r-.087,11.57,r-.087,33.893)
   parapet(l+.087,33.893,r-.087,33.893)
   for(let i=0;i<8;i++){

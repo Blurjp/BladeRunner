@@ -2,6 +2,42 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V60 · The Return Fare
+
+Iris says Martin turned in his boat with one passenger too many. The fare press counted four crossings. The only witness saw a boot.
+
+[**The_Return_Fare_V60.html**](play/The_Return_Fare_V60.html) runs offline. Download the raw file and open it in a modern browser. Choose one of four histories to begin aboard Wren after *The Outside Room*, or start earlier from the other tickets. The chapter includes the navigable waterfront. If WebGL 2 is unavailable, the pilot chart shows the same boats, routes and live instruments from above.
+
+### Aboard Wren
+
+- Use **E** to board a history and speak to Iris. **G** follows a lead. **J** takes the other lead when available. **1–3** select a reply. **Esc** steps away. The ticket office and the covered slip can both be reached from the pier.
+- At the stern, use **1** and **2** to align two photographs. Press **E** to lock them. After two misses **A** lets Iris line them up. You still have to read the windows. **Z** changes the weather. The exposure keeps the conditions when you first looked.
+- **G** walks to the wheel when a crossing is needed. Sit with **E**, then press **G** to engage the pilot. Press **E** again to leave the wheel while the pilot holds course. **H** leads back to the helm. Steering by hand disengages the pilot. **WASD** controls the boat and **Space** brakes. On foot, drag to look, **WASD** to walk and **Shift** to run. The main investigation can also be played with on-screen buttons.
+- On the west bank, **[** walks to Martin, **=** to the press and **]** to the slip. The optional exchange visit goes up in the lift. The first person you approach, the records you request and promises made in earlier chapters affect the conversation and later visits.
+- **K** opens notes. **P** exports Wren and **L** saves and exits in both Wren editions. **O** on the title screen previews a Wren or campaign file. A V59 compact chapter save can also be matched to one of the three original baths histories. For a custom earlier history, use the V59 world export. Confirming a start replaces this edition’s browser save. Keep a JSON copy when switching devices or files.
+- For a round trip with the larger game, first export the campaign during an active Wren visit. Import that file here, play, then use **K → B** to download the updated campaign. The rest of the imported city stays intact. A standalone start has no parent campaign. Compact, Wren and campaign saves use separate V60 slots.
+- The chapter uses English subtitles, animated gestures, directional sounds and mechanical cues. The Wren build includes earlier voice recordings. There are no new recorded voices. The campaign includes the surrounding city. These are Three.js builds.
+
+### Build and verify V60
+
+Use Node 24, Python 3, Python Playwright and a Chromium executable in **CHROME_BIN**. The small edition builds without the asset packs. For Wren and the campaign, restore the repository packs first.
+
+```sh
+npm ci
+node pack60.mjs --check
+for test in *60_test.mjs; do node "$test" || exit 1; done
+python3 unpack25.py --verify
+python3 apply60.py
+python3 prove60.py
+CHART60=1 python3 prove60.py
+python3 returnJourney60.py
+python3 entry60.py
+```
+
+Use **node pack60.mjs --small** to refresh the compact edition. For full draws at ordinary speed in the WebGL browser checks set **CLOCK57**, **DRAW_STRIDE57**, **CLOCK54** and **DRAW_STRIDE54** to 1. Accelerated runs verify interactions and selected frames. The chart check runs on a faster clock.
+
+Use the archived [the-outside-room-v59](https://github.com/Blurjp/BladeRunner/tree/the-outside-room-v59) branch to reproduce the prior chapter and its shared controls.
+
 ## V59 · The Outside Room
 
 Ada remembers the window of Room 206. She was on the wrong side of the glass.

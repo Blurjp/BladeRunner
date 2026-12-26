@@ -96,14 +96,17 @@ export function playWest53(deck=defaultDeck){
  const {panel53,stamp53,notes53,dial53,caseContext53,validCase53,readCase53,actCase53,tickCase53,cue53,beat53,stage53}=deck
  const $=id=>document.getElementById(id),canvas=$('world'),ui=$('ui'),slot=deck.slot||'ebb-west-53-e1'
  const message=txt=>{$('status').textContent=txt}
- if(!canvas.getContext('webgl2',{antialias:true,alpha:false})){
+ const gl=canvas.getContext('webgl2',{antialias:true,alpha:false})
+ if(!gl&&!deck.chart){
   ui.innerHTML='<section><h2>WebGL 2 is required.</h2><p>Try a desktop browser with hardware acceleration enabled.</p></section>'
   return
  }
- const render=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false})
- render.toneMapping=THREE.ACESFilmicToneMapping
- render.toneMappingExposure=1.14
- const orch=makeOrchardSound53(),sound=makeSignal52(),world=stage53(),q={keys:{},clock:0,pulse:0,mute:false,walk:null,bus:null,paused:true}
+ const render=gl?new THREE.WebGLRenderer({canvas,context:gl,antialias:true,alpha:false}):null
+ if(render){
+  render.toneMapping=THREE.ACESFilmicToneMapping
+  render.toneMappingExposure=1.14
+ }else canvas.setAttribute('aria-label','Wren navigation chart')
+ const orch=makeOrchardSound53(),sound=makeSignal52(),world=render?stage53():{c:new THREE.PerspectiveCamera(),step:deck.chart(canvas)},q={keys:{},clock:0,pulse:0,mute:false,walk:null,bus:null,paused:true}
  let w=embark51(0),old=null,mode='intro',preview=null,last=performance.now(),stamp='',saved=0,spoken=true,hide=false,drag=null
  const titleScene=embark51()
  titleScene.p={area:'orchard',x:1481.12,yaw:-Math.PI/2,z:-46.93}
@@ -111,16 +114,29 @@ export function playWest53(deck=defaultDeck){
  titleScene.talk=true;titleScene.x52={done:true,outcome:'lease'};titleScene.orchard53={place:'graft',at:'thursday'}
  const opening={clock:0,pulse:0,mute:true,paused:false,speaking:false,line53:{at:'thursday',actor:75,gesture:'rest',shot:'portrait',emotion:'quiet'}}
  deck.opening?.(titleScene,opening)
- const scale=()=>{render.setPixelRatio(Math.min(1.5,devicePixelRatio||1,2060/innerWidth))
+ const scale=()=>{if(!render)return
+  render.setPixelRatio(Math.min(1.5,devicePixelRatio||1,2060/innerWidth))
   render.setSize(innerWidth,innerHeight,false);world.c.aspect=innerWidth/innerHeight}
  scale()
  window.addEventListener('resize',scale)
- const confirm=v=>v&&readCase53({[deck.schema||'west53']:v})
- try{old=confirm(JSON.parse(localStorage.getItem(slot)||(deck.prior&&localStorage.getItem(deck.prior))||(deck.earlier&&localStorage.getItem(deck.earlier))||(deck.lark&&localStorage.getItem(deck.lark))||(deck.baths&&localStorage.getItem(deck.baths))||(deck.wall&&localStorage.getItem(deck.wall))||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
+ let parent=null,pending=null
+ function confirm(v){
+  if(!v)return null
+  if(deck.campaign&&v.campaign60){
+   const world=deck.campaign(v[deck.schema],v.campaign60)
+   if(!world)return null
+   const next=deck.unpack(world)
+   if(!next)return null
+   parent=next.parent
+   return next.w
+  }
+  return readCase53({[deck.schema||'west53']:v})
+ }
+ try{old=confirm(JSON.parse(localStorage.getItem(slot)||(deck.prior&&localStorage.getItem(deck.prior))||(deck.earlier&&localStorage.getItem(deck.earlier))||(deck.lark&&localStorage.getItem(deck.lark))||(deck.baths&&localStorage.getItem(deck.baths))||(deck.wall&&localStorage.getItem(deck.wall))||(deck.bridge&&localStorage.getItem(deck.bridge))||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
  function save(){
   if(mode==='intro'||!validCase53(w))return
   old=JSON.parse(JSON.stringify(w));saved=0
-  try{localStorage.setItem(slot,JSON.stringify(old))}catch{message('Storage unavailable. Use P to export.')}
+  try{localStorage.setItem(slot,JSON.stringify(parent?{[deck.schema]:old,campaign60:parent}:old))}catch{message('Storage unavailable. Use P to export.')}
  }
  function triggerAudio(){
   if(!q.bus)try{
@@ -135,7 +151,7 @@ export function playWest53(deck=defaultDeck){
  const voice=Object.keys(audio52).length?narration51(q,message,deck.audio):localVoice52(q,message)
  function speak(replay=false){
   const row=mode!=='intro'&&cue53(w)
-  voice.sync(row&&!/^(house|merrow|morning|outside)-/.test(row.at)?row:null,spoken,replay)
+  voice.sync(row&&!/^(house|merrow|morning|outside|return)-/.test(row.at)?row:null,spoken,replay)
  }
  function pause(x){
   mode=x;q.paused=mode!=='play';q.keys={};q.walk=null;hide=false;stamp=''
@@ -158,7 +174,7 @@ export function playWest53(deck=defaultDeck){
     (old?keycap('e','Resume',true)+keycap('p','Export'):'')+keycap('o','Import save')+'</nav><p>Standalone · Three chapters · Keyboard and mouse</p></section>'
  }
  function notes(){
-  if(deck.notes)return deck.notes(keycap,w)
+  if(deck.notes)return deck.notes(keycap,w,!!parent)
   return '<section class="notes"><small>Field notes &nbsp; / &nbsp; Orchard Rise</small><h2>Dry Weight</h2><p>WASD moves. Drag or use the arrow keys to look around. Shift runs. G walks to a lead. At the wheel, G engages the automatic crossing. Use E to leave the helm. H returns to the helm. After the morning order, 5 plots a course to Orchard Rise. T changes the destination. U boards the lift. Use 7, 8 or 9 for a floor. Z changes the weather.</p>'+
     notes53(w).map(([k,v])=>'<article><small>'+k+'</small><p>'+v+'</p></article>').join('')+
     '<nav>'+keycap('k','Back',true)+keycap('p','Export')+keycap('l','Save & exit')+'</nav></section>'
@@ -179,19 +195,26 @@ export function playWest53(deck=defaultDeck){
  function action(k){
   if(q.riding55)return
   message('')
-  if(k==='p'){
+  const full=k==='b'&&mode==='notes'&&parent
+  if(k==='p'||full){
    const state=mode==='intro'?old:w
    if(!state)return
-   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({[deck.schema||'west53']:state})],{type:'application/json'}))
-   a.href=url;a.download=deck.download||'Ebb-Line-Orchard-Rise.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return
+   const payload=full?deck.campaign(state,parent):{[deck.schema||'west53']:state}
+   if(!payload){message('Campaign mismatch. Press P to keep a Wren save.');return}
+   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}))
+   a.href=url;a.download=full?'EbbLine-Campaign-V60.json':deck.download||'Ebb-Line-Orchard-Rise.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return
   }
   if(mode==='intro'){
    if(k==='o'){$('import').click();return}
-   if(deck.start)preview=deck.start(k)??preview
+   if(deck.start){
+    const chosen=deck.start(k)
+    if(chosen){preview=chosen;pending=null}
+   }
    else if(/^[1-9]$/.test(k))preview=+k<4?arrive53(+k-1):+k<7?arrive52(+k-4):embark51(+k-7)
-   if(k==='escape')preview=null
+   if(k==='escape'){preview=null;pending=null}
    if((k==='e'||k==='enter')&&(preview||old)){
-    w=preview||JSON.parse(JSON.stringify(old));preview=null;q.clock=0;q.pulse=0;q.focus52='wide';q.hint52='';q.pulses52='';q.retry52=false;q.mass53=12;q.retry53=false;q.glow54=0;q.sfx54=null;tickCase53(w,q,0);pause('play');save()
+    if(preview)parent=pending
+    pending=null;w=preview||JSON.parse(JSON.stringify(old));preview=null;q.clock=0;q.pulse=0;q.focus52='wide';q.hint52='';q.pulses52='';q.retry52=false;q.mass53=12;q.retry53=false;q.glow54=0;q.sfx54=null;tickCase53(w,q,0);pause('play');save()
    }
    stamp='';paint();return
   }
@@ -230,10 +253,14 @@ export function playWest53(deck=defaultDeck){
   e.target.value=''
   try{
    if(f.size>3000000)throw Error()
-   const data=JSON.parse(await f.text()),next=readCase53(data)
+   const data=JSON.parse(await f.text())
+   if(mode!=='intro')return
+   const result=deck.unpack?deck.unpack(data):{w:readCase53(data)}
+   const next=result?.w
    if(!next)throw Error()
+   pending=result.parent||null
    preview=next;stamp='';paint();message('Save loaded for preview. Press E to start.')
-  }catch{message('Choose a Wren save, or a campaign export after Room Tone.')}
+  }catch{message(deck.return60?'Choose a Wren save, a campaign aboard Wren, or an Outside Room chapter save with a matching history.':'Choose a Wren save, or a campaign export after Room Tone.')}
  }
  window.addEventListener('keydown',e=>{
   if(q.riding55||e.ctrlKey||e.altKey||e.metaKey||e.key==='Tab')return
@@ -275,7 +302,7 @@ export function playWest53(deck=defaultDeck){
   }
   sound.step(q.bus,w,q,elapsed);orch.step(q.bus,w,q,elapsed)
   paint();dial53(w,$)
-  render.render(world.scene,world.c)
+  render?.render(world.scene,world.c)
   if(saved>2.4)save()
   requestAnimationFrame(frame)
  }

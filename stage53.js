@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {expression58} from './speech58.mjs'
 import {makeCanal51} from './canal51.js'
 import {makeFerry51,walkFerry51} from './ferry51.js'
 import {makePier51,views51} from './pier51.js'
@@ -312,7 +313,7 @@ function makeEvidence53(){
 
 export function stage53(performer=null,annex=null){
  const scene=new T.Scene(),V=T.Vector3,c=new T.PerspectiveCamera(57,16/9,.083,2000)
- const ferry=makeFerry51(T),iris=makeIris51(T),canal=makeCanal51(),pier=makePier51(),noise=makeSound51()
+ const ferry=makeFerry51(T),iris=makeIris51(T),canal=makeCanal51(),pier=makePier51(!!annex),lips=expression58(),noise=makeSound51()
  const aces=makeAces51(),eli=performer||makeEli51(T)
  const gallery=makeGallery52(pier.root),eddie=makeEddie52(T),board=makeExchange52(),details=details52()
  const orchard=makeOrchard53(!!annex),bridge=makeGangway53(T),june=makeJune53(T)
@@ -419,17 +420,18 @@ export function stage53(performer=null,annex=null){
   const {b,p,a:story,talk,seated}=w,where=deck53(w),t=b.time
   const shore=p.area==='orchard',story53=shore&&talk
   const stop=story53&&(w.pool54?.place||w.orchard53?.place)
-  const story52=talk&&!story53&&w.x52?.at?w.x52:null,beat=story52?.at,place=story52?.place
+  const transfer=w.inReturn60&&talk?q.line52:null
+  const story52=transfer?.place==='console'?transfer:talk&&!story53&&w.x52?.at?w.x52:null,beat=story52?.at,place=story52?.place
   const clock=q.clock||0,desk=w.desk52||rest,site=p.area==='west'&&p.x>1477.58
   const aboard=p.area==='boat',at=talk&&!story52&&!story53&&story.at
-  const l=story53?q.line53:story52?q.line52:talk&&line51(story)
+  const l=transfer||(story53?q.line53:story52?q.line52:talk&&line51(story)),mouth=transfer?lips(transfer,t):q.mouth
   const juneSpeaks=story53&&l?.actor===75
   const cue=story53&&(l?.at||w.orchard53?.at)
   const cut53=story53&&(l?.shot||evidenceCuts53[cue]||
    (stop==='graft'&&cue?(juneSpeaks?'portrait':'listen'):stop)||'wide')
   const lift=site&&p.z<10.444
   const atPier=where.x>1420
-  const panelBeat=place==='console',speaks=!!l&&(q.speaking??(clock<Math.max(1.2,(l.text?.length||0)*.062)))
+  const panelBeat=place==='console',speaks=transfer?!!mouth:!!l&&(q.speaking??(clock<Math.max(1.2,(l.text?.length||0)*.062)))
   const bell=beat==='rooftest'?testGlow52(clock):0
   const actor=story52&&l?.actor===73
   const portrait=place==='eddie'||actor&&panelBeat&&beat!=='patch'
@@ -453,8 +455,8 @@ export function stage53(performer=null,annex=null){
    if(shopLight)shopLight.intensity=outcome==='lease'?.17:5.41
   }
   const radioPortrait=talk&&!story52&&!story53&&story.place==='phone'&&l?.actor===71&&at!=='extra'
-  const close=talk&&!story52&&!story53&&story.place==='iris'
-  const inside=shore?covered53(p.x,p.z):site?lift||!p.level||p.level===1:p.area==='west'&&p.z>14.34
+  const close=transfer?['iris','back'].includes(transfer.place):talk&&!story52&&!story53&&story.place==='iris'
+  const inside=shore?covered53(p.x,p.z):site?lift||!p.level||p.level===1:p.area==='west'&&p.z>14.34&&(p.x>=1453.42||p.z<30.5)
   const onSet=aboard&&p.x>.24&&!talk
   const ink=w.weather===1?.59:w.weather===2?.33:w.weather===3?.14:.09
   scene.background.set(0x263750).lerp(cold,ink).lerp(amber,w.weather===4?.44:.085)
@@ -493,11 +495,11 @@ export function stage53(performer=null,annex=null){
    const glance=portrait?
     (action==='jack'&&clock<1.37?'jack':action==='ring'&&clock<1.91?'hands':panelBeat?monitor:officer):
     panelBeat?'left':site&&p.level===1&&p.z>op.z&&Math.abs(p.x-op.x)<3.71?mark:'down'
-   eddie.update(t,{speaking:!!actor&&speaks,mouth:actor&&speaks?q.mouth:null,
+   eddie.update(t,{speaking:!!actor&&speaks,mouth:actor&&speaks?mouth:null,
     gaze:glance,emotion:actor?l.emotion:portrait?'quiet':'work',
     gesture:portrait?action:panelBeat?'listen':'desk',amount:1})
   }
-  if(iris.root.visible)iris.update(t,{speaking:!!active,mouth:active?q.mouth:null,emotion:l?.emotion||'work',
+  if(iris.root.visible)iris.update(t,{speaking:!!active,mouth:active?mouth:null,emotion:l?.emotion||'work',
    gaze:radioPortrait||at==='water'||at==='secret'&&q.clock<1.53?'down':close?(at==='slip'?'hands':at==='out'?'sea':local(-1.45,3.045,.68)):aboard&&p.x<.3?mark:'sea',
    gesture:radioPortrait?'listen':close?takes[at]||(active?'talk':'rail'):'rail',amount:1})
   const {x,y,z,yaw}=where,sn=Math.sin(yaw),cs=Math.cos(yaw)
@@ -557,6 +559,8 @@ export function stage53(performer=null,annex=null){
    eye.lerp(aim,.062*(1-Math.exp(-.42*q.clock)))
   }else if(radioPortrait){
    aim.copy(iris.eyes());aim.y-=.062;eye.copy(local(-.65,3.08,.81));fov=32
+  }else if(transfer?.place==='stern'){
+   eye.copy(local(-4.51,3.12,1.09));aim.copy(local(-1.08,2.93,-.8));fov=42
   }else if(talk&&views51[story.place]){
    const id=story.place==='phone'&&['extra','reopened','silent','key','grey','witness'].includes(at)?'bed':story.place
    const insert=['sleeve','witness','back'].includes(at)?'ace':['table','ace','loss','last','look'].includes(at)?'deal':
@@ -638,6 +642,7 @@ export function stage53(performer=null,annex=null){
     take=lift?'car':p.level===2?'aerial':p.level===1?'exchange':x<1483?'bridge':'flowers'
    }
   }
+  if(p.area==='west'&&x<1453.42&&!talk)eye.y=Math.min(eye.y,y+2.32)
   if(seated){
    o.position.copy(local(2.236,1.4,.14))
    o.quaternion.copy(boat.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new V(0,1,0),Math.PI/2))

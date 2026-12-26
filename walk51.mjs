@@ -8,13 +8,18 @@ const side=a=>a==='home'||a==='west'
 const inGate=x=>Math.abs(x-gate)<=.47+1e-10
 const turn=a=>Math.atan2(Math.sin(a),Math.cos(a))
 
+let westRoom=null,westStops={}
+export function extendPier51(floor,stops){
+ if(westRoom&&westRoom!==floor)throw Error('Duplicate West Pier room')
+ westRoom=floor;westStops=stops
+}
 export function passage51(s,x,z,area=s?.p?.area){
  if(!s?.b||!Number.isFinite(x)||!Number.isFinite(z))return false
  if(area===boat){
   if(z>1.12&&(!side(s.b.dock)||!inGate(x)))return false
   return z>hinge?z<lip:walkFerry51(x,z)
  }
- return side(area)&&s.b.dock===area&&z>=lip&&walkPier51(area,x,z)
+ return side(area)&&s.b.dock===area&&z>=lip&&(walkPier51(area,x,z)||!!(area==='west'&&westRoom?.(x,z)))
 }
 
 export function validWalk51(s){
@@ -128,6 +133,7 @@ function section(s,a,b){
 function target(id){
  if(side(id))return {area:id,x:(id==='home'?5.7:1464.3)+gate,z:6,yaw:0}
  if(Object.hasOwn(seats51,id))return {area:boat,...seats51[id]}
+ if(Object.hasOwn(westStops,id))return {area:'west',...westStops[id]}
  if(Object.hasOwn(stops51,id))return {area:'west',...stops51[id]}
  return null
 }

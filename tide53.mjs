@@ -11,7 +11,9 @@ const lag=(v,t,h,tau)=>v+(t-v)*(1-Math.exp(-h/tau))
 // Keep the whole turned hull inside the navigable water. A tapered line of
 // fenders on the inner end of each pontoon keeps a broadside hull clear of
 // the boarding edges (x 2–9 and 1460–1467, starting at z 2.52).
-function limits(x,hx,hz){
+let office=false
+export function setReturns60(){office=true}
+function limits(x,hx,hz,expanded=office){
  let lo=-Infinity,hi=Infinity
  for(let i=-2;i<=2;i++){
   const {z,width}=channel51(x+hx*i*.5)
@@ -21,6 +23,7 @@ function limits(x,hx,hz){
  const mouth=Math.max(0,Math.min(x-9,1460-x)-hx)
  // A tapered row of fenders protects the Orchard shelters on the
  // opposite bank. The first fixed corner is (1454.50, -24.50).
+ if(expanded)hi=Math.min(hi,11.84+Math.max(0,1444.42-x-hx)*1.25)
  const landing=-24.43-1.25*Math.max(0,1454.5-x-hx)
  return [Math.max(lo,landing)+hz,Math.min(hi,2.48+mouth*1.25)-hz]
 }
@@ -198,7 +201,7 @@ export function helm53(b,dt,input={}){
  return b
 }
 
-export function validTide53(b){
+function validHull(b,expanded){
  if(!b||typeof b!=='object'||Array.isArray(b)||typeof b.lights!=='boolean'||
   b.auto!==null&&!stop(b.auto)||b.dock!==null&&!stop(b.dock))return false
  const inRange=(v,lo,hi)=>Number.isFinite(v)&&v>=lo&&v<=hi
@@ -207,11 +210,23 @@ export function validTide53(b){
    !inRange(b.throttle,-1,1)||!inRange(b.rudder,-1,1)||!inRange(b.time,0,Number.MAX_SAFE_INTEGER)||
    !inRange(b.weather,0,1)||!inRange(b.impact,0,1)||!inRange(b.heave,-.26,.26)||
    !inRange(b.roll,-.22,.22)||!inRange(b.pitch,-.09,.09))return false
- const [hx,hz]=hull(b.heading),[lo,hi]=limits(b.x,hx,hz)
+ const [hx,hz]=hull(b.heading),[lo,hi]=limits(b.x,hx,hz,expanded)
  if(b.x<hx||b.x>length-hx||b.z<lo||b.z>hi)return false
  if(b.dock)return !b.auto&&b.x===stations[b.dock].x&&b.z===stations[b.dock].z&&b.heading===stations[b.dock].heading&&!b.speed&&!b.slip&&!b.yaw&&
   !b.throttle&&!b.rudder&&Math.abs(b.heave)<=.02&&Math.abs(b.pitch)<.003&&Math.abs(b.roll)<.003
  return true
+}
+
+export const validTide53=b=>validHull(b,office)
+// A V59 boat may be in what is now the timber apron. Restore it on the
+// water side of the new fenders, retaining tangential velocity and course.
+export function oldBerth60(b){
+ if(!office||!b||b.dock||validTide53(b)||!validHull(b,false))return b
+ const [hx,hz]=hull(b.heading),[,hi]=limits(b.x,hx,hz)
+ if(b.z<=hi)return b
+ const c=Math.cos(b.heading),s=Math.sin(b.heading)
+ const vx=b.speed*c+b.slip*s,vz=Math.min(0,b.slip*c-b.speed*s)
+ return {...b,z:hi,speed:clamp(vx*c-vz*s,-6,23),slip:clamp(vx*s+vz*c,-6,6)}
 }
 
 // Keep the original state object and every previous save field. Only

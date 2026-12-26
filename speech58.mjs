@@ -23,7 +23,7 @@ export function inflections58(text){
 export function expression58(){
  let stamp='',start=0,track=null
  return function lips(row,t){
-  if(!/^(morning|outside)-/.test(row?.at)||![78,84,88,89].includes(row.actor)){
+  if(!/^(morning|outside|return)-/.test(row?.at)||![71,73,78,84,88,89,91].includes(row.actor)){
    track=null
    return null
   }
