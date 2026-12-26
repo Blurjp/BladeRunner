@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Ebb Line · The Other Side of the Glass</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#070f14;color:#f2ead8;font:16px system-ui,sans-serif}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 73% 0%,#15303b,transparent 74%)}
+button,input{font:inherit;accent-color:#ffca88;touch-action:manipulation}
+button{color:inherit;text-align:left;border:1px solid #39505a;background:#10232d;border-radius:4px;min-height:44px;padding:10px 14px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#f1ba7e;background:#213741}
+button:focus-visible,input:focus-visible{outline:2px solid #ffcf8e;outline-offset:2px}
+button:disabled{opacity:.48;cursor:default}
+main{max-width:1460px;margin:auto;padding:clamp(12px,2.1vw,32px)}
+header,nav,.status,.controls,.aisle,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+header{margin:0 0 14px}nav{gap:6px}
+b,small,.kicker,#readout,#actor,#chip,#left,#right,footer{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.105em;text-transform:uppercase}
+b,.kicker,#actor,#chip{color:#ffd298}small,#readout,footer{color:#abc2c7}
+header b{display:block}header small{display:block;margin-top:4px}header button,#left,#right{font-size:12px;padding:8px 11px}
+#window{position:relative;border:1px solid #39505a;overflow:hidden;background:#0d2532;border-radius:5px}
+canvas{display:block;width:100%;height:clamp(255px,49svh,660px)}
+.status{position:absolute;inset:auto 13px 2.2%;justify-content:space-between;pointer-events:none}
+#chip,#readout{background:#071217db;padding:6px 10px;letter-spacing:.065em;border-radius:3px}
+#topline{position:absolute;top:5%;left:1.3%;display:flex;gap:8px}
+.meter{height:3px;position:absolute;bottom:0;left:0;right:0;background:#28424a}
+#track{display:block;height:3px;background:#ffbf76}
+.aisle{margin:10px 0 18px}
+#slider{flex:1;width:100%;height:36px;cursor:pointer}
+#deck{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(295px,.85fr);gap:clamp(18px,4vw,68px);padding:10px 0 15px}
+h1,p{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+h1{margin:.12em 0 .27em;font-size:clamp(33px,4.2vw,68px);letter-spacing:-.039em;line-height:1.03;text-wrap:balance}
+p{font-size:clamp(20px,1.85vw,30px);margin:9px 0 0;line-height:1.35;text-wrap:pretty}
+#options{display:grid;gap:7px;align-content:start}
+#options button{display:flex;align-items:center;gap:13px;font-size:15px;line-height:1.32}
+#options button:first-child{border-color:#ad885b}
+#options kbd{font:600 13px ui-monospace,monospace;color:#ffcf91;padding:2px 3px;min-width:14px}
+#hint{font-size:13px;color:#aac6c7;margin-top:11px;min-height:1.5em}
+#book{line-height:1.57;color:#c6dadd;padding:12px 20px;background:#0c1d24;border-left:2px solid #c69e69}
+#book li{margin:7px 0 7px 16px}
+footer{font-size:10px;border-top:1px solid #293b44;padding:14px 0;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:740px){header{margin-bottom:8px}header small{display:none}header button{padding:5px 9px}header b{font-size:10px}
+#deck{grid-template-columns:1fr;gap:12px;padding:2px 0 12px}canvas{height:clamp(209px,34svh,360px)}
+.aisle{gap:4px;margin:5px 0 10px}#left,#right{padding:6px 9px}
+.status{inset:auto 5px 2.2%}#chip,#readout{font-size:9px;padding:5px}#hint{font-size:12px;min-height:0}
+#options button{font-size:14px;padding:9px}p{font-size:20px}nav{gap:4px}
+footer{font-size:9px}#options{gap:5px}}
+@media(max-height:550px) and (min-width:741px){canvas{height:41svh}.aisle{margin:3px 0 4px}header{margin:0 0 6px}main{padding:8px 15px}p{font-size:18px}#deck{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<main>
+<header><div><b>The Ebb Line</b><small>Route Four · First service</small></div><nav>
+<button id="weather">Rain</button><button id="look">Front</button><button id="notes">Notes</button><button id="home">Tickets</button>
+</nav></header>
+<section id="window" aria-label="View through the coach window">
+<canvas id="scene" width="1200" height="480" role="img" aria-label="The bridge at Last Lock"></canvas>
+<div class="status"><span id="chip"></span><span id="readout"></span></div>
+<div class="meter"><i id="track"></i></div></section>
+<div class="aisle"><button id="left" aria-label="Walk to the rear">← Rear</button>
+<input type="range" id="slider" aria-label="Position in the aisle" min="0" max="200" value="100" step="1">
+<button id="right" aria-label="Walk to the front">Front →</button></div>
+<div id="deck"><div aria-live="polite"><span id="actor"></span><h1 id="title">The Other Side of the Glass</h1>
+<p id="story"></p><div id="hint"></div></div><div id="options"></div></div>
+<aside hidden id="book"><b>Field notes</b><ul id="entries"></ul></aside>
+<footer><span>04 &nbsp; &nbsp; Last Lock &nbsp; / &nbsp; Bridge Street &nbsp; / &nbsp; Northlight</span><span id="save"></span></footer>
+<noscript>Enable JavaScript to ride the Four.</noscript>
+</main>
+<script>
+'use strict'
+const $viaduct63=(()=>{
+// Route Four. Coordinates are metres, angles about Y, local +X faces forward.
+// Keep feet and both camera control points in the Last Lock coach frame.
+// The same rigid transform carries them through the turn and the viaduct.
+const F=u=>u<=0?0:u>=1?1:u>.5?1-F(1-u):u*u*u*(10+u*(-15+6*u))
+const D=u=>u<=0||u>=1?0:30*u*u*(1-u)*(1-u)
+const pi=Math.PI
+const time=(t,n,d)=>F((t-n)/d)
+const offset=route=>{
+ if(route==='steps')return -20
+ if(route==='train')return 12
+ throw new RangeError('Unknown crossing')
+}
+const schedule63=Object.freeze({shut:1.55,lift:2.4,turn:7.6,straight:21.6,drive:25,signal:42,points:61,stop:76,open:78.4})
+function road63(route,s){
+ const d=offset(route),a=(s-37)/92
+ if(!Number.isFinite(s)||s<0||s>190)throw new RangeError('Outside the span')
+ return {x:-20-s,y:13.6,z:6+d*F(a),yaw:pi+Math.atan(d*D(a)/92)}
+}
+// Integrate the centre line once. Spin the wheels by arc length, including
+// the small extra distance through a bend. Both ends of the bend are flat.
+const length={}
+function mileage(route,s){
+ if(!length[route]){
+  const a=[0]
+  for(let i=0;i<920;i++){
+   const slope=offset(route)*D((i+.5)/920)/92
+   a.push(a[i]+.1*Math.hypot(1,slope))
+  }
+  length[route]=a
+ }
+ const a=length[route]
+ if(s<=37)return s
+ if(s>=129)return 37+a[920]+s-129
+ const t=(s-37)*10,i=Math.min(919,Math.floor(t))
+ return 37+a[i]+(a[i+1]-a[i])*(t-i)
+}
+function pose63(route,t){
+ if(!Number.isFinite(t))throw new RangeError('Crossing time')
+ const {shut,lift,turn,straight,drive,signal,points,stop,open}=schedule63
+ const doors=1-time(t,0,shut)+time(t,stop+.85,open-stop-.85)
+ const ramp=1-time(t,shut,lift-shut)+time(t,stop,.85)
+ const atHome=t<=0,landed=t>=open
+ // All conversations happen at rest. Players can wait indefinitely.
+ const [start,finish,s,span]=t<signal?[drive,signal,0,57]:
+  t<points?[signal,points,57,88]:[points,stop,145,45]
+ const u=(t-start)/(finish-start)
+ const distance=s+span*F(u)
+ const end=road63(route,distance)
+ const speed=span*D(u)/(finish-start)*Math.hypot(1,offset(route)*D((distance-37)/92)/92)
+ const travel=mileage(route,distance)
+ const a=time(t,turn,straight-turn)
+ const deck=t<turn?2.10+4.78*time(t,lift,turn-lift):
+  t<straight?6.88+4.88*a:11.76+1.84*time(t,straight,drive-straight)
+ const centre=t<drive?{x:-20,y:deck,z:9-3*a,yaw:pi*a}:end
+ return {...centre,t,route,doors,ramp,atHome,landed,distance,speed,travel,wheel:-travel/.52,
+  canBoard:atHome||landed,turntable:{x:-20,y:deck,z:9-3*a,yaw:pi*a}}
+}
+function carry63(p,x,y,z){
+ const c=Math.cos(p.yaw),s=Math.sin(p.yaw)
+ return {x:p.x+c*(x+20)+s*(z-9),y:p.y+(y-2.10),z:p.z-s*(x+20)+c*(z-9)}
+}
+function local63(p,x,y,z){
+ const c=Math.cos(p.yaw),s=Math.sin(p.yaw)
+ return {x:-20+c*(x-p.x)-s*(z-p.z),y:2.10+(y-p.y),z:9+s*(x-p.x)+c*(z-p.z)}
+}
+function lens63(p,shot){
+ const [x,y,z,tx,ty,tz,fov]=shot
+ const a=carry63(p,x,y,z),b=carry63(p,tx,ty,tz)
+ return [a.x,a.y,a.z,b.x,b.y,b.z,fov]
+}
+// The vehicle may stop to let a player inspect the street. The turntable
+// remains behind the bus once it has aligned with the fixed span.
+function place63(group,p){
+ const o=carry63(p,0,0,0)
+ group.position.set(o.x,o.y,o.z)
+ group.rotation.y=p.yaw
+}
+function advanceClock63(t,dt,hold=schedule63.open){
+ if(![t,dt,hold].every(Number.isFinite)||t<0||t>schedule63.open||dt<0)
+  throw new RangeError('Bad timetable')
+ return Math.max(t,Math.min(schedule63.open,hold,t+dt))
+}
+
+return {schedule63,road63,pose63,carry63,local63,lens63,place63,advanceClock63}
+})()
+const $glass63=(()=>{
+// The Other Side of the Glass. Stationary scenes on a live moving route.
+// Recover the scene from validated visits. A player's walking position and
+// elapsed travel time are separate from irrevocable dialogue choices.
+const {schedule63,pose63,local63}=$viaduct63
+const {drive,signal,points,open}=schedule63
+const cases63=[
+ {route:'steps',visitor:'vivian',mark:'stamp',answer:'hinge',room:true,repair:false,paid:false,beth:true},
+ {route:'train',visitor:'graham',mark:'pocket',answer:'outside',room:false,repair:false,paid:true,beth:false},
+ {route:'train',visitor:'vivian',mark:'pocket',answer:'inside',room:false,repair:true,paid:false,beth:false},
+ {route:'steps',visitor:'graham',mark:'stamp',answer:'outside',room:false,repair:true,paid:false,beth:true}
+]
+function history63(fare,windows){
+ if(!fare||!windows)return null
+ const {route,mark,repair,room}=fare
+ const {visitor,answer,decision,way}=windows
+ if(!['steps','train'].includes(route)||!['stamp','pocket'].includes(mark)||
+   !['vivian','graham'].includes(visitor)||!['hinge','outside','inside'].includes(answer)||
+   typeof room!=='boolean'||typeof repair!=='boolean')return null
+ return {route,mark,repair,room,visitor,answer,paid:decision==='speak',beth:way==='beth'}
+}
+const aisle63=i=>-25+i*.05
+const stations63={rear:14,front:188,partition:159,window:73,gate:111,centre:100}
+const pin63={x:-21.35,z:10.39}
+const board63={x:-28.85,z:-32}
+function alignment63(p,i){
+ const b=local63(p,board63.x,15.5,board63.z)
+ const x=aisle63(i)
+ return (pin63.x-x)/(pin63.z-9)-(b.x-x)/(b.z-9)
+}
+function best63(p){
+ let best=0
+ for(let i=1;i<=200;i++)if(Math.abs(alignment63(p,i))<Math.abs(alignment63(p,best)))best=i
+ return best
+}
+function aim63(s,choice){
+ if(!choice?.[2])return null
+ if(choice[2]==='sight')return best63(pose63(s.origin.route,s.row.until))
+ return stations63[choice[2]]
+}
+function reach63(s,choice,i){
+ if(!Number.isInteger(i)||i<0||i>200||!choice)return false
+ if(choice[2]==='sight')return Math.abs(alignment63(pose63(s.origin.route,s.row.until),i))<.043
+ const target=aim63(s,choice)
+ return target===null||Math.abs(target-i)<=10
+}
+const newGlass63=()=>({v:63,log:[]})
+function* crossing(s){
+ const {route,visitor,answer,paid,mark,repair,room,beth}=s.origin
+ const hatch=route==='steps',viv=visitor==='vivian'
+ const jo='Jo Hart',ada='Ada',lena='Lena Moss',me=repair?'Jo':'Eli',guest=viv?'Vivian':'Graham'
+ const note=x=>s.book.push(x)
+ let until=0
+ const say=(actor,text,choices=[['next','Continue']],view='street')=>({actor,text,choices,until,view})
+ const action=(text,label,place,view)=>say('',text,[['do',label,place]],view)
+ yield say('',repair?
+  'An hour later, Eli is at the Crown helping with the door. On the Four, Jo slips her phone into the clip beside the wheel. The call stays open.':
+  'The ticket machine prints a little black square. Jo draws a roof on it and slides it under the wiper.',
+  [['start',repair?'Take Jo’s seat':'Stand by the partition','front']],'driver')
+ yield say(jo,hatch?'Hatch Steps first. If they want the four minutes back they can put them on my sheet.':
+  'Straight to Northlight. The last local waits for a green light. It won’t wait for me.',[['rise','Close the doors and take the lift']],'driver')
+ until=drive
+ yield say('', 'At the top, the bridge light holds red. Jo sets the brake. Bridge Street hangs upside down in the canal.')
+ if(beth)yield say('Iris · radio','Tell Beth the seat’s hers again. And the cushion. We got it back with the boathook.')
+ if(repair)yield say('Eli · phone','The door’s off. Ada wants me to see something. You high enough to see Bridge Street?')
+ yield say(ada,answer==='hinge'?
+  'I’ve got the paint off in one strip. There’s a name on it. Starts with a six.':
+  answer==='inside'?'Turn the rubbing over. There’s something behind the little mark. A six, I thought.':
+  'I put tracing paper over the pairs of cuts. I get a six when I fold it down the middle.')
+ yield say('Eli'+(repair?' · phone':''),'You used to write the G in Graham like that.')
+ yield say(ada,'I used to wet the bed, too. Can you see a stop with a G on it?')
+ const who=yield say(jo,'There’s a brass line down one of the side windows. Line it up with the break in the houses.',[
+   ['alone',repair?'Set the parking brake and look':'Look for it yourself'],
+   ['ask',viv?'Ask Vivian what she can see':'Ask Graham to read the lettering',viv?'rear':'front']
+ ])
+ if(who==='ask')yield say(guest,viv?'We did a whole kitchen there. Get down low. The old letters are under the new ones.':
+  'The new board’s on the roof. The old one was at my eye level. Give it a foot for the hat.')
+ else yield say('',mark==='stamp'?'The old letters read backwards in the ticket punch. Two panes of glass.':
+  'The gate number on the transfer puts the old stop on the far side of the bridge.')
+ yield action('Slide along the aisle. Bring the brass seam over the white gap between the two houses.','Read the old enamel','sight','sight')
+ yield say('','GARDEN GATE. Below it, the enamel has chipped away around a screw. Someone has put the six back in white paint.',undefined,'board')
+ const disclose=yield say(ada,'Is it there?',[
+  ['letters','Read her the whole sign'],
+  ['shape','Describe the chipped paint first']
+ ],'board')
+ if(disclose==='letters'){
+  yield say(me,'Garden Gate. There’s a six under it.')
+  yield say(ada,'I get off there every day. Give me a second.')
+ }else{
+  yield say(me,'There’s a screw through the loop. Somebody painted round it.')
+  yield say(ada,'Give me a second. I want to ask her something while she’s awake.')
+ }
+ yield say('','The handset goes on a table. The sound of a spoon going round a cup comes through the wood.')
+ yield say(ada,'She wants to know whether you’re still holding on.')
+ if(repair)yield say('Eli · phone','Yes. Tell her yes.')
+ else yield say('Eli','I am.')
+ if(disclose==='shape')yield say(ada,'I have to get off at that stop, Eli. Every day.')
+ const proof=yield say(ada,'You can have the letters. Leave my journey out of your book.',[
+  ['copy','Trace the letters on a ticket','window'],
+  ['voice','Let Ada keep the only copy','partition']
+ ])
+ s.paper=proof==='copy'
+ note(s.paper?'Three letters from the enamel. The ticket is folded in my pocket.':'Ada has the letters. I kept the ticket blank.')
+ if(who==='ask'&&disclose==='letters')yield say(guest,viv?'Go on, I’ll turn round.':'I’ve forgotten it. The name, I mean.')
+ yield say(jo,'Clear to the signal. Everybody holding on?',[['go','Cross the lock',repair?'front':null]])
+ until=signal
+ yield say('', 'A launch is waiting below the bridge. A young man on the open deck has a little square net on a stick.',undefined,'net')
+ yield say(lena,'He knows. I told him the fish died on Thursday.',undefined,'net')
+ yield say(jo,'You’ve got till the light changes. It’s a very long light.',undefined,'net')
+ yield say(lena,'We’ve cleared Mum’s whole flat. He’s twenty and all he wanted was that tank. I couldn’t tell him I’d given the fish away.',undefined,'net')
+ yield say(lena,'I need him to leave the tank where it is. Last time he tried to move it, the bottom came out.',undefined,'net')
+ const routes=[['call','Offer the launch channel','front'],['write',s.paper?'Offer the back of the tracing':'Offer the blank ticket','rear']]
+ const message=yield say(lena,'He can see us. He can’t hear me.',routes,'net')
+ s.message=message
+ let paper=proof,channel=null
+ if(message==='call'){
+  channel=yield say('','The cream key opens every speaker. Green calls the wheelhouse. The master would have to go and fetch him.',[
+   ['deck','Cream · Let her speak now','front'],['master','Green · Ask him to come inside','front']
+  ],'radio')
+  if(channel==='deck'){
+   yield say(lena,'Leave the tank in the galley, darling. It’s too heavy. It took the pair of us to get it on board.',undefined,'radio')
+   yield say('Launch master','Lena, he’s stood right under the speaker. You’ve got the rest of us too.',undefined,'radio')
+   note('Lena spoke to her son over the open channel. Every seat heard.')
+  }else{
+   yield say('Launch master','I can send him up. You’ll have to catch him on the other set. Past that signal I lose the front of your bus.',undefined,'radio')
+   yield action('Lena winds the cord around her palm as she walks. The rear set lights up green.','Pick up behind the back seat','rear','radio')
+   yield say(lena,'About your gran’s fish. I thought it’d be easier if I said he’d died.',undefined,'radio')
+   yield say('Lena’s son · private','Mum. We did that one with the dog.',undefined,'radio')
+   yield say(lena,'Leave the tank on board, will you?',undefined,'radio')
+   note('Lena told her son about the fish on the rear handset. The master stepped outside.')
+  }
+ }else{
+  if(s.paper){
+   paper=yield say(lena,'Those letters show right through. Has he got to see them?',[
+    ['tear','Tear off the tracing. Keep the strip.'],['fold','Fold the letters inside. Give her the whole ticket.']
+   ],'card')
+   s.paper=paper==='tear'
+  }
+  if(paper==='tear')yield say('', 'There’s room for one word. Lena writes LEAVE and draws a square with a wavy line across it.',undefined,'card')
+  else yield say('', 'Lena writes LEAVE THE TANK. She dots the full stop so hard the pencil goes through.',undefined,'card')
+  yield action('Her son leans out. The reflection of the aisle lamp runs right across the paper.','Shade the ticket against the glass','window','card')
+  yield say('', 'He raises the net to his face. Through the green mesh his mouth makes the same words twice.',undefined,'net')
+  note(s.paper?'Lena took the blank half. I kept the torn edge.':'Lena kept the paper. Only her son saw the message.')
+ }
+ yield say(jo, hatch?'I need the whole aisle clear when I back out of the Steps.':'Train’s on the platform. Put your bag by the doors.',[['go','Wait for the points',repair?'front':null]])
+ until=points
+ const help=yield say(guest,viv?'Jo. Do you want a pair of eyes or some quiet?':'I used to have a sheet for this. One mark for each time you looked behind you.',[
+  ['eyes',repair?'Ask for eyes at the back':'Stand at the back glass','rear'],
+  ['quiet',repair?'Ask for a clear mirror':'Step out of her mirror','partition']
+ ])
+ if(help==='eyes')yield say(guest,viv?'I see your tail. I’ve got you all the way in.':'You’ve got a foot yet. Another six inches. That’ll do.')
+ else yield say('',viv?'Vivian tucks both feet under the seat. The right one presses a brake that isn’t there.':'Graham folds his paper into a shade and holds it against the little reading light over his seat.')
+ yield say(jo,'Thank you.',[['dock',hatch?'Pull up at Hatch Steps':'Pull up at Northlight',repair?'front':null]])
+ until=open
+ if(hatch){
+  yield say('', 'Thirty steps. On the last one the net catches under the handrail. Lena goes down one step to free it.')
+  yield say('Lena’s son',channel==='master'?'I’ve left it. You could’ve told me about the dog.':channel==='deck'?'Half the launch wants to know who got the fish.':paper==='tear'?'I know what a tank looks like, Mum.':'I KNOW. Look. I wrote it on this side for you.')
+  yield say(jo,'There goes your train.')
+  yield say(lena,'I know. Give us two singles.')
+  yield say('Lena’s son','I saw him in the window at the barber’s, you know. The black one with the torn fin.')
+  yield say(lena,'And you took the net?')
+  yield say('Lena’s son','He used to jump when I changed the water. I thought I’d show them how.')
+ }else{
+  yield say('', 'The launch peels away below the station. Her son is still by the rail.',undefined,'net')
+  yield say(message==='call'?'Lena’s son · radio':'',channel==='master'?'I’ll leave it here. I saw him at the barber’s on Tuesday. I was going to surprise you.':message==='call'?'I’ll leave it. You take the photograph off the fridge.':
+   'He holds up his phone. A photograph of the aquarium, already empty. Four little feet of pink felt on the bottom.',undefined,'net')
+  yield say(jo,'He’s going back on the launch. You’ve got one minute to change platforms.')
+ }
+ note(hatch?'Two singles from the Steps. Four minutes late.':'Lena made the train. Her son stayed on the launch.')
+ if(room)yield say(jo,'Tell them the room’s open. That’s the last favour I had. I was saving it for Christmas.')
+ if(hatch)yield say(jo,viv?'I’ll tell Mr Mercer to sit tight at Northlight. Forty minutes. Tell him it was me.':'I’ll ring Viv. Forty minutes at Northlight and a tub of stew going cold.')
+ if(paid)yield say('','The triangle on the empty seat is still good for a fare. Jo smooths a crease out with her thumbnail.')
+ if(repair)yield say('Eli · phone','We got it to swing. It stays wherever you let go of it.')
+ yield say(ada,disclose==='letters'?'Thanks for leaving it out. I still have to get to work.':'I asked her about the screw. She’d like the same one back, if it’s still there.')
+ yield action(s.paper?'Three pencilled letters on paper thin enough to see the light through.':'The ticket has gone. The pencil has left a groove in your palm.','Put away the pencil','front','driver')
+ return {route,visitor,repair,disclose,who,proof,paper,hasTracing:s.paper,help,message,
+  sonAboard:hatch,channel,publicCall:channel==='deck',emptyPaidSeat:paid,waitMinutes:hatch?40:0,
+  favourSpent:room,followUp:disclose==='letters'?'private':'screw'}
+}
+function readGlass63(origin,d=newGlass63()){
+ if(!origin||!history63(origin,origin)||typeof origin.paid!=='boolean'||typeof origin.beth!=='boolean'||
+  origin.paid&&origin.visitor!=='graham'||d?.v!==63||!Array.isArray(d.log)||d.log.length>80||Object.keys(d).length!==2)return null
+ const s={origin,book:[],from:0,row:null,paper:false}
+ const story=crossing(s)
+ let r=story.next()
+ for(const key of d.log){
+  if(r.done||!Array.isArray(key)||key.length!==2)return null
+  s.row=r.value
+  const c=r.value.choices.find(a=>a[0]===key[0])
+  if(!reach63(s,c,key[1]))return null
+  s.from=s.row.until
+  r=story.next(key[0])
+ }
+ return {...s,row:r.done?null:r.value,done:r.done,result:r.done?r.value:null}
+}
+function playGlass63(origin,d,key,i,t){
+ const s=readGlass63(origin,d)
+ if(!s?.row||!Number.isFinite(t)||t!==s.row.until)return false
+ const c=s.row.choices.find(a=>a[0]===key)
+ if(!reach63(s,c,i))return false
+ d.log.push([key,i])
+ return true
+}
+
+return {cases63,history63,aisle63,stations63,pin63,board63,alignment63,best63,aim63,reach63,newGlass63,readGlass63,playGlass63}
+})()
+const $coach63=(()=>{
+const {schedule63,advanceClock63,pose63}=$viaduct63
+const {newGlass63,readGlass63,playGlass63,cases63,reach63,aim63}=$glass63
+
+// Walking acts on a coach-local aisle. Independent of the browser, including
+// the portion between choosing an action and actually arriving there.
+function board63Game(n){
+ if(!Number.isInteger(n)||!cases63[n])return null
+ return restore63({case:n,d:newGlass63(),i:100,t:0,sky:0})
+}
+function restore63(v){
+ if(!v||!Number.isInteger(v.case)||!cases63[v.case]||
+  !Number.isFinite(v.i)||v.i<0||v.i>200||
+  !Number.isInteger(v.sky)||v.sky<0||v.sky>2||!Number.isFinite(v.t))return null
+ const h=cases63[v.case]
+ const s=readGlass63(h,v.d)
+ if(!s||v.t<s.from||v.t>(s.row?.until??schedule63.open))return null
+ return {case:v.case,d:v.d,i:v.i,t:v.t,sky:v.sky,s,walk:null}
+}
+const ticket63=g=>({case:g.case,d:g.d,i:g.i,t:g.t,sky:g.sky})
+const rolling63=g=>g.t<(g.s.row?.until??schedule63.open)
+const view63=g=>pose63(g.s.origin.route,g.t)
+function choose63(g,k){
+ if(!g?.s.row||!Number.isInteger(k))return 'ignore'
+ if(rolling63(g)){
+  if(k!==0)return 'ignore'
+  g.t=g.s.row.until
+  return 'stop'
+ }
+ const c=g.s.row.choices[k]
+ if(!c)return 'ignore'
+ const i=Math.round(g.i)
+ if(!reach63(g.s,c,i)){
+  const target=aim63(g.s,c)
+  if(target===null)return 'ignore'
+  g.walk=target
+  return 'walk'
+ }
+ g.walk=null
+ if(!playGlass63(g.s.origin,g.d,c[0],i,g.t))return 'ignore'
+ g.s=readGlass63(g.s.origin,g.d)
+ return g.s.done?'done':'choice'
+}
+function step63(g,dt,dir=0){
+ if(!Number.isFinite(dt)||dt<0||![-1,0,1].includes(dir))return
+ const end=g.s.row?.until??schedule63.open
+ if(rolling63(g)){
+  g.t=advanceClock63(g.t,dt,end)
+  if(g.s.origin.repair)return
+ }
+ if(dir){
+  g.walk=null
+  g.i=Math.max(0,Math.min(200,g.i+dir*dt*28))
+ }else if(g.walk!==null){
+  const dx=g.walk-g.i
+  g.i+=Math.sign(dx)*Math.min(Math.abs(dx),dt*35)
+  if(Math.abs(g.i-g.walk)<1e-6){g.i=g.walk;g.walk=null}
+ }
+}
+
+return {board63Game,restore63,ticket63,rolling63,view63,choose63,step63}
+})()
+const $street63=(()=>{
+// Small independent route player. Pinhole camera, local coach interior,
+// painter-sorted buildings and water. No WebGL or network required.
+const {carry63,road63}=$viaduct63
+const {view63,rolling63}=$coach63
+const {aisle63,board63,pin63}=$glass63
+const tau=Math.PI*2
+function random(seed){
+ return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+}
+const r=random(7402)
+const city=Array.from({length:210},(_,i)=>{
+ const band=i%3,w=9+r()*18
+ return {x:-391+Math.floor(i/3)*8.8,z:(i%2?1:-1)*(46+band*44+r()*23),w,h:14+r()**2*(47+band*66),
+   light:r()>.31,seed:i+13,sign:i%13===2?['H O T E L','FERRY','RIVER','MARINE','ROOMS'][i%5]:null}
+})
+const drops=Array.from({length:250},()=>[r(),r(),.4+r(),r()*9])
+const wave=Array.from({length:280},()=>[r(),r(),r(),r()])
+const clamp=(a,b,c)=>Math.max(b,Math.min(c,a))
+function render63(c,g,t,forward=false){
+ const W=c.canvas.width,H=c.canvas.height
+ const p=view63(g),side=!forward||!rolling63(g),row=g.s.row
+ const player=aisle63(g.i),x0=side?player:-14.8
+ const o=carry63(p,x0,3.97,9),az=p.yaw+(side?0:Math.PI/2)
+ const C=Math.cos(az),S=Math.sin(az)
+ const lean=side?Math.max(0,1-Math.abs(p.distance-57)/16):0
+ const F=Math.min(.79*W,(1.32-.40*lean)*H),Y=(.51-.245*lean)*H,mid=W*.5
+ const point=(x,y,z)=>{
+  const dx=x-o.x,dz=z-o.z,d=S*dx+C*dz
+  if(d<.2)return null
+  return {x:mid+F*(S*dz-C*dx)/d,y:Y-F*(y-o.y)/d,k:F/d,d}
+ }
+ const local=(x,y,z)=>{const q=carry63(p,x,y,z);return point(q.x,q.y,q.z)}
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+ const line=(x,y,a,b,col,v=1)=>{c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=v;c.stroke()}
+ const ellipse=(x,y,a,b,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fill()}
+ function poly(points,color){
+  c.beginPath()
+  points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
+  c.closePath();c.fillStyle=color;c.fill()
+ }
+ function label(txt,x,y,size,color,align='center'){
+  c.font='600 '+size+'px ui-monospace, monospace';c.textAlign=align;c.fillStyle=color;c.fillText(txt,x,y)
+ }
+ function bar(x,y,w,h,colors){
+  const grad=c.createLinearGradient(x,y,x,y+h)
+  colors.forEach((v,i)=>grad.addColorStop(i/(colors.length-1),v))
+  rect(x,y,w,h,grad)
+ }
+ function glow(x,y,size,col){
+  const grad=c.createRadialGradient(x,y,0,x,y,size)
+  grad.addColorStop(0,col);grad.addColorStop(1,'transparent');rect(x-size,y-size,size*2,size*2,grad)
+ }
+ const cold=g.sky===1,clear=g.sky===2
+ const sky=clear?['#081020','#294254','#e49162']:cold?['#324057','#648198','#b9ceca']:['#081725','#235060','#699799']
+ bar(0,0,W,Y,sky);bar(0,Y,W,H-Y,[sky[2],'#234554','#071622','#030c14'])
+ glow(W*.75,H*.35,.47*W,clear?'#ff86538a':'#47fff336')
+ for(const [x,y,a,b] of wave){
+  const l=(x*W+t*(b+1)*2)%W,h=Y+y*y*(H-Y)
+  rect(l,h,1+W*.063*y*a,1.3,b<.08?'#efa96953':'#9ededc26')
+ }
+ const visible=[]
+ for(const b of city){
+  const q=point(b.x,0,b.z)
+  if(q&&q.x+q.k*b.w>0&&q.x-q.k*b.w<W)visible.push({b,...q})
+ }
+ visible.sort((a,b)=>b.d-a.d)
+ for(const {b,x,y,d,k} of visible){
+  const h=b.h*k,w=b.w*k,u=x-w/2,v=y-h,j=random(b.seed)
+  const far=d>135,light=b.light?'#ffc384':'#81ede3'
+  c.globalAlpha=clamp(1-d/(cold?230:395),.21,1)
+  rect(u,v,w,h,far?'#294859':'#102633')
+  rect(u+w*.68,v,w*.32,h,far?'#375461':'#1e414d')
+  rect(u+w*.42,v-k*2,w*.45,k*2,'#153645')
+  rect(x,v-k*7,1,7*k,'#142532')
+  if((t+b.seed)%3<2)rect(x-1,v-k*7,3,2,'#ff6f48')
+  for(let level=1;level<b.h/3.4;level++)for(let m=0;m<5;m++){
+   if(j()>.37)continue
+   rect(u+w*(.055+.121*m),v+level*k*3.38,w*.071,Math.max(.9,k*.64),j()>.33?light+'87':'#83c1da68')
+  }
+  if(b.sign&&w>44){
+   rect(u+.08*w,v+6*k,w*.93,3.3*k,'#142630')
+   label(b.sign,u+w*.52,v+8.25*k,Math.min(w*.125,k*2.1),light)
+   glow(x,v+7*k,w,light+'39')
+  }
+  if(j()>.58){
+   const h2=w*1.25
+   bar(x-w*.09,y,w*.18,h2,[light+'65',light+'00'])
+  }
+ }
+ c.globalAlpha=1
+ if(cold)bar(0,0,W,H,['#88aeb118','#aac7c55c','#9bc8cb24'])
+ for(let i=0;i<7;i++){
+  const a=point(64-((t*(7+i)+i*72)%451),22+i*8,(-1)**i*(45+i*7))
+  if(!a||a.x<-100||a.x>W+100)continue
+  const k=a.k
+  poly([[a.x-4*k,a.y],[a.x-2*k,a.y-k],[a.x+2*k,a.y-k],[a.x+5*k,a.y],[a.x+3*k,a.y+.49*k],[a.x-3*k,a.y+.42*k]],'#0a202a')
+  line(a.x+2*k,a.y,a.x+6*k,a.y,'#b5fff7',1.55);glow(a.x+4*k,a.y,k*5,'#80fff371')
+ }
+ // A real stop on both sides of the crossing. Wet glass can be read
+ // against the dark piers of the canopy and its row of fluorescents.
+ function landing(x,y,z,name,colour){
+  const a=point(x,y,z)
+  if(!a||a.d<3||a.d>37||Math.abs(a.x-mid)>W+10*a.k)return
+  const k=a.k,l=a.x,h=a.y
+  const warm=colour==='#ffb067'
+  rect(l-12*k,h+1.94*k,24*k,3.2*k,'#11212c')
+  rect(l-12*k,h+1.87*k,24*k,.065*k,colour)
+  for(let i=-3;i<=3;i++){
+   const dx=l+i*3.6*k
+   rect(dx-1.56*k,h-1.32*k,3.1*k,3.06*k,'#1f444bb0')
+   rect(dx-1.56*k,h-1.32*k,.12*k,3.14*k,'#132733')
+   rect(dx+1.45*k,h-1.32*k,.06*k,3.18*k,'#385a62')
+   for(let j=0;j<3;j++)rect(dx-1.56*k,h+(.27+j*.09)*k,3.1*k,.029*k,'#9bd7d95a')
+   if(i%2)rect(dx-1.43*k,h-1.36*k,2.8*k,.06*k,'#fff5d5')
+   if(i===1||i===-2){
+    rect(dx-1.3*k,h+1.18*k,2.6*k,.19*k,'#0e1c29')
+    for(const leg of [-1,1])rect(dx+leg*k,h+1.3*k,.09*k,.5*k,'#15252a')
+   }
+   rect(dx-1.73*k,h-2.03*k,.18*k,4*k,'#071824')
+   rect(dx-1.68*k,h-1.94*k,.03*k,3.38*k,colour)
+  }
+  rect(l-12*k,h-2.5*k,24*k,.51*k,'#0b1a25');rect(l-12*k,h-2.09*k,24*k,.049*k,colour)
+  const xx=l-2.65*k
+  rect(xx-1.35*k,h-3.98*k,2.7*k,5.84*k,'#0e1a23')
+  rect(xx-1.28*k,h-3.94*k,2.5*k,3.86*k,warm?'#883720':'#23606e')
+  rect(xx-1.23*k,h-3.90*k,2.4*k,3.76*k,'#142732')
+  label('04',xx,h-1.55*k,k*1.72,colour)
+  label('E B B',xx,h-.65*k,k*.45,'#faf2dd')
+  for(let j=0;j<11;j++)rect(xx-1.2*k,h+(.19+j*.134)*k,2.39*k,.033*k,'#3a5158')
+  rect(l-1.1*k,h-1.22*k,6.26*k,1.17*k,'#07111c')
+  rect(l-1.1*k,h-1.22*k,.09*k,1.17*k,colour)
+  label(name,l+2.02*k,h-.4*k,.74*k,colour)
+  glow(l+2*k,h-.37*k,5*k,colour+'3a')
+  glow(xx,h-2*k,k*4,colour+'54')
+  for(const j of [-1,1]){
+   const u=l+j*5.24*k
+   rect(u-.05*k,h-4.12*k,.1*k,5.9*k,'#102230')
+   rect(u-.24*k,h-4.1*k,.48*k,.92*k,'#0b111d')
+   const lamp=p.landed?'#87fbd9':'#ff653c'
+   ellipse(u,h-3.72*k,.127*k,.127*k,lamp)
+   glow(u,h-3.72*k,1.8*k,lamp+'9c')
+  }
+  for(let i=0;i<9;i++){
+   const dx=l+(i*.65+.39)*k
+   line(dx,h+2.3*k,dx+.3*k,h+1.99*k,colour+'95',.12*k)
+  }
+ }
+ if(side){
+  if(p.distance<25)landing(-19,4.3,21,'LAST LOCK','#ffb067')
+  if(p.distance>158){
+   const end=p.route==='steps'
+   landing(-211,15.8,end?-25:7,end?'HATCH STEPS':'NORTHLIGHT',end?'#ffb067':'#86eee4')
+  }
+ }
+ const board=point(board63.x,15.5,board63.z)
+ if(board&&board.x> -W&&board.x<2*W){
+  const b=board,x=b.x,y=b.y,k=b.k
+  rect(x-k*16,y-k*13,k*15.4,33*k,'#102432');rect(x+.6*k,y-17*k,15.7*k,37*k,'#152935')
+  for(let j=-2;j<=3;j++)for(const a of [-1,1]){
+   const s=x+a*9*k
+   rect(s-5*k,y+j*4*k,10*k,2*k,'#0c1e28')
+   for(let i=0;i<5;i++)rect(s+(-4.8+2*i)*k,y+j*4*k+.2*k,k*1.62,k*1.54,(i+j*2+a)%3?'#1f3741':'#cd9058')
+  }
+  rect(x-.6*k,y-9*k,1.2*k,19*k,'#ffffe8')
+  rect(x-8*k,y-k,16*k,2.8*k,'#0c191f')
+  label(row?.view==='board'?'GARDEN GATE':'G   /   06',x,y+k,1.58*k,'#ffcb80')
+  glow(x,y,11*k,'#ffcd7139')
+ }
+ if(!side){
+  // A continuous deck even at the split. Draw back to front.
+  let prev=null
+  for(let i=190;i>=0;i-=2){
+   const q=road63(p.route,i),left=point(q.x,13.6,q.z-2.85),right=point(q.x,13.6,q.z+2.85)
+   if(left&&right&&prev){
+    poly([[left.x,left.y],[right.x,right.y],[prev[1].x,prev[1].y],[prev[0].x,prev[0].y]],i%8?'#17303a':'#1b3540')
+    for(const [j,b] of [left,right].entries()){
+     line(b.x,b.y,prev[j].x,prev[j].y,'#faad61',Math.max(1,b.k*.065))
+     line(b.x,b.y-b.k,prev[j].x,prev[j].y-prev[j].k,'#7fdbd8',Math.max(1,b.k*.041))
+     if(i%8===0)line(b.x,b.y,b.x,b.y-b.k,'#0d1b22',b.k*.14)
+    }
+   }
+   prev=left&&right?[left,right]:null
+  }
+ }else{
+  const signal=point(-77,11,-16)
+  if(signal&&signal.x> -W&&signal.x<2*W){
+   const {x,y,k}=signal
+   poly([[x-11*k,y+6*k],[x+11*k,y+6*k],[x+7*k,y+10*k],[x-10*k,y+10*k]],'#122333')
+   rect(x-9*k,y+3*k,11*k,3*k,'#213b45');rect(x-8*k,y+3.5*k,9*k,1.2*k,'#ffaa6d')
+   rect(x-2*k,y-3*k,.18*k,6*k,'#0e1e2a');glow(x-2*k,y-3*k,k*4,'#ff594d98')
+   ellipse(x+4*k,y+3.5*k,.54*k,.62*k,'#071820');rect(x+3.36*k,y+4*k,k*1.32,2*k,'#dc824e')
+   line(x+4*k,y+4*k,x+5*k,y+k,'#dbb58a',.09*k)
+   rect(x+4.6*k,y,.82*k,k,'#a8efcfa9')
+   for(let j=-8;j<9;j++)line(x+j*k,y+5*k,x+j*k,y+6*k,'#101d21',k*.046)
+   line(x-8*k,y+5*k,x+8*k,y+5*k,'#fff0c3',k*.052)
+   label('RETURN',x,y+7.83*k,1.13*k,'#f7d591')
+   rect(x-8*k,y+4.8*k,4*k,k*.36,'#acc6bd')
+   glow(x+4.82*k,y+.3*k,2.44*k,'#73ffcf6e')
+   glow(x,y+8*k,9*k,'#edab6b43')
+  }
+ }
+ // Droplets stay on this pane while the houses move past it.
+ if(!clear)for(const [u,v,a,b] of drops){
+  const x=((u+(side?player:0)*.09+4)%1)*W,y=((v+t*(cold?.004:.022)*a)%1)*H
+  line(x,y,x+a*.72,y+a*(cold?1.4:5),b<5?'#d0eeef42':'#0c1e3565',a*.69)
+ }
+ bar(0,0,W,H,['#031016c2','#19323c00','#0a182151'])
+ if(side){
+  for(const x of [-25.91,-23.43,-19.68,-17.42,-16.09,-14.29]){
+   const a=local(x,4,10.45)
+   rect(a.x-a.k*.034,0,a.k*.068,H,'#07141d')
+   rect(a.x-a.k*.034,0,2,H,'#7ca6a48a')
+  }
+  for(const sign of [-1,1]){
+   const a=local(-15.19+sign*(.45+.9*p.doors),4,10.49)
+   const w=.90*a.k
+   rect(a.x-w/2,0,w,H,'#182c3d59')
+   rect(a.x-w/2,0,.037*a.k,H,'#111c24')
+   rect(a.x+w/2,0,.037*a.k,H,'#09131b')
+   rect(a.x+sign*w*.35,H*.19,4,H*.65,'#f3b75a')
+  }
+  const a=local(pin63.x,4,pin63.z),x=a.x
+  line(x,H*.14,x,H*.82,row?.view==='board'?'#edc57724':'#edc577',2)
+  if(row?.view!=='board')for(let i=-6;i<=6;i++)rect(x,Y+i*H*.036,i%3===0?14:6,1.4,'#ffdd9f')
+  if(row?.view==='sight'&&board){
+   const b=clamp(board.x,W*.06,W*.94)
+   line(b,H*.28,b,H*.65,'#ecfffd',2)
+   poly([[b,H*.3],[b-7,H*.26],[b+7,H*.26]],'#ecfffd')
+  }
+  // Seat backs, coats and passengers stay with the frame.
+  function passenger(ix,coat,hair,empty){
+   const a=local(ix,3.55,10.14),x=a.x,k=Math.min(H*.88,a.k),y=a.y
+   if(x+k<0||x-k>W)return
+   if(!empty){
+    poly([[x-.36*k,y+.75*k],[x-.31*k,y+.21*k],[x-.13*k,y+.09*k],[x+.11*k,y+.1*k],[x+.32*k,y+.19*k],[x+.41*k,y+.65*k]],coat)
+    ellipse(x,y,.134*k,.17*k,'#bd8061')
+    ellipse(x-.017*k,y-.028*k,.141*k,.157*k,hair)
+    poly([[x+.09*k,y-.07*k],[x+.15*k,y+.003*k],[x+.11*k,y+.035*k]],'#d3916d')
+    line(x+.15*k,y+.13*k,x+.29*k,y+.19*k,'#f1b269',2.2)
+   }
+   rect(x-.34*k,y+.32*k,.68*k,.92*k,'#081923');rect(x-.34*k,y+.32*k,.68*k,.018*k,'#39616c')
+   if(empty&&g.s.origin.paid)poly([[x,y+.34*k],[x+.09*k,y+.54*k],[x-.09*k,y+.54*k]],'#f2d7a4')
+  }
+  passenger(-24.74,'#833d32','#261d23',g.s.origin.visitor!=='vivian')
+  passenger(-17.92,'#435958','#24252c',false)
+  if(g.s.origin.visitor==='graham')passenger(-16.64,'#293d4b','#a2a39a',false)
+ }
+ bar(0,0,W,.114*H,['#061118','#0f222a','#31434a','#0c1a21'])
+ rect(W*.055,H*.099,W*.89,H*.007,'#d1b286')
+ bar(0,H*.843,W,H*.16,['#38505c','#152632','#061219','#03090d'])
+ line(0,H*.847,W,H*.847,'#89a4a8',1.5)
+ if(side&&row?.view==='card'&&!rolling63(g)){
+  c.save();c.translate(W*.51,H*.68);c.rotate(-.09)
+  const u=Math.min(W*.29,H*.54)
+  rect(-u/2,-u*.2,u,u*.4,'#eee0bc')
+  label('04    •    LAST LOCK',0,-u*.09,.047*u,'#77342e')
+  label(g.s.paper?'LEAVE   ~':'LEAVE THE TANK',0,u*.077,.091*u,'#143143')
+  c.restore()
+ }
+ if(row?.view==='radio'&&!rolling63(g)){
+  rect(mid-.32*H,H*.62,.64*H,.24*H,'#18232b')
+  for(const s of [-1,1]){
+   rect(mid+(.14*s-.12)*H,H*.67,.24*H,.12*H,s<0?'#ffdea2':'#52a795')
+   label(s<0?'DECK':'MASTER',mid+.14*H*s,H*.747,H*.042,'#172123')
+  }
+ }
+}
+
+return {render63}
+})()
+const $ride63=(()=>{
+const {view63,step63,choose63,rolling63,restore63,ticket63,board63Game}=$coach63
+const {cases63,reach63,aim63,alignment63}=$glass63
+const {render63}=$street63
+
+function ride63(doc,win){
+ const el=id=>doc.getElementById(id)
+ const canvas=el('scene'),ctx=canvas.getContext('2d')
+ const weather=['Rain','Fog','Dawn']
+ const reduced=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ const readable=i=>cases63[i].route==='steps'?'Hatch Steps':'Northlight'
+ const slots=cases63.map((_,i)=>{
+  try{
+   const v=restore63(JSON.parse(win.localStorage.getItem('ebb.four.63.'+i)))
+   return v?.case===i?v:null
+  }catch{return null}
+ })
+ const key=g=>'ebb.four.63.'+g.case
+ let g=board63Game(0),menu=true,forward=false,held=0,last=0,clock=0,prev=-1,notes=false
+ let opts=[],dirty=false,again=false,lastSave=0
+ function write(){
+  if(menu)return
+  slots[g.case]=g
+  try{win.localStorage.setItem(key(g),JSON.stringify(ticket63(g)))
+   el('save').textContent='Saved on this device'}
+  catch{el('save').textContent='Memory only · keep this tab open'}
+  dirty=false
+ }
+ function update(){
+  const row=g.s.row,rolling=rolling63(g)
+  const lock=menu||g.s.done||(g.s.origin.repair&&rolling)
+  for(const id of ['slider','left','right'])el(id).disabled=lock
+  el('look').disabled=menu||!rolling
+  el('look').textContent=forward&&rolling?'Side':'Front'
+  el('notes').disabled=menu
+  el('home').disabled=menu
+  el('weather').textContent=weather[g.sky]
+  el('book').hidden=menu||!notes
+  el('entries').replaceChildren()
+  for(const s of g.s.book.length?g.s.book:['Nothing written yet.']){
+   const li=doc.createElement('li');li.textContent=s;el('entries').append(li)
+  }
+  el('title').hidden=!menu
+  let actor,story,actions
+  const dest=readable(g.case)
+  if(menu){
+   actor='A crossing in four versions'
+   story='The coach rises. A stop lost under three coats of paint is about to pass your window.'
+   actions=cases63.map((h,n)=>[(slots[n]?.s.done?'Revisit · ':slots[n]?'Resume · ':'')+readable(n)+'  /  '+(h.repair?'Jo':'Eli')+' + '+(h.visitor==='vivian'?'Vivian':'Graham'),()=>start(n)])
+   el('save').textContent='Independent route study · separate saves'
+   el('hint').textContent='Choose a ticket. Each remembers its own journey. Play in English with buttons or keys 1–4.'
+  }else if(g.s.done){
+   actor='End of the crossing · '+dest
+   const r=g.s.result
+   story=r.hasTracing?'A narrow strip of paper sticks to the inside of your cuff.':r.message==='call'?'The speaker clicks. Somewhere below, somebody forgets to hang up.':'A faint pencil mark on the glass. It runs the wrong way round.'
+   actions=again?[['Start this crossing again',()=>{slots[g.case]=null;start(g.case)}],['Keep my arrival',()=>{again=false;update()}]]:
+    [['Read the field notes',toggleNotes],['Return to tickets',back],['Replay this ticket',()=>{again=true;update()}]]
+   el('hint').textContent=again?'Starting again replaces this ticket’s progress.':r.sonAboard?'Hatch Steps · Two new fares.':'Northlight · Last local boarding.'
+  }else if(rolling){
+   const a=g.t,b=row.until
+   actor=a<25?'Last Lock · Coach lift':b===42?'Bridge Street':b===61?'The points':dest
+   story=a<25?'The wheels stay still. The street drops away.':b===42?'The lamps are coming on under the bridge.':b===61?'Jo takes the points at walking pace.':'The platform light catches the empty windows.'
+   actions=[['Go straight to the stop',()=>act(0)]]
+   el('hint').textContent=g.s.origin.repair?'Jo is at the wheel. Switch views with V.':'Walk with the arrow keys or drag the aisle slider. V switches views.'
+  }else{
+   actor=row.actor||dest+' · 04'
+   story=row.text
+   actions=row.choices.map((c,k)=>[c[1],()=>act(k)])
+   el('hint').textContent=''
+  }
+  el('actor').textContent=actor;el('story').textContent=story
+  opts=actions
+  el('options').replaceChildren()
+  actions.forEach(([name,run],k)=>{
+   const b=doc.createElement('button'),tag=doc.createElement('kbd'),txt=doc.createElement('span')
+   tag.textContent=String(k+1);txt.textContent=name
+   b.append(tag,txt);b.addEventListener('click',run);el('options').append(b)
+  })
+  detail()
+ }
+ function detail(){
+  const p=view63(g),rolling=rolling63(g),row=g.s.row
+  el('slider').value=String(Math.round(g.i))
+  el('track').style.width=(100*g.t/78.4)+'%'
+  el('chip').textContent=menu?'04  /  Last Lock':(g.s.origin.repair?'Jo':'Eli')+'  ·  '+readable(g.case)
+  el('readout').textContent=menu?'First service':rolling?(g.t<25?'Deck '+p.y.toFixed(1)+' m':Math.round(p.speed*3.6)+' km/h'):
+   g.s.done?'Arrived':g.walk!==null?'Walking':g.i<58?'Rear':g.i>147?'Front':'Centre'
+  if(menu||g.s.done||rolling)return
+  const i=Math.round(g.i),show=row.view==='sight'
+  const near=row.choices.map(c=>reach63(g.s,c,i))
+  const hint=el('hint')
+  if(g.walk!==null)hint.textContent='Walking… Use the slider or the arrow keys to take over.'
+  else if(show){
+   const a=alignment63(p,i)
+   hint.textContent=near[0]?'Aligned. Read the sign.':(a>0?'Move towards the front →':'← Move towards the rear')+'  ·  '+Math.abs(aim63(g.s,row.choices[0])-i)*5+' cm to the seam'
+  }else if(near.includes(false))hint.textContent='Walk to a position, then choose again to act. No time limit.'
+  else hint.textContent=(row.choices.length===1?'E to continue':'Choose a reply')+'  ·  ← → to walk  ·  N for notes'
+  row.choices.forEach((c,k)=>{
+   const label=el('options').children[k].children[1]
+   const prefix=near[k]?'':show?'Align for me  ·  ':aim63(g.s,c)>i?'Walk forward  ·  ':'Walk back  ·  '
+   const v=prefix+c[1];if(label.textContent!==v)label.textContent=v
+  })
+  canvas.setAttribute('aria-label',show?hint.textContent:'Coach at '+readable(g.case)+'. '+row.text)
+ }
+ function toggleNotes(){notes=!notes;update()}
+ function back(){
+  if(menu)return
+  write();menu=true;again=false;notes=false;held=0;const sky=g.sky;g=board63Game(0);g.sky=sky;update()
+ }
+ function start(n){
+  const preset=g.sky
+  g=slots[n]||board63Game(n)
+  if(!slots[n])g.sky=preset
+  menu=false;notes=false;again=false;forward=false;g.walk=null;held=0
+  write();update()
+ }
+ function act(n){
+  const rolling=rolling63(g)
+  const r=choose63(g,n)
+  if(r==='ignore')return
+  if(rolling63(g)&&!rolling){
+   forward=g.t>=25
+   if(reduced)choose63(g,0)
+  }
+  if(r==='walk'&&reduced){g.i=g.walk;g.walk=null}
+  write();update()
+ }
+ function walk(k){
+  if(el('slider').disabled)return
+  if(reduced){g.i=k;g.walk=null}else g.walk=k
+  dirty=true;detail()
+ }
+ function changeSky(){g.sky=(g.sky+1)%weather.length;write();update()}
+ el('slider').addEventListener('input',()=>{
+  if(el('slider').disabled)return
+  g.i=Number(el('slider').value);g.walk=null;dirty=true;detail()
+ })
+ for(const [id,fn] of Object.entries({home:back,notes:toggleNotes,weather:changeSky,left:()=>walk(0),right:()=>walk(200),look:()=>{forward=!forward;update()}}))
+  el(id).addEventListener('click',fn)
+ win.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  const k=e.key.toLowerCase()
+  if(k==='arrowleft'||k==='arrowright'){
+   if(e.target===el('slider'))return
+   e.preventDefault();held=k==='arrowleft'?-1:1
+   if(!e.repeat&&!el('slider').disabled){step63(g,1/28,held);dirty=true}
+   return
+  }
+  if(e.repeat)return
+  if(/^[1-4]$/.test(k))opts[Number(k)-1]?.[1]()
+  if(k==='e'&&opts.length===1)opts[0][1]()
+  if(k==='n'&&!menu)toggleNotes()
+  if(k==='z')changeSky()
+  if(k==='v'&&rolling63(g)&&!menu){forward=!forward;update()}
+  if(k==='escape')back()
+ })
+ win.addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))held=0})
+ win.addEventListener('blur',()=>{held=0;write()})
+ win.addEventListener('pagehide',write)
+ function frame(now){
+  const dt=last?Math.min(.12,Math.max(0,(now-last)/1000)):0
+  last=now
+  if(!reduced)clock+=dt
+  if(!menu&&!g.s.done&&(g.walk!==null||held||rolling63(g))){
+   const rolling=rolling63(g),first=g.t<25,walking=g.walk!==null
+   step63(g,dt,held)
+   dirty=true
+   if(rolling!==rolling63(g)||first!==(g.t<25)){write();update()}
+   else if(walking&&g.walk===null)write()
+  }
+  if(dirty&&now-lastSave>900){write();lastSave=now}
+  if(now-prev>=30||prev===-1){
+   prev=now
+   const scale=Math.min(2,win.devicePixelRatio||1,1900/Math.max(1,canvas.clientWidth))
+   const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale))
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   if(!menu&&(rolling63(g)||held||g.walk!==null||dirty||el('readout').textContent==='Walking'))detail()
+   render63(ctx,g,clock,!menu&&forward)
+  }
+  win.requestAnimationFrame(frame)
+ }
+ update()
+ win.requestAnimationFrame(frame)
+}
+
+return {ride63}
+})()
+$ride63.ride63(document,window)
+</script></body></html>
