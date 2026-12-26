@@ -15,8 +15,8 @@ import {makeExchange52,firstExchange52} from './exchange52.js'
 import {details52} from './details52.js'
 import {testGlow52} from './signal52.mjs'
 import {makeSound51} from './sound51.mjs'
-import {deck53} from './pilot53.mjs'
-import {makeOrchard53,floor53,views53,orchardProps53} from './orchard53.js'
+import {deck53,floor53} from './pilot53.mjs'
+import {makeOrchard53,views53,orchardProps53} from './orchard53.js'
 import {makeGangway53} from './gangway53.js'
 import {makeJune53} from './june53.js'
 
@@ -33,7 +33,7 @@ function support53(b,x,z){
  return 2.1-(.7-b.heave)*(3.4-v)/1.81
 }
 function covered53(x,z){
- return x>1478.75&&z< -38.76&&z> -42.99||
+ return x>=1496.4&&x<=1517.5&&z< -39.1||x>1478.75&&z< -38.76&&z> -42.99||
   z< -44.3&&x>1465.9||z< -48.88
 }
 
@@ -306,17 +306,18 @@ function makeEvidence53(){
  return {root,update,dispose}
 }
 
-export function stage53(performer=null){
+export function stage53(performer=null,annex=null){
  const scene=new T.Scene(),V=T.Vector3,c=new T.PerspectiveCamera(57,16/9,.083,2000)
  const ferry=makeFerry51(T),iris=makeIris51(T),canal=makeCanal51(),pier=makePier51(),noise=makeSound51()
  const aces=makeAces51(),eli=performer||makeEli51(T)
  const gallery=makeGallery52(pier.root),eddie=makeEddie52(T),board=makeExchange52(),details=details52()
- const orchard=makeOrchard53(),bridge=makeGangway53(T),june=makeJune53(T)
+ const orchard=makeOrchard53(!!annex),bridge=makeGangway53(T),june=makeJune53(T)
  const bench=orchardProps53.operator,evidence=makeEvidence53()
  // Keep the V52 signal sequencer. Its old facade never enters the scene.
  const proxy=details.root.getObjectByName('Orchard Rise / glasshouse')
  const answers=proxy.getObjectByName('Orchard Rise / eleven answering windows')
  proxy.removeFromParent()
+ if(annex)scene.add(annex.root)
  scene.add(orchard.root,bridge.root,june.root,evidence.root)
  const shopLight=gallery.root.getObjectByName('Night flowers / walk-in shop').children.find(o=>o.isPointLight)
  const rest=firstExchange52(),op=props52.operator,panel=props52.panel
@@ -413,7 +414,7 @@ export function stage53(performer=null){
  function step(w,q,dt,feet){
   const {b,p,a:story,talk,seated}=w,where=deck53(w),t=b.time
   const shore=p.area==='orchard',story53=shore&&talk
-  const stop=story53&&w.orchard53?.place
+  const stop=story53&&(w.pool54?.place||w.orchard53?.place)
   const story52=talk&&!story53&&w.x52?.at?w.x52:null,beat=story52?.at,place=story52?.place
   const clock=q.clock||0,desk=w.desk52||rest,site=p.area==='west'&&p.x>1477.58
   const aboard=p.area==='boat',at=talk&&!story52&&!story53&&story.at
@@ -468,8 +469,9 @@ export function stage53(performer=null){
   const active=l&&l.actor===71&&speaks
   iris.root.visible=Math.abs(b.x-where.x)<42
   mark.set(where.x,where.y+1.57,where.z)
+  annex?.positionJune(w,june)
   if(june.root.visible){
-   const visiting=story53&&(Object.hasOwn(june.views,cut53)||stop==='graft')
+   const visiting=story53&&(Object.hasOwn(june.views,cut53)||stop==='graft'||stop==='lane'&&w.pool54?.done)
    const holding=cut53==='cup'||cut53==='offer'
    const gesture=!visiting?'rest':!juneSpeaks?'listen':cut53==='cups'?'rest':
     l?.gesture||(holding?cut53:cut53==='work'?'work':'talk')
@@ -499,7 +501,13 @@ export function stage53(performer=null){
   o.rotation.set(0,yaw+Math.PI,0)
   let show=false,fov=56
   let take=seated?'pilot':talk?'ward':'walk'
-  if(story53){
+  const insert=annex?.step(t,w,q,dt,mark,feet)
+  if(insert){
+   take=insert.name
+   fov=cut(insert.view)
+   if(insert.move)eye.lerp(aim,insert.move*(1-Math.exp(-.43*clock)))
+   if(insert.panel&&c.aspect<1.36)eye.lerp(aim,-(1.36/c.aspect-1))
+  }else if(story53){
    take=Object.hasOwn(june.views,cut53)||Object.hasOwn(views53,cut53)||
     Object.hasOwn(evidenceShots53,cut53)?cut53:'wide'
    fov=cut(june.views[take]||views53[take]||evidenceShots53[take])
@@ -678,15 +686,16 @@ export function stage53(performer=null){
    rim.position.copy(mark);rim.position.x+=.94;rim.position.y+=1.07;rim.position.z-=.79
    rim.intensity=inside?.32:1.6
   }
+  annex?.light(w,q,key,rim)
   canal.update(b,c,dt)
   const shelter=inside||shore&&covered53(eye.x,eye.z)||onSet&&(!seated||w.view!==0)
   rain(w,t,shelter)
-  noise.step(q.bus,b,{on:!q.mute&&!q.paused,shelter,feet,inside,tone:q.pulse,
+  noise.step(q.bus,b,{on:!q.mute&&!q.paused,shelter,feet:annex&&shore&&p.x>1488&&p.z< -39.1?0:feet,inside,tone:q.pulse,
    ring:!talk&&!site&&!shore&&context51(w).near==='phone',dt,listen:at==='water',voice:!!l&&(at!=='water'||!!active)})
  }
  function dispose(){
   if(closed)return
-  closed=true;noise.dispose()
+  closed=true;noise.dispose();annex?.dispose()
   for(const obj of [orchard,bridge,june,evidence,gallery,eddie,board,details,ferry,iris,pier,aces,canal,eli,...own])obj.dispose()
   scene.clear()
  }

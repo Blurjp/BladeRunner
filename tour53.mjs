@@ -14,8 +14,8 @@ export function arrive53(i,source=null){
  if(!w.seated||!actCase53(w,{keys:{}},'5')||!validCase53(w))throw Error('Missing berth')
  return w
 }
-export function tour53(i=0,decision='coSign',breakSeal=false,early=false){
- const w=arrive53(i),q={keys:{},clock:0,pulse:0,mute:true}
+export function tour53(i=0,decision='coSign',breakSeal=false,early=false,source=null){
+ const w=arrive53(i,source),q={keys:{},clock:0,pulse:0,mute:true}
  let frames=0,actions=0,saves=0
  function check(v,msg){
   if(!v)throw Error(msg+' at '+JSON.stringify([w.p,w.to,w.b.dock,w.orchard53?.at,q.walk?.id]))
@@ -23,6 +23,7 @@ export function tour53(i=0,decision='coSign',breakSeal=false,early=false){
  function save(){
   const snapshot=JSON.parse(JSON.stringify(w))
   check(validCase53(snapshot),'Save')
+  delete snapshot.active // A standalone Wren export does not include the campaign scene flag.
   const restored=readCase53({west53:snapshot})
   check(restored&&JSON.stringify(restored)===JSON.stringify(snapshot),'Restore')
   saves++
@@ -75,6 +76,7 @@ export function tour53(i=0,decision='coSign',breakSeal=false,early=false){
   let n=0
   while(!w.orchard53?.coda&&n++<12)yield* visit('g',caseContext53(w).goal)
   check(w.orchard53?.outcome===decision&&w.orchard53.coda,'Case')
+  yield 'caseDone'
   yield* visit('h','helm')
   check(w.seated,'Wheel')
   if(decision==='amend'){

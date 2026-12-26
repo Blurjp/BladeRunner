@@ -2,6 +2,46 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V54 · The Far Wall
+
+Rosa Flint has her back to the pool. She knows which lane is occupied by the sound the water makes against the steps.
+
+The Lowmere ticket from *Dry Weight* leads to Lark Baths. Follow Bridge Street past Stock & Scion, take a penny at the gate and look around the pool. The two towns keep different time. What gets said on the circuit depends on who can hear it. Once the gate prints a fare, there is a second story to find at the grafting table.
+
+### Play
+
+* **Standalone** · Open **Wren54.html** locally on desktop with WebGL 2. Keys **1–3** preview three histories from *Dry Weight*. Press **E** to commit. For an earlier start use **4–6** for *Dry Weight*, **7–9** for *The Long Ring* or **A–C** for *Change of Watch*. Local saves are separate from the campaign.
+* **Full campaign** · Open **D09.html**. Continue from the Dry Room after the call about the clocks. If you sailed back to West Pier, press **5** to plot Orchard Rise, then **G** at the helm. You can get up with **E** during an assisted crossing. At the far quay **G** finds the next lead. To begin this chapter from a new game choose **High Water → O → 0 → K → 9 → 0**, select **1–3**, press **G** and use **8** at Bay 2.
+* **Progress** · Use **P** to export before moving or renaming HTML files. Browsers can isolate saves by filename. Standalone **O** accepts Wren 51 through 54 and campaign exports with a Wren journey. The campaign accepts campaign saves through **Load save**. It cannot import a standalone save. When both local slots exist, the current edition takes precedence.
+
+### On foot
+
+Walk with **WASD**, run with **Shift** and look around by dragging or using the arrows. **G** follows a lead and **E** interacts. Take a detour with **1** to the penny gate, **2** to the café, **3** to the clocks or **4** to lane four. **7** leads up to June, **8** to the Dry Room, **9** to Stock & Scion, **0** to the motor house and **H** to Wren. The Lowmere coach is passing traffic.
+
+Use **←** or **→** to move the brass marker in quarter hours. Test the pin with **E**. After a failed attempt **A** offers assistance. At the pool, **1** taps and **2** holds. The switch waits as long as you need. **Esc** steps away. The clock position, unfinished signal and conversation resume when you return. **R** repeats a voice line, **K** opens field notes while exploring, **Z** changes weather and **L** saves and exits.
+
+### Reproduce the build
+
+The compact GitHub branch stores audio and larger models in verified packs. Run **python3 unpack25.py --verify** first. The full Git bundle already includes the unpacked assets. Use Python 3.10+, Node 24 and the checked-in English recordings. The build does not need a speech model.
+
+~~~sh
+npm ci
+GOMAXPROCS=2 GOMEMLIMIT=2450MiB python3 apply54.py
+for f in *{44..54}_test.mjs
+do
+  node "$f" || exit 1
+done
+python3 prove54.py
+python3 entry54.py
+python3 capture54.py
+~~~
+
+The three Python browser checks use Playwright and Chromium. Set **CHROME_BIN** to the executable as needed. The keyboard runs use accelerated time and sample the WebGL draw calls. Set **CLOCK54=1 DRAW_STRIDE54=1** for real time. The contact sheet renders full frames. The clock and the switch can both be operated with the audio muted. There are 119 new synthetic English recordings totalling just over eight minutes across all routes.
+
+For the prior-version test, save **game.js** from **SOURCE53=1 python3 apply53.py** as **/tmp/game53.js** before the V54 build. Run **node --expose-internals migrate54.mjs** after the build. For the full browser route, set **AFTER53** to a V53 campaign export after *Dry Weight* with both signatures, back at West Pier in the pilot seat, then run **python3 prove54.py --campaign**. Set **SAVE54** to a writable JSON filename to keep the resulting save.
+
+[In-game frames](docs/The_Far_Wall_V54.jpg) · [Screenplay](wall54.mjs) · [Decisions](time54.mjs) · [Rosa](rosa54.js) · [Pool and street](baths54.js) · [Time comparator](relay54.js) · [Playback test](tour54.mjs)
+
 ## V53 · Dry Weight
 
 Someone has let out the sleeve of a coat Eli lost years ago. In the room where he finds it, someone has washed one plate and left the others on the table.

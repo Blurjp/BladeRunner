@@ -1,0 +1,88 @@
+import {extendQuay53,walkTo53,context53} from './pilot53.mjs'
+import {floor54,points54,links54} from './baths54.js'
+import {caseContext53,validCase53,readCase53,upgradeCase53,actCase53,tickCase53,cue53,beat53} from './case53.mjs'
+import {first54,goal54,active54,valid54,replies54,move54} from './time54.mjs'
+import {wallLine54} from './wall54.mjs'
+extendQuay53({floor:floor54,points:points54,links:links54})
+
+export const ready54=w=>!!w.orchard53?.coda
+export const in54=w=>w.talk&&ready54(w)&&w.p.area==='orchard'
+export const cue54=w=>in54(w)?wallLine54(w.pool54):cue53(w)
+export const beat54=w=>in54(w)?'lark/'+w.pool54.at:beat53(w)
+export function caseContext54(w){
+ if(!ready54(w)||w.b.dock!=='orchard')return caseContext53(w)
+ const d=w.pool54||first54()
+ return {...context53(w),goal:goal54(d),active:active54(d)}
+}
+function resting(w){return in54(w)?{...w,talk:false}:w}
+export function validCase54(w){
+ if(!w?.p||!w.b||!validCase53(resting(w)))return false
+ if(w.pool54!==undefined&&!valid54(w.pool54,w))return false
+ if(!in54(w))return true
+ return w.talk===true&&!!w.pool54?.at&&context53(w).near===w.pool54.place
+}
+export function upgradeCase54(w){
+ if(!w?.p||!w.b||in54(w))return null
+ return upgradeCase53(w)&&validCase54(w)?w:null
+}
+export function readCase54(data){
+ if(!data||typeof data!=='object')return null
+ const key=['west54','west53','west52','west51'].find(k=>Object.hasOwn(data,k))
+ const f=data.sky28?.cross41?.fare48
+ const source=key?data[key]:f?.wren51
+ if(!source?.p||!source.b)return null
+ const talking=in54(source)
+ const raw=resting(source)
+ const w=readCase53(key?{[key==='west54'?'west53':key]:raw}:{sky28:{cross41:{fare48:{...f,wren51:raw}}}})
+ if(!w)return null
+ if(talking)w.talk=source.talk
+ return validCase54(w)?w:null
+}
+export const targets54={1:'gate',2:'rosa',3:'clock',4:'lane',7:'graft',8:'shelter',9:'store',0:'watch'}
+export function actCase54(w,q,key){
+ const k=key==='esc'?'escape':key,use=k==='e'||k==='enter'
+ if(!ready54(w)||w.b.dock!=='orchard'||w.seated)return actCase53(w,q,k)
+ const stop=()=>{q.walk=null;q.keys={}}
+ const sfx=id=>{q.sfx54={id}}
+ if(in54(w)){
+  if(k==='escape'){stop();w.talk=false;return true}
+  if(k==='z'){w.weather=(w.weather+1)%5;return true}
+  const d=w.pool54
+  if(d.at==='align'){
+   if(k==='a'&&d.errors)d.offset=-60
+   else if(!use&&!['arrowleft','arrowright'].includes(k))return false
+   const a=k==='arrowleft'?'left':k==='arrowright'?'right':'match'
+   if(!move54(d,w,a))return false
+   sfx(a==='match'?d.matched?'match':'error':'click')
+   return true
+  }
+  if(d.at==='knock'){
+   const a=k==='1'?'tap':k==='2'?'hold':null
+   if(!a||!move54(d,w,a))return false
+   q.glow54=a==='tap'?.25:.74
+   sfx(d.at==='knockBack'?'answer':a)
+   return true
+  }
+  const opts=replies54(d,w)
+  const choice=use&&opts.length===1?0:/^[1-3]$/.test(k)?+k-1:-1
+  if(!opts[choice]||!move54(d,w,opts[choice][0]))return false
+  if(!d.at){w.talk=false;stop()}
+  return true
+ }
+ const {near,goal,active}=caseContext54(w)
+ if(use&&active.includes(near)){
+  const d=w.pool54??=first54()
+  if(!d.at&&!move54(d,w,near))return false
+  if(near==='gate')sfx('coin')
+  stop();w.talk=true
+  return true
+ }
+ const id=k==='g'?goal:targets54[k]
+ if(id)return walkTo53(w,q,id)
+ return actCase53(w,q,k)
+}
+export function tickCase54(w,q,dt){
+ if(q.glow54&&!q.paused)q.glow54=Math.max(0,q.glow54-dt)
+ q.lamp54=!!q.glow54
+ return tickCase53(w,q,dt)
+}

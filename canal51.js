@@ -368,7 +368,7 @@ function makeCanal51(){
  function building(x,w,h,d,s,layers,index){
   const at=profile(x,s)
   const edge=s*max(s*at,s*profile(x-w*.5,s),s*profile(x+w*.5,s))
-  const offset=12+rand()*3.2,front=edge+s*offset,center=front+s*d*.5
+  const offset=12+rand()*3.2+(s<0&&x>1488&&x<1535?39:0),front=edge+s*offset,center=front+s*d*.5
   const mood=district(x),tone=styles[mood][index%2]
   const grey=pick([slate,0x404d5a,0x314557,0x4c494a,0x3c4656,0x484e59])
   const warehouse=mood===2||mood===0||mood===6
@@ -567,7 +567,7 @@ function makeCanal51(){
    }
   }
   for(const cross of crossings)if(cross[0]>=left&&cross[0]<left+120)bridge(...cross,layers)
-  for(const [x,s,h] of [[67,-1,32],[101,1,41],[336,1,49],[374,1,39],[983,-1,37],[1371,1,45],[1401,1,34],[1497,-1,42]]){
+  for(const [x,s,h] of [[67,-1,32],[101,1,41],[336,1,49],[374,1,39],[983,-1,37],[1371,1,45],[1401,1,34],[1542,-1,42]]){
    if(x>=left&&x<left+120){batch=layers[0];crane(x,s,h)}
   }
   // Stop the view beyond the end basins with a pair of lock houses.

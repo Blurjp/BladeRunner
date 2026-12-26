@@ -93,7 +93,7 @@ for(let i=0;i<11;i++){
  views53['bay'+(i+1)]=[X-.258,23.836,-46.749,X,23.602,-45.262,46]
 }
 
-export function makeOrchard53(){
+export function makeOrchard53(extended=false){
  const root=new T.Group(),assets=new Set(),own=a=>(assets.add(a),a)
  root.name='8 Orchard Rise'
  const V=T.Vector3,box=own(new T.BoxGeometry()),cyl=own(new T.CylinderGeometry(.5,.5,1,12)),
@@ -278,7 +278,7 @@ export function makeOrchard53(){
  // Two open interiors on the market street facing the canal.
  part=group('Bridge Street / the shelter and the graft store')
  rail(1481.38,-35.604,1488.182,-35.604,Y3)
- rail(1488.191,-35.604,1488.191,-39.157,Y3)
+ if(!extended)rail(1488.191,-35.604,1488.191,-39.157,Y3)
  rail(1478.806,-38.24,1478.806,-39.157,Y3)
  const A=Y3
  slab(iron,1483.49,A+3.469,-40.862,9.61,.334,4.28)

@@ -31,7 +31,7 @@ function mouth51(row,seconds){
 // One media element per active line. A scene transition retires the old
 // element before starting the next one. M and Y silence the current take
 // without losing its place. The notes screen freezes the transport.
-function narration51(q,message){
+function narration51(q,message,extra){
  let take=null
  function rest(){
   q.speaking=false;q.mouth=still51
@@ -56,7 +56,7 @@ function narration51(q,message){
   if(!line){stop();return}
   if(replay||!take||take.at!==line.at){
    stop()
-   const clip=audio53[line.text]||audio52[line.text]||audio51[line.text]
+   const clip=extra?.[line.text]||audio53[line.text]||audio52[line.text]||audio51[line.text]
    if(!clip)return
    const row=take={at:line.at,clip,paused:true,ended:false,token:0,audio:null}
    try{
@@ -90,8 +90,10 @@ function narration51(q,message){
  rest()
  return {sync,step,stop}
 }
-export function playWest53(){
- const $=id=>document.getElementById(id),canvas=$('world'),ui=$('ui'),slot='ebb-west-53-e1'
+const defaultDeck={panel53,stamp53,notes53,dial53,caseContext53,validCase53,readCase53,actCase53,tickCase53,cue53,beat53,stage53}
+export function playWest53(deck=defaultDeck){
+ const {panel53,stamp53,notes53,dial53,caseContext53,validCase53,readCase53,actCase53,tickCase53,cue53,beat53,stage53}=deck
+ const $=id=>document.getElementById(id),canvas=$('world'),ui=$('ui'),slot=deck.slot||'ebb-west-53-e1'
  const message=txt=>{$('status').textContent=txt}
  if(!canvas.getContext('webgl2',{antialias:true,alpha:false})){
   ui.innerHTML='<section><h2>WebGL 2 is required.</h2><p>Try a desktop browser with hardware acceleration enabled.</p></section>'
@@ -107,12 +109,13 @@ export function playWest53(){
  Object.assign(titleScene.b,{x:1455.2,z:-21.98,heading:Math.PI,dock:'orchard',time:31,weather:.61})
  titleScene.talk=true;titleScene.x52={done:true,outcome:'lease'};titleScene.orchard53={place:'graft',at:'thursday'}
  const opening={clock:0,pulse:0,mute:true,paused:false,speaking:false,line53:{at:'thursday',actor:75,gesture:'rest',shot:'portrait',emotion:'quiet'}}
+ deck.opening?.(titleScene,opening)
  const scale=()=>{render.setPixelRatio(Math.min(1.5,devicePixelRatio||1,2060/innerWidth))
   render.setSize(innerWidth,innerHeight,false);world.c.aspect=innerWidth/innerHeight}
  scale()
  window.addEventListener('resize',scale)
- const confirm=v=>v&&readCase53({west53:v})
- try{old=confirm(JSON.parse(localStorage.getItem(slot)||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
+ const confirm=v=>v&&readCase53({[deck.schema||'west53']:v})
+ try{old=confirm(JSON.parse(localStorage.getItem(slot)||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
  function save(){
   if(mode==='intro'||!validCase53(w))return
   old=JSON.parse(JSON.stringify(w));saved=0
@@ -128,7 +131,7 @@ export function playWest53(){
    if(q.bus.ctx.state==='suspended')q.bus.ctx.resume().catch(()=>{})
   }
  }
- const voice=Object.keys(audio52).length?narration51(q,message):localVoice52(q,message)
+ const voice=Object.keys(audio52).length?narration51(q,message,deck.audio):localVoice52(q,message)
  function speak(replay=false){
   voice.sync(mode!=='intro'&&cue53(w),spoken,replay)
  }
@@ -139,6 +142,7 @@ export function playWest53(){
  const keycap=(k,txt,hot=false)=>'<button type="button" data-key="'+k+'" class="'+(hot?'hot':'')+'"><kbd>'+
   (({escape:'Esc',arrowleft:'←',arrowright:'→',enter:'↵'})[k]||k.toUpperCase())+'</kbd> '+txt+'</button>'
  function title(){
+  if(deck.title)return deck.title(keycap,preview,old)
   const row=offset=>([title,desc],i)=>keycap(String(i+offset),'<span><b>'+title+'</b><em>'+desc+'</em></span>')
   const cards=presets51.map(row(7)).join(''),pier=starts52.map(row(4)).join(''),starts=starts53.map(row(1)).join('')
   const intro='<small>The Ebb Line &nbsp; / &nbsp; Orchard Rise &nbsp; · &nbsp; 53</small><h1>Dry Weight</h1>'
@@ -152,6 +156,7 @@ export function playWest53(){
     (old?keycap('e','Resume',true)+keycap('p','Export'):'')+keycap('o','Import save')+'</nav><p>Standalone · Three chapters · Keyboard and mouse</p></section>'
  }
  function notes(){
+  if(deck.notes)return deck.notes(keycap,w)
   return '<section class="notes"><small>Field notes &nbsp; / &nbsp; Orchard Rise</small><h2>Dry Weight</h2><p>WASD moves. Drag or use the arrow keys to look around. Shift runs. G walks to a lead. At the wheel, G engages the automatic crossing. Use E to leave the helm. H returns to the helm. After the morning order, 5 plots a course to Orchard Rise. T changes the destination. U boards the lift. Use 7, 8 or 9 for a floor. Z changes the weather.</p>'+
     notes53(w).map(([k,v])=>'<article><small>'+k+'</small><p>'+v+'</p></article>').join('')+
     '<nav>'+keycap('k','Back',true)+keycap('p','Export')+keycap('l','Save & exit')+'</nav></section>'
@@ -174,15 +179,16 @@ export function playWest53(){
   if(k==='p'){
    const state=mode==='intro'?old:w
    if(!state)return
-   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({west53:state})],{type:'application/json'}))
-   a.href=url;a.download='Ebb-Line-Orchard-Rise.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return
+   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({[deck.schema||'west53']:state})],{type:'application/json'}))
+   a.href=url;a.download=deck.download||'Ebb-Line-Orchard-Rise.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return
   }
   if(mode==='intro'){
    if(k==='o'){$('import').click();return}
-   if(/^[1-9]$/.test(k))preview=+k<4?arrive53(+k-1):+k<7?arrive52(+k-4):embark51(+k-7)
+   if(deck.start)preview=deck.start(k)??preview
+   else if(/^[1-9]$/.test(k))preview=+k<4?arrive53(+k-1):+k<7?arrive52(+k-4):embark51(+k-7)
    if(k==='escape')preview=null
    if((k==='e'||k==='enter')&&(preview||old)){
-    w=preview||JSON.parse(JSON.stringify(old));preview=null;q.clock=0;q.pulse=0;q.focus52='wide';q.hint52='';q.pulses52='';q.retry52=false;q.mass53=12;q.retry53=false;tickCase53(w,q,0);pause('play');save()
+    w=preview||JSON.parse(JSON.stringify(old));preview=null;q.clock=0;q.pulse=0;q.focus52='wide';q.hint52='';q.pulses52='';q.retry52=false;q.mass53=12;q.retry53=false;q.glow54=0;q.sfx54=null;tickCase53(w,q,0);pause('play');save()
    }
    stamp='';paint();return
   }
@@ -220,7 +226,7 @@ export function playWest53(){
    const data=JSON.parse(await f.text()),next=readCase53(data)
    if(!next)throw Error()
    preview=next;stamp='';paint();message('Save loaded for preview. Press E to start.')
-  }catch{message('Choose a Dry Weight, West Pier or Wren save, or a campaign export after Room Tone.')}
+  }catch{message('Choose a Wren save, or a campaign export after Room Tone.')}
  }
  window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey||e.key==='Tab')return

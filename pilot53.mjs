@@ -11,7 +11,24 @@ import {seats51} from './ferry51.js'
 import {valid50} from './room50.mjs'
 import {validWatch51} from './watch51.mjs'
 import {berth53,firstTide53,helm53,assist53,validTide53,upgradeTide53} from './tide53.mjs'
-import {floor53,points53,spine53} from './orchard53.js'
+import {floor53 as quayFloor53,points53 as landings53,spine53} from './orchard53.js'
+const points53={...landings53}
+let annex=null
+export const floor53=(x,z)=>quayFloor53(x,z)??annex?.floor(x,z)??null
+// One registered extension per compiled map. Old campaign bundles do
+// not register one and retain the rail and the original collision edge.
+export function extendQuay53(a){
+ if(a===annex)return
+ if(annex||Object.keys(a.points).some(k=>Object.hasOwn(points53,k)))throw Error('Overlapping quay extension')
+ annex=a
+ Object.assign(points53,a.points)
+ stops.push(...Object.keys(a.points))
+ points.push(...a.links,...Object.values(a.points))
+ links=null
+}
+export function walkTo53(w,q,id){
+ return !w.talk&&!w.seated&&water(w)&&unlocked(w)&&guide(w,q,id)
+}
 
 const quay=berth53('orchard'),gate=-2.8,hinge=1.59,lip=3.4
 const end={x:quay.x-gate,z:quay.z-lip}
