@@ -4,21 +4,34 @@ An English-language route study for *The Ebb Line*. A coach lifts clear of Last 
 
 [**The_Other_Side_of_the_Glass.html**](play/The_Other_Side_of_the_Glass.html) runs offline. Download the raw HTML file and open it locally. No dependencies, audio or network access are required.
 
+![Vivian in the rear row while the Four waits above Bridge Street](play/Route_Four_Bridge_Street.jpg)
+
+### Arriving from Wren
+
+Finish *The Last Three Windows* in V61. Use **P** in Wren to export a JSON save. A campaign export containing the finished crossing also works. Open **Import Wren or Route Four** on the title screen and choose the file. Confirm the passenger in the preview. This opens a short playable transfer at Last Lock. A fifth save slot keeps it separate from the preset journeys.
+
+The reader replays the earlier story logs. The passenger, ticket, object carried, family decision and earlier promises survive the handoff. Choose where the coach calls and who will be aboard for its first run. The transfer is a condensed scene. It does not include the full depot, stairs, dispatcher or lift.
+
+Your original Wren file stays unchanged. The player keeps only the decisions needed for this journey. Use **Notes → Export Route Four** to back up the ticket. Reopen it with the same import button, even if the browser blocks local saves. This file travels between copies of the coach player. The main city cannot load it.
+
 ### Riding the Four
 
-Choose a ticket for Eli or Jo. Each of the four journeys starts with a different history and has its own local save. Jo sets the brake at the signals. Between stops she stays at the wheel. Eli can move while the coach travels.
+Alternatively choose a preset ticket for Eli or Jo. Each of the four presets starts with a different history and has its own local save. Jo sets the brake at the signals. Between stops she stays at the wheel. Eli can move while the coach travels.
 
 - Press **1–4** or choose a reply. **E** continues a single action.
 - Use **← →**, drag the aisle slider or click a destination. If an action is out of reach, the first click walks there. Choose it again when you are ready. Take over manually at any time.
 - At the old stop, move until the brass seam and the white mark meet. The distance under the dialogue provides an alternative to visual alignment. The alignment button takes you to the sightline.
 - **V** switches between the windscreen and the side window during travel. **Z** cycles through rain, fog and dawn. **N** opens your notes. **Esc** returns to the tickets. The travel button skips only the current stretch of road. All investigations take place at rest without a countdown.
+- At the last stop, put the pencil away or stay with your passenger. The reading light and the blind lead to different conversations. A previous arrival remains valid.
 - Reopening a ticket resumes the ride if your browser allows local storage for downloaded pages. Replay is available after arrival. The **Memory only** message means progress lasts for this tab.
 
 ### Scope
 
-This branch contains an independent Canvas route player and a self-contained crossing. It uses four starting records and its own saves. It does not import a campaign slot or overwrite Wren. The existing campaign build is unchanged. The front view uses a projected deck. Movement follows the fixed route. Vehicle steering, engine physics, voice performance and a live connection to the city scene remain outside this study.
+This branch contains an independent Canvas route player. It reads a completed V61 story in one direction. It never writes into Wren or the city. Projected road geometry, moving views and the cabin share a rigid vehicle transform. Travel follows the selected route. Vehicle steering, engine physics, voice performance and a live connection to the full city are outside this study.
 
-The ride uses the same coach coordinates as Last Lock. `viaduct63.mjs` provides the vehicle, platform, local/world and lens transforms. `glass63.mjs` derives the dialogue from a validated sequence of choices and aisle positions. `coach63.mjs` controls time, movement and saves. `street63.mjs` and `ride63.mjs` render the route and handle inputs. The independent history adapter expects the results of The First Fare and The Last Three Windows. Its contract still needs checking against the integrated campaign.
+Seven existing Higgsfield images supply the harbor, viaduct, morning waterfront, workshop and high-rise surfaces. The base64 JPEG in `glass63.b64` is embedded in the page. The ticket, net, passengers, weather, seat lights, station furniture and controls are drawn at runtime. The screenshot above is from the shipped page.
+
+The ride uses the same coach coordinates as Last Lock. `viaduct63.mjs` provides the vehicle, platform, local/world and lens transforms. `glass63.mjs` derives the dialogue from a validated sequence of choices and aisle positions. `coach63.mjs` controls time, movement and saves. `street63.mjs` and `ride63.mjs` render the route and handle inputs. `transfer63.mjs` reads the earlier passenger record with the published V55–61 narrative modules. It rejects unfinished and mixed saves. It leaves integration with a future full depot save to a separate adapter.
 
 ### Rebuild and verify
 
@@ -30,7 +43,10 @@ node packCoach63.mjs --check
 node viaduct63_test.mjs
 node glass63_test.mjs
 node coach63_test.mjs
+node transfer63_test.mjs
 node ride63_test.mjs
 ```
 
-The physics check samples both centre lines and a conservative body envelope against measured bounds. The story check replays the available choices and rejects invalid visits. The controller check covers walking, interruptions, travel, save restoration and both player roles. The last test exercises the shipped inline script with DOM and canvas test doubles. Browser layout, mesh collisions and real device performance require separate checks.
+The physics check samples both centre lines and a conservative body envelope against measured bounds. The story check replays the available choices and rejects invalid visits. The controller check covers walking, interruptions, travel, save restoration and both player roles. The transfer test replays four original starting records, both journey roles and both terminal scenes. The last test exercises the shipped inline script with DOM and canvas test doubles.
+
+The packed page was also checked in Chromium at desktop and phone viewport sizes, including touch input, closing and reopening the tab, a short transfer, the boat sightline, arrival, file export, cancellation and reimport. Actual handset performance and mesh collisions are separate checks.

@@ -26,9 +26,9 @@ function visit(h,d,i,seen){
    ok(r.repair===h.repair&&r.favourSpent===h.room&&r.emptyPaidSeat===h.paid,'Continuity')
    ok((r.message==='call')===(r.channel!==null)&&r.publicCall===(r.channel==='deck'),'Channel')
    ok(r.hasTracing===(r.paper==='tear'||r.paper==='copy'),'Tracing')
-   ok(s.book.length===3&&d.log.length<80,'Notebook or length')
+   ok(s.book.length===(r.lastLight?4:3)&&d.log.length<80,'Notebook or length')
    ok(!readGlass63(h,{v:63,log:[...d.log,['next',180]]}),'Past arrival')
-   seen.add([r.who,r.disclose,r.message,r.channel,r.paper,r.help].join('/'))
+   seen.add([r.who,r.disclose,r.message,r.channel,r.paper,r.help,r.lastLight].join('/'))
    completions++
    return
   }
@@ -60,7 +60,7 @@ for(const origin of cases63)for(const mode of [false,true]){
  const h={...origin,repair:mode}
  const seen=new Set()
  visit(h,newGlass63(),100,seen)
- ok(seen.size===56,'Outcomes '+seen.size)
+ ok(seen.size===168,'Outcomes '+seen.size)
  histories++
 }
 console.log(JSON.stringify({histories,completions,actions,restores,aim}))

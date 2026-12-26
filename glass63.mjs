@@ -1,6 +1,7 @@
 // The Other Side of the Glass. Stationary scenes on a live moving route.
 // Recover the scene from validated visits. A player's walking position and
 // elapsed travel time are separate from irrevocable dialogue choices.
+import {transfer63,waiting63} from './transfer63.mjs'
 import {schedule63,pose63,local63} from './viaduct63.mjs'
 const {drive,signal,points,open}=schedule63
 export const cases63=[
@@ -19,7 +20,7 @@ export function history63(fare,windows){
  return {route,mark,repair,room,visitor,answer,paid:decision==='speak',beth:way==='beth'}
 }
 export const aisle63=i=>-25+i*.05
-export const stations63={rear:14,front:188,partition:159,window:73,gate:111,centre:100}
+export const stations63={rear:14,front:188,partition:159,window:73,gate:111,centre:100,graham:167,lena:141}
 export const pin63={x:-21.35,z:10.39}
 export const board63={x:-28.85,z:-32}
 export function alignment63(p,i){
@@ -45,6 +46,7 @@ export function reach63(s,choice,i){
 }
 export const newGlass63=()=>({v:63,log:[]})
 function* crossing(s){
+ if(s.origin.past)yield* transfer63(s)
  const {route,visitor,answer,paid,mark,repair,room,beth}=s.origin
  const hatch=route==='steps',viv=visitor==='vivian'
  const jo='Jo Hart',ada='Ada',lena='Lena Moss',me=repair?'Jo':'Eli',guest=viv?'Vivian':'Graham'
@@ -57,7 +59,7 @@ function* crossing(s){
   'The ticket machine prints a little black square. Jo draws a roof on it and slides it under the wiper.',
   [['start',repair?'Take Jo’s seat':'Stand by the partition','front']],'driver')
  yield say(jo,hatch?'Hatch Steps first. If they want the four minutes back they can put them on my sheet.':
-  'Straight to Northlight. The last local waits for a green light. It won’t wait for me.',[['rise','Close the doors and take the lift']],'driver')
+  'Straight to Northlight. The last local waits for a green light. It won’t wait for me.',[['rise','Close the doors and take the lift',repair?'front':null]],'driver')
  until=drive
  yield say('', 'At the top, the bridge light holds red. Jo sets the brake. Bridge Street hangs upside down in the canal.')
  if(beth)yield say('Iris · radio','Tell Beth the seat’s hers again. And the cushion. We got it back with the boathook.')
@@ -132,7 +134,7 @@ function* crossing(s){
   if(s.paper){
    paper=yield say(lena,'Those letters show right through. Has he got to see them?',[
     ['tear','Tear off the tracing. Keep the strip.'],['fold','Fold the letters inside. Give her the whole ticket.']
-   ],'card')
+   ],'fold')
    s.paper=paper==='tear'
   }
   if(paper==='tear')yield say('', 'There’s room for one word. Lena writes LEAVE and draws a square with a wavy line across it.',undefined,'card')
@@ -147,7 +149,7 @@ function* crossing(s){
   ['eyes',repair?'Ask for eyes at the back':'Stand at the back glass','rear'],
   ['quiet',repair?'Ask for a clear mirror':'Step out of her mirror','partition']
  ])
- if(help==='eyes')yield say(guest,viv?'I see your tail. I’ve got you all the way in.':'You’ve got a foot yet. Another six inches. That’ll do.')
+ if(help==='eyes')yield say(guest,viv?'I see your tail. I’ve got you all the way in.':'I can see both lamps. Bring her straight in.')
  else yield say('',viv?'Vivian tucks both feet under the seat. The right one presses a brake that isn’t there.':'Graham folds his paper into a shade and holds it against the little reading light over his seat.')
  yield say(jo,'Thank you.',[['dock',hatch?'Pull up at Hatch Steps':'Pull up at Northlight',repair?'front':null]])
  until=open
@@ -171,12 +173,52 @@ function* crossing(s){
  if(paid)yield say('','The triangle on the empty seat is still good for a fare. Jo smooths a crease out with her thumbnail.')
  if(repair)yield say('Eli · phone','We got it to swing. It stays wherever you let go of it.')
  yield say(ada,disclose==='letters'?'Thanks for leaving it out. I still have to get to work.':'I asked her about the screw. She’d like the same one back, if it’s still there.')
- yield action(s.paper?'Three pencilled letters on paper thin enough to see the light through.':'The ticket has gone. The pencil has left a groove in your palm.','Put away the pencil','front','driver')
- return {route,visitor,repair,disclose,who,proof,paper,hasTracing:s.paper,help,message,
+ const last=s.paper?'Three pencilled letters on paper thin enough to see the light through.':message==='write'?
+  'The ticket has gone. The pencil has left a groove in your palm.':'The ticket is blank. There’s graphite on the edge of your thumb.'
+ const linger=yield say('',last,[
+  ['do','Put away the pencil','front'],
+  ['stay',viv?'Wait by Vivian’s seat':'Wait by Graham’s seat',viv?'rear':'graham']
+ ],'driver')
+ let lastLight=null
+ if(linger==='stay'){
+  const scene=viv?'rear':'graham'
+  const seat=viv?'rear':'graham'
+  if(viv)yield say(guest,help==='eyes'?'I could see your hands all the way in. Still ten to two.':'See that pale bit on the floor? That’s me braking for you.',undefined,scene)
+  else yield say(guest,help==='eyes'?'I’d have taken a second bite at that turn. You did it in one.':'Do you know how long it’s been since I sat in a bus with a book and read it?',undefined,scene)
+  lastLight=yield say(jo,viv?'You came all this way. What do you want to see?':'I’ve still got your last report in the kitchen drawer.',[
+   ['lamp',viv?'Switch on the reading light':'Pass him the pencil and switch on the light',seat],
+   ['shade','Pull the little blind down',seat]
+  ],scene)
+  s.lastLight=lastLight
+  if(viv&&lastLight==='lamp'){
+   yield say(guest,'Hang on. I want to see what you look like when you get it right.',undefined,scene)
+   yield say(jo,'You’re looking at me grinning like an idiot.',undefined,scene)
+   yield say(guest,'I know. I missed it the first time.',undefined,scene)
+   note('Vivian saw Jo finish her first run. They kept the light on.')
+  }else if(viv){
+   yield say(guest,'Can I have you for the length of a red light?',undefined,scene)
+   yield say(jo,'You can have me till somebody rings.',undefined,scene)
+   yield say('','Vivian puts a hand over the bell.',undefined,scene)
+   note('The blind stayed down. Vivian kept a minute for the two of them.')
+  }else if(lastLight==='lamp'){
+   yield say(guest,'I owe you a mark.',undefined,scene)
+   yield say(jo,'Take your time.',undefined,scene)
+   yield say('','Graham turns his sheet over. In six strokes of the pencil he draws the grin Jo is trying to hide.',undefined,scene)
+   note('Jo slipped Graham’s drawing into the lining of her cap.')
+  }else{
+   yield say(guest,'I used to make them tell me every turn they’d taken.',undefined,scene)
+   yield say(jo,'And now?',undefined,scene)
+   yield say(guest,'I’d quite like to get there and be surprised.',undefined,scene)
+   note('Graham folded the report away. He asked Jo to pick the route home.')
+  }
+  yield say('',viv?'Jo reaches up to straighten the mirror. Her hand stops halfway.':'Graham gives back the pencil, point towards his own wrist.',[['leave','Leave them the rest of the stop',seat]],scene)
+ }
+ return {route,visitor,repair,disclose,who,proof,paper,lastLight,hasTracing:s.paper,help,message,
   sonAboard:hatch,channel,publicCall:channel==='deck',emptyPaidSeat:paid,waitMinutes:hatch?40:0,
   favourSpent:room,followUp:disclose==='letters'?'private':'screw'}
 }
 export function readGlass63(origin,d=newGlass63()){
+ if(origin?.past)origin=waiting63(origin.past)
  if(!origin||!history63(origin,origin)||typeof origin.paid!=='boolean'||typeof origin.beth!=='boolean'||
   origin.paid&&origin.visitor!=='graham'||d?.v!==63||!Array.isArray(d.log)||d.log.length>80||Object.keys(d).length!==2)return null
  const s={origin,book:[],from:0,row:null,paper:false}
@@ -193,6 +235,7 @@ export function readGlass63(origin,d=newGlass63()){
  return {...s,row:r.done?null:r.value,done:r.done,result:r.done?r.value:null}
 }
 export function playGlass63(origin,d,key,i,t){
+ if(!d)return false
  const s=readGlass63(origin,d)
  if(!s?.row||!Number.isFinite(t)||t!==s.row.until)return false
  const c=s.row.choices.find(a=>a[0]===key)

@@ -2,13 +2,18 @@ import {board63Game,restore63,ticket63,choose63,step63,rolling63,view63} from '.
 const ok=(v,msg)=>{if(!v)throw Error(msg)}
 const reload=g=>restore63(JSON.parse(JSON.stringify(ticket63(g))))
 const fail=v=>ok(!restore63(v),'Corrupt ticket')
+const old={...ticket63(board63Game(2)),i:1,t:13,d:{v:63,log:[['start',188],['rise',3]]}}
+ok(restore63(old).i===188&&restore63(old).d.log[1][1]===188&&old.d.log[1][1]===3,'Driver checkpoint')
+const depart=board63Game(2)
+depart.i=188;choose63(depart,0);depart.i=3
+ok(choose63(depart,0)==='walk'&&depart.d.log.length===1,'Driver left the wheel')
 let frames=0,rests=0,walks=0,jobs=0,steps=0
-for(let n=0;n<4;n++)for(let route=0;route<64;route++){
+for(let n=0;n<4;n++)for(let route=0;route<256;route++){
  let g=board63Game(n),bits=route
  const t=ticket63(g)
- fail({...t,i:-1});fail({...t,sky:null});fail({...t,t:10});fail({...t,case:5});fail({...t,d:null})
+ fail({...t,i:-1});fail({...t,sky:null});fail({...t,t:10});fail({...t,case:5});fail({...t,d:null});fail({...t,d:undefined})
  while(!g.s.done){
-  ok(steps++<14500,'No progress')
+  ok(steps++<62000,'No progress')
   if(rolling63(g)){
    if(route%2)ok(choose63(g,0)==='stop','Skip')
    else{

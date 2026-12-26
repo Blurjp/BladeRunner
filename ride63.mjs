@@ -1,3 +1,4 @@
+import {readPassenger63} from './transfer63.mjs'
 import {view63,step63,choose63,rolling63,restore63,ticket63,board63Game} from './coach63.mjs'
 import {cases63,reach63,aim63,alignment63} from './glass63.mjs'
 import {render63} from './street63.mjs'
@@ -5,10 +6,12 @@ import {render63} from './street63.mjs'
 export function ride63(doc,win){
  const el=id=>doc.getElementById(id)
  const canvas=el('scene'),ctx=canvas.getContext('2d')
+ const art=doc.createElement('img')
+ art.src='__FOUR_ART_63__'
  const weather=['Rain','Fog','Dawn']
  const reduced=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches
- const readable=i=>cases63[i].route==='steps'?'Hatch Steps':'Northlight'
- const slots=cases63.map((_,i)=>{
+ const readable=i=>i===4&&g.s.origin.pending?'Last Lock':(cases63[i]||g.s.origin).route==='steps'?'Hatch Steps':'Northlight'
+ const slots=[...cases63,null].map((_,i)=>{
   try{
    const v=restore63(JSON.parse(win.localStorage.getItem('ebb.four.63.'+i)))
    return v?.case===i?v:null
@@ -16,6 +19,7 @@ export function ride63(doc,win){
  })
  const key=g=>'ebb.four.63.'+g.case
  let g=board63Game(0),menu=true,forward=false,held=0,last=0,clock=0,prev=-1,notes=false
+ let pending=null
  let opts=[],dirty=false,again=false,lastSave=0
  function write(){
   if(menu)return
@@ -30,6 +34,10 @@ export function ride63(doc,win){
   const lock=menu||g.s.done||(g.s.origin.repair&&rolling)
   for(const id of ['slider','left','right'])el(id).disabled=lock
   el('look').disabled=menu||!rolling
+  el('transfer').hidden=!menu||!!pending
+  el('fileError').textContent=''
+  el('continue').hidden=!slots[4]
+  if(slots[4])el('continue').textContent=(slots[4].s.done?'Revisit':'Resume')+' · '+(slots[4].s.origin.visitor==='graham'?'Graham':'Vivian')
   el('look').textContent=forward&&rolling?'Side':'Front'
   el('notes').disabled=menu
   el('home').disabled=menu
@@ -42,12 +50,23 @@ export function ride63(doc,win){
   el('title').hidden=!menu
   let actor,story,actions
   const dest=readable(g.case)
-  if(menu){
+  if(menu&&pending){
+   const source=pending.case===4
+   actor=source?'Last Lock · Through ticket':'Route Four · Saved journey'
+   const guest=pending.s.origin.visitor==='graham'?'Graham Mercer':'Vivian Reed'
+   story=source&&pending.s.origin.pending?guest+' crossed on Wren. Play a short transfer at Last Lock to set up the first run.':'Continue this crossing with '+guest+'.'
+   const n=pending.case
+   const same=slots[n]&&JSON.stringify(ticket63(slots[n]))===JSON.stringify(ticket63(pending))
+   actions=[[slots[n]&&!same?'Replace this Route Four save and start':'Use this ticket',()=>{
+    slots[n]=pending;pending=null;start(n)
+   }],['Cancel',()=>{pending=null;update()}]]
+   el('hint').textContent=slots[n]&&!same?'This ticket already has progress. Cancel to keep it. Your source file stays unchanged.':'The original campaign and Wren saves stay unchanged.'
+  }else if(menu){
    actor='A crossing in four versions'
    story='The coach rises. A stop lost under three coats of paint is about to pass your window.'
    actions=cases63.map((h,n)=>[(slots[n]?.s.done?'Revisit · ':slots[n]?'Resume · ':'')+readable(n)+'  /  '+(h.repair?'Jo':'Eli')+' + '+(h.visitor==='vivian'?'Vivian':'Graham'),()=>start(n)])
    el('save').textContent='Independent route study · separate saves'
-   el('hint').textContent='Choose a ticket. Each remembers its own journey. Play in English with buttons or keys 1–4.'
+   el('hint').textContent='Choose 1–4 or import a completed V61 crossing. Each ticket has a separate save.'
   }else if(g.s.done){
    actor='End of the crossing · '+dest
    const r=g.s.result
@@ -81,7 +100,7 @@ export function ride63(doc,win){
   const p=view63(g),rolling=rolling63(g),row=g.s.row
   el('slider').value=String(Math.round(g.i))
   el('track').style.width=(100*g.t/78.4)+'%'
-  el('chip').textContent=menu?'04  /  Last Lock':(g.s.origin.repair?'Jo':'Eli')+'  ·  '+readable(g.case)
+  el('chip').textContent=menu?'04  /  Last Lock':(g.s.origin.repair?'Jo':'Eli')+'  ·  '+(g.t===0?'Last Lock':readable(g.case))
   el('readout').textContent=menu?'First service':rolling?(g.t<25?'Deck '+p.y.toFixed(1)+' m':Math.round(p.speed*3.6)+' km/h'):
    g.s.done?'Arrived':g.walk!==null?'Walking':g.i<58?'Rear':g.i>147?'Front':'Centre'
   if(menu||g.s.done||rolling)return
@@ -103,12 +122,12 @@ export function ride63(doc,win){
  }
  function toggleNotes(){notes=!notes;update()}
  function back(){
-  if(menu)return
+  if(menu){if(pending){pending=null;update()}return}
   write();menu=true;again=false;notes=false;held=0;const sky=g.sky;g=board63Game(0);g.sky=sky;update()
  }
  function start(n){
   const preset=g.sky
-  g=slots[n]||board63Game(n)
+  g=slots[n]||board63Game(n,n===4?g.s.origin.past:null)
   if(!slots[n])g.sky=preset
   menu=false;notes=false;again=false;forward=false;g.walk=null;held=0
   write();update()
@@ -129,6 +148,30 @@ export function ride63(doc,win){
   if(reduced){g.i=k;g.walk=null}else g.walk=k
   dirty=true;detail()
  }
+ el('load').addEventListener('click',()=>el('file').click())
+ el('continue').addEventListener('click',()=>{if(menu&&slots[4])start(4)})
+ el('file').addEventListener('change',async e=>{
+  const file=e.target.files?.[0]
+  e.target.value=''
+  if(!menu||!file)return
+  try{
+   if(file.size>3000000)throw Error('File is too large')
+   const data=JSON.parse(await file.text())
+   if(!menu)return
+   const incoming=data?.format==='ebb.four.63'?restore63(data.ticket):board63Game(4,readPassenger63(data))
+   if(!incoming)throw Error('Incomplete ticket')
+   pending=incoming;update()
+  }catch{
+   if(menu)el('fileError').textContent='Choose a Route Four ticket or export from Wren or the campaign after finishing The Last Three Windows.'
+  }
+ })
+ el('export').addEventListener('click',()=>{
+  if(menu)return
+  const payload=JSON.stringify({format:'ebb.four.63',ticket:ticket63(g)})
+  const url=URL.createObjectURL(new Blob([payload],{type:'application/json'}))
+  const a=doc.createElement('a');a.href=url;a.download='EbbLine-Route-Four-'+(g.case+1)+'.json';a.click()
+  win.setTimeout(()=>URL.revokeObjectURL(url),5000)
+ })
  function changeSky(){g.sky=(g.sky+1)%weather.length;write();update()}
  el('slider').addEventListener('input',()=>{
   if(el('slider').disabled)return
@@ -142,7 +185,7 @@ export function ride63(doc,win){
   if(k==='arrowleft'||k==='arrowright'){
    if(e.target===el('slider'))return
    e.preventDefault();held=k==='arrowleft'?-1:1
-   if(!e.repeat&&!el('slider').disabled){step63(g,1/28,held);dirty=true}
+   if(!e.repeat&&!el('slider').disabled){g.walk=null;g.i=Math.max(0,Math.min(200,g.i+held));dirty=true}
    return
   }
   if(e.repeat)return
@@ -173,8 +216,8 @@ export function ride63(doc,win){
    const scale=Math.min(2,win.devicePixelRatio||1,1900/Math.max(1,canvas.clientWidth))
    const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale))
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-   if(!menu&&(rolling63(g)||held||g.walk!==null||dirty||el('readout').textContent==='Walking'))detail()
-   render63(ctx,g,clock,!menu&&forward)
+   if(!menu)detail()
+   render63(ctx,g,clock,!menu&&forward,art)
   }
   win.requestAnimationFrame(frame)
  }

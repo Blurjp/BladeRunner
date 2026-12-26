@@ -37,6 +37,13 @@ p{font-size:clamp(20px,1.85vw,30px);margin:9px 0 0;line-height:1.35;text-wrap:pr
 #book li{margin:7px 0 7px 16px}
 footer{font-size:10px;border-top:1px solid #293b44;padding:14px 0;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
 [hidden]{display:none!important}
+#transfer{margin-top:13px;display:flex;flex-wrap:wrap;gap:7px}#transfer button,#export{font-size:13px;padding:9px 12px}
+#fileError{margin-top:6px;line-height:1.48;font-size:13px;color:#ffc78c}
+#export{margin-left:15px}
+@media(min-width:741px){main:has(#transfer:not([hidden])) canvas{height:clamp(245px,40svh,520px)}}
+@media(max-width:740px){main:has(#transfer:not([hidden])) canvas{height:clamp(170px,26svh,275px)}}
+main:has(#transfer:not([hidden])) .aisle{display:none}
+main:has(#transfer:not([hidden])) #window{margin-bottom:16px}
 @media(max-width:740px){header{margin-bottom:8px}header small{display:none}header button{padding:5px 9px}header b{font-size:10px}
 #deck{grid-template-columns:1fr;gap:12px;padding:2px 0 12px}canvas{height:clamp(209px,34svh,360px)}
 .aisle{gap:4px;margin:5px 0 10px}#left,#right{padding:6px 9px}
@@ -58,8 +65,11 @@ footer{font-size:9px}#options{gap:5px}}
 <input type="range" id="slider" aria-label="Position in the aisle" min="0" max="200" value="100" step="1">
 <button id="right" aria-label="Walk to the front">Front →</button></div>
 <div id="deck"><div aria-live="polite"><span id="actor"></span><h1 id="title">The Other Side of the Glass</h1>
-<p id="story"></p><div id="hint"></div></div><div id="options"></div></div>
-<aside hidden id="book"><b>Field notes</b><ul id="entries"></ul></aside>
+<p id="story"></p><div id="hint"></div>
+<div id="transfer"><button id="load">Import Wren or Route Four</button><button id="continue" hidden>Resume transfer</button>
+<input id="file" type="file" accept=".json,application/json" hidden></div>
+<div id="fileError" role="alert"></div></div><div id="options"></div></div>
+<aside hidden id="book"><b>Field notes</b><button id="export">Export Route Four</button><ul id="entries"></ul></aside>
 <footer><span>04 &nbsp; &nbsp; Last Lock &nbsp; / &nbsp; Bridge Street &nbsp; / &nbsp; Northlight</span><span id="save"></span></footer>
 <noscript>Enable JavaScript to ride the Four.</noscript>
 </main>
