@@ -2,6 +2,70 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V36 · The Ninth Bell
+
+Eight hotel guests call for help after a courier hits the Orison. The ninth bell rings inside a stalled lift. Nina Cole is on the radio. She knows the voice on the other end.
+
+**Play** — Download the standalone HTML, open it in a hardware-accelerated desktop browser, choose **High Water**, then press **O**, **8**. This is a side case. It does not reveal the ending of the investigation. A clean save can reach two routes. Earlier decisions in *Return Address* or *Dead Letter* can unlock a third.
+
+![Nightjar, the Orison and the Finch rescue tender in the game](docs/The_Ninth_Bell_V36.jpg)
+
+### At the east wall
+
+Nightjar holds position while you fly Finch 09. Follow the amber brackets to retrieve the red call box. When they turn green, press **F**. Wait for the tender to return, hear Nina out, choose a route and operate the second panel. Watch its nine contacts. **E** returns you to the helm after the case. The flight list remembers the outcome.
+
+| Control | Action |
+| --- | --- |
+| G | Switch between manual control and approach assistance. Assistance starts on. |
+| W / S | Extend the tether toward the hotel or back away. |
+| E / Q | Climb or descend. |
+| Z / X | Move laterally. Movement keys disengage assistance. |
+| F | Engage the clamps after stabilizing within about a metre. |
+| V / N / H | Change camera, cycle weather or toggle instruments. |
+| O / T | Open the flight list or return to the Petrel. |
+
+The assignment uses the existing breach if present. Otherwise an incident call creates a breach using the same wall system. Stage changes and the final choice are saved. An interrupted transit restarts that approach from the bay. The tether is a visual curve. Finch operates within a constrained volume. This mission uses English text for the new dialogue and does not add recorded speech.
+
+### Strike the hotel
+
+Select **O → 7 → 5**, then **F**. **V** cycles through cameras including the wall view for a supported strike. **P** pauses, **.** advances one physics step, **X** toggles the hull diagram and **G** changes speed. The study can leave permanent marks in this save. Export a save before experimenting to preserve the previous city state. Import a V35 export from the title when changing HTML files.
+
+- Impact direction, contact position and energy determine the damage. The visible shell and its shadows are cut away. The game exposes interior joists, damaged wiring and floor edges. Detached cladding, glass and sparks share a bounded pool of 192 moving pieces. Gravity, approximate contact, spin and rebound run at 90 Hz on the ship’s playback clock. Eight recent openings persist through streaming and reloads. Loose shards and exact hull dents are transient.
+- Main load-bearing cores and their solid collision proxies stay intact. Holes in the skin do not open new rooms. The limited structural model is tuned for play.
+- Two linked wipers clear wet glass with velocity-dependent droplets. In Night rain, moving rooftop lights strike adjacent blocks. Eli and six witnesses have revised eye lines, portrait mapping, cloth and gestures. The existing Higgsfield material and portraits are reused. The game runs in WebGL. This release does not modify the Unreal project.
+
+### Rebuild and test
+
+Use the V34 prerequisites. On the compact GitHub branch, first run **python3 unpack25.py --verify**. The standalone Git bundle already has those assets. Set CHROME_BIN to a Chromium executable for browser tests.
+
+~~~sh
+npm ci
+python3 apply36.py
+node facade36_test.mjs
+node people36_test.mjs
+node rain36_test.mjs
+TEST36=1 python3 review36.py
+TEST35=1 python3 review36.py
+python3 smoke36.py
+~~~
+
+For the illustrated sheet, use **WIDTH=1088 TEST36=1 CAP="$(python3 capture36.py --list)" python3 review36.py** followed by **python3 capture36.py**. The final shot illustrates a previously unlocked route. Rendering and debris positions vary.
+
+### Editable assets
+
+The two Blender 4.3 scenes have metre units and run at 30 fps. Finch uses the game model and tender controls. The facade export shows the incident on its own, with a baked change of mesh at frame 22. A Nightjar strike at another speed will look different.
+
+~~~sh
+node finch36_export.mjs
+blender -b -t 2 --factory-startup --python-exit-code 1 -P finch36_blend.py --
+blender -b /tmp/finch36/Finch_09_V36.blend -t 2 --python-exit-code 1 -P finch36_blend.py -- --check
+node facade36_export.mjs
+blender -b -t 2 --factory-startup --python-exit-code 1 -P facade36_blend.py --
+blender -b /tmp/facade36/Orison_Facade_V36.blend -t 2 --python-exit-code 1 -P facade36_blend.py -- --check
+python3 collection36.py
+~~~
+
+
 ## V35 · Aftershock
 
 Fly the night mail, follow a pursuit into the passenger lounge, or test the hull with a controlled impact. Open the standalone HTML on a desktop browser with hardware acceleration and choose **High Water**. **O → 4** gives you the helm, **O → 5** starts *Dead Letter* and **O → 7** opens the new impact study. Press **N** to compare the weather. Import a previously exported save from the title screen when changing local HTML files.
