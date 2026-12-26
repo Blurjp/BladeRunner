@@ -2,6 +2,54 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V50 · Room Tone
+
+“I was so pleased with those boots I used to wear them on the train.”
+
+Ellis Ward has a sound receipt for a rescue ferry. It says he boarded this morning. He is still standing by the bridge. His daughter calls from the night boat with a second recording.
+
+### Cross to Tide House
+
+* **Continuing a trip** — Finish The Clean Plate. At North Apron press **G** to walk to Ellis or descend the stairs and cross the footbridge. The station, route 07 and earlier cases retain their usual controls. Use **8** at Bay 2 to resume an existing trip.
+* **Starting with this chapter** — On a new save, open **High Water**. Press **O** (letter), **0** (zero), **K**, then **9**. Choose **1** or **2** for a guide and a short account of earlier choices. Press **G** and let Eli walk to the bench. Press **8** there to commit to that history. Press **Z** at the bench to reconsider. This option is only available before starting route 07. To play those decisions yourself, take **K → 8** instead.
+* **Keeping a save** — **L** saves and exits. Use **P** in play to export a portable save before changing browsers, devices or builds. A local V49 slot is read if accessible and no V50 save is present. Browsers can give downloaded HTML files separate storage. Import the exported save from the title screen if needed.
+
+### Work the case
+
+* Walk with **WASD**. Drag or use the arrows to look around. **V** changes perspective and **Z** cycles weather. **T** finds the service lift, then **T** rides it. **H** returns upstairs. **Esc** steps out of a conversation, cancels guidance or returns to Station Six. **R** replays speech. **M** toggles audio.
+* **E** talks, examines and advances. Click a reply or use its number. The six addresses can be entered in any order. While downstairs, **1** through **6** guide you to an unvisited room. **G** leads to the next piece of evidence. The numbered desk shortcuts on the upper level still work.
+* In the comparison, listen to the fixed left strip with **1**, the adjustable right strip with **2**, or both with **3**. Press **Left** or **Right** to move the right strip a quarter second. **R** restarts playback. Compare the shapes or listen for the latch. **E** checks the alignment and **A** offers assistance. The displayed waveforms come from the same samples as the sound. The entire investigation can be completed with audio muted.
+* You can step away and resume. Bring both records to the bridge. Before starting the comparison you can choose to revisit the rooms. Unfinished rooms remain available later. Late discoveries do not rewrite a statement already made.
+
+### What is in this build
+
+The bridge and six furnished homes connect directly to Lower Street. The freight lift, stairs and doors are in the same scene. The coach journey still loads separately from the main city. Ellis has an articulated model and a handheld recorder. Iris is heard on the radio. The chapter adds 95 synthetic English speech clips including alternatives. The two recorded door sounds use original procedural audio. The three possible responses change the waterfront. The small launch in this chapter follows a scripted arrival. It has no player controls. The West Pier lead continues beyond this chapter.
+
+### Build and check
+
+Use Python 3.10 or later and a current Node installation. Run **python3 unpack25.py --verify** on the compact GitHub branch first. The Git bundle already holds the expanded assets. The checked-in voices make the speech synthesizer optional.
+
+~~~sh
+npm ci
+python3 apply50.py
+for f in *44_test.mjs *45_test.mjs *46_test.mjs *47_test.mjs *48_test.mjs *49_test.mjs *50_test.mjs
+do
+  node "$f" || exit 1
+done
+~~~
+
+Open **D09.html** in a desktop browser with hardware acceleration and WebGL 2. For browser tests install Python Playwright and set **CHROME_BIN** to a Chromium executable. The smoke test operates the packed game through visible controls. The review uses scripted input, deterministic ticks and a development checkpoint for each outcome. Its optional **START49** accepts a V49 local save after the return to North Apron with Mika and the kitchen drain choice.
+
+~~~sh
+python3 smoke50.py
+WIDTH=928 python3 review50.py
+python3 capture50.py
+~~~
+
+[In-game frames](docs/Room_Tone_V50.jpg) · [Story and dialogue](room50.mjs) · [Recording comparison](hear50.mjs)
+
+Earlier episodes and builds follow.
+
 ## V49 · The Clean Plate
 
 “I’d got as far as the wedding. You were asleep every time I came to get it.”

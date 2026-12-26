@@ -51,9 +51,9 @@ function floor49(x,z){
   return s===0?0:s>=14.26?-6.9:-s*3.45/7.13
  }
  let path=false
- for(const [a,b,c,d] of paths49)if(x>=a&&x<=b&&z>=c&&z<=d){path=true;break}
+ for(const p of paths49)if(x>=p[0]&&x<=p[1]&&z>=p[2]&&z<=p[3]){path=true;break}
  if(!path)return null
- for(const [a,b,c,d] of obstacles49)if(x>a-.284&&x<b+.284&&z>c-.284&&z<d+.284)return null
+ for(const p of obstacles49)if(x>p[0]-.284&&x<p[1]+.284&&z>p[2]-.284&&z<p[3]+.284)return null
  return -6.9
 }
 function makeLower49(T){
@@ -324,7 +324,10 @@ function makeLower49(T){
 
  district=group('Lower Street / canal promenade')
  floor(31.8,-33.98,38.6,6.96)
- guard(12.57,D,-37.39,51.06,D,-37.39)
+ // The Tide House bridge now meets the promenade at grade. The
+ // crossing has handrails of its own at 24.765 and 27.235 metres.
+ guard(12.57,D,-37.39,24.704,D,-37.39)
+ guard(27.296,D,-37.39,51.06,D,-37.39)
  for(const x of [12.57,51.06])guard(x,D,-37.39,x,D,-30.54)
  guard(46.03,D,-30.59,51.07,D,-30.59)
  guard(41.65,D,-30.59,42.99,D,-30.59)
@@ -335,7 +338,7 @@ function makeLower49(T){
  for(let i=0;i<19;i++){
   const x=13.47+i*2.03
   slab(iron,x,D+.004,-33.98,.021,.007,6.754)
-  if(i%3===0){
+  if(i%3===0&&i!==6){
    post(iron,x,-8.31,-36.58,.55,2.62)
    slab(iron,x,D+1.16,-37.39,.164,2.623,.17)
    slab(iron,x,D+2.38,-37.228,.18,.138,.529)
@@ -362,10 +365,9 @@ function makeLower49(T){
  sign(50.484,D+1.476,-31.545,1.638,.462,'KITCHEN  32 m','PUMPS   /   LAUNDRY',-half,1)
  post(iron,50.605,D+1.205,-31.595,.088,2.419)
  slab(iron,50.55,D+1.476,-31.545,.101,.512,1.73)
- // Inhabited passenger pontoons across the water. Stairs to the old
- // bridge stay lit even where a tenant has pulled down the blinds.
+ // The western three pontoons are now full interiors in berth50.
  district=group('Low tide / moorings')
- for(let i=0;i<7;i++){
+ for(let i=3;i<7;i++){
   const x=14+i*6.9,h=2+(i*3%4),z=-46-rand()*1.33
   slab(i%2?iron:canal,x,sea+1.5*h,z,6.712,h*3,5.96)
   slab(ash,x,sea+.415,z+2.971,6.764,.583,2.519)
@@ -389,8 +391,10 @@ function makeLower49(T){
   post(steel,x+1.589,sea+h*3+.965,z,.075,2.12)
   lens(signal,x+1.589,sea+h*3+2.09,z,.146,.189,true)
  }
- sign(34.67,-4.74,-41.84,4.673,.805,'TIDE HOUSE','NIGHT BERTHS   /   03',0,1)
- const launch=group('Pilot launch / canal watch',33,sea,-39.73)
+ for(const x of [32.79,36.55])beam(iron,.084,x,-4.74,-43.98,x,-4.74,-41.93)
+ slab(iron,34.67,-4.74,-41.927,4.781,.916,.133)
+ sign(34.67,-4.74,-41.84,4.673,.805,'<  TIDE HOUSE','FOOTBRIDGE    /    01 - 06',0,1)
+ const launch=group('Pilot launch / canal watch',43.15,sea,-39.73)
  district=launch
  slab(iron,0,.133,0,6.846,.637,1.967)
  slab(rust,0,.183,0,6.933,.166,1.991)
@@ -613,7 +617,7 @@ function makeLower49(T){
   lowGate.position.y=D-1.185*Math.max(0,1-(1-a)*14)
   needle.rotation.x=(clamp(pressure)-.5)*4.16+Math.sin(t*11)*.019
   for(let j=0;j<clothes.length;j++)clothes[j].rotation.x=(.025+gust*.12)*Math.sin(t*1.71+j*1.09)
-  launch.position.x=33+13*Math.sin(t*.066)
+  launch.position.x=43.15+8.15*Math.sin(t*.092)
   launch.position.y=sea+.046*Math.sin(t*1.53)
   launch.rotation.x=(.017+gust*.021)*Math.sin(t*2.102)
   flash.color.setScalar(Math.sin(t*4.375)>.049?1:.22)

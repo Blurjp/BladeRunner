@@ -2,14 +2,20 @@
 // next cell so no path or camera ray can jump through a ceiling.
 import {walkable48} from './apron48.js'
 import {floor49,points49} from './lower49.js'
+import {floor50,points50} from './berth50.js'
 const cap=(v,l=0,r=1)=>Math.max(l,Math.min(r,v))
 const ease=t=>(t=cap(t),t*t*(3-2*t))
 const dist49=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z,(a.y||0)-(b.y||0))
 function surface49(x,z,last=0,open=true){
  if(!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(last))return null
  if(Math.abs(last)<.22&&x<43&&walkable48(x,z))return 0
- const h=floor49(x,z)
+ // The bridge has a 13 cm overlap with Lower Street. Keep local floor
+ // tests independent, since they also run without an actor on the deck.
+ const h=z< -37.03?floor50(x,z):floor49(x,z)
  if(!Number.isFinite(h)||Math.abs(last-h)>.22)return null
+ // Ellis faces south-west, recorder in hand. Allow the width of both
+ // bodies here. The west half of the ramp and the apron behind stay open.
+ if(x>25.90&&x<27.15&&z> -42.73&&z< -41.58)return null
  // Entire lower street lies behind the iron door, including rooms that
  // overlap the apron. The stair and service landing remain accessible.
  if(!open&&h< -6.8&&(x<42||z< -28.04))return null
@@ -37,25 +43,67 @@ function ray49(a,b,open){
 const upstairs49=new Set(['top','bay','return','stairs','liftTop'])
 function destination49(place){
  const k=['bay','return'].includes(place)?'top':place
- if(!Object.hasOwn(points49,k))return null
- const p=points49[k]
+ const p=Object.hasOwn(points49,k)?points49[k]:Object.hasOwn(points50,k)?points50[k]:null
+ if(!p)return null
  return {x:p.x,z:p.z,y:upstairs49.has(place)?0:-6.9,yaw:p.yaw||0}
 }
 function path49(a,b,open=true){
  if(!a||!b||surface49(a.x,a.z,a.y??0,open)===null||surface49(b.x,b.z,b.y??0,open)===null)return null
  if(ray49(a,b,open))return [{...b}]
- // Breadth first on a third-metre grid with a separate id per deck.
- // Use the floor itself to test every shortcut before string pulling.
- const cells=[{x:a.x,z:a.z,y:a.y??0,i:-1}],used=new Set()
- for(let i=0;i<cells.length;i++){
+ // Search the third-metre grid towards a destination instead of flooding
+ // the whole apron for a trip downstairs. A lift ride is always manual.
+ // The only continuous route between decks passes the stair landing.
+ const cells=[{x:a.x,z:a.z,y:a.y??0,i:-1,steps:0,score:0}],used=new Set(),queue=[0]
+ function rank(x,z,y,steps){
+  const via=y===0&&b.y<0?points49.stairs:y===-6.9&&b.y===0?points49.bottom:
+   z>=-37&&b.z< -42||z< -42&&b.z>=-37?points50.bridge:b
+  const d=Math.abs(x-via.x)+Math.abs(z-via.z)+Math.abs(via.x-b.x)+Math.abs(via.z-b.z)
+  return steps+4*d+14*Math.abs(y-(b.y??0))
+ }
+ function enqueue(cell){
+  const i=cells.push(cell)-1
+  let j=queue.length
+  while(j){
+   const k=(j-1)>>1
+   if(cells[queue[k]].score<=cell.score)break
+   queue[j]=queue[k];j=k
+  }
+  queue[j]=i
+ }
+ function dequeue(){
+  const best=queue[0],last=queue.pop()
+  if(!queue.length)return best
+  let j=0
+  for(let k=1;k<queue.length;k=2*j+1){
+   if(k+1<queue.length&&cells[queue[k+1]].score<cells[queue[k]].score)k++
+   if(cells[queue[k]].score>=cells[last].score)break
+   queue[j]=queue[k];j=k
+  }
+  queue[j]=last
+  return best
+ }
+ while(queue.length){
+  const i=dequeue()
   const p=cells[i]
   if(dist49(p,b)<.62&&ray49(p,b,open)){
    const raw=[{...b}]
    for(let j=i;j>=0;j=cells[j].i)raw.push(cells[j])
    const path=[]
    for(let k=raw.length-1;k>0;){
-    let j=0
-    while(j<k-1&&!ray49(raw[k],raw[j],open))j++
+    // A distant room sits behind several bends. Extend a verified
+    // shortcut by doubling, then refine the last interval. The previous
+    // full-length probes retraced the entire stairway for each bend.
+    let j=k-1
+    for(let stride=2;j>0;stride*=2){
+     let trial=Math.max(0,k-stride)
+     if(ray49(raw[k],raw[trial],open)){j=trial;continue}
+     while(j-trial>1){
+      const mid=(j+trial)>>1
+      if(ray49(raw[k],raw[mid],open))j=mid
+      else trial=mid
+     }
+     break
+    }
     path.push(raw[j]);k=j
    }
    return path
@@ -68,7 +116,8 @@ function path49(a,b,open=true){
    if(used.has(key))continue
    const dest={x,z,y:h,i}
    if(!ray49(p,dest,open))continue
-   cells.push(dest);used.add(key)
+   dest.steps=p.steps+1;dest.score=rank(x,z,h,dest.steps)
+   enqueue(dest);used.add(key)
   }
  }
  return null
