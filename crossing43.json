@@ -1,0 +1,206 @@
+{
+ "title": "Second Sunrise",
+ "cases": [
+  {
+   "title": "Two Coats",
+   "sites": [
+    24,
+    31,
+    26
+   ],
+   "cast": [
+    28,
+    24,
+    78
+   ],
+   "record": "Florence Ash",
+   "object": "Claim wheel",
+   "action": "Separate the brass tabs",
+   "clue": "Both tabs say 37. One coat has a wedding ring sewn into the cuff.",
+   "invite": "Find Maren at Ember Baths.",
+   "a": "Whose ring was it?",
+   "b": "How many permits did you sell?",
+   "c": "How did you tell them apart?",
+   "d": "Who refused the second claim?",
+   "options": [
+    "File both injuries",
+    "Let the clinic cover one",
+    "Charge the permit holder"
+   ],
+   "cost": "Two claims expose a shared permit. One leaves the clinic short of money."
+  },
+  {
+   "title": "Return to Sender",
+   "sites": [
+    25,
+    32,
+    34
+   ],
+   "cast": [
+    17,
+    25,
+    79
+   ],
+   "record": "Owen Price",
+   "object": "Flight recorder",
+   "action": "Play the missing leg",
+   "clue": "Route Seven spent eleven minutes on Roof Three. The pilot seat was empty.",
+   "invite": "Ask Felix about a parcel at Aeropost.",
+   "a": "Why keep the little chair?",
+   "b": "Did you send the ship back?",
+   "c": "Who taught Owen to fly?",
+   "d": "Where is Roof Three?",
+   "options": [
+    "Recall Route Seven",
+    "Keep the detour quiet",
+    "Open a staffed stop"
+   ],
+   "cost": "A recall strands the roof tenants. The detour steals eleven minutes from the mail run."
+  },
+  {
+   "title": "Wake Me Twice",
+   "sites": [
+    27,
+    35,
+    30
+   ],
+   "cast": [
+    18,
+    27,
+    80
+   ],
+   "record": "Nell Miles",
+   "object": "Room clock",
+   "action": "Set the second alarm",
+   "clue": "The first alarm belongs to the hotel. The second is addressed to Ezra.",
+   "invite": "Ask Rosa at Helix Labs about a wake-up call.",
+   "a": "What did Nell call you?",
+   "b": "Who gets the royalties?",
+   "c": "Why keep renting that room?",
+   "d": "How much of her voice is real?",
+   "options": [
+    "Erase both alarms",
+    "Renew the hotel contract",
+    "Separate the two tracks"
+   ],
+   "cost": "The contract pays for Rosa's flat. Cancelling it could erase Nell's private message."
+  },
+  {
+   "title": "Second Sunrise",
+   "sites": [
+    29,
+    33,
+    28
+   ],
+   "cast": [
+    11,
+    26,
+    81
+   ],
+   "record": "Arthur Vale",
+   "object": "Delay spool",
+   "action": "Listen to the street channel",
+   "clue": "The sky feed ran twice. Street microphones kept eleven minutes the city lost.",
+   "invite": "Listen for Conrad at Pearl Cinema.",
+   "a": "Who sat beside you?",
+   "b": "How long did you play?",
+   "c": "What did you hear from home?",
+   "d": "Why keep the street channel?",
+   "options": [
+    "Broadcast both channels",
+    "Return the reel to Clara",
+    "Hold a public screening"
+   ],
+   "cost": "An open broadcast includes private calls. A screening needs two other local cases on record."
+  }
+ ],
+ "script": [
+  {
+   "A": "I put two coats in the wash. The girl at Daybreak sent one back. Says I can come in and watch her count.",
+   "Aa": "Mine. Florence sewed it inside her cuff. We'd agreed to give it a month before either of us told our mothers.",
+   "Ab": "One salvage permit. Flo worked nights. Her sister Dot took over at dawn. Where would you put the change of shift on a form like this?",
+   "A2": "Try the claim wheel over at Daybreak Laundry. Lydia at Kite Clinic can tell you why I had to cut both sleeves off.",
+   "B": "Two burns. Same name, same minute. The claims man asked me to show him a woman with two left hands.",
+   "Bc": "Dot wanted her nails left long. She plays guitar. Flo kept asking if she'd be able to feel a needle.",
+   "Bd": "I did. If I entered both, the dock would pull their permit before I could get the dressings on.",
+   "B2": "At today's anniversary rehearsal the steam valves opened on the bell. Eleven minutes later it rang again. Dot was at the wheel.",
+   "C": "Maren, it's Flo. The laundry girl's gone home. There's a little catch behind the number. Try it with your thumb.",
+   "C2": "There. Two lots of thirty-seven. Save the lining, will you? There's something in there I was going to give you back tonight.",
+   "ready": "Two names and they're both off the docks. One name and Lydia pays for a skin graft out of the winter fund.",
+   "opt": "Look at the signature on the permit. Mine. The owner can pay for both injuries, with the baths as security.",
+   "o0": "Write Florence first. She always goes first when she's scared. I'll tell Dot there's work here.",
+   "o1": "I can keep one pool cold this winter. Send the difference to the clinic. It won't come close.",
+   "o2": "The bank gets a key to the baths. I want a receipt for it. Last time they changed the locks.",
+   "f0": "Two sets of papers came today. Dot signed both by mistake. We had to start all over again.",
+   "f1": "We're down to one heater in the waiting room. The sisters sit on either side of it and play cards.",
+   "f2": "Flo made me take the stitches out one at a time. She wanted the thread to mend Maren's good coat.",
+   "ride": "I saw you through the carriage window. You and your reflection, one a little behind the other. I kept thinking about those girls."
+  },
+  {
+   "A": "See that little chair? My boy was six when I posted his birthday parcel. It came back this morning. He's thirty on Saturday.",
+   "Aa": "Owen used to sit up here in the crane and sort the mail by smell. Said he could tell a birthday from a bill.",
+   "Ab": "I hit return once. The autopilot took off for Roof Three. I helped take the stairs out of that place last winter.",
+   "A2": "Owen's husband Jasper runs the Hourglass Bar. Ask him about Route Seven. The old flight recorder's at Sunline Hangar.",
+   "B": "I know that rattle. There's a whole street in the box. Little wooden houses. Felix made one for every door on the old route.",
+   "Bc": "His dad. Used to balance a saucer of tea on the dash. You got to land when the tea was cold and the saucer was full.",
+   "Bd": "Over the old sorting office. Half the pensioners up there can't manage the stairs. They send their shopping lists down in that box.",
+   "B2": "Owen cut a slot in the little post office roof. Lift the red chimney. There should be a note for his dad.",
+   "C": "Dad, it's Owen. If this gets back to you, leave it on automatic. See where she goes when the pilot gets out.",
+   "C2": "Roof Three. Eleven minutes to unload the groceries. With the clocks going back at rehearsal, we made good time for once.",
+   "ready": "That box was my first parcel after his mother took him away. Now I know he got it. What do I do about the missing time?",
+   "opt": "Jasper offered to open the bar an hour later. He could work the roof if I take the first run. Been years since I flew.",
+   "o0": "I've called her home. Better find my good boots. How many flights of stairs did he say?",
+   "o1": "Back on the belt she goes. That's another week of apologising for the late post.",
+   "o2": "Put me down for Saturdays. And ask Jasper how he takes his tea. I ought to know that by now.",
+   "f0": "Felix got as far as the third floor. A woman came down with a stool and a list of things he'd forgotten.",
+   "f1": "Another complaint came in. Someone missed a birthday. Felix knew exactly what to put in the reply.",
+   "f2": "I met him on the roof. He'd carved me a bar the size of a matchbox. Even got the sticky door right.",
+   "ride": "I saw your Nightjar bank over the canal. Watch the autopilot by the sorting office. It still asks for eleven minutes."
+  },
+  {
+   "A": "Helix sent me a cheque for a thousand mornings with my wife. We only had nineteen.",
+   "Aa": "Captain, even at home. She'd stand by the bed with two cups and wait for permission to come aboard.",
+   "Ab": "I do. Enough to keep the flat. Her son gets free local calls when he stays at the hotel.",
+   "A2": "Ezra's up at Nimbus House. He asked me to go with him to the Oriole and listen to the clock in room six twelve. I couldn't.",
+   "B": "I live four doors from the hotel. Once a month I pack a case, put on a tie, go over and check in.",
+   "Bc": "Mum promised she'd wake me for the first sunrise. I was furious with her for letting me sleep through it.",
+   "Bd": "The greetings are hers. They make up the dates and the weather. Last week she wished me a pleasant stay in my own street.",
+   "B2": "There are two alarms on that clock. Five twelve and five twenty-three. The desk always sends someone up before the second one.",
+   "C": "Good morning. This is Nell at the Oriole. If you've paid for a room with a view, please open your curtains now.",
+   "C2": "Ezra, love. I let you sleep. Rosa's got the boat ready. We'll take you out past the lamps and wait for the real thing.",
+   "ready": "Helix bought the whole morning. Even the bit she left for Ezra. I can strike her name off the contract. They wipe the master if I do.",
+   "opt": "Ezra's got a deck recorder. We can cut his eleven minutes out before they renew. They pay by the minute.",
+   "o0": "Done. I'm going to stay here a bit. I can still hear her if I sit very still.",
+   "o1": "Another year. I'll put half aside for Ezra, whether he wants it or not.",
+   "o2": "I can let the spare room. Tell Ezra I'll bring the tape over myself. He can decide if I stay.",
+   "f0": "The new voice asked if I'd slept well. I told it the truth. It put me through to reception.",
+   "f1": "Rosa sent a cheque. I used it to book the room next door. I wanted to hear how it sounds to a stranger.",
+   "f2": "She stood in my hall with that tape for ten minutes. I had to ask her twice if she wanted to come aboard.",
+   "ride": "I saw you on the train. You were watching the dark windows. I used to look for Mum in every room we passed."
+  },
+  {
+   "A": "Watch the woman in the film. When the sun comes up she'll take her hat off. Keep watching. There it goes again.",
+   "Aa": "Clara. She could barely reach the pedals. I had her turn the pages for me that morning. She turned one back.",
+   "Ab": "Thirty-four minutes. They paid me for twenty-three. You can hear where I started improvising.",
+   "A2": "Clara works at the Dawn Bureau now. Ask her for the spool number. Crown Relay used to keep a copy of everything we played.",
+   "B": "I was ten when they put the lamps up. The Bureau still sends me a birthday card with a picture of that first morning.",
+   "Bc": "My father on the street channel. He'd told me he couldn't come to the pictures. I thought it was because of the stairs.",
+   "Bd": "Every engineer had a minute to call home before the test. There's a whole neighbourhood on that reel saying leave the kettle on.",
+   "B2": "Arthur Vale was my father. I took my mother's name when I joined the Bureau. Look on the box for his initials.",
+   "C": "Dawn test, Arthur Vale speaking. Five twenty-three. Steam on the lens. Control wants another take. Roll the sky back to five twelve.",
+   "C2": "You've put the street clock on the same switch. Get the word out to the docks. Clara, if you're listening, keep turning the pages.",
+   "ready": "The city wants an anniversary show. I can give them everything, right down to the calls home. Or Clara can put the lid back on the box.",
+   "opt": "Two accounts on record will get us a public hearing. We can play the sky and have the people who were there speak for the street.",
+   "o0": "I won't play over them. It's hard to hear the people at the back even with the piano shut.",
+   "o1": "Clara can take the reel. I've still got the score. Eleven minutes in my own hand.",
+   "o2": "Open the side doors. If we're going to ask people to tell us what happened on their shift, we'd better let them in for free.",
+   "f0": "People came to the Bureau asking for copies of the calls. One woman came to find out who her husband had rung.",
+   "f1": "I took it home. Dad sounds younger than I do now. I hate that I was the only one there to hear him.",
+   "f2": "Conrad left a seat for me by the piano. Halfway through, he leaned over and asked if I'd mind turning a page.",
+   "ride": "Your landing lights crossed the cinema screen. Dad used to do that with a torch to tell me it was time to come home.",
+   "optA": "A flight log and a hotel clock. Two witnesses to eleven missing minutes. We can show the film and let the street speak for itself.",
+   "optB": "That laundry ticket and a clock from the Oriole will get us a hearing. Let's ask the families to speak in place of the tape.",
+   "optC": "Two coats and a parcel of wooden houses. Enough to call a public hearing. We can give the people on that reel a choice."
+  }
+ ]
+}

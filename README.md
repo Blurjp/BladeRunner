@@ -2,6 +2,69 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V43 · Second Sunrise
+
+Felix posted a birthday parcel when his son was six. It came back this morning. His son turns thirty on Saturday.
+
+Open the standalone HTML in a desktop browser with hardware acceleration. Choose **High Water**, then press **O** and **0** (letter O, then zero) to enter Station Six. To bring your V42 progress over, press **P** in the old game and use **Load save** on the new title screen.
+
+### From the pilot seat to the post office
+
+1. Press **B** to walk to a pier. If the aircraft is away, **E** calls it. Walk up the ramp or press **E** when **Walk aboard** appears. Press **E** at **Sit down**, then **E** at **Take off**.
+2. After liftoff press **K**. Nightjar holds position. From Station Six press **Z** twice to reach Bellweather. Click **02** on the teal roof at Aeropost, then press **J**. You can select a specific spot within a roof or an amber street. Picks near the edge move inward to keep the gear and exit clear.
+3. Under autopilot press **F** to stand up. Walk the aisle with **WASD** and drag to look outside. The flight continues and the descent works even with the seat empty. You can save with **L** and resume in the aisle. If you want the controls back, press **E** to walk to the seat and **E** to sit, then **C** above final approach.
+4. Once the hatch opens, stand with **F** if still seated and walk down the ramp or press **R**. Explore the roof. **T** walks you to its lift and takes you down to the street. Press **2** at street level to walk into Aeropost. **E** speaks to Felix. Follow the leads with **G** or open the casebook with **I**.
+5. To return to the roof, use **T** by the gold lift at the foot of the building. **B** on the roof leads back to a parked Nightjar. If you left it on a street, use **E** at the ramp. You can also recall the ship from a pier.
+
+### Across the river
+
+* **Hand flying** — **W / S** thrust, **A / D** turn, **E / Q** climb or descend, **Shift** boosts and **X** brakes. **V** switches between chase view and the flight deck. Press **J** at **Land here** to land directly below. The landing assistant aligns the hull and completes the descent. **C** engages stationary hold, then **F** lets you get up.
+* **Moving autopilot** — Choose a destination by number or use **K**, **Z / X**, click a point and press **J**. The seven regular pads and train stops share the same numbers. **6** is Bellweather and **7** is Meridian. Choosing a different landing point from the chart replaces the old route.
+* **Walking and rail** — Follow Bell Cut and The Transit north on foot. Cross Meridian Link to reach Copper Bank in the west or Glass Bank in the east. The outer lanes run back south along both shores. **Y** walks to a station, **E** calls or boards the train, **1–7** selects a stop and **E** exits after arrival. **N** opens the street map, **Z / X** changes the district. From the two banks, the walking guide reaches rail and air via Meridian Link.
+
+![Twenty frames from Second Sunrise](docs/Second_Sunrise_V43.jpg)
+
+| District | New interiors |
+| --- | --- |
+| Bellweather | Ember Baths, Aeropost, Daybreak Laundry, Helix Labs, Crown Relay, Pearl Cinema |
+| Meridian | The Oriole, Kite Clinic, Hourglass Bar, Dawn Bureau, Sunline Hangar, Nimbus House |
+
+### The new files
+
+The River Line has twelve cases. The four new ones can be started independently. Revisit witnesses after filing. The choices you make in one conversation can change what you hear elsewhere.
+
+* **9 · Two Coats** — Maren has two coats, one laundry number and a wedding ring sewn into a cuff.
+* **0 · Return to Sender** — Ask Felix about a parcel. Take a look at the flight recorder in Sunline Hangar.
+* **− · Wake Me Twice** — A cheque arrives for a thousand mornings. Rosa remembers nineteen.
+* **= · Second Sunrise** — On the anniversary of the first artificial dawn, Conrad screens the same eleven minutes twice.
+
+Five new residents join three familiar faces and four speakers on recovered recordings. The cast uses variations of existing facial scans and rigs with new wardrobe details. The 79 synthetic English lines total about 8 minutes 22 seconds across branches.
+
+### Scope
+
+The high-water route is one continuous WebGL scene. There are 36 accessible river venues and 80 additional towers on the two banks. All 116 roofs have exterior lifts. The banks have cross streets, promenades and display windows. Their shops are closed. The skyline beyond the walkable area remains scenery. Mid-block approaches are limited to the open street lanes and flat rooftops where Nightjar has clearance. Older mission scenes and the Unreal project are separate.
+
+### Build and check V43
+
+The compact GitHub checkout needs **python3 unpack25.py --verify** first. The full Git bundle already includes the expanded assets. Use Python 3.10 or newer and the V34 prerequisites below. Set **CHROME_BIN** to Chromium for browser tests. The release build writes **D09.html**.
+
+~~~sh
+npm ci
+python3 apply43.py
+for f in *43_test.mjs
+do
+  node "$f" || exit 1
+done
+WIDTH=600 TEST43=1 python3 review43.py
+python3 smoke43.py
+WIDTH=980 CAP="$(python3 capture43.py --list)" python3 review43.py
+python3 capture43.py
+WIDTH=768 MOVIE43=/tmp/nightjar43 python3 review43.py
+ffmpeg -framerate 10 -i /tmp/nightjar43/%04d.jpg -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags +faststart -an Nightjar_V43.mp4
+~~~
+
+On slow software renderers use **DPR43=.27 DRAW_STRIDE43=120 python3 smoke43.py** to sample draw calls during the packaged input test. The screenshot and flight capture passes render the full frames. The movie uses scripted input from a flying start and hides the HUD.
+
 ## V42 · Above the Mark
 
 Hugo opens the cold store in the morning and finds fish on the third landing. According to the Flood Office, the river never reached his boots.
