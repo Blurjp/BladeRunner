@@ -54,7 +54,7 @@ export const links57=[
  [-9.37,-59.43],[0,-59.43],[9.37,-59.43],[-4,-61.15],[-6.47,-62.67],[-5.31,-64.21],
  [-2.88,-64.21],[-1.31,-64.05],[0,-61.71],[4.44,-61.66],[4.44,-64.08]].map(([x,z])=>pt(x,z))
 ]
-export function makeCrown57(){
+export function makeCrown57(openShops=false){
  const root=new T.Group(),assets=new Set(),own=g=>(assets.add(g),g)
  root.name='Crown Theatre'
  root.position.set(X,Y,0)
@@ -124,7 +124,7 @@ export function makeCrown57(){
   bead(x<-7?cyan:warm,x,2.32,-35.64,.37)
   bar(brass,x,2.49,-35.64,.36,.063)
  }
- for(const [x,w,title] of [[-14.49,4.97,'NIGHT FLORIST'],[13.48,2.98,'CLOAKROOM']]){
+ if(!openShops)for(const [x,w,title] of [[-14.49,4.97,'NIGHT FLORIST'],[13.48,2.98,'CLOAKROOM']]){
   box(blue,x,2.78,-40.12,w,5.56,1.98)
   for(let j=0;j<28;j++)metal(j%3?iron:slate,x,.14+.094*j,-39.097,w-.17,.055,.053)
   sign(x,2.985,-39.089,w-.18,.61,title)

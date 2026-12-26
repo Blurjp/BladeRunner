@@ -544,9 +544,15 @@ export function makeAda57(){
   const bind=new V(s*177,267,8),w=new Q(),support=new V(99,-25,4)
   const [offset,orientation]=R?pose([-35*.91,103*.91,-36*.91],[1,0,0],[0,1,0]):pose([0,0,0],[-1,0,0],[0,-1,0])
   if(R)offset.applyQuaternion(orientation)
-  return function move(g,beat){
+  return function move(g,beat,offDuty){
    shoulder.copy(bind).applyQuaternion(chest.quaternion).add(chest.position)
-   if(R){
+   if(offDuty){
+    // Away from her paint bench she cups one wrist, then turns an
+    // empty palm towards the person speaking. Keep the elbow free.
+    const handout=R?g.offer:0
+    wrist.set(s*(102+34*handout),983+31*g.listen+92*handout+6*beat+(R?30:0),237+111*handout-9*beat)
+    w.setFromEuler(new T.Euler(1.32-.24*handout,-s*(1.07-.51*handout),s*(1.2-.28*g.listen),'YXZ'))
+   }else if(R){
     wrist.copy(grip).sub(offset)
     w.copy(orientation)
    }else{
@@ -555,9 +561,9 @@ export function makeAda57(){
    }
    thumb.rotation.set(R?-.17:.08,R?.12:0,R?-.07:.055)
    fingers.forEach(({f,tip},i)=>{
-    f.rotation.x=R?-.81-.065*i:-.075-.018*i
+    f.rotation.x=offDuty?-.24-.035*i:R?-.81-.065*i:-.075-.018*i
     f.rotation.z=s*(i-1.5)*.031
-    tip.rotation.x=R?-1.31+.03*i:-.13-.05*g.offer
+    tip.rotation.x=offDuty?-.31-.04*i:R?-1.31+.03*i:-.13-.05*g.offer
    })
    hand.position.copy(wrist);hand.quaternion.copy(w)
    dir.subVectors(wrist,shoulder)
@@ -655,7 +661,9 @@ export function makeAda57(){
   piece.position.copy(torn?grip:tab)
   const bend=g.fold*1.48*motion+.61*pinch+.59*rip+.07*beat
   piece.quaternion.copy(scales.quaternion).multiply(rotation.setFromAxisAngle(rightAxis,bend))
-  for(const move of arms)move(g,beat)
+  const offDuty=!!line?.at?.startsWith('morning-')
+  brush.visible=piece.visible=scales.visible=!offDuty
+  for(const move of arms)move(g,beat,offDuty)
   last=t
  }
  function dispose(){

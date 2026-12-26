@@ -4,7 +4,9 @@ import {climate57} from './weather57.mjs'
 import {context53,walkTo53} from './pilot53.mjs'
 import {nearInn56,stopsInn56} from './inn56.mjs'
 import {names56,floors56,weather56} from './night56.mjs'
-import {inspectShow57,afterShow57,advanceShow57,locations57,leadFloor57} from './house57.mjs'
+import {inspectShow57} from './house57.mjs'
+import {arc58,echo58,advanceArc58,places58 as locations57,floors58 as leadFloor57} from './delivery58.mjs'
+export const storyState58=w=>w?.night56?arc58(w):null
 import {guide57} from './walk57.mjs'
 
 export const talking57=w=>w?.talk===true&&w.inShow57===true
@@ -16,8 +18,8 @@ const wings=['boxoffice','stage','booth']
 
 export function goodCrown57(w){
  if(w.inShow57!==undefined&&!talking57(w))return false
- if(!talking57(w)&&w.show57===undefined)return true
- const s=showState57(w)
+ if(!talking57(w)&&w.show57===undefined&&w.delivery58===undefined)return true
+ const s=storyState58(w)
  if(!s)return false
  if(!talking57(w))return true
  if(!nearInn56(w)||w.car56||!s.row||s.row.walk)return false
@@ -42,24 +44,25 @@ export function actCrown57(w,q,k){
  if(talking57(w)){
   if(k==='escape'){leave(w,q);return true}
   if(k==='z'){w.weather=(w.weather+1)%5;return true}
-  const row=showState57(w)?.row
+  const row=storyState58(w)?.row
   if(!row||row.walk)return false
   const i=use&&row.choices.length===1?0:/^[123]$/.test(k)?Number(k)-1:-1
-  if(!row.choices[i]||!advanceShow57(w,row.choices[i][0]))return false
-  const s=showState57(w)
+  if(!row.choices[i]||!advanceArc58(w,row.choices[i][0],climate57(w.weather)))return false
+  const s=storyState58(w)
   if(s.done||s.row.walk)leave(w,q)
   if(s.done)q.event56={id:'paper'}
-  else if(s.row.shot==='beam')q.event56={id:'catch'}
+  else if(s.row.shot==='beam'||s.row.shot==='check')q.event56={id:'catch'}
   else if(s.row.actor===81&&row.actor!==81)q.event56={id:'phone'}
   return true
  }
  if(k==='x')return route(w,q,'boxoffice')
+ if(k==='o'||k==='c'||k==='t')return route(w,q,({o:'florist',c:'cold',t:'cloak'})[k])
  if(!use&&k!=='g'&&k!=='j')return null
- const s=showState57(w)
+ const s=storyState58(w)
  if(use){
   const near=context53(w).near
   if(!s?.targets.includes(near))return null
-  if(s.row.walk&&!advanceShow57(w,near))return false
+  if(s.row.walk&&!advanceArc58(w,near,climate57(w.weather)))return false
   clear(q)
   w.talk=true;w.inShow57=true
   q.event56={id:'catch'}
@@ -71,10 +74,12 @@ export function actCrown57(w,q,k){
 }
 
 export function notesCrown57(w){
- const s=showState57(w)
- const map=['Crown Theatre','X takes you to the box office. G follows the first lead and J follows the second. U takes you to the Merrow lift. Press 7 for reception, 8 for the laundry or 9 for Room 206.']
+ const s=storyState58(w)
+ const map=['Crown Theatre','X takes you to the box office. G follows the first lead and J follows the second. U takes you to the Merrow lift. On foot, O leads to Night Florist, C to the cold room and T to the cloakroom. Press 7 for reception, 8 for the laundry or 9 for Room 206.']
  if(!s)return [map]
- return [['House Lights',guide57(s,floor(w))],...s.book.map((entry,i)=>['Crown programme '+(i+1),entry]),map]
+ const notes=(entries,label)=>entries.map((text,i)=>[label+' '+(i+1),text])
+ return [[s.v===58?'Morning Delivery':'House Lights',guide57(s,floor(w))],
+  ...notes(s.book,s.v===58?'Day book':'Crown programme'),...notes(s.previous?.book||[],'Crown programme'),map]
 }
 
 export function leads57(s,g,near){
@@ -86,18 +91,19 @@ export function panelCrown57(w,q,g,solo=false){
  const theatre=inCrown(w),toCrown=wings.includes(q.walk?.id)
  const hotel=w.p.x>=1517.04&&!theatre
  if(!theatre&&!toCrown&&!hotel&&!talking57(w))return null
- const s=showState57(w)
+ const s=storyState58(w)
  if(!theatre&&!toCrown&&!s)return null
  const f=floor(w),near=context53(w).near
- const label=theatre?'Crown Theatre':hotel?'Merrow Hotel':'Bridge Street'
- const tag='House Lights &nbsp; / &nbsp; '+label
+ const label=theatre&&w.p.z< -39.3&&w.p.x<1542?'Night Florist':theatre&&w.p.z< -39.3&&w.p.x>1566?'Cloakroom':theatre?'Crown Theatre':hotel?'Merrow Hotel':'Bridge Street'
+ const chapter=s?.v===58?'Morning Delivery':'House Lights'
+ const tag=chapter+' &nbsp; / &nbsp; '+label
  const head=g('k','Notes')+g('z',weather56[climate57(w.weather)])+(solo?g('l','Save & exit'):'')+(q.walk?g('esc','Stop'):'')
  const ui=(heading,line,actions,sub=label)=>({tag,head,heading,line,actions,sub,insert:''})
  if(talking57(w)){
   const row=s.row
   const page=ui(row.speaker,row.actor===85?row.text:'“'+row.text+'”',
    row.choices.map(([,text],i,list)=>g(list.length===1?'e':String(i+1),text,i===0)).join(''),
-   locations57[row.place]+'   /   House Lights')
+   locations57[row.place]+'   /   '+chapter)
   page.head=g('z',weather56[climate57(w.weather)])+g('esc','Step away')
   return page
  }
@@ -106,7 +112,7 @@ export function panelCrown57(w,q,g,solo=false){
   const target=locations57[q.walk.id]||stopsInn56[q.walk.id]||({gate:'Penny gate',helm:'Wren'})[q.walk.id]||'Bridge Street'
   return ui(title,'Walking to '+target+'.','','WASD to take over')
  }
- const text=s?afterShow57(s,near)||guide57(s,f):'The Crown is open. Finish the night shift at the Merrow to follow the lead at the box office.'
+ const text=s?echo58(s,near)||guide57(s,f):'The Crown is open. Finish the night shift at the Merrow to follow the lead at the box office.'
  if(s&&near===lift(w)){
   const levels=s.targets.map(k=>leadFloor57[k])
   const buttons=floors56.map((key,j)=>f===j?g('e','Walk to '+names56[key]):g(String(7+j),names56[key],levels.includes(j))).join('')
@@ -120,8 +126,12 @@ export function panelCrown57(w,q,g,solo=false){
   if(near!=='booth')buttons+=g('j','Projection booth')
  }
  if(near!=='boxoffice'&&!s?.targets.includes('boxoffice'))buttons+=g('x','Crown Theatre')
- if(theatre)buttons+=g('5','Merrow Hotel')
+ if(theatre){
+  buttons+=g('5','Merrow Hotel')
+  for(const [k,room] of [['o','florist'],['c','cold'],['t','cloak']])
+   if(near!==room&&!s?.targets.includes(room))buttons+=g(k,locations57[room])
+ }
  if(!theatre||s?.targets.some(k=>leadFloor57[k]!==f))buttons+=g('u','Walk to lift')
  if(!f)buttons+=g('1','Penny gate')+g('h','Wren')
- return ui(title,text,buttons,here?'The Deep End   /   '+locations57[near]:'Bridge Street   /   Orchard Rise')
+ return ui(title,text,buttons,here?chapter+'   /   '+locations57[near]:'Bridge Street   /   Orchard Rise')
 }

@@ -33,6 +33,7 @@ function support53(b,x,z,level=0){
  return 2.1-(.7-b.heave)*(3.4-v)/1.81
 }
 function covered53(x,z){
+ if(x>1537&&x<1569&&z< -39.24&&z>= -52)return true
  if(x>1542&&x<1566&&z< -39.25&&z>= -70)return true
  if(x>1521&&x<1537&&z< -39.33&&z> -53)return true
  return x>=1496.4&&x<=1517.5&&z< -39.1||x>1478.75&&z< -38.76&&z> -42.99||
@@ -503,7 +504,7 @@ export function stage53(performer=null,annex=null){
   o.rotation.set(0,yaw+Math.PI,0)
   let show=false,fov=56
   let take=seated?'pilot':talk?'ward':'walk'
-  const insert=annex?.step(t,w,q,dt,mark,feet)
+  const insert=annex?.step(t,w,q,dt,mark,feet,c.aspect)
   if(insert){
    take=insert.name
    fov=cut(c.aspect<.82&&insert.narrow||insert.view)
@@ -644,7 +645,8 @@ export function stage53(performer=null,annex=null){
   eli.update(t,{pilot:seated,pace:dt>0?feet/dt:0,rudder:b.rudder,dt,feet,boat})
   c.userData.shot=take
   c.userData.focus=story53||portrait||close||radioPortrait?eye.distanceTo(aim):0
-  c.position.copy(eye);c.lookAt(aim);c.fov=fov+Math.max(0,Math.min(16,(1.39-c.aspect)*26))
+  c.position.copy(eye);c.lookAt(aim);c.fov=insert?.fixed?fov:fov+Math.max(0,Math.min(16,(1.39-c.aspect)*26))
+  if(insert?.fixed)scene.fog.density=0
   c.updateProjectionMatrix();c.updateMatrixWorld(true)
   key.color.set(0xffd2a2);rim.color.set(0x79e9ff)
   if(story53&&Object.hasOwn(june.views,take)){

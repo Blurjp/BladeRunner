@@ -1,7 +1,7 @@
 import {walkable57,stops57,level57} from './walk57.mjs'
-import {leadFloor57,locations57} from './house57.mjs'
+import {floors58 as leadFloor57,places58 as locations57} from './delivery58.mjs'
 const maps=new Map()
-const code57={boxoffice:'1',stage:'2',booth:'3',desk:'4',press:'5',room:'6',lift:'U'}
+const code57={boxoffice:'1',stage:'2',booth:'3',desk:'4',press:'5',room:'6',lift:'U',florist:'F',cold:'C',cloak:'T'}
 const x57=x=>(x-1516)*5
 const y57=z=>(z+70)*5
 function street(f){

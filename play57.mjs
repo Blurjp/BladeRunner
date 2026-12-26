@@ -1,16 +1,17 @@
 import {picture57} from './picture57.js'
-import {history57,readFare57,exportWorld57,starts57} from './fare57.mjs'
-import {prior57,afterShow57,inspectShow57,locations57,leadFloor57} from './house57.mjs'
+import {history58 as history57,readFare58 as readFare57,exportWorld58 as exportWorld57,starts58 as starts57} from './fare58.mjs'
+import {prior57} from './house57.mjs'
+import {echo58 as afterShow57,arc58 as inspectShow57,places58 as locations57,floors58 as leadFloor57} from './delivery58.mjs'
 import {inspectNight56} from './night56.mjs'
 import {near57,level57,pose57,actLocal57,steer57,guide57,validLocal57} from './walk57.mjs'
 import {map57,mark57} from './map57.mjs'
 import {makeMerrowAudio56} from './merrowAudio56.mjs'
 export function launch57(doc,win,display=picture57){
- const el=id=>doc.getElementById(id),slot='ebb-house57-1',canvas=el('street'),book=el('letters'),panel=el('panel'),tools=el('tools'),file=el('upload')
+ const el=id=>doc.getElementById(id),slot='ebb-morning58-1',canvas=el('street'),book=el('letters'),panel=el('panel'),tools=el('tools'),file=el('upload')
  const saveCopy=o=>JSON.parse(JSON.stringify(o))
  const audio=makeMerrowAudio56()
  const q={keys:{},walk:null,sound:'',paused:false}
- const options=['A star in the hem','Two Sunday tickets','The spare key','The wedge','The switchboard','The envelope']
+ const options=['Sisters on stage','A promise to stay','The public record','A shared confession','The open line','A message delivered']
  const cast=starts57.map((_,i)=>history57(i))
  const weather=['Rain','Fog','Gale','Snow','Clear']
  const landing=['Ground','Laundry','Room 206']
@@ -40,7 +41,7 @@ export function launch57(doc,win,display=picture57){
   const data=world?exportWorld57(old):{...old,world:undefined}
   if(!data)return
   const href=win.URL.createObjectURL(new win.Blob([JSON.stringify(data)],{type:'application/json'})),a=doc.createElement('a')
-  a.download=world?(data.west57?'EbbLine-Wren-V57.json':'EbbLine-Campaign-V57.json'):'EbbLine-House-Lights-V57.json'
+  a.download=world?(data.west58?'EbbLine-Wren-V58.json':'EbbLine-Campaign-V58.json'):'EbbLine-Morning-Delivery-V58.json'
   a.href=href;doc.body.appendChild(a);a.click();a.remove();win.setTimeout(()=>win.URL.revokeObjectURL(href),4000)
  }
  async function importGame(){
@@ -50,7 +51,7 @@ export function launch57(doc,win,display=picture57){
   let chosen=null
   try{if(input.size<=8000000)chosen=record(JSON.parse(await input.text()))}catch{}
   if(mode!=='title')return
-  if(!chosen){notice('Choose a completed Merrow save or a House Lights export.');return}
+  if(!chosen){notice('Choose a completed Merrow save, House Lights or Morning Delivery.');return}
   next=chosen;mode='confirm';sign='';toast='';paint()
  }
  function btn(k,label,hot=false,hint=k.toUpperCase()){
@@ -67,11 +68,11 @@ export function launch57(doc,win,display=picture57){
   save()
   book.innerHTML='<nav><h2>Field notes</h2>'+btn('k','Close')+'</nav>'+
    label('Current route')+'<p>'+guide57(s,level57(game))+'</p>'+
-   label('House Lights')+(s.book.length?'<ol>'+s.book.map(t=>'<li>'+t+'</li>').join('')+'</ol>':'<p>There’s a ticket waiting for me at the Crown.</p>')+
-   label('Last night')+'<p>'+prior.book.at(-1)+'</p>'+label('Street guide')+
+   label(s.v===58?'Morning Delivery':'House Lights')+(s.book.length?'<ol>'+s.book.map(t=>'<li>'+t+'</li>').join('')+'</ol>':'<p>Follow the lead marked on the map.</p>')+
+   (s.previous?label('House Lights')+'<ol>'+s.previous.book.map(t=>'<li>'+t+'</li>').join('')+'</ol>':'')+label('Last night')+'<p>'+prior.book.at(-1)+'</p>'+label('Street guide')+
    '<p>Move with WASD. Hold Shift to run. Drag the scene to look, or use the arrows. V switches camera. During a projection it switches between the contact print and the full screen. Z changes the weather and M toggles sound.</p>'+
    '<p>G walks to your lead. J follows the other lead, if available. E investigates. Esc steps away. Enter the hotel lift with U and choose 7, 8 or 9. E walks out.</p>'+
-   '<p>Outside conversations, 1 goes to the box office, 2 the stage, 3 the booth, 4 reception, 5 the laundry and 6 Room 206. The lift must change floors first.</p>'+
+   '<p>Outside conversations, 1 goes to the box office, 2 the stage, 3 the booth, 4 reception, 5 the laundry and 6 Room 206. F goes to the florist, C to the cold room and T to the cloakroom. The lift must change floors first.</p>'+
    '<p>P exports this chapter. B exports a copy of an imported world. Saves are local to this page.</p>'+row(exports()+btn('l','Save and leave'))
   book.scrollTop=0
   book.querySelector('button').focus()
@@ -85,7 +86,7 @@ export function launch57(doc,win,display=picture57){
  }
  function paint(){
   const travel=mode==='play',at=near57(game),f=level57(game),active=travel&&game.talk
-  const stamp=[mode,at,f,active,game.car56?.to,q.walk?.id,game.weather,game.show57.acts.length,sound,showMap,!!old,firstPerson,wide,!!scene].join('/')
+  const stamp=[mode,at,f,active,game.car56?.to,q.walk?.id,game.weather,game.show57.acts.length,game.delivery58?.log.length,sound,showMap,!!old,firstPerson,wide,!!scene].join('/')
   if(stamp===sign)return
   sign=stamp
   el('app').className=travel?active?'speaking':'explore':'home'
@@ -94,13 +95,13 @@ export function launch57(doc,win,display=picture57){
    btn('z',weather[game.weather])+btn('v',active&&s.row.shot==='beam'?wide?'Booth view':'Lens view':firstPerson?'First person':'Third person')+btn('q',showMap?'Map on':'Map off')+btn('k','Notes')+btn('l','Title'):'')
   let html=''
   if(mode==='title'){
-   html='<section class="title"><small>The Ebb Line &nbsp; / &nbsp; Bridge Street</small><h1>House Lights</h1>'+
-   '<p>Beth has a part in a film she’s never seen.<br>The programme says she plays herself.</p>'+
+   html='<section class="title"><small>The Ebb Line &nbsp; / &nbsp; Bridge Street</small><h1>Morning Delivery</h1>'+
+   '<p>Thirty-one names on the bottom of a box.<br>One address on the handle.</p>'+
    '<div class="cards">'+starts57.map((key,i)=>btn(String(i+1),'<em>0'+(i+1)+'</em><strong>'+prior57[key][0]+'</strong><span>'+options[i]+'</span>',false,'')).join('')+'</div>'+
-   row((old?btn('e','Resume',true):'')+btn('o','Import V56 or V57',!old)+exports())+'<small>Choose a history &nbsp; / &nbsp; '+(scene?'3D exploration':'Map view')+' &nbsp; / &nbsp; English subtitles</small></section>'
+   row((old?btn('e','Resume',true):'')+btn('o','Import V56–58',!old)+exports())+'<small>Choose a history &nbsp; / &nbsp; '+(scene?'3D exploration':'Map view')+' &nbsp; / &nbsp; English subtitles</small></section>'
   }else if(mode==='confirm'){
-   const night=inspectNight56(next.night56,next.ride55)
-   html='<section class="title">'+label('From the Merrow Hotel')+'<h2>'+prior57[night.result.ending][0]+'</h2><p>'+night.book.at(-1)+'</p>'+
+   const night=inspectNight56(next.night56,next.ride55),state=inspectShow57(next)
+   html='<section class="title">'+label(state.v===58?'After House Lights':'From the Merrow Hotel')+'<h2>'+prior57[night.result.ending][0]+'</h2><p>'+(state.previous?.book.at(-1)||night.book.at(-1))+'</p>'+
    '<small>'+(old?'Starting replaces this page’s save. Export first to keep a copy.':'WASD to move · Drag to look · G for directions · E to interact')+'</small>'+
    row(btn('e','Enter Bridge Street',true)+btn('escape','Back',false,'Esc')+exports())+'</section>'
   }else if(active){
@@ -110,7 +111,7 @@ export function launch57(doc,win,display=picture57){
    l.choices.map(([,t],i)=>btn(l.choices.length===1?'e':String(i+1),t,l.choices.length===1)).join('')+'</div></div>'
   }else{
    const target=q.walk?.id,here=s.targets.includes(at),lift=at==='lift'
-   const place=lift?'Merrow lift':locations57[at]||(game.p.z> -39.34?'Bridge Street':game.p.x<1537?'Merrow Hotel':'Crown Theatre')
+   const place=lift?'Merrow lift':locations57[at]||(game.p.z> -39.34?'Bridge Street':game.p.x<1537?'Merrow Hotel':game.p.x<1542?'Night Florist':game.p.x>1566?'Cloakroom':'Crown Theatre')
    const hint=game.car56?'Going to '+landing[game.car56.to]+'.':target?'Walking to '+(locations57[target]||({exit:'the landing',lift:'the lift'})[target])+'.':afterShow57(s,at)||guide57(s,f)
    let actions=''
    if(target)actions=btn('escape','Stop walking',false,'Esc')
@@ -127,7 +128,7 @@ export function launch57(doc,win,display=picture57){
     }
    }
    html='<div class="route"><div>'+label(place)+'<p>'+hint+'</p><div class="minor guide">'+(s.done?'End of chapter · Keep exploring':'WASD to move · Drag to look · Shift to run')+'</div></div>'+row(actions)+'</div>'
-   if(!target&&!game.car56&&!lift)html+='<div class="minor row" style="margin-top:10px">'+Object.keys(locations57).map((p,i)=>btn(String(i+1),locations57[p])).join('')+'</div>'
+   if(!target&&!game.car56&&!lift)html+='<div class="minor row" style="margin-top:10px">'+Object.keys(locations57).map((p,i)=>btn('123456fct'[i],locations57[p])).join('')+'</div>'
   }
   panel.innerHTML=html
   if(former&&/^[a-z0-9]+$/.test(former))panel.querySelector('[data-k="'+former+'"]')?.focus({preventScroll:true})
@@ -195,7 +196,7 @@ export function launch57(doc,win,display=picture57){
    if(mode==='play'&&!game.talk&&!game.car56){e.preventDefault();q.keys[k]=true}
    return
   }
-  if(!/^(?:[1-9]|e|g|j|u|m|v|k|l|o|q|z|p|b|escape)$/.test(k))return
+  if(!/^(?:[1-9]|e|g|j|u|m|v|k|l|o|q|z|p|b|f|c|t|escape)$/.test(k))return
   e.preventDefault()
   if(!e.repeat)dispatch(k)
  })

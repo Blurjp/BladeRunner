@@ -81,3 +81,14 @@ nav button kbd{font-size:10px}
 @media(max-height:555px){.home .title h1{font-size:38px}.home .title small,.home .cards span,.home .title>p,.route .minor,#map,.top small:nth-child(2){display:none}.home #panel .title{gap:7px}.cards button{padding:7px}.cards strong{font-size:16px}
 #panel{padding-block:8px}.speech p{font-size:17px}.speech{padding:10px 14px}.speech .actions{margin-top:9px}.speech button{min-height:37px;padding:6px 10px}#stick{width:72px;bottom:35%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* On touch screens the route can wrap when the objective changes.
+   Keep the stick above its actual height and slide the stop strip sideways. */
+@media(pointer:coarse){
+ #app.explore #controls{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+ #app.explore #stick{position:relative;bottom:auto;flex-shrink:0;pointer-events:auto}
+ #app.explore #panel{position:relative;inset:auto;flex-shrink:0;max-height:55%;pointer-events:auto}
+ #app.explore #panel>.minor.row{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;overscroll-behavior:contain;scroll-snap-type:x proximity;scrollbar-width:thin}
+ #app.explore #panel>.minor.row button{flex:none;scroll-snap-align:start}
+ #app.explore #panel>.minor.row:after{content:"";width:1px;flex-shrink:0}
+}

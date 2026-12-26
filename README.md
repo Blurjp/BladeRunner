@@ -2,6 +2,40 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V58 · Morning Delivery
+
+A box from the Crown has thirty-one names on the bottom. On the handle there is a request to return it empty. The shop that wants it back is still open.
+
+[**Morning_Delivery_V58.html**](play/Morning_Delivery_V58.html) runs offline. Download the raw HTML and open it in a WebGL 2 browser. You can also play on the map if WebGL is unavailable. The chapter follows *House Lights*. It keeps your choices about the screening, Beth’s preferred way to talk and the promises you made to the company.
+
+### Start on Bridge Street
+
+- Select one of six histories, then press **E**. To keep your actual decisions, import a JSON export from *House Lights*, a completed shift at the Merrow or the larger game. An unfinished theatre case picks up before the morning round.
+- **G** walks to a lead and **J** follows the second lead. **E** investigates. Use **1–3** for responses, **Esc** to step away and **K** to see your notes. You can inspect a clue, leave and resume at the same angle. The sky can change after the visit. The paper keeps the condition it was in when you found it.
+- Use **WASD** to move, **Shift** to run and drag to turn. In this standalone edition **F** leads to the florist, **C** to the cold room and **T** to the cloakroom. **U** approaches the Merrow lift. **7**, **8** and **9** select its floors. Use **Z** to change weather and **M** for sound. Touch controls are available.
+- **P** exports the chapter. After importing a larger save, use **B** to return an updated copy to that game. Your position in the larger world stays where you left it. Walk back to the current lead to resume. A preset history cannot replace your campaign.
+- In **Wren58.html** and **D09-V58.html**, finish the night shift and the theatre case to begin the new story. Both storefronts are open to visitors earlier. On foot at Orchard Rise use **O**, **C** and **T** for the three premises. **N** still switches the boat lights. Visit the penny gate and the helm again after the delivery. The two editions have separate V58 saves with fallbacks to earlier slots.
+- The new scenes use English subtitles, environmental audio and facial movement timed to the text. They have no new recorded dialogue. These are real-time Three.js scenes. The stand-alone street has a bounded map. The larger editions include the Wren crossing.
+
+### Build and verify V58
+
+Use Node 24 and Python 3. The chapter needs the pinned npm packages. The larger builds also need the packed assets. Install Python Playwright and set **CHROME_BIN** to your Chromium executable for the browser tests.
+
+```sh
+npm ci
+node pack58.mjs --check
+for test in *58_test.mjs; do node "$test" || exit 1; done
+python3 unpack25.py --verify
+python3 apply58.py
+python3 prove58.py
+python3 morningJourney58.py
+python3 entry58.py
+```
+
+Run **node pack58.mjs** to regenerate the small HTML alone. The browser checks support sampled draws for software rendering. The standalone uses **DRAW_STRIDE58** and **CLOCK58**, the boat journey uses **DRAW_STRIDE57** and **CLOCK57**, and the campaign uses **DRAW_STRIDE54** and **CLOCK54**. Set them to 1 to draw every frame at normal speed. Timing from an accelerated run cannot predict performance on a gaming PC.
+
+The following release notes refer to their respective branches. Use the archived [house-lights-v57](https://github.com/Blurjp/BladeRunner/tree/house-lights-v57) branch to reproduce that version of the shared street and controller.
+
 ## V57 · House Lights
 
 Beth Mercer has a part in a film she has never seen. The programme says she plays herself. Across the bridge from the Merrow, a woman is painting a sea on the inside of the curtain. At seven the Crown opens its doors.

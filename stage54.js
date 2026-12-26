@@ -2,7 +2,9 @@ import {climate57} from './weather57.mjs'
 import {makePrints57} from './prints57.js'
 import {makeCrown57,ada57,crownViews57,lens57} from './crown57.js'
 import {makeAda57,adaViews57} from './ada57.js'
-import {inspectShow57} from './house57.mjs'
+import {arc58} from './delivery58.mjs'
+import {annex58,view58} from './annex58.js'
+import {sylvie58} from './florist58.js'
 import {makeMerrowAudio56} from './merrowAudio56.mjs'
 import {makeHotel56,hotelViews56,porter56} from './hotel56.js'
 import {makeEsther56,estherViews56} from './esther56.js'
@@ -50,10 +52,10 @@ function annex54(){
  const hotel=makeHotel56(),esther=makeEsther56(),e=porter56
  esther.root.position.set(e.x,e.y,e.z)
  esther.root.rotation.y=e.yaw
- const crown=makeCrown57(),ada=makeAda57(),prints=makePrints57()
+ const crown=makeCrown57(true),ada=makeAda57(),shops=annex58(root,ada),prints=makePrints57()
  ada.root.position.set(ada57.x,ada57.y,ada57.z);ada.root.rotation.y=ada57.yaw
  root.add(baths.root,hotel.root,esther.root,crown.root,ada.root,prints.root)
- let paper=null,count=-1,show=null
+ let paper=null,count=-1,show=null,ticket=null,rows=-1
  let lastRide=null,actions=-1,night=null
  let ambience=null,context=null,master=null,played=null
  function roomTone(w,q,pose){
@@ -87,9 +89,9 @@ function annex54(){
   const p=atLane?junior:bench
   june.root.position.set(p.x,p.y,p.z);june.root.rotation.y=p.yaw
  }
- let name=''
+ let name='',blocking=null
  const counter=new T.Vector3(r.x+.05,r.y+1.54,r.z+2.12)
- function step(t,w,q,dt,mark,feet){
+ function step(t,w,q,dt,mark,feet,aspect=1.78){
   audio.step(q.bus,w,q,dt,feet)
   name=''
   root.visible=w.b.x>1060
@@ -115,18 +117,21 @@ function annex54(){
   esther.root.visible=atHotel&&!w.p.level56
   const theatre=!!w.inShow57
   const visitor=talking56(w)||theatre&&line?.place==='desk'
-  if(paper!==w.show57||count!==w.show57?.acts.length){
+  if(paper!==w.show57||count!==w.show57?.acts.length||ticket!==w.delivery58||rows!==w.delivery58?.log.length){
+   ticket=w.delivery58;rows=ticket?.log.length
    paper=w.show57;count=paper?.acts.length
-   show=paper?inspectShow57(w):null
+   show=paper?arc58(w):null
   }
   crown.root.visible=w.b.x>1360
   const projection=!!(theatre&&line?.shot==='beam'&&!show?.curtain)
   if(crown.root.visible)crown.step(t,{...show,projection,weather:climate57(w.weather)})
   prints.step(t,{beam:show?.beam??1,active:projection})
   ada.root.visible=atHotel&&w.p.x>1534&&!w.p.level56
-  if(ada.root.visible)ada.step(t,{line:theatre?line:null,dt,speaking:false,look:mark})
-  if(esther.root.visible)esther.step(t,{line:visitor?line:null,dt,speaking:visitor&&line?.actor===78&&q.speaking,
-   mouth:line?.actor===78?q.mouth:null,look:mark})
+  const cast=shops.step(t,dt,theatre?line:null,show,climate57(w.weather),mark,aspect<1.12,
+   atHotel&&w.p.x>1525&&w.p.x<1555&&!w.p.level56,crown.root.visible)
+  blocking=cast.marks
+  if(esther.root.visible)esther.step(t,{line:visitor?line:null,dt,speaking:visitor&&line?.actor===78&&(!!cast.mouth||q.speaking),
+   mouth:line?.actor===78?cast.mouth||q.mouth:null,look:mark})
   if(w.car56){
    const view=hotelViews56.lift.slice()
    view[1]+=4*pose.height;view[4]+=4*pose.height
@@ -134,6 +139,11 @@ function annex54(){
   }
   if(theatre&&line){
    name=line.shot
+   const shopView=blocking?.view||view58(line,aspect<1.12)
+   if(shopView){
+    const fixed=name==='check'||name==='gift'
+    return {name:'Morning / '+name,view:shopView,fixed,move:fixed?0:.018}
+   }
    const view=projection?lens57(show.beam):line.place==='stage'&&adaViews57[name]?v(adaViews57[name],ada57):
     line.place==='desk'&&estherViews56[name]?v(estherViews56[name],e):
     crownViews57[name]||hotelViews56[name]||crownViews57.stage
@@ -154,7 +164,19 @@ function annex54(){
   return {name:'Lark / '+name,view:shot[name],move:fixed?0:.052,panel:name==='panel'}
  }
  function light(w,q,key,rim){
+  if(w.inShow57&&blocking?.light){
+   const {x,y,z}=blocking.light
+   key.position.set(x-.48,y+2,z+.56);key.intensity=1.22;key.color.set(0xffdab2)
+   rim.position.set(x+.74,y+1.95,z-.48);rim.intensity=1.45;rim.color.set(0x8ad4ec)
+   return
+  }
   if(w.inShow57&&q.line53?.place!=='desk'){
+   if(q.line53?.place==='florist'){
+    key.position.set(sylvie58.x-.58,sylvie58.y+2.03,sylvie58.z+.92)
+    key.color.set(0xffd3a1);key.intensity=2.04
+    rim.position.set(sylvie58.x+.75,sylvie58.y+1.84,sylvie58.z-.61)
+    rim.color.set(0x7ee7fc);rim.intensity=2.54
+   }
    if(q.line53?.place==='stage'){
     key.position.set(ada57.x-.6,ada57.y+1.93,ada57.z+.91)
     key.color.set(0xffd4a5);key.intensity=2.05
@@ -188,7 +210,7 @@ function annex54(){
  }
  return {root,step,positionJune,light,dispose(){
   ambience?.dispose()
-  for(const a of [audio,baths,rosa,panel,hotel,esther,crown,ada,prints])a.dispose()
+  for(const a of [audio,baths,rosa,panel,hotel,esther,crown,ada,prints,shops])a.dispose()
   root.removeFromParent();root.clear()
  }}
 }
