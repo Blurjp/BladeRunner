@@ -287,6 +287,17 @@ function makeFerry51(T){
  district=group('Aft / storm shelter')
  slab(blue,-5.312,1.807,0,.132,.813,2.493)
  slab(iron,-5.318,2.919,0,.097,1.51,2.481)
+ // Stern identification, weather louvers, life rings and running lamps.
+ for(let j=0;j<7;j++)slab(j%2?steel:blue,-5.389,2.453+j*.099,0,.056,.042,1.33,0,0,.21)
+ for(const s of sides){
+  slab(blue,-5.402,2.87,s*1.133,.085,1.39,.092)
+  slab(paint,-5.428,2.136,s*.645,.064,.089,1.22)
+  light(s>0?mint:signal,-5.451,3.477,s*1.144,.057,.067,.249)
+  light(red,-5.453,2.045,s*1.092,.048,.043,.261)
+  ring(paint,-5.471,2.77,s*.862,.5,0,half)
+  for(let i=0;i<4;i++)slab(cream,-5.495,2.77+.214*Math.cos(i*half),s*.862+.214*Math.sin(i*half),.083,.072,.082,0,0,0)
+ }
+ plaque(-5.402,3.298,0,1.788,.34,'WREN    /   51','',-half,1)
  pane(-5.246,2.909,.071,.041,1.039,1.925)
  for(let j=0;j<9;j++)slab(j%2?steel:stone,-5.216,2.503+j*.115,0,.077,.052,2.337,0,0,-.348)
  slab(salt,-4.566,3.615,0,1.948,.131,2.869)
