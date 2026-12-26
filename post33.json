@@ -1,0 +1,70 @@
+{
+ "title":"Return Address",
+ "brief":"Tonight's last mail ferry is carrying an envelope for a woman the city buried eleven years ago. The return address is yours.",
+ "staff":[17,12,18,4,11,16],
+ "objects":[
+  ["Brass capsule","Mail bay","The brass still bears heat marks. Two labels share one serial. The older address is an apartment on West Pier. The fresh one is your own."],
+  ["Pocket recorder","Lounge","A cheap red recorder. One side holds a girl's first piano lesson. The grown voice on the other side was recorded this morning."],
+  ["Speaking tube","Observation bar","The duty sheet lists three separate feeds. A new inspection order will erase the routing history the next time the ferry crosses the river."],
+  ["Mail slot 07","Entry hall","The other slots use street numbers. Seven has a tuning fork stamped in the brass. A card has been returned here every winter for eleven years."],
+  ["Two cups","Kitchen","One cup has a handle made of piano wire. The other is warm. The thermos is sitting on a brass contact. Something moves behind the books."],
+  ["Postcard press","Print room","Three layers of carbon paper. Each old postcard has paid the rent twice. Once to the landlord, once to a family listed as missing."]
+ ],
+ "voices":[
+  [17,"Your name's on the back, Eli. Whoever put it there knew which side of the envelope you'd check."],
+  [63,"Dad, if the line cuts out, it's still me. I'm twenty six now. I don't know what you kept."],
+  [18,"There's a tug on the line. Somebody under us is calling for a reset. I can hold it for one crossing."],
+  [4,"She paid in cash at first. Then postcards. Then a man came to collect the postcards, and I stopped asking."],
+  [11,"I make tea for two. I used to pour hers down the sink. Three weeks ago I found the cup empty."],
+  [16,"Press gently. There's an address under the blue sheet. That's how we kept her out of the register."]
+ ],
+ "talk":[
+  ["I hauled that sack out of the water myself. Twelve kilos dry. Explain how I can read the ink.",["Did anyone open it?","Let me see your wrist."],["Your seal was the only one intact. The rest had been steamed off and stuck back on upside down.","That burn? There was a hot letter under the wet ones. I put it in the brass tube before anyone saw."]],
+  ["Every morning the recorder calls the same dead extension. This morning somebody picked up.",["What did you hear?","Why wait until now?"],["A piano. One key wouldn't come back up. You could hear a finger working it loose.","I kept the channel open for my brother once. For three years. There's a point when you're just listening to your own house."]],
+  ["The inspector's sitting at my berth with a clean warrant and a blank passenger list.",["Give me the maintenance route.","What will it cost you?"],["Start at the brass tube. Cross the lounge. Bring the signal up to the bridge before the audit takes the line.","My licence. But my name's already on the manifest. The girl's isn't. I'd quite like to know why."]],
+  ["Seven was a linen cupboard. Then they decided a cupboard could owe rent.",["Who signed the lease?","Who came here today?"],["The piano tuner. He thought if he kept the address alive his daughter would have somewhere to come back to.","A diver brought up a second cup. I hadn't seen her without her work boots in eleven years."]],
+  ["I left a high key sticking. She used to tell me I couldn't fix the one thing she wanted fixed.",["I heard her this morning.","Would you let her go?"],["Don't play it yet. If I hear her at that age I'll have to learn eleven birthdays in one minute.","When they asked if I recognised the coat, I said yes. It was the only way they would stop dragging the water."]],
+  ["Sylvie made the first plate. I made the other six. You can call that a confession if you need one.",["Did she ask for this?","You knew my address."],["She asked for a day to get clear. I gave her eleven years. We don't talk about the difference.","You used to return every letter that got sent to the condemned flats. One day you wrote a new address on the back. Mine."]]
+ ],
+ "air":[
+  [18,"Nightjar to the small craft on my right. Match my lights. The collar is level with the last three windows."],
+  [12,"The audit has started. Bring up the mail feed, then the lounge, then the bridge."],
+  [12,"We lost that pass. I'll wind the relay back. You can try again from the bridge."],
+  [18,"I've got a return address. West Pier, number seven. My keys won't open it. Try the letter."],
+  [4,"The shelf's on a runner. Stand back. All these years I thought it was the pipes."],
+  [63,"I wanted Dad to know I was alive. I never said I wanted him to know where."],
+  [18,"Keep her on my right and give it another second. The latch is travelling."],
+  [63,"The lift's broken. I'll take the stairs. Don't put my name on the bell."]
+ ],
+ "options":["Give Conrad the uncut message","Return the letter unopened","Print a reply with no address"],
+ "results":[
+  ["The tuning key","Conrad packs the key in his coat. The port registry gets a new visitor on its night shift.",11,"She used to count the stairs on the way up. I'm going to wait at the bottom this time."],
+  ["No forwarding address","Amina locks the plate away. A dark apartment starts getting envelopes under another name.",16,"You should know he checks the box before breakfast. Tomorrow I'll check it first."],
+  ["Postage due","A blank card leaves the press with a raised pattern of piano keys. The same pattern appears in the ferry's log.",63,"He'll know that chord by touch. He taught me to find it in the dark."]
+ ],
+ "returns":[
+  [18,"The tuner bought two seats. He left the one by the window empty."],
+  [17,"Got another one for you. I haven't touched the seal. I wasn't sure I could."],
+  [12,"The dead extension just rang. They didn't say anything. They took turns breathing."]
+ ],
+ "inherit":[
+  "The private hearing number on Cal's slip is the return channel on the capsule. Someone at the hearing sent the mail.",
+  "The unclaimed key has a tuning fork cut into it. It fits the brass slot on the pier.",
+  "The seventh fare booked under Cal's name only bought room for a mail sack.",
+  "A red recorder is visible in the captain's jacket pocket in the photograph from the fire.",
+  "The raised switch embossed on the deed matches the feed switch on the postcard press.",
+  "The night porter at the Orison used the dead extension every morning before signing off.",
+  "The last mark on the evacuation sheet was copied from the back of a letter you returned.",
+  "The warm key is a mould fresh off the press. The original is still in the caretaker's pocket.",
+  "The missing apartment paid rent on the date of the last ferry run each winter."
+ ],
+ "forwards":[
+  [9,"Table four wanted their winnings in small change. This morning I found out why. The laundromat downstairs takes the old coins."],
+  [13,"Look at the last frame. That little blur on the glass is my mother's hand. She's on the other side, waving me home."],
+  [10,"My father hung that mirror when the tower went up. I took it down today. There's still a pencil line where he marked my height."],
+  [16,"The Rooks wanted a toll for the crossing. I gave them the piano. You should hear what the night watch can do with three chords."],
+  [19,"We put six beds in the ring after the flood. I took the last one out this morning. First time in months I've heard the bell."],
+  [14,"I saved a roll of receipts. Six families wrote their old shopping lists on the back. I can fill every one of them now."]
+ ],
+ "home":[63,"I had six neighbours. As of this morning, I have six addresses. Thank you for leaving mine off the list."]
+}

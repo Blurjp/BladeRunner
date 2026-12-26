@@ -1,0 +1,29 @@
+.sky28.menu28.docket33{overflow:auto;display:block;pointer-events:auto;padding:3.3vh max(5%,(100vw - 1130px)/2);background:radial-gradient(ellipse at 84% 0,#24424af7,#09171ef7 56%,#071014fa)}
+.sky28.docket33 header{position:static;align-items:center;height:auto;padding:0 0 2vh;border-color:#c7aa805e}
+.sky28.docket33 section{position:static;width:100%;display:block;max-height:none;max-width:none;margin:0;transform:none;padding:5vh 0;border:0;background:none;overflow:visible}
+.sky28.docket33 h2{font-size:clamp(34px,4.5vw,75px);margin:.24em 0}
+.sky28.docket33 section>p{font:1.38em/1.44 Georgia,serif;max-width:39em;margin:.6em 0 1em}
+.sky28.docket33 main{position:static;inset:auto;gap:1.64em;grid-template-columns:repeat(3,1fr);margin:3.1vh 0}
+.sky28.docket33 article{border:0;border-top:2px solid #88bbbc84;padding:1.2em 1.6em 1.55em;background:#16323dcc;display:flex;flex-direction:column;align-items:flex-start}
+.sky28.docket33 article span,.beacon33,.dial33{font:600 .92em/1.4 monospace;letter-spacing:.1em;text-transform:uppercase;color:#8ed6d4}
+.sky28.docket33 h3{margin:.48em 0 0}
+.sky28.docket33 article p{margin:.69em 0 1.65em}
+.sky28.docket33 article button{margin-top:auto}
+.status33{color:#ffd49e;border-left:2px solid var(--copper);padding:.5em .95em;background:linear-gradient(90deg,#a95a281e,transparent)}
+.note33{color:#b5cfd0}
+.beacon33,.dial33{position:absolute;top:5.2%;left:50%;transform:translateX(-50%);white-space:pre;padding:.62em 1em;background:#06151ced;border:1px solid #afdfdf50;color:#ffcb89}
+.dial33{font-size:1.18em;color:#ffdfaa}
+.pipper33{position:absolute;width:17px;height:17px;border:2px solid #ffba6a;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 6px #0009}
+.sky28.delivery33 footer nav{gap:.39em}
+.sky28.delivery33 footer button{padding:.5em .62em}
+.sky28.delivery33 .meter32{color:#ffdcad;text-shadow:0 1px 4px black,0 0 10px black}
+@media(max-width:1040px),(max-height:560px){
+ .sky28.docket33 section{padding:2.5vh 0;font-size:11px}
+ .sky28.docket33 article{padding:1em}
+ .sky28.docket33 main{gap:1em}
+ .sky28.docket33 article p{margin-bottom:1em}
+ .sky28.delivery33 footer{font-size:11px}
+ .sky28 .voice32.sub33{bottom:28%}
+ .beacon33,.dial33{top:19%;font-size:.87em}
+}
+@media(max-width:640px){.sky28.docket33 main{grid-template-columns:1fr}.sky28.delivery33 footer{font-size:10px}.sky28 .sub33{bottom:33%}}

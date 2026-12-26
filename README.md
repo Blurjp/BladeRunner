@@ -2,6 +2,50 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V33 · Return Address
+
+*Eleven years ago Conrad Shaw buried his daughter. Tonight her piano lesson comes through on a disconnected number.*
+
+Start **High Water** in the offline HTML using a desktop browser with hardware acceleration. **O** opens the new routes, including a visit to West Pier before taking a flight. If you have the inside lining of the Pearl Heights safe in your notes, the two previous decisions change the lead. New players can board immediately.
+
+![Nightjar and Unit Seven in the WebGL game](docs/Return_Address_V33.jpg)
+
+### Ride the night post
+
+- **O → 1** brings a Petrel 29 alongside Nightjar. Steer to take control or press **F** to dock. **O → 2** marks the signal from your current position. Approach on the right in a Petrel or press **G** to match speed. **Esc** cancels docking or leaves formation.
+- On board, use **WASD** to walk, drag to look and **V** to change perspective. **1–3** walk to the three objects. **4–6** walk to the three witnesses. Select a question with **1** or **2**, replay with **R** and close with **E**. The ferry continues along its circuit during the crossing.
+- After examining all three objects and speaking with the pilot, press **3**, then **P** at the speaking tube. Restore power in order using **1**, **2**, **3** or press **P** once per connection. Asking about the maintenance route gives 62 seconds instead of 46. If the clock runs out, retry at the tube. Leaving the ship cancels a live attempt. Saving aboard preserves the clock and relay state.
+- **F** walks back to the airlock. **O → 3** takes you to Unit Seven. Inspect the two objects by the entrance and kitchen before trying the back room. Follow the prompts and choose at the press. Hearing all six witnesses opens another choice. Fly back to the ferry for the reply.
+- **Forwarding book** is optional. After restoring power, open **K**. Choose addresses **4–9** in any order. Use **1**, then **R** at each site's first machine to collect a message. Take all six to the numbered boxes at **O → 3**, then use **1** and **P**. The lamps at the boxes show delivery status.
+- To bring in prior progress, export your save on the previous build and load it from this build's title screen. Browsers can keep the storage of separate local files apart.
+
+### Scenes and limits
+
+The WebGL game moves the cabin, player and staff in ferry space. The player pilots the escort. Nightjar runs a scheduled loop. Assisted rendezvous starts in formation and a short transition moves the player between vehicles. Collision checks cover fixed buildings and simplified envelopes. This release does not simulate deformable hulls, dynamic air traffic collisions or fully independent city traffic AI. The six witnesses reuse existing character rigs. The new dialogue bank includes 45 synthetic voice clips and mouth timings. The game uses procedural models and existing art. The Unreal project is unchanged.
+
+**Nightjar_3D_V33.zip** includes the assembled Nightjar with a second cutaway scene, four individual Blender projects and four GLBs. The HTML supplies characters, weather and case logic. Export instructions are in the headers of **courier33_export.py**, **salon33_export.py**, **pierfront33_export.py** and **pier33_export.py**. Run **combined33.py** in Blender after both vessel exports, then **collection33.py** with Python to assemble the kit. Set **PACK33** to a fresh output path.
+
+### Build and checks
+
+Use Node 22+, Python 3.11+ and FFmpeg. The GitHub build restores media from local packs. The full Git bundle already contains them.
+
+~~~sh
+npm ci
+python3 apply33.py
+~~~
+
+Open **D09.html** locally. With Python Playwright installed and **CHROME_BIN** set to Chromium, run the following checks individually.
+
+~~~sh
+node salon33_test.mjs
+node pier33_test.mjs
+CORRIDOR33=1 TEST33=1 python3 review33.py
+TEST31=1 TEST32=1 python3 review33.py
+python3 smoke33.py
+~~~
+
+The first browser run checks the flight corridor and plays the new case with accelerated ticks. The second revisits the rail and South Port cases. The smoke test uses the packed file and real keyboard input. **capture33.py** arranges in-game stills captured with **review33.py**.
+
 ## V32 · Night enquiries
 
 *The last vote to sell Pier Six sounds like a wedding toast.*
