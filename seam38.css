@@ -1,0 +1,29 @@
+.sky28.room38{background:linear-gradient(180deg,#000c19ac,transparent 19%,transparent 56%,#070e17ba 79%,#040910fa)}
+.room38 .by38,.room38 .work38{position:absolute;left:3.1%;top:18%;text-shadow:0 1px 8px #010815,0 0 28px #000b}
+.room38 .by38.right38{right:3.1%;left:auto;text-align:right}
+.room38 .by38 h2,.room38 .work38 h2{font:400 clamp(27px,3vw,58px)/1.14 "Iowan Old Style","Liberation Serif",serif;margin:.08em 0 .21em;color:#fff7e9;letter-spacing:-.025em}
+.room38 .by38 label,.room38 .work38 label,.room38.inspect38 footer p{font:500 clamp(10px,.94vw,19px)/1.32 ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:.125em;color:var(--ice);text-transform:uppercase}
+.room38 .time38{height:2px;background:#b2f2ee59}
+.room38 .time38 i{display:block;height:100%;background:#ffbb72;transform-origin:0 0;transform:scaleX(0)}
+.room38 .work38{background:linear-gradient(110deg,#05141afb,#06171fba);border-left:2px solid var(--warm);padding:1em 1.4em;width:clamp(145px,20vw,330px);box-sizing:border-box;top:19%}
+.room38 .work38>div{display:grid;gap:.45em;margin:1.05em 0;justify-items:stretch}
+.room38 .work38 button{text-align:left}
+.room38.inspect38 footer p{font-size:clamp(12px,1.28vw,22px);text-shadow:0 1px 7px #000;letter-spacing:.04em;color:#fff3dc}
+.room38 .book37{border-color:#f8ab59}
+.sky28.docket33 header nav{flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:930px),(max-height:545px){
+ .sky28.room38 header{gap:.45em}
+ .sky28.room38 header nav{gap:.28em}
+ .room38 .work38{padding:.64em .9em;top:16%}
+ .room38 .work38>div{margin:.55em 0}
+ .room38 .work38 h2{font-size:21px}
+ .room38 .work38 small{margin-bottom:0}
+ .sky28.room38 footer p{font-size:16px;line-height:1.23;margin-bottom:.55em;max-width:95%}
+ .sky28.docket33 header nav button{padding:.65em .85em}
+}
+.room38 .pin38{position:absolute;transform:translate(-50%,-50%)}
+.sky28.room38 .pin38 button{height:2.07em;width:2.07em;min-height:0;border:1px solid #ffdb93;border-radius:50%;padding:0;color:#ffdb93;box-shadow:0 0 0 4px #eab66a4d;background:#15202cce;text-align:center}
+.sky28.room38 .pin38 kbd{font:500 1em/1.1 monospace;display:inline-block;margin:0;padding:0;color:inherit}
+.room38 .pin38 button span{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.room38 .pin38 button:hover,.room38 .pin38 button:focus-visible{background:#f6c17b;color:#15212a}
+.room38 .radio38{background:#02121bd9;padding:.74em 1em;border-left:2px solid #92d6da}

@@ -2,6 +2,49 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V38 · Room to Grow
+
+Eve North has until the last ferry leaves to prove where she slept the winter the river came in. The coat she remembers has Eli’s name in it. At the Station Six alterations counter, Nina Cole and Ada Finch disagree about who wore it last.
+
+Open the downloaded HTML in a desktop browser with hardware acceleration enabled. Choose **High Water**, press the letter **O**, then **0** (zero). A new save can start here. For the connected story, start with **O → 8**, take Nina’s call in **9**, then press **0** at the filing screen. Use **Load save** on the title screen to bring a V37 export into the new file.
+
+![The Station Six counter, Nina, Ada, the machine and the winter coat in the game](docs/Room_to_Grow_V38.jpg)
+
+### At the counter
+
+The first visit remembers the outcome of *The Relief* and selected decisions from *Two Red Windows*. Ada listens or steps away when you connect the ferry line. The person who can help Eve has something of her own to lose. Listen to the next call before deciding whether to sign.
+
+| Input | Action |
+| --- | --- |
+| E / Enter | Advance a single line or record the current observation. |
+| Number keys | Pick a reply. At the counter, press 1, 2 or 3 or click a marker to examine a detail. Move the pointer to change the viewing angle. |
+| F / 0 | Cycle the inspection lamp or return to the whole coat. |
+| A / R / M | Toggle automatic dialogue advance, replay the current line or toggle audio. Auto stops for decisions and inspections. |
+| J / P | Review evidence or export a save. |
+| S / Esc | Save and exit to the title or step out to the cabin. **O → 0** resumes the case. |
+| 4, 5 or 6 then 3 | After filing, visit Felix, Lena or Rosa in the cabin and ask about Station Six. Each reply reflects the filing and leaves *Return Address* intact. |
+
+There are 66 new English dialogue clips in the station case and nine on Nightjar, about 7 minutes 51 seconds of synthetic speech across all paths. Two characters appear in person at the counter. Eve, Rosa and Ruth are heard over the line. The counter is a dedicated real-time scene with directed shots. Entering it suspends flight. The coat is a static 3D inspection prop with six mesh groups. The train, sewing wheel and needle move, with rain, rail and mechanical sounds made in Web Audio.
+
+### Build and test
+
+Use the V34 prerequisites. On the compact GitHub branch, first run **python3 unpack25.py --verify**. The standalone Git bundle contains the restored assets. Voice synthesis is optional because the MP3s and mouth timings are included. Set CHROME_BIN to your Chromium executable for Playwright.
+
+~~~sh
+npm ci
+python3 apply38.py
+node seam38_test.mjs
+node cast38_test.mjs
+node room38_test.mjs
+node wardrobe38_test.mjs
+TEST38=1 python3 review38.py
+python3 smoke38.py
+WIDTH=1104 CAP="$(python3 capture38.py --list)" python3 review38.py
+python3 capture38.py
+~~~
+
+To export the coat separately, run **python3 wardrobe38_export.py** with Blender 4.3 or later and Chromium available. The Blender scene includes camera and lamp changes. Use rendered view at frames 1, 30, 45, 75, 90 and 120. The GLB is the neutral garment in metres. The export excludes the station and actors.
+
 ## V37 · The Relief
 
 Fourteen minutes after Nina Cole got her mother out of the Orison, someone clocked Nina out on the ninth floor. A crane operator saw an empty window. A dispatcher kept a copy of the call. A ferry pilot held an empty berth for forty seconds.
