@@ -1,0 +1,8 @@
+.tail31,.call31{position:absolute;left:50%;transform:translateX(-50%);text-align:center;max-width:78%;width:max-content;background:#06131de6;padding:.58em 1.1em;color:#e6ffff}
+.tail31{top:16%;font:600 .95em 'Courier New',monospace;letter-spacing:.085em;border-top:2px solid #60d9d8}
+.call31{bottom:27%;font:1.38em Georgia,serif}
+.call31 b{display:block;font:600 .69em 'Courier New',monospace;text-transform:uppercase;margin-bottom:.27em;color:#ffc48a}
+.pin31{position:absolute;width:1.4em;height:1.4em;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #ffc078;box-shadow:0 0 .6em #ffc078aa}
+.sky28 .scan31{border-color:#83efe9;color:#adfff9}
+.sky28.rail30 footer .meter31{margin-bottom:.78em;color:#ffdfa2;font-family:monospace}
+@media(max-width:980px){.tail31{top:20%}.call31{bottom:32%;font-size:1.2em}}

@@ -1,0 +1,33 @@
+{
+ "title": "The Fourth Wheel",
+ "start": "Eli, I’ve got two trains on the scope. I can only see one.",
+ "signals": [
+  "Small return. Old patrol beacon, just above the floor.",
+  "It sends a street address every time it comes to a stop.",
+  "That serial number’s on my coffee cart. The wheel I got for free."
+ ],
+ "dock": "Tess just answered the beacon. She’s in the second car.",
+ "evidence": "Mika got stranded in the wash yard last winter. She asked me for a bell to wake her at the last stop. I set the wheel to tell me where she was, too.",
+ "question": "I owe her the truth. But a year of stops puts every night shelter on one little screen. Do I give her the map?",
+ "choices": [
+  "Give Mika the receiver. Let her decide.",
+  "Wipe the map. Tell her what you kept."
+ ],
+ "replies": [
+  "Here. See that dot in the river? That’s the old footbridge. She used to meet me halfway with two cups.",
+  "There. The bell still works. I’ll tell her before she pours my coffee. Give her a chance to change her mind."
+ ],
+ "followup": [
+  "I kept one dot. Meet us on the footbridge. Bring a third cup.",
+  "Tess told me. I gave her tea. She can work her way back up to coffee."
+ ],
+ "actors": {
+  "start": 7,
+  "signals": [7, 7, 14],
+  "dock": 7,
+  "evidence": 22,
+  "question": 22,
+  "replies": [22, 22],
+  "followup": [14, 14]
+ }
+}

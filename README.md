@@ -2,6 +2,59 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V31 · The Fourth Wheel
+
+*“Two trains on the scope. I can only see one.”*
+
+Kai Bennett needs a second pair of eyes. Trail a night train across the rooftops of South Port, sample the signal in motion and find Tess Quinn in the second carriage. The choice you make on board changes the call you receive back at your aircraft.
+
+![The Fourth Wheel in flight, on the glass lift, at Cinder Loop and on the train](docs/The_Fourth_Wheel_V31.jpg)
+
+### First flight
+
+Open **The_Ebb_Line_V31.html** locally on a desktop with WebGL 2 and hardware acceleration. In Chrome or Edge, select **High Water**. Use **Export save** in a previous version and **Load save** in this one to move a case between local files.
+
+- Press **Y → 1** to join the moving train in a Petrel 29. The shortcut places you in formation. Steer to take over. **Y → 2** keeps your current aircraft and marks the train for manual pursuit.
+- Press **P** at each scan prompt. Stay within 75 m of the train while it moves. Three readings identify a station.
+- Press **Y** for the flight to the station. Inside the hall, press **U** to walk to the lift. On the platform use **F** to skip a wait or board through an open door.
+- On board, press **Y** to walk to Tess in Car 02. **E** continues the conversation. **1** and **2** choose a response.
+- Use **F** at a stop to get off, **T** for the lift down and **F** at street level to return to your aircraft. The train continues running as you leave.
+- To ride without the case, open **U** in flight for station shortcuts. **J** aboard opens *In Her Own Words*, the separate investigation from V30.
+
+### The new railway
+
+A 4.13 km elevated loop joins Sump Junction, Cinder Loop and Meridian Rail. Follow the same four-car train from the sky, ride a glass lift up 57 m and watch the same towers pass the carriage windows. The service runs on a shared clock in the flight scene. Lower lines remain ambient traffic. The quick travel and assisted intercept options can change your position and advance time.
+
+The three platforms use artwork from the earlier Higgsfield material. Their editable Blender and GLB exports contain the station structures. The moving lift, train, actors and interactions run in the WebGL game. The case adds eleven English speech clips for Kai, Mika and Tess.
+
+### Build and verify V31
+
+Use Node 22+, Python 3.11+ and FFmpeg. The GitHub checkout contains local media packs. The full Git bundle already contains the unpacked media. Build from the repository root and open **D09.html**.
+
+~~~sh
+npm ci
+python3 apply31.py
+~~~
+
+For browser checks install Python Playwright and point **CHROME_BIN** at Chromium. Run the media check in the compact GitHub checkout.
+
+~~~sh
+python3 unpack25.py --verify
+node guideway31_test.mjs
+node service31_test.mjs
+TEST31=1 python3 review31.py
+TEST29=1 python3 review31.py
+TEST30=1 python3 review31.py
+python3 smoke31.py
+~~~
+
+See [the station exporter](platform31_export.py) for Blender 4.3 commands. The game includes the speech files. [Speech rebuild instructions](renderlines31.py) cover optional regeneration. To capture the gallery from the game, run the following commands.
+
+~~~sh
+WIDTH=1060 CAP='air.0.1.26 _air.1.0.30 cab.0.1.39.-508 door.1.0.3.1430.432.29 elevator.0.1.2 _tess.0.1.32.1347.18.157 window.1.1.32.1730.62.-121 cab.2.0.22.-488 door.2.1.3.2750.435.13' python3 review31.py
+python3 capture31.py
+~~~
+
 ## V30 · Night rail
 
 *My mother read the stops. She never sold anything.*
