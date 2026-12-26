@@ -186,7 +186,7 @@ export function makeBaths54(){
  }
  for(let x=-11.55;x<=17.5;x+=1.2)pole(shade,x,.56,-35.62,.061,1.15)
  for(const h of [.16,.57,1.08])rod(h>1?brass:steel,.066,-11.82,h,-35.62,17.39,h,-35.62)
- for(const h of [.17,.57,1.08])rod(steel,.07,17.41,h,-35.62,17.41,h,-39.2)
+ // Bridge Street continues east to the Merrow. The guardrail follows the outer pavement.
  for(const [x,title,sub,c] of [[-9.72,'LAST PAIR','SHOES    /    REPAIRS',teal],[-5.7,'MAYFAIR','TOBACCO    /    FILM',wood]]){
   box(shade,x,2.29,-41.2,3.98,4.6,4.27)
   glass(x,1.44,-39.025,3.78,2.09,.042)

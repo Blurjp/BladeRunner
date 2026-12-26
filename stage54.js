@@ -1,3 +1,7 @@
+import {makeMerrowAudio56} from './merrowAudio56.mjs'
+import {makeHotel56,hotelViews56,porter56} from './hotel56.js'
+import {makeEsther56,estherViews56} from './esther56.js'
+import {liftPose56,talking56,nightState56} from './inn56.mjs'
 import * as T from 'three'
 import {makeBaths54,bathsProps54,views54} from './baths54.js'
 import {makeRosa54,rosaViews54} from './rosa54.js'
@@ -38,7 +42,30 @@ function annex54(){
  for(const [obj,p] of [[rosa,r],[panel,h]]){
   obj.root.position.set(p.x,p.y,p.z);obj.root.rotation.y=p.yaw;root.add(obj.root)
  }
- root.add(baths.root)
+ const hotel=makeHotel56(),esther=makeEsther56(),e=porter56
+ esther.root.position.set(e.x,e.y,e.z)
+ esther.root.rotation.y=e.yaw
+ root.add(baths.root,hotel.root,esther.root)
+ let lastRide=null,actions=-1,night=null
+ let ambience=null,context=null,master=null,played=null
+ function roomTone(w,q,pose){
+  const {bus,event56}=q
+  const fresh=event56&&event56!==played
+  played=event56
+  if(context!==bus?.ctx||master!==bus?.master){
+   ambience?.dispose();ambience=null
+   context=bus?.ctx;master=bus?.master
+  }
+  if(q.paused||q.mute||context?.state!=='running'||!master||w.p.area!=='orchard'||w.p.x<1519||w.p.z> -38.8){
+   ambience?.enable(false)
+   return
+  }
+  ambience??=makeMerrowAudio56(bus)
+  if(!ambience.enable(true))return
+  const lift=!!w.car56||w.p.x>1532&&w.p.z< -46.8
+  ambience.step({...pose,weather:w.weather,place:lift?'lift':['desk','press','room'][pose.level],moving:!!w.car56})
+  if(fresh)ambience.play(event56.id)
+ }
  const junior={x:1511.86,y:12.27,z:-46.48,yaw:.86}
  const shot={...views54,panel:v(relayView54,h),
   side:[1512.69,13.76,-45.22,1511.96,13.718,-46.374,34],
@@ -67,6 +94,30 @@ function annex54(){
    panel.step(t,w,q)
    rosa.step(t,{line,dt,speaking:actor&&q.speaking,mouth:actor?q.mouth:null,look:near?mark:counter})
   }
+  const pose=liftPose56(w)
+  roomTone(w,q,pose)
+  if(lastRide!==w.ride55||actions!==w.night56?.log.length){
+   night=nightState56(w)
+   lastRide=w.ride55
+   actions=w.night56?.log.length
+  }
+  const atHotel=w.p.area==='orchard'&&w.p.x>1510
+  hotel.root.visible=w.b.x>1300
+  if(hotel.root.visible)hotel.step(t,{...pose,weather:w.weather,token:night?.token,choice:night?.mark})
+  esther.root.visible=atHotel&&!w.p.level56
+  const visitor=talking56(w)
+  if(esther.root.visible)esther.step(t,{line:visitor?line:null,dt,speaking:visitor&&line?.actor===78&&q.speaking,
+   mouth:line?.actor===78?q.mouth:null,look:mark})
+  if(w.car56){
+   const view=hotelViews56.lift.slice()
+   view[1]+=4*pose.height;view[4]+=4*pose.height
+   return {name:'Merrow / lift',view,move:0}
+  }
+  if(visitor&&line){
+   name=line.shot
+   const view=estherViews56[name]?v(estherViews56[name],e):hotelViews56[name]||hotelViews56.desk
+   return {name:'Merrow / '+name,view,move:.027}
+  }
   if(!line)return
   if(d.place==='graft'){
    name=juneShots[at]||'portrait'
@@ -77,6 +128,15 @@ function annex54(){
   return {name:'Lark / '+name,view:shot[name],move:fixed?0:.052,panel:name==='panel'}
  }
  function light(w,q,key,rim){
+  if(talking56(w)){
+   if(!w.p.level56){
+    key.position.set(e.x-.54,e.y+1.95,e.z+.79)
+    key.intensity=1.83;key.color.set(0xffdaa5)
+    rim.position.set(e.x+.66,e.y+1.92,e.z-.34)
+    rim.intensity=2.16;rim.color.set(0x70e2f5)
+   }
+   return
+  }
   if(!in54(w)||w.pool54.place==='graft')return
   if(rosaViews54[name]||name==='cafe'){
    key.position.set(r.x-.69,r.y+1.94,r.z+.81)
@@ -92,7 +152,8 @@ function annex54(){
   }
  }
  return {root,step,positionJune,light,dispose(){
-  for(const a of [audio,baths,rosa,panel])a.dispose()
+  ambience?.dispose()
+  for(const a of [audio,baths,rosa,panel,hotel,esther])a.dispose()
   root.removeFromParent();root.clear()
  }}
 }

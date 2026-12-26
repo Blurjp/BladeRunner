@@ -22,17 +22,18 @@ import {makeJune53} from './june53.js'
 
 // A single shoulder-cam collision frame extends from Orchard onto the
 // moving deck. The stern faces +X and the gate opens towards negative Z.
-function support53(b,x,z){
+function support53(b,x,z,level=0){
  const u=b.x-x,v=b.z-z
  // The low bench outside Stock & Scion blocks feet, not a camera
  // above the backrest. Avoid dropping to first person at this turn.
  if(x>=1484.87&&x<1487.64&&z> -36.66&&z<= -35.92)return floor53(x,-36.87)
- if(v>=3.4-1e-9)return floor53(x,z)
+ if(v>=3.4-1e-9)return floor53(x,z,level)
  if(v<=1.59)return walkFerry51(u,v)?1.4+b.heave:null
  if(Math.abs(u+2.8)>.47)return null
  return 2.1-(.7-b.heave)*(3.4-v)/1.81
 }
 function covered53(x,z){
+ if(x>1521&&x<1537&&z< -39.33&&z> -53)return true
  return x>=1496.4&&x<=1517.5&&z< -39.1||x>1478.75&&z< -38.76&&z> -42.99||
   z< -44.3&&x>1465.9||z< -48.88
 }
@@ -583,13 +584,13 @@ export function stage53(performer=null,annex=null){
    // stairs, follow the slope independently of the player's look angle.
    let d=0,ground=y
    if(w.view!==1)for(let i=1;i<=37;i++){
-    const r=i*.078,next=support53(b,x+sn*r,z+cs*r)
+    const r=i*.078,next=support53(b,x+sn*r,z+cs*r,p.level56)
     if(next===null||Math.abs(next-ground)>.063)break
     d=r;ground=next
    }
    show=d>.59
    if(!show){d=0;ground=y}
-   const ahead=support53(b,x-1.47*sn,z-1.47*cs)
+   const ahead=support53(b,x-1.47*sn,z-1.47*cs,p.level56)
    const slope=ahead===null?0:Math.max(-.82,Math.min(.82,ahead-y))
    const height=show?2.04-d*Math.sin(w.pitch)+Math.max(-.19,(ground-y)*.69):1.593
    eye.set(x+d*sn,Math.max(y+height,ground+1.27),z+d*cs)

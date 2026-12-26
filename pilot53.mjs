@@ -14,7 +14,8 @@ import {berth53,firstTide53,helm53,assist53,validTide53,upgradeTide53} from './t
 import {floor53 as quayFloor53,points53 as landings53,spine53} from './orchard53.js'
 const points53={...landings53}
 let annex=null
-export const floor53=(x,z)=>quayFloor53(x,z)??annex?.floor(x,z)??null
+const layer53=p=>p.level56??0
+export const floor53=(x,z,level=0)=>level===0?quayFloor53(x,z)??annex?.floor(x,z,0)??null:annex?.floor(x,z,level)??null
 // One registered extension per compiled map. Old campaign bundles do
 // not register one and retain the rail and the original collision edge.
 export function extendQuay53(a){
@@ -54,7 +55,7 @@ export function checkCrossing53(w){
   if(w.lift52?.ride||!['orchard','boat'].includes(p.area))return false
   if(p.area==='orchard'){
    if(w.seated||w.talk||Array.isArray(p)||!Number.isFinite(p.yaw)||Math.abs(p.yaw)>Math.PI+1e-8||
-    (p.level??0)!==0||floor53(p.x,p.z)===null)return false
+    (p.level??0)!==0||![0,1,2].includes(p.level56??0)||floor53(p.x,p.z,p.level56??0)===null)return false
    test.p={area:'boat',...seats51.board}
   }
   test.b=oldDock
@@ -98,7 +99,7 @@ export function importWest53(data){
 
 export function deck53(w){
  const {b,p}=w
- if(p.area==='orchard')return {x:p.x,z:p.z,y:floor53(p.x,p.z),yaw:p.yaw}
+ if(p.area==='orchard')return {x:p.x,z:p.z,y:annex?.rising?.(w)??floor53(p.x,p.z,layer53(p)),yaw:p.yaw}
  if(!water(w)||p.area!=='boat'||p.z<=hinge)return deck52(w)
  // The articulated gangway connects the starboard hinge to a fixed
  // shoreline. At heading PI the shore is on the negative Z side.
@@ -117,7 +118,7 @@ export function context53(w){
   return {...old,...extra,goal}
  }
  const near=w.seated?'':w.p.area==='orchard'?
-  stops.find(id=>distance(w.p,points53[id])<.87)||'':nearby51(w,'helm')?'helm':''
+  stops.find(id=>layer53(w.p)===layer53(points53[id])&&distance(w.p,points53[id])<.87)||'':nearby51(w,'helm')?'helm':''
  const goal=near==='watch'?'helm':stops[stops.indexOf(near)+1]||'shelter'
  return {...old,...extra,near,goal,active:w.seated?[]:[...stops],site:false,lift:'',options:[]}
 }
@@ -129,11 +130,13 @@ const points=[end,...spine53.map(id=>points53[id]),points53.shelter,points53.sto
  // Reach the slots between the shelves and the end of the first bench.
  {x:1463.56,z:-51.84},{x:1472.2,z:-29.33},{x:1468.05,z:-29.33}]
 function sight(a,b){
+ const level=layer53(a)
+ if(level!==layer53(b))return false
  const span=distance(a,b),n=Math.max(1,Math.ceil(span/.024))
- let y=floor53(a.x,a.z)
+ let y=floor53(a.x,a.z,level)
  if(y===null)return false
  for(let i=1;i<=n;i++){
-  const u=i/n,x=a.x+(b.x-a.x)*u,z=a.z+(b.z-a.z)*u,next=floor53(x,z)
+  const u=i/n,x=a.x+(b.x-a.x)*u,z=a.z+(b.z-a.z)*u,next=floor53(x,z,level)
   if(next===null||Math.abs(next-y)>.016)return false
   y=next
  }
@@ -213,8 +216,8 @@ function land(p,x,z){
   if(!passage51({b:oldDock},u,v,'boat')||!onBoat&&!clearGate(u))return false
   p.x=u;p.z=v
  }else{
-  const y=floor53(x,z)
-  if(y===null||onBoat&&!clearGate(p.x)||!onBoat&&Math.abs(y-floor53(from.x,from.z))>.019)return false
+  const level=layer53(p),y=floor53(x,z,level)
+  if(y===null||onBoat&&!clearGate(p.x)||!onBoat&&Math.abs(y-floor53(from.x,from.z,level))>.019)return false
   p.x=x;p.z=z
  }
  if(boat!==onBoat){

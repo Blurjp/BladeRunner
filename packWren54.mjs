@@ -1,8 +1,8 @@
 import {build} from 'esbuild'
 import {readFileSync, writeFileSync} from 'node:fs'
 
-const coach=process.argv.includes('--coach')
-const start=coach?"playWest54({slot:'ebb-west-55-e1',prior:'ebb-west-54-e1',schema:'west55',download:'EbbLine-Wren-V55.json'})":"playWest54()"
+const coach=process.argv.includes('--coach'),merrow=process.argv.includes('--merrow')
+const start=merrow?"playWest54({slot:'ebb-west-56-e1',prior:'ebb-west-55-e1',earlier:'ebb-west-54-e1',schema:'west56',download:'EbbLine-Wren-V56.json'})":coach?"playWest54({slot:'ebb-west-55-e1',prior:'ebb-west-54-e1',schema:'west55',download:'EbbLine-Wren-V55.json'})":"playWest54()"
 const output = await build({
   bundle:true, minify:true, write:false, legalComments:'inline',
   stdin:{contents:"import {playWest54} from './player54.js';"+start,resolveDir:process.cwd(),sourcefile:'west.js'}
@@ -21,4 +21,4 @@ const page = readFileSync('deck51.html','utf8')
 const license = readFileSync('node_modules/three/LICENSE','utf8')
 const code = output.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 if(!page.includes('/* PACK WREN */')) throw new Error('Wren script slot missing')
-writeFileSync(coach?'Wren55.html':'Wren54.html',page.replace('/* PACK WREN */',()=> '/*! '+license+' */\n;'+code))
+writeFileSync(merrow?'Wren56.html':coach?'Wren55.html':'Wren54.html',page.replace('/* PACK WREN */',()=> '/*! '+license+' */\n;'+code))

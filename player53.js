@@ -116,7 +116,7 @@ export function playWest53(deck=defaultDeck){
  scale()
  window.addEventListener('resize',scale)
  const confirm=v=>v&&readCase53({[deck.schema||'west53']:v})
- try{old=confirm(JSON.parse(localStorage.getItem(slot)||(deck.prior&&localStorage.getItem(deck.prior))||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
+ try{old=confirm(JSON.parse(localStorage.getItem(slot)||(deck.prior&&localStorage.getItem(deck.prior))||(deck.earlier&&localStorage.getItem(deck.earlier))||localStorage.getItem('ebb-west-53-e1')||localStorage.getItem('ebb-west-52-e1')||localStorage.getItem('ebb-west-51-e1')))}catch{}
  function save(){
   if(mode==='intro'||!validCase53(w))return
   old=JSON.parse(JSON.stringify(w));saved=0

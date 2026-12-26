@@ -1,3 +1,6 @@
+import {returnLine56} from './night56.mjs'
+import {nightState56} from './inn56.mjs'
+import {notesInn56,panelInn56} from './inn56.mjs'
 import {panel53,stamp53,notes53} from './view53.mjs'
 import {stops53} from './case53.mjs'
 import {caseContext54,ready54,in54,cue54,targets54} from './case54.mjs'
@@ -42,10 +45,13 @@ export function notes54(w){
  if(d.outcome)n.push(['Lane four',({file:'The city has both tickets. The steps are chained until inspection.',quiet:'Eddie separated the tickets. The Thursday class has its lane.',relay:'Leon and Rosa signed up for a month of Thursdays.'})[d.outcome]])
  if(d.done)n.push(['The fare','A return to South Port. Someone used the outward half on the night of the flood.'])
  if(d.help)n.push(['June Price',d.help==='sit'?'She let me come to the water with her.':'She asked for one chair and a private lesson.'])
+ if(d.done&&w.ride55&&inspect55(w.ride55)?.ending)n.unshift(...notesInn56(w))
  return [...n,...old.filter(([k])=>k!=='Dry Weight')]
 }
-export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55].join('/')
+export const stamp54=(w,q)=>[stamp53(w,q),w.pool54?.trail.length,w.pool54?.offset,w.pool54?.missed,w.pool54?.taps,q.walk?.id,!!w.ride55,w.p.level56,w.car56?.time.toFixed(1),w.night56?.log.length,w.p.area==='orchard'&&w.p.x>1517.04].join('/')
 export function panel54(w,q,g,solo=false,spoken=false){
+ const merrow=panelInn56(w,q,g,solo)
+ if(merrow)return merrow
  const old=()=>panel53(w,q,g,solo,spoken)
  if(!ready54(w))return old()
  const d=w.pool54||first54()
@@ -91,11 +97,16 @@ export function panel54(w,q,g,solo=false,spoken=false){
   ui.line=trip?.ending?trip.journal.at(-1):trip?'Your seat is still yours.':'A night coach pulls up outside the baths. The driver nods at your ticket.'
   actions=g('e',label,true)
  }else if(coach55)actions+=g('6','Coach 04',!use)
+ if(!aboard)actions+=g('5','Merrow Hotel')
  if(goal!==near)actions+=g('g',stops[goal],!use&&!coach55)
  for(const [k,id] of Object.entries(targets54)){
   if(+k>=1&&+k<=4&&!(coach55&&id==='gate')&&id!==goal&&id!==near)actions+=g(k,stops[id])
  }
  if(near!=='helm'&&goal!=='helm')actions+=g('h','Helm')
+ if(!q.walk&&!here&&w.night56){
+  const message=returnLine56(nightState56(w),near)
+  if(message)ui.line=message
+ }
  ui.actions=q.walk?'':actions
  return ui
 }
