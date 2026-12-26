@@ -140,13 +140,16 @@ def backup(page):
 
 def combined(browser, fixture, errors):
     page = start(browser, 'The_Ebb_Line_Night_Service_V63.html', errors, 910)
-    print('Combined WebGL ready',flush=True)
+    print('Combined WebGL ready', flush=True)
     # Use Wren's navigation chart for the import on software GPUs.
     # The coach still renders in WebGL in both browser contexts.
-    page.locator('#west63' if os.environ.get('WREN_GL63') == '1' else '#chart63').click()
+    port = os.environ.get('WREN_GL63') == '1'
+    page.locator('#west63' if port else '#chart63').click()
     frame = page.frame_locator('#wren63')
     expect(frame.locator('#ui [data-key="o"]')).to_be_visible(timeout=30000)
-    print('Boarded Wren',flush=True)
+    if not port:
+        expect(frame.locator('#world')).to_have_attribute('aria-label', 'Wren navigation chart')
+    print('Boarded Wren', flush=True)
     upload(frame.locator('#import'), fixture['source'])
     expect(frame.locator('#status')).to_contain_text('Save loaded for preview')
     frame.locator('#ui [data-key="e"]').click()
@@ -188,6 +191,7 @@ def combined(browser, fixture, errors):
 def standalone(browser, fixture, payload, split, errors):
     page = start(browser, 'play/Route_Four_3D.html', errors, 390)
     expect(page.locator('#west63')).to_be_hidden()
+    expect(page.locator('#chart63')).to_be_hidden()
     assert not saved(page, SLOT) and not saved(page, WREN)
     upload(page.locator('#file'), payload)
     expect(page.locator('#story')).to_contain_text('Continue this crossing with Graham')
