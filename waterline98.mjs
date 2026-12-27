@@ -910,6 +910,25 @@ export function waterline97(){
  box(slate,0,.042,0,.37,.089,.078,metal)
  rod(brass,.117,-.03,0,.041,.124)
  box(torch,-.053,.033,.043,.138,.024,.027,light)
+ const stub=group('Left luggage / ELI',0,1.35,.385,marks[2])
+ parent=stub
+ box(bone,0,0,0,.338,.204,.012,canvas)
+ box(brick,0,.078,.008,.312,.005,.003,canvas)
+ type('ELI',ink,-.077,.023,.011,.049,canvas)
+ for(let j=0;j<9;j++)box(slate,-.142+.035*j,-.063,.009,.015,.006,.003,canvas)
+ const pins=[]
+ for(const side of [-1,1]){
+  parent=stub
+  const pin=group('Ticket punch '+side,.079,.029*side,.013,stub)
+  pins.push(pin);parent=pin
+  for(let i=0;i<3;i++)rod(ink,i*.022,0,0,.014,.006,metal,H)
+ }
+ const plates=[]
+ for(const side of [-1,1]){
+  const tag=group('Register '+side,.481*side,1.125,.318,marks[2])
+  plates.push(tag);parent=tag
+  plaque(side<0?'0549':'0600',0,0,0,.285,.085)
+ }
  parent=marks[3]
  // Helm, throttle and key eye. The spokes move with Kit's weight.
  box(slate,0,.442,.223,1.846,.893,.263,salt)
@@ -1235,10 +1254,16 @@ export function waterline97(){
    const chosen=j===(i===site?dial:1)
    mark.visible=chosen;g.position.z=z-(chosen?.014:0)
   }
-  const card=site===2?dial:1,play=site===4?dial:1,patch=site===6?dial:1
+  const inspecting=site===2&&p.stub>=1&&(p.register===0||p.register===1)
+  const clockSide=inspecting?p.register:p.stub===3?1:0
+  stub.visible=site===2&&p.stub>=1&&(inspecting||p.stub>=2)
+  stub.position.x=clockSide?.481:-.481
+  pins.forEach((g,i)=>g.visible=p.stub===i+2)
+  plates.forEach(g=>g.visible=site===2&&p.stub>=1)
+  const card=stub.visible?clockSide*2:site===2?dial:1,play=site===4?dial:1,patch=site===6?dial:1
   cards.forEach((g,j)=>g.position.y=card===j?1.383-.016*pulse:1.312)
-  punch.position.set((card-1)*.481,1.644-.082*pulse,.321)
-  hand.rotation.z=-Math.floor(t)*tau/60
+  punch.position.set((card-1)*.481,1.644-(stub.visible?0:.082*pulse),.321)
+  hand.rotation.z=stub.visible?(clockSide?0:11*tau/60):-Math.floor(t)*tau/60
   wax.rotation.x=site===4?-t*[2.3,5.7,9.4][play]:-.051
   pickup.position.x=(play-1)*.263+(site===4?.041*sin(1.44*t):0)
   keyOnDeck.visible=side===1

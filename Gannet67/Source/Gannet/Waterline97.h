@@ -1135,7 +1135,7 @@ namespace Waterline97
             }
         }
 
-        void Instruments(double Time,double Dt,bool Cut,int Site,int Dial,int Order,int Side,uint64& Mask)
+        void Instruments(double Time,double Dt,bool Cut,int Site,int Dial,int Order,int Side,uint64& Mask,int RegisterSide)
         {
             const double Ease=Cut?1.:1.-std::exp(-Dt*13.71);
             for(int I=0;I<3;++I){
@@ -1144,9 +1144,9 @@ namespace Waterline97
                 Needles[I]+=(Prior[I]-Needles[I])*Ease;
             }
             Mask|=Bit(Group(Card+Prior[0]))|Bit(Group(SpeedLight+Prior[1]))|Bit(Group(Plug+Prior[2]));
-            const double Punch=Site==2?4.1*(1.+std::sin(4.8*Time)):0.;
+            const double Punch=Site==2&&RegisterSide<0?4.1*(1.+std::sin(4.8*Time)):0.;
             Nodes[Stamp]->SetRelativeLocation({Positions[2]+69.*(Needles[0]-1.),-144.,148.-Punch});
-            Nodes[Minute]->SetRelativeRotation(FRotator(171.-82.*Needles[0]+.58*std::cos(Time*2.4),0.,0.));
+            Nodes[Minute]->SetRelativeRotation(FRotator(RegisterSide>=0?(RegisterSide?90.:24.):171.-82.*Needles[0]+.58*std::cos(Time*2.4),0.,0.));
 
             // Integrate the selected rate, so turning the dial while
             // listening cannot jump to a different point on the cylinder.
@@ -1212,7 +1212,7 @@ namespace Waterline97
         }
 
         void Update(double Time,int Site,int Dial,bool Wet,double Launch,double Gate,
-                    double Speed,int Decision,int Side,int Previous,int Account=0,int Wage=0)
+                    double Speed,int Decision,int Side,int Previous,int Account=0,int Wage=0,int RegisterSide=-1)
         {
             if(!Chassis||!std::isfinite(Time)||!std::isfinite(Launch)||
                !std::isfinite(Gate)||!std::isfinite(Speed)){
@@ -1242,7 +1242,7 @@ namespace Waterline97
             }
             if(std::fmod(Time,2.37)<1.32)Mask|=Bit(Beacons);
             Voyage(Time,Dt,Cut,X,Gate,Rate,Mask);
-            Instruments(Time,Dt,Cut,Site,Dial,Order,Side,Mask);
+            Instruments(Time,Dt,Cut,Site,Dial,Order,Side,Mask,RegisterSide);
             Gestures(Time,Site,Rate,Cut?1.:1.-std::exp(-Dt*4.9),Mask);
             Show(Mask);
             Last=Time;

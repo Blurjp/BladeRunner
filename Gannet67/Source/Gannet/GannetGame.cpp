@@ -98,6 +98,7 @@ struct FBeaconRuntime
     bool SoundBuilt=false;
     int Reading97=-1,Angle97=1;
     bool WageSlip98=false;
+    int Register98=-1;
     Stairs96::Scene CourtScene;
     bool CourtBuilt=false;
     int Reading96=-1,Angle96=1;
@@ -1429,7 +1430,11 @@ void AGannetVisitor::Aim()
         }else if(bOpen&&Tower->Reading97>=0){
             FVector Target;
             float Fov=76.f;
-            if(Tower->Reading97==3&&Tower->WageSlip98){
+            if(Tower->Reading97==2&&Tower->Register98>=0){
+                Target=Waterline97::Origin()+FVector(Waterline97::Positions[2]+(Tower->Register98?25.:-25.)+(bHide?0.:48.),-151.,150.);
+                At=Target+FVector(0.,205.,9.);
+                Fov=bHide?62.f:85.f;
+            }else if(Tower->Reading97==3&&Tower->WageSlip98){
                 Target=Waterline97::Origin()+FVector(Waterline97::Boat(Transit87.launch)-453.-(bHide?0.:23.),576.,149.);
                 At=Target+FVector(0.,-87.,3.);
                 Fov=bHide?58.f:69.f;
@@ -1960,7 +1965,10 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 const int Site97=bOpen&&!bConfirm?Tower->Reading97:-1;
                 const auto* P97=CallSheet97.Ready()?&CallSheet97.Current():nullptr;
                 int Dial97=CallSheet97.Slot();
-                if(CallSheet97.ActiveAt(Site97))Dial97=Tower->Angle97;
+                const int RegisterSide=Site97==2&&Proof98.Done()&&Proof98.Margin.size()>=19?
+                    (Tower->Register98>=0?Tower->Register98:Proof98.Margin.size()>=20?(Proof98.Margin[19]=='D'?1:0):-1):-1;
+                if(RegisterSide>=0)Dial97=2*RegisterSide;
+                else if(CallSheet97.ActiveAt(Site97))Dial97=Tower->Angle97;
                 else if(P97&&Site97==4&&P97->Cycle>=0)Dial97=P97->Cycle;
                 else if(P97&&Site97==6&&P97->Target>=0)Dial97=P97->Target;
                 Tower->SoundScene.Update(Elapsed,Site97,Dial97,!bMorning,Transit87.launch,
@@ -1968,7 +1976,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     Morning96.Ready()?Morning96.Current().Decision:0,
                     Proof98.Done()&&Proof98.Margin.size()>=8?
                     (Proof98.Current().Promise==2?2:0)+(Proof98.Margin[7]=='A'?1:2):0,
-                    Proof98.Done()&&Proof98.Margin.size()>=11?(Proof98.Margin[10]=='C'?1:2):0);
+                    Proof98.Done()&&Proof98.Margin.size()>=11?(Proof98.Margin[10]=='C'?1:2):0,RegisterSide);
             }else Tower->SoundScene.Hide();
         }
         if(Tower->CourtBuilt){
@@ -2341,6 +2349,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             Heading=-90.f;
         }else if(SoundStop97(Stop87)){
             Tower->WageSlip98=false;
+            Tower->Register98=-1;
             Tower->Reading97=Stop87-SoundBase97;
             Tower->Angle97=1;
             Heading=Tower->Reading97==3||Tower->Reading97==4?90.f:-90.f;
@@ -2567,6 +2576,17 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Tower->Reading97>=0){
             const int Site=Tower->Reading97;
             const auto* Local=CallSheet97.At(Site);
+            if(Site==2&&!Local&&Proof98.Done()&&Proof98.Margin.size()>=19){
+                auto& Side=Tower->Register98;
+                if(Press(EKeys::P)||(Side>=0&&Press(EKeys::Tab))){
+                    Side=Side>=0?-1:(Proof98.Margin.size()>=20&&Proof98.Margin[19]=='D'?1:0);
+                    bHide=false;Aim();return;
+                }
+                if(Side>=0){
+                    if(Press(EKeys::Left)||Press(EKeys::Right)){Side=1-Side;Aim();}
+                    return;
+                }
+            }
             if(Site==3&&!Local&&Proof98.Done()&&Proof98.Margin.size()>=11){
                 if(Press(EKeys::P)||(Tower->WageSlip98&&Press(EKeys::Tab))){
                     Tower->WageSlip98=!Tower->WageSlip98;bHide=false;Aim();return;
@@ -4348,6 +4368,20 @@ void AGannetOverlay::DrawHUD()
         Put(A+25,B+57,Local?Local->Actor:Call97::Stop(Site).Name,Ice,1.12f);
         const auto* Return98=Proof98.ReturnVisit(Site);
         const auto* Clue=Margin98::Inspect(Proof98,SoundBase97+Site,!bMorning);
+        const bool HasStub=Site==2&&!Local&&Proof98.Done()&&Proof98.Margin.size()>=19;
+        const int Side98=HasStub?V->Tower->Register98:-1;
+        if(Side98>=0){
+            Put(A+25,B+105,Side98?TEXT("06:00    /    FIRST DEPARTURE"):TEXT("05:49    /    LAST ARRIVAL"),Gold);
+            Flow(A+25,B+158,637,Side98?
+                TEXT("The first outbound sheet lists one extra breakfast. In the margin, a child has drawn a cup with two handles."):
+                TEXT("The last inbound sheet has a wet ring where a cup stood. Someone traced the ring in pencil and added two handles."),Ink);
+            const bool Cut98=Proof98.Margin.size()>=20;
+            Flow(A+25,B+310,637,!Cut98?TEXT("Eli remembers trying to lift a cup in mittens. He can’t remember who held the other handle."):
+                (Proof98.Margin[19]=='D')==(Side98==1)?TEXT("The teeth fit the holes in your stub."):TEXT("Flat paper. The old impression is gone."),Ice);
+            Put(A+25,B+477,TEXT("Left / Right   Compare registers"),Ice);
+            Put(A+25,B+552,TEXT("P   Return to the clock      Tab   Return"),Gold);
+            return;
+        }
         const bool HasSlip=Site==3&&!Local&&Proof98.Done()&&Proof98.Margin.size()>=11;
         const bool OnSlip=HasSlip&&V->Tower->WageSlip98;
         const bool Paid=OnSlip&&Proof98.Margin[10]=='C';
@@ -4388,6 +4422,7 @@ void AGannetOverlay::DrawHUD()
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
                 }
             }
+            if(HasStub)Put(A+25,B+446,TEXT("P   Inspect the stub under the clock"),Ice,.85f);
             if(HasSlip)Put(A+25,B+418,OnSlip?TEXT("NELL SHAW    /    PENCIL ON REVERSE"):TEXT("P   Read the slip above the throttle"),Ice);
             if(Site==4&&Page97&&Page97->Cycle>=0)Put(A+25,B+418,V->Tower->Player97.Audible?TEXT("M   Mute"):TEXT("M   Replay"),Ice);
             Put(A+25,B+477,Pending98?TEXT("THE BLUE HOUR"):CallSheet97.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);

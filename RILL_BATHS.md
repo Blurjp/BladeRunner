@@ -45,6 +45,10 @@ After Nell returns upstairs, inspect the pool clock at the lane gate. Follow the
 
 Regenerate the native dialogue with `node makeMargin98.mjs`. Check with `node makeMargin98.mjs --check` and `node --test margin98_test.mjs`.
 
+### Inspect the ticket
+
+Use P at the shift clock after interviewing the first witness. Left and right compare the arrival and departure sheets without making a mark. P returns to the choice. The browser also accepts Esc and the native version accepts Tab. Use 1 or 2 in the main clock panel to punch once. Return after saving to compare the surviving mark with the flattened impression. The inspection view itself is temporary.
+
 ## Save compatibility
 
 Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. Eight-action saves resume at Kit. Eleven-action saves continue at the loft. Fourteen-action saves continue at the bath entrance. Seventeen-action saves resume at the lane clock. New saves keep up to twenty-one actions in marginLog. Keep a separate export when returning to an older edition. Earlier versions reject paths longer than their own limit. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
