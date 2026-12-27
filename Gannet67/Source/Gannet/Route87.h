@@ -3,20 +3,23 @@
 #include <cmath>
 #include <string>
 
-// Local metres. x includes the bus translation. Guide 6 goes back to
+// Local metres. x includes the vehicle translation. Guide 6 goes back to
 // the city. 7 and 8 are the platforms, 9 to 14 serve Low Water Post,
-// 15 to 20 cover Argent Baths and its upper service floor.
+// 15 to 20 cover Argent Baths, 21 to 27 the tram and The Cameo.
 namespace Route87
 {
     struct State
     {
         double x=.55,z=0.,progress=0.,door=1.,speed=0.;
+        double rail=264.,tramDoor=1.,tramSpeed=0.;
         int target=-1,level=0,from89=0,to89=0;
         double y=0.,height=0.,gate=1.,clock89=0.;
         bool exit=false,wet=false;
 
         void reset(){*this=State{};}
         bool moving()const{return phase==1||phase==3;}
+        bool tramMoving()const{return tramPhase==1||tramPhase==3;}
+        bool onTram()const{return onboard()&&x>250.;}
         bool onboard()const{return !exit&&z>1.45;}
         bool rising()const{return from89!=to89;}
         bool inside()const{return x>=234.85-1e-10&&x<=237.15+1e-10&&z<=-12.42+1e-10;}
@@ -91,7 +94,10 @@ namespace Route87
         }
         int station()const{
             if(exit)return -1;
-            if(onboard()){
+            if(onTram()){
+                if(closeTo(rail-3.,2.95))return 22;
+                if(closeTo(rail+3.,2.95))return 23;
+            }else if(onboard()){
                 if(closeTo(centre()-3.,2.95))return 1;
                 if(closeTo(centre()+3.,2.95))return 2;
             }else{
@@ -109,21 +115,35 @@ namespace Route87
                 if(closeTo(225,-10.28))return level?18:16;
                 if(closeTo(248,-10.28))return level?19:17;
                 if(!level&&closeTo(241,-10.28))return 20;
+                if(closeTo(261.,0.))return 21;
+                if(closeTo(303.,0.))return 24;
+                if(closeTo(336.,-9.65))return 25;
+                if(closeTo(350.,-9.65))return 26;
+                if(closeTo(356.,0.))return 27;
             }
             return -1;
         }
         bool guide(int i){
-            if(exit||i<0||i>20)return false;
+            if(exit||i<0||i>27)return false;
             target=i;
             return true;
         }
         void cancel(){target=-1;}
         bool depart(){
-            if(exit||moving()||z<2.41||!clear(x,z))return false;
-            cancel();start(true);
+            if(exit||z<2.41||!clear(x,z)||(onTram()?tramMoving():moving()))return false;
+            cancel();
+            if(onTram())tramStart(true);
+            else start(true);
             return true;
         }
         bool call(){
+            if(x>250.){
+                const double railGap=x-(x>304.?344.:264.),edge=z-.65;
+                if(exit||tramMoving()||z>1.23||railGap*railGap+edge*edge>1.69)return false;
+                cancel();
+                if((x>304.)!=(tramPhase==2))tramStart(false);
+                return true;
+            }
             const double dx=x-(x>81.?153.:9.),dz=z-.65;
             if(exit||moving()||z>1.23||dx*dx+dz*dz>1.69)return false;
             cancel();
@@ -152,6 +172,7 @@ namespace Route87
                     if(clear(x,z+dz/steps))z+=dz/steps;
                 }
                 if(x<=1.e-10){x=0.;exit=true;cancel();}
+                if(tramMoving())tramTick(h);
                 if(moving()){
                     const double offset=x-centre();
                     const bool carried=rider;
@@ -167,25 +188,31 @@ namespace Route87
         }
 
         // Weather belongs to the city and is applied before load(). Rider
-        // feet are stored in deck space. A summoned bus can travel empty.
+        // feet are stored in deck space. Keep the 25/33 byte legacy records
+        // when the tram is at home. Otherwise append an 8 byte tram block
+        // after the lift block, even if the latter is all zeroes.
         std::string save()const{
             if(!valid())return {};
             const bool post=x>=164.-.00005;
             std::string s=post?"p":"r";
             s+=char('0'+phase);s+=(rider?'1':'0');s+=(exit?'1':'0');
-            const double px=rider?x-centre()+5.:x;
+            const double px=tramRider?x-rail+6.:rider?x-centre()+5.:x;
             append(s,std::max(exit?0:1,int(std::floor(px*10000.+.5))),6);
             append(s,int(std::floor((shelter(x,z)+(post?20.:10.))*10000.+.5)),5);
             append(s,std::min(2179999,int(std::floor(elapsed*100000.+.5))),6);
-            if(level||from89||to89){
+            if(level||from89||to89||tramPhase){
                 s+=char('0'+level);s+=char('0'+from89);s+=char('0'+to89);
                 append(s,std::min(519999,int(std::floor(clock89*100000.+.5))),5);
+            }
+            if(tramPhase){
+                s+=char('0'+tramPhase);s+=(tramRider?'1':'0');
+                append(s,std::min(1579999,int(std::floor(tramClock*100000.+.5))),6);
             }
             append(s,journalCheck(s),4);
             return s;
         }
         bool load(const std::string& s){
-            if((s.size()!=25&&s.size()!=33)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
+            if((s.size()!=25&&s.size()!=33&&s.size()!=41)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
                s[3]<'0'||s[3]>'1')return false;
             for(std::size_t i=4;i<s.size();++i){
                 const char c=s[i];
@@ -198,15 +225,22 @@ namespace Route87
             r.phase=s[1]-'0';r.rider=s[2]=='1';r.exit=s[3]=='1';
             r.elapsed=parse(s,15,6)/100000.;
             r.pose();
-            r.x=parse(s,4,6)/10000.+(r.rider?r.centre()-5.:0.);
+            if(end==37){
+                if(s[29]<'1'||s[29]>'3'||s[30]>'1')return false;
+                r.tramPhase=s[29]-'0';
+                r.tramRider=s[30]=='1';
+                r.tramClock=parse(s,31,6)/100000.;
+                r.tramPose();
+            }
+            r.x=parse(s,4,6)/10000.+(r.tramRider?r.rail-6.:r.rider?r.centre()-5.:0.);
             const bool post=s[0]=='p';
             if(post!=(r.x>=164.))return false;
             r.z=(parse(s,10,5)-(post?200000:100000))/10000.;
-            if(end==29){
+            if(end>=29){
                 if(s[21]>'1'||s[22]>'1'||s[23]>'1')return false;
                 r.level=s[21]-'0';r.from89=s[22]-'0';r.to89=s[23]-'0';
                 r.clock89=parse(s,24,5)/100000.;
-                if(!r.level&&!r.from89&&!r.to89)return false;
+                if(end==29&&!r.level&&!r.from89&&!r.to89)return false;
                 r.liftPose89();
             }
             if(!r.valid())return false;
@@ -219,6 +253,9 @@ namespace Route87
         int phase=0;
         double elapsed=0.;
         bool rider=false;
+        int tramPhase=0;
+        double tramClock=0.;
+        bool tramRider=false;
 
         // Keep doors and corners inset by the visitor's 22 cm radius.
         double centre()const{return 9.+144.*progress;}
@@ -231,14 +268,26 @@ namespace Route87
         }
         double room(double px)const{return px<72.?9.:px<144.?135.:153.;}
         bool clear(double px,double pz)const{
-            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>257.78)return false;
+            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>357.78)return false;
             if(pz>1.23){
+                if(px>250.){
+                    if(tramMoving()&&!tramRider)return false;
+                    const double side=std::abs(px-rail);
+                    if(pz<2.41)return !tramMoving()&&side<=.78+1.e-10;
+                    return side<=5.28+1.e-10&&pz<=3.49;
+                }
                 if(moving()&&!rider)return false;
                 const double d=std::abs(px-centre());
                 if(pz<2.41)return !moving()&&d<=.78+1.e-10;
                 return d<=4.78+1.e-10&&pz<=3.49;
             }
-            if(rider)return false;
+            if(rider||tramRider)return false;
+            if(px>=258.){
+                if(level)return false;
+                if(pz>=-1.23)return true;
+                if(pz> -2.1)return std::abs(px-343.)<=.78+1.e-10;
+                return px>=330.35&&px<=355.65&&pz>=-10.12;
+            }
             if(px>=212)return clearBath89(px,pz);
             if(pz>=-1.23)return pz==shelter(px,pz);
             if(px>=164){
@@ -255,8 +304,12 @@ namespace Route87
             if(level&&(x<212||z> -2.1))return false;
             if(rising()?clock89<0||clock89>=5.2:clock89!=0)return false;
             if(phase<0||phase>3||exit!=(x==0.)||!clear(x,shelter(x,z)))return false;
+            if(tramPhase<0||tramPhase>3)return false;
+            if(tramMoving()){
+                if(!(tramClock>=0.&&tramClock<15.8)||tramRider!=(z>=2.41&&x>250.))return false;
+            }else if(tramRider||tramClock!=0.)return false;
             if(!moving())return !rider&&elapsed==0.;
-            return elapsed>=0.&&elapsed<21.8&&rider==(z>=2.41);
+            return elapsed>=0.&&elapsed<21.8&&rider==(z>=2.41&&x<=250.);
         }
         static double ease(double v){
             if(v<=0.)return 0.;
@@ -279,6 +332,33 @@ namespace Route87
             elapsed=0.;rider=occupied;
             pose();
         }
+        // Independent of the viaduct bus and bath lift, including on
+        // empty returns. Integrate foot motion before moving the deck.
+        void tramPose(){
+            if(!tramMoving()){
+                rail=tramPhase==2?344.:264.;tramDoor=1.;tramSpeed=0.;return;
+            }
+            const double u=std::min(1.,std::max(0.,(tramClock-.9)/14.));
+            rail=264.+80.*(tramPhase==1?ease(u):1.-ease(u));
+            tramSpeed=std::min(1.,16.*u*u*(1.-u)*(1.-u));
+            tramDoor=1.-ease(tramClock/.9)+ease((tramClock-14.9)/.9);
+        }
+        void tramStart(bool occupied){
+            tramPhase=tramPhase==0?1:3;
+            tramClock=0.;tramRider=occupied;
+            tramPose();
+        }
+        void tramTick(double dt){
+            const double across=x-rail;
+            const bool riding=tramRider;
+            tramClock+=dt;
+            if(tramClock>=15.8-1.e-10){
+                tramPhase=tramPhase==1?2:0;
+                tramClock=0.;tramRider=false;
+            }
+            tramPose();
+            if(riding)x=rail+across;
+        }
         bool walk(double tx,double tz,double budget,bool finish=false){
             const double dx=tx-x,dz=tz-z,gap=std::hypot(dx,dz);
             if(gap<=budget){
@@ -293,7 +373,27 @@ namespace Route87
             const int i=target;
             const bool cab=i==1||i==2;
             const bool building=i==0||i==3||i==4;
-            const double tx=i==15?216:i>=16?225:i==9?170:i==10?178:i==11?201:i==12?185:i==13?196:i==14?208:i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
+            const bool tram=i==22||i==23;
+            const bool cameo=i==25||i==26;
+            const double tx=i==21?261.:tram?264.:i==24?303.:i==25?336.:i==26?350.:i==27?356.:
+                i==15?216:i>=16?225:i==9?170:i==10?178:i==11?201:i==12?185:i==13?196:i==14?208:i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
+            if(z>1.23&&x>250.){
+                if(tram){
+                    if(z<2.41)walk(rail,2.95,budget);
+                    else walk(rail+(i==22?-3.:3.),2.95,budget,true);
+                    return;
+                }
+                if(tramMoving())return;
+                // The intermediate memorial has no station. Alight on
+                // the current side and take the pedestrian path.
+                if(i!=24&&((i>=25)!=(tramPhase==2))){
+                    if(walk(rail,2.95,budget))tramStart(true);
+                    return;
+                }
+                if(std::abs(x-rail)>.78)walk(rail,z,budget);
+                else walk(rail,.65,budget);
+                return;
+            }
             if(z>1.23){
                 const double dock=centre();
                 if(cab){
@@ -308,6 +408,14 @@ namespace Route87
                 }
                 if(std::abs(x-dock)>.78)walk(dock,z,budget);
                 else walk(dock,.65,budget);
+                return;
+            }
+            if(z< -1.23&&x>=258.){
+                if(cameo){
+                    if(z> -2.1)walk(343.,-3.,budget);
+                    else walk(tx,-9.65,budget,true);
+                }else if(std::abs(x-343.)>.78)walk(343.,z,budget);
+                else walk(343.,0.,budget);
                 return;
             }
             if(z< -1.23&&x>=212){bathStep89(i,budget);return;}
@@ -348,7 +456,17 @@ namespace Route87
                 else walk(dock,2.95,budget);
                 return;
             }
-            if(i>=16){
+            if(tram){
+                const bool farStop=x>304.;
+                const double platform=farStop?344.:264.;
+                if(tramMoving()||(tramPhase==2)!=farStop){
+                    if(walk(platform,.65,budget)&&!tramMoving())tramStart(false);
+                }else if(std::abs(x-platform)>.78)walk(platform,.65,budget);
+                else walk(platform,2.95,budget);
+            }else if(cameo){
+                if(std::abs(x-343.)>.78)walk(343.,0.,budget);
+                else walk(343.,-3.,budget);
+            }else if(i>=16&&i<=20){
                 if(std::abs(x-225)>.78)walk(225,0,budget);
                 else walk(225,-6.5,budget);
             }else if(i==12||i==13){
