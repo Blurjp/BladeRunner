@@ -2,6 +2,10 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V69 · One More Green
+
+[**One_More_Green.html**](play/One_More_Green.html) follows a night hire from Gannet to East Steps and West Pier. Download the raw file to play. Import a saved case with **N** or export your existing progress before choosing **B → 8** for a preset. **F** boards, **G** follows the lead and **E** takes a call. Drive with **WASD**, brake with **Space**. [Studio and assembly notes](ONE_MORE_GREEN.md) cover the separate UE 5.4 project, three running cars, two interiors and Bell Road.
+
 ## V68 · Borrowed Sleeves
 
 [**Borrowed_Sleeves.html**](play/Borrowed_Sleeves.html) starts on the waterfront. For Pearl Laundry, export any active case with **N** before **B → 7**. Follow **G** to the coat, the fleet car and the two sides of the story. Play the recorded channels from the dialogue or notebook. See the [chapter guide](BORROWED_SLEEVES.md), [seven-model asset build](CROSSING_STUDIO.md) and [Unreal crossing](Gannet67/README.md).

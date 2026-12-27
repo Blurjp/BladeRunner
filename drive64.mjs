@@ -95,7 +95,7 @@ export function drive64(c,dt,f,r,brake,traffic,sky){
  const impact=Math.abs(c.v);c.v=-.13*c.v;c.brake=1
  return impact>1
 }
-export function flow64(cars,dt,hero,walker,sky){
+export function flow64(cars,dt,hero,walker,sky,priority=null){
  const extended=!!cars[0]?.extended,loop=extended?loop65:wrap
  const rider=walker&&foot64(walker.x,walker.z)
  for(let i=0;i<cars.length;i++){
@@ -111,8 +111,20 @@ export function flow64(cars,dt,hero,walker,sky){
     target=Math.min(target,Math.max(0,(j-1.6)*.88));break
    }
   }
+  let stopLine=Infinity
+  if(priority){
+   const remaining=(priority.mid-c.x)*Math.sign(Math.cos(c.a))-priority.half-c.half
+   // Cars already within the swept area can clear it. An approaching car
+   // must stop at the line even if the reservation appeared too late for
+   // ordinary easing. Otherwise it can creep inside and pin the turning
+   // car while the two collision checks wait for one another indefinitely.
+   if(remaining>=0&&remaining<20){
+    target=Math.min(target,Math.max(0,(remaining-2)*.8))
+    if(dt>0)stopLine=Math.max(0,(remaining-.01)/dt)
+   }
+  }
   c.brake=+(target<c.v-.1||target===0)
-  const v=ease(c.v,target,(target>c.v?2:6)*dt)
+  const v=Math.min(stopLine,ease(c.v,target,(target>c.v?2:6)*dt))
   const s=loop(c.s+v*dt),p=lane64(s,extended),n={...c,...p}
   if(!space64(n,hero,.045)||rider&&!space64(n,rider,.105)||lead!==c&&!space64(n,lead,.09)){
    c.v=0;c.brake=1;continue

@@ -1,5 +1,5 @@
 #include "GannetGame.h"
-#include "Guide68.h"
+#include "Journey69.h"
 #include "Track67.h"
 #include "HAL/PlatformTime.h"
 #include "HAL/FileManager.h"
@@ -24,7 +24,7 @@ IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, Gannet, "Gannet");
 
 namespace
 {
-    FString CasePath() { return FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Crossing68.case")); }
+    FString CasePath() { return FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Night69.case")); }
     UStaticMesh* FindMesh(const TCHAR* Name)
     {
         const FString Ref=FString::Printf(TEXT("/Game/Ebb/Gannet67/%s.%s"),Name,Name);
@@ -60,7 +60,16 @@ AGannetVisitor::AGannetVisitor()
     Street=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PearlCrossing"));
     Driver=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("JuneBlake"));
     Car=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Vale"));
-    for(auto* Part:{Shop.Get(),Baker.Get(),Street.Get(),Driver.Get(),Car.Get()}){
+    Road=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Boulevard"));
+    Signals=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("CrossingEquipment"));
+    for(const TCHAR* Name:{TEXT("WheelFL"),TEXT("WheelFR"),TEXT("WheelRL"),TEXT("WheelRR")}){
+        auto* W=CreateDefaultSubobject<UStaticMeshComponent>(FName(Name));
+        W->SetupAttachment(GetRootComponent());
+        W->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        W->SetCanEverAffectNavigation(false);
+        Wheels.Add(W);
+    }
+    for(auto* Part:{Road.Get(),Signals.Get(),Shop.Get(),Baker.Get(),Street.Get(),Driver.Get(),Car.Get()}){
         Part->SetupAttachment(GetRootComponent());
         Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Part->SetCanEverAffectNavigation(false);
@@ -81,13 +90,16 @@ void AGannetVisitor::BeginPlay()
     Baker->SetStaticMesh(FindMesh(TEXT("SM_Inez_Ward")));
     Street->SetStaticMesh(FindMesh(TEXT("SM_Pearl_Crossing")));
     Driver->SetStaticMesh(FindMesh(TEXT("SM_June_Blake")));
+    Road->SetStaticMesh(FindMesh(TEXT("SM_Bell_Road")));
+    Signals->SetStaticMesh(FindMesh(TEXT("SM_Bell_Signals")));
     for(const TCHAR* Trim:{TEXT("Cinder"),TEXT("Meridian"),TEXT("Patrol")}){
-        const auto Ref=FString::Printf(TEXT("/Game/Ebb/Vale66/SM_Vale_%s.SM_Vale_%s"),Trim,Trim);
-        if(auto* Asset=LoadObject<UStaticMesh>(nullptr,*Ref,nullptr,LOAD_NoWarn|LOAD_Quiet))Fleet.Add(Asset);
+        for(const TCHAR* Part:{TEXT("Body"),TEXT("FL"),TEXT("FR"),TEXT("RL"),TEXT("RR")}){
+            const auto Ref=FString::Printf(TEXT("/Game/Ebb/Vale69/SM_Vale_%s_%s.SM_Vale_%s_%s"),Trim,Part,Trim,Part);
+            if(auto* Asset=LoadObject<UStaticMesh>(nullptr,*Ref,nullptr,LOAD_NoWarn|LOAD_Quiet))Fleet.Add(Asset);
+        }
     }
-    if(Fleet.Num())Car->SetStaticMesh(Fleet[0].Get());
     bReady=Shop->GetStaticMesh()&&Baker->GetStaticMesh()&&Driver->GetStaticMesh()&&
-        Street->GetStaticMesh()&&Fleet.Num()==3;
+        Street->GetStaticMesh()&&Road->GetStaticMesh()&&Signals->GetStaticMesh()&&Fleet.Num()==15;
     Index=GannetService::Start;
     auto Light=[this](FVector Where,FLinearColor Colour,float Power,float Radius,bool Shadows)
     {
@@ -117,23 +129,94 @@ void AGannetVisitor::BeginPlay()
     Light(FVector(163,-1304,620),FLinearColor(.24f,.43f,.57f),10800,1450,false);
     Light(FVector(324,-573,271),FLinearColor(1,.47f,.24f),3200,596,false);
     Light(FVector(32,-817,198),FLinearColor(.17f,.77f,.91f),2000,514,false);
+    Beam=Light(FVector::ZeroVector,FLinearColor(.69f,.83f,1),2100,565,false);
+    BrakeLight=Light(FVector::ZeroVector,FLinearColor(1,.026f,.012f),450,304,false);
+    for(int K=-6;K<=6;++K){
+        if(K!=0)Light(FVector(1560*K,K%2?-415:-2030,391),
+            K%2?FLinearColor(1,.55f,.27f):FLinearColor(.23f,.68f,1),8200,1330,false);
+    }
+    Light(FVector(6920,-245,215),FLinearColor(.8f,.94f,.78f),1500,361,false);
+    Light(FVector(-8090,-2228,208),FLinearColor(1,.51f,.17f),1600,350,false);
+    if(bReady)SelectCar();
     ResumeCase();
     ChangeLight();
+    Aim();
+}
+
+void AGannetVisitor::SelectCar()
+{
+    Car->SetStaticMesh(Fleet[5*Variant].Get());
+    for(int I=0;I<4;++I)Wheels[I]->SetStaticMesh(Fleet[5*Variant+1+I].Get());
+    PoseCar();
+}
+
+void AGannetVisitor::PoseCar(bool Brake)
+{
+    const FRotator HeadingOnly(0,Hire.Yaw,0);
+    const FVector Centre(Hire.X,Hire.Y,-14);
+    Car->SetRelativeLocationAndRotation(Centre,FRotator(Hire.Pitch,Hire.Yaw,Hire.Roll));
+    for(int I=0;I<4;++I){
+        const int Side=(I%2)?1:-1;
+        const FVector Hub(I<2?163.787595:-163.787595,83.598475*Side,40.3);
+        const double Turn=I<2?Drive69::FrontSteer(Hire,Side):0.;
+        Wheels[I]->SetRelativeLocationAndRotation(Centre+HeadingOnly.RotateVector(Hub),
+            FRotator(-Hire.Wheel,Hire.Yaw+Turn,0));
+    }
+    Beam->SetRelativeLocation(Centre+HeadingOnly.RotateVector(FVector(350,0,62)));
+    BrakeLight->SetRelativeLocation(Centre+HeadingOnly.RotateVector(FVector(-295,0,65)));
+    BrakeLight->SetIntensity(Brake?1950.f:306.f);
+}
+
+void AGannetVisitor::RestoreFooting()
+{
+    bDriving=bFront=bToDoor=false;
+    const auto& Line=GannetService::Lines[Index];
+    const int Last=GannetService::LastBay(History,History.Len());
+    GannetService::Berth(Hire,Last);
+    if(Line.Trip>=0){
+        Feet=FVector(Hire.X,Last==2?-2200:-255,0);Heading=Last==2?90:-90;
+    }else{
+        Feet=Line.bPearl?FVector(0,-2235,0):FVector(0,-255,0);Heading=Line.bPearl?-90:90;
+    }
+    Pitch=1;
+    PoseCar();
+}
+
+void AGannetVisitor::Door()
+{
+    Route.Reset();
+    if(bDriving){
+        double X=0,Y=0;
+        if(Drive69::Exit(Hire,X,Y)&&GannetService::Walkable(X,Y,Hire)){
+            Feet=FVector(X,Y,0);
+            Heading=float(Hire.Yaw+90);Pitch=0;bDriving=false;
+            Hire.Speed=0;PoseCar();
+        }else{Message=TEXT("Stop the car before opening the door.");Hold=2;}
+    }else if(Drive69::CanBoard(Hire,Feet.X,Feet.Y)){
+        bDriving=true;bFront=false;
+    }else{
+        const auto P=Drive69::NearestDoor(Hire,Feet.X,Feet.Y);
+        for(auto Q:GannetService::Guide68({Feet.X,Feet.Y},{P.X,P.Y},Hire))Route.Emplace(Q.X,Q.Y);
+        bToDoor=true;Stop=0;
+        if(!Route.Num()){Message=TEXT("Move clear and try again.");Hold=2;}
+    }
     Aim();
 }
 
 void AGannetVisitor::ResumeCase()
 {
     FString File;
-    if(!FFileHelper::LoadFileToString(File,*CasePath())){
-        if(FPaths::FileExists(CasePath())){
+    const bool Legacy=!FPaths::FileExists(CasePath());
+    const FString Path=Legacy?FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Crossing68.case")):CasePath();
+    if(!FFileHelper::LoadFileToString(File,*Path)){
+        if(FPaths::FileExists(Path)){
             bProtect=true;Hold=8;
             Message=TEXT("Could not read your case. New choices stay in memory until reset.");
         }
         return;
     }
     int Recovered=0;
-    if(!File.RemoveFromStart(TEXT("EL68/")) || !GannetService::Restore(File,File.Len(),Recovered)){
+    if(!File.RemoveFromStart(Legacy?TEXT("EL68/"):TEXT("EL69/")) || !GannetService::Restore(File,File.Len(),Recovered)){
         bProtect=true;
         Message=TEXT("Unknown save. Progress will remain in memory until you start over.");
         Hold=8;
@@ -141,9 +224,7 @@ void AGannetVisitor::ResumeCase()
     }
     Index=Recovered;
     History=File;
-    if(GannetService::Lines[Index].bPearl){
-        Feet=FVector(0,-2235,0);Heading=-90;
-    }
+    RestoreFooting();
     Message=TEXT("Resumed your last decision");
     Hold=4;
 }
@@ -151,7 +232,7 @@ void AGannetVisitor::ResumeCase()
 void AGannetVisitor::WriteCase()
 {
     if(bProtect)return;
-    const FString Contents=FString(TEXT("EL68/"))+History;
+    const FString Contents=FString(TEXT("EL69/"))+History;
     if(!FFileHelper::SaveStringToFile(Contents,*CasePath(),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM)){
         Message=TEXT("Could not write to Saved. Progress is in memory.");
         Hold=6;
@@ -186,6 +267,19 @@ void AGannetVisitor::Aim()
     FVector At=Feet+FVector(0,0,161+GannetService::Floor(Feet.Y)+FMath::Sin(Bob)*1.26);
     FRotator Look(Pitch,Heading,0);
     const auto& Line=GannetService::Lines[Index];
+    const FVector Centre(Hire.X,Hire.Y,-14);
+    const FRotator Orientation(0,Hire.Yaw,0);
+    if(bDriving){
+        const bool Front=bFront||bOpen;
+        At=Centre+Orientation.RotateVector(Front?FVector(582,-274,160):FVector(-721,75,279));
+        At.X=FMath::Clamp(At.X,-10350.,10350.);
+        At.Y=FMath::Clamp(At.Y,-2330.,-100.);
+        const FVector AimPoint=Centre+Orientation.RotateVector(Front?FVector(0,-75,80):FVector(220,0,61));
+        if(FVector::Dist2D(At,Centre)<356)At.Z+=490;
+        Eye->SetFieldOfView(bOpen?54.f:73.f);
+        Eye->SetWorldLocationAndRotation(At,(AimPoint-At).Rotation());
+        return;
+    }
     if(bOpen && Line.Count){
         // The local version receives off-site interviews over the shop line.
         if(Line.Y==-2780 || Line.Y==-2790){
@@ -195,8 +289,12 @@ void AGannetVisitor::Aim()
             At=FVector(215,-2751,150);
             Look=(FVector(288,-2925,140)-At).Rotation();
         }else if(Line.Y==-464){
-            At=FVector(372,-292,159);
-            Look=(FVector(40,-665,67)-At).Rotation();
+            At=Centre+Orientation.RotateVector(FVector(242,373,173));
+            Look=(Centre+Orientation.RotateVector(FVector(-90,0,81))-At).Rotation();
+        }else if(Line.Trip==11||Line.Trip==12){
+            const double Side=Line.Trip==11?1.:-1.;
+            At=FVector(Line.X-48*Side,Line.Y-76*Side,152);
+            Look=(FVector(Line.X-38*Side,Line.Y+73*Side,135)-At).Rotation();
         }else if(Line.X==245){
             At=FVector(259,249,156);
             Look=(FVector(209,430,142)-At).Rotation();
@@ -281,9 +379,9 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     auto Down=[PC](FKey K){return PC->IsInputKeyDown(K)?1.f:0.f;};
     const bool RunPass=Press(EKeys::B);
     if(Trial>=0 || (RunPass&&!bConfirm&&!bOpen)){
-        if(Trial<0&&!Baker->GetStaticMesh()){
+        if(Trial<0&&(bDriving||Drive69::Parked(Hire)!=0)){
             bHide=false;Hold=7;
-            Message=TEXT("Import Inez Ward before running the camera test.");
+            Message=TEXT("Park at Gannet and step out before the camera test.");
             return;
         }
         Route.Reset();Measure(RunPass);
@@ -293,22 +391,22 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     if(!bConfirm&&Press(EKeys::H)){bHide=!bHide;return;}
     if(bConfirm){
         if(Press(EKeys::Y)){
-            History=bSkip?FString(GannetService::PearlPreset):FString();
+            History=bNight?FString(GannetService::NightPreset):bSkip?FString(GannetService::PearlPreset):FString();
             Index=GannetService::Start;
             GannetService::Restore(History,History.Len(),Index);
             bConfirm=bOpen=bProtect=false;
-            Feet=bSkip?FVector(0,-2235,0):FVector(0,-255,0);Heading=bSkip?-90:90;Pitch=1;Hold=0;
+            RestoreFooting();Hold=0;
             WriteCase();Aim();
         }else if(Press(EKeys::N)||Press(EKeys::R))bConfirm=false;
         return;
     }
-    if(Press(EKeys::R)||Press(EKeys::J)){
-        Tape->Stop();Route.Reset();bSkip=Press(EKeys::J);bHide=false;bConfirm=true;return;
+    if(Press(EKeys::R)||Press(EKeys::J)||Press(EKeys::K)){
+        Tape->Stop();Route.Reset();bSkip=Press(EKeys::J);bNight=Press(EKeys::K);bHide=false;bConfirm=true;return;
     }
-    if(!bOpen&&Press(EKeys::V)){
-        Variant=(Variant+1)%Fleet.Num();
-        Car->SetStaticMesh(Fleet[Variant].Get());
-        Message=FString(TEXT("Kerb display   /   "))+Fleet[Variant]->GetName();
+    if(!bOpen&&Press(EKeys::V)&&Hire.Target<0&&FMath::Abs(Hire.Speed)<1){
+        Variant=(Variant+1)%3;
+        SelectCar();
+        Message=FString(TEXT("Night hire   /   "))+Fleet[5*Variant]->GetName();
         Hold=3;
     }
     const auto& Line=GannetService::Lines[Index];
@@ -323,23 +421,51 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(To!=Index){
             History.AppendChar(TCHAR(48+Key));Index=To;
             const auto& Next=GannetService::Lines[To];
-            bOpen=Next.Count==0 || (Line.X==Next.X&&Line.Y==Next.Y);
+            bOpen=Next.Count==0 || (Line.X==Next.X&&Line.Y==Next.Y&&Line.Trip==Next.Trip);
             WriteCase();Aim();Speak();
         }
         return;
     }
-    if(Press(EKeys::E)&&(Line.Count==0||GannetService::Close(Index,Feet.X,Feet.Y))){
+    if(Press(EKeys::T)){
+        Route.Reset();GannetService::Berth(Hire,0);PoseCar();
+        if(!bDriving&&Drive69::Blocks(Hire,Feet.X,Feet.Y))Feet=FVector(130,-255,0);
+        Message=TEXT("Car returned to Gannet. Case retained.");Hold=3;Aim();return;
+    }
+    const GannetService::FStep68 P{Feet.X,Feet.Y};
+    const bool Ready=GannetService::CanSpeak(Index,Hire,bDriving,P);
+    const int Dest=GannetService::Destination(Line,Hire);
+    const bool Guide=Press(EKeys::G);
+    if(Press(EKeys::F)){Door();return;}
+    if(Guide&&Route.Num()){Route.Reset();return;}
+    if((Press(EKeys::E)||Guide)&&Ready){
         Route.Reset();bOpen=true;bHide=false;Aim();Speak();return;
     }
-    if(Down(EKeys::W)||Down(EKeys::S)||Down(EKeys::A)||Down(EKeys::D))Route.Reset();
-    if(Press(EKeys::G)&&Line.Count){
-        if(Route.Num()){Route.Reset();return;}
-        if(GannetService::Close(Index,Feet.X,Feet.Y)){
-            bOpen=true;bHide=false;Aim();Speak();return;
+    if(bDriving){
+        if(Press(EKeys::C))bFront=!bFront;
+        const int Requested=Press(EKeys::One)?0:Press(EKeys::Two)?1:Press(EKeys::Three)?2:Guide?Dest:-1;
+        bool Brake=Down(EKeys::SpaceBar)>0;
+        if(Guide&&Hire.Target>=0)Brake=true;
+        else if(Guide&&Dest<0){Door();return;}
+        else if(Requested>=0&&Requested<3&&!Drive69::Go(Hire,Requested)){
+            Message=TEXT("Line up in a bay or press T for recovery.");Hold=3;
         }
-        for(const auto& P:GannetService::Guide68({Feet.X,Feet.Y},{double(Line.X),double(Line.Y)}))
-            Route.Emplace(P.X,P.Y);
-        Stop=0;
+        const double Throttle=Down(EKeys::W)-Down(EKeys::S);
+        const double Turn=Down(EKeys::D)-Down(EKeys::A);
+        const double Before=Hire.Speed;
+        const int Event=Drive69::Step(Hire,Dt,Throttle,Turn,Brake,!bMorning,Variant);
+        if(Event){
+            Hold=2;
+            Message=Event==1?TEXT("Kerb contact"):Event==2?TEXT("Parked"):TEXT("Manual control");
+        }
+        PoseCar(Brake||FMath::Abs(Hire.Speed)<FMath::Abs(Before));
+        Aim();return;
+    }
+    if(Down(EKeys::W)||Down(EKeys::S)||Down(EKeys::A)||Down(EKeys::D))Route.Reset();
+    if(Guide&&Line.Count){
+        if(Dest>=0){Door();return;}
+        const auto Goal=GannetService::Waypoint(Index,Hire,false,P);
+        for(const auto& Q:GannetService::Guide68(P,Goal,Hire))Route.Emplace(Q.X,Q.Y);
+        bToDoor=false;Stop=0;
         if(Route.IsEmpty()){Message=TEXT("Step into the aisle and try again.");Hold=3;}
     }
     if(Route.Num()){
@@ -361,7 +487,11 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             Left-=Used;
         }
         if(Stop>=Route.Num()){
-            Route.Reset();bOpen=true;bHide=false;Speak();
+            Route.Reset();
+            if(bToDoor){bToDoor=false;Door();return;}
+            if(GannetService::CanSpeak(Index,Hire,false,{Feet.X,Feet.Y})){
+                bOpen=true;bHide=false;Speak();
+            }
         }
         Aim();return;
     }
@@ -376,8 +506,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     const FVector Step=Travel/N;
     const FVector Was=Feet;
     for(int i=0;i<N;++i){
-        if(GannetService::Walkable(Feet.X+Step.X,Feet.Y))Feet.X+=Step.X;
-        if(GannetService::Walkable(Feet.X,Feet.Y+Step.Y))Feet.Y+=Step.Y;
+        if(GannetService::Walkable(Feet.X+Step.X,Feet.Y,Hire))Feet.X+=Step.X;
+        if(GannetService::Walkable(Feet.X,Feet.Y+Step.Y,Hire))Feet.Y+=Step.Y;
     }
     Bob+=float((Feet-Was).Size())*.037f;
     Aim();
@@ -418,17 +548,17 @@ void AGannetOverlay::DrawHUD()
     };
     Panel(32,26,398,78);
     Put(50,38,TEXT("THE EBB LINE     /     RAIN MARKET"),Gold);
-    Put(50,66,GannetService::Lines[V->Index].bPearl?TEXT("Borrowed Sleeves"):TEXT("The Thirteenth Place"),Ink,1.33f);
+    Put(50,66,GannetService::Lines[V->Index].Trip>=0?TEXT("One More Green"):GannetService::Lines[V->Index].bPearl?TEXT("Borrowed Sleeves"):TEXT("The Thirteenth Place"),Ink,1.33f);
     if(!V->bReady){
         Panel(32,137,760,102);
-        Put(48,154,TEXT("Missing assets. Run import_lane68.py in Unreal Editor."),Gold);
-        Put(48,190,TEXT("Check all seven imports and start Play again."),Ink);
+        Put(48,154,TEXT("Missing assets. Run import_boulevard69.py in Unreal Editor."),Gold);
+        Put(48,190,TEXT("Check the mesh imports and start Play again."),Ink);
         return;
     }
     const auto& L=GannetService::Lines[V->Index];
     if(V->bConfirm){
         Panel(W/2-310,H/2-60,620,120);
-        Put(W/2-283,H/2-34,V->bSkip?TEXT("Replace case with the Pearl preset?"):TEXT("Replace your case and begin again?"),Gold,1.2f);
+        Put(W/2-283,H/2-34,V->bNight?TEXT("Replace case with the night hire preset?"):V->bSkip?TEXT("Replace case with the Pearl preset?"):TEXT("Replace your case and begin again?"),Gold,1.2f);
         Put(W/2-283,H/2+8,TEXT("Y    Confirm           N    Keep my case"),Ink);
     }else if(V->bOpen){
         const float X=W-665,Y=H-532;
@@ -440,17 +570,28 @@ void AGannetOverlay::DrawHUD()
         }
         Put(X+24,Y+465,L.Count?(L.Y==-464?TEXT("TAB   Step away     /     M   Replay recording"):TEXT("TAB   Step away")):TEXT("TAB   Explore     /     R   New case"),Gold);
     }else{
-        const double X=L.X-V->Feet.X,Y=L.Y-V->Feet.Y;
+        const auto& D=V->Hire;
+        const GannetService::FStep68 P{V->Feet.X,V->Feet.Y};
+        const auto Point=GannetService::Waypoint(V->Index,D,V->bDriving,P);
+        const double X=Point.X-(V->bDriving?D.X:P.X),Y=Point.Y-(V->bDriving?D.Y:P.Y);
         const float Distance=float(FMath::Sqrt(X*X+Y*Y)*.01);
-        const double Turn=FMath::UnwindDegrees(FMath::RadiansToDegrees(FMath::Atan2(Y,X))-double(V->Heading));
+        const double Turn=FMath::UnwindDegrees(FMath::RadiansToDegrees(FMath::Atan2(Y,X))-(V->bDriving?D.Yaw:double(V->Heading)));
         const TCHAR* Dir=FMath::Abs(Turn)<16?TEXT("Ahead"):Turn>0?TEXT("Right"):TEXT("Left");
-        Panel(32,H-134,711,104);
+        const int Dest=GannetService::Destination(L,D);
+        Panel(32,H-134,826,104);
         Put(52,H-120,L.Mark,Ink,1.12f);
-        const FString Prompt=V->Route.Num()?TEXT("Walking   /   G or WASD to stop"):!L.Count?TEXT("E   Read your notes"):
-            GannetService::Close(V->Index,V->Feet.X,V->Feet.Y)?TEXT("E   Interact"):
+        const FString Prompt=V->Route.Num()?TEXT("Walking   /   G or WASD to stop"):
+            !L.Count?TEXT("E   Read your notes"):
+            GannetService::CanSpeak(V->Index,D,V->bDriving,P)?TEXT("E   Interact"):
+            D.Target>=0?TEXT("Following the lane   /   G to take over"):
+            V->bDriving&&Dest<0?TEXT("F   Step out"):
+            !V->bDriving&&Dest>=0?TEXT("F   Return to the car"):
             FString::Printf(TEXT("%s   /   %.1f m"),Dir,Distance);
         Put(52,H-92,Prompt,Gold);
-        Put(52,H-64,TEXT("G Guide   E Use   Z Light   H HUD   V Car   B Test   R Reset   J Pearl"),Ice,.89f);
+        if(V->bDriving){
+            Put(52,H-64,TEXT("WASD Drive   Space Brake   F Door   C View   G Assist   1 Gannet   2 East   3 Pier   T Recover"),Ice,.89f);
+            Put(670,H-113,FString::Printf(TEXT("%.0f km/h"),FMath::Abs(D.Speed)*.036),Gold,1.15f);
+        }else Put(52,H-64,TEXT("G Guide   E Use   F Car   V Trim   Z Light   H HUD   B Test   R Reset   J Pearl   K Hire"),Ice,.89f);
     }
     if(V->Hold>0)Put(51,117,V->Message,Ice);
 }

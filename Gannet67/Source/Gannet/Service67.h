@@ -1,4 +1,5 @@
 #pragma once
+#include "Drive69.h"
 
 // Pure data and navigation shared by the UE pawn and the standalone audit.
 namespace GannetService
@@ -13,9 +14,10 @@ namespace GannetService
         int Count;
         FReply Replies[5];
         bool bPearl;
+        int Trip;
     };
     struct FWall { int L,R,A,B; };
-    #include "Menu68.inl"
+    #include "Menu69.inl"
 
     inline double Floor(double Y)
     {
@@ -24,9 +26,14 @@ namespace GannetService
         if(Y<-2039)return -(Y+2083)*(14./44);
         return -14;
     }
-    inline bool Walkable(double X,double Y)
+    inline bool Walkable(double X,double Y,const Drive69::State& Car=Drive69::State{})
     {
-        if(!(X>=-454 && X<=454 && Y>=-3055 && Y<=559)) return false;
+        const bool Arcade=X>=-454 && X<=454 && Y>=-3055 && Y<=559;
+        if(!Arcade&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
+        if(Drive69::Blocks(Car,X,Y,30))return false;
+        if(X>6928&&X<7072&&Y>-200&&Y<-100)return false;
+        if(X>-8079&&X<-7921&&Y>-2408&&Y<-2291)return false;
+        if(X<-510||X>510)return true;
         if((X-254)*(X-254)+(Y-430)*(Y-430)<48*48)return false;
         if((X-243)*(X-243)+(Y+2925)*(Y+2925)<46*46)return false;
         for(const auto& W:Walls)
@@ -48,7 +55,7 @@ namespace GannetService
     inline bool Restore(const String& Choices,int Count,int& Out)
     {
         int Id=Start;
-        if(Count<0||Count>100) return false;
+        if(Count<0||Count>135) return false;
         for(int I=0;I<Count;I++){
             const int Key=int(Choices[I])-48;
             const int To=Pick(Id,Key);

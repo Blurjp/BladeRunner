@@ -12,40 +12,32 @@ using TCHAR=char;
 
 using namespace GannetService;
 using Pt=std::pair<int,int>;
-std::set<Pt> reachable,stations;
+std::set<Pt> stations;
+long long totals[Start+1]{};
 int visits=0;
-int Walk(int id,const std::string& history)
+long long Walk(int id,const std::string& history)
 {
-    assert(id>=0&&id<=Start&&history.size()<=100);
+    assert(id>=0&&id<=Start&&history.size()<=135);
     int out=-1;
     assert(Restore(history,int(history.size()),out)&&id==out);
     const auto& a=Lines[id];
     assert(a.Speaker[0]&&a.Words[0]&&a.Mark[0]);
     assert(Pick(id,0)==id&&Pick(id,a.Count+1)==id);
-    if(a.Count==0)return 1;
-    if(stations.insert({a.X,a.Y}).second){
+    if(totals[id])return totals[id];
+    if(a.Count==0)return totals[id]=1;
+    if((a.Trip<0||a.Trip>9)&&stations.insert({a.X,a.Y}).second){
         assert(Walkable(a.X,a.Y));
-        assert(reachable.count({a.X/5*5,a.Y/5*5})>0);
     }
-    int paths=0;
+    long long paths=0;
     ++visits;
     for(int k=1;k<=a.Count;++k){
         assert(Pick(id,k)<id&&a.Replies[k-1].Label[0]);
         paths+=Walk(Pick(id,k),history+char(48+k));
     }
-    return paths;
+    return totals[id]=paths;
 }
 int main()
 {
-    std::queue<Pt> q;
-    q.push({0,-255});
-    while(!q.empty()){
-        auto p=q.front();q.pop();
-        if(!Walkable(p.first,p.second)||!reachable.insert(p).second)continue;
-        for(int s:{-5,5}){
-            q.push({p.first+s,p.second});q.push({p.first,p.second+s});
-        }
-    }
     int invalid=-1;
     std::set<std::string> shots;
     for(int i=0;i<=3000;i++){
@@ -63,8 +55,8 @@ int main()
     assert(!Walkable(130,-665)&&!Walkable(243,-2925));
     assert(Floor(-665)==-14 && Floor(-2800)==0 && Floor(73)==0);
     for(int y=-2500;y<0;y++)assert(Walkable(-248,y)||y>-120||y<-2320);
-    int total=Walk(Start,"");
-    assert(total==TotalPaths && stations.size()==11);
+    long long total=Walk(Start,"");
+    assert(total==TotalPaths && stations.size()==13);
     int routes=0;
     stations.insert({0,-255});
     stations.insert({0,-2235});
@@ -80,5 +72,21 @@ int main()
         ++routes;
     }
     std::cout<<routes<<" directed walking routes including both spawns checked.\n";
-    std::cout<<reachable.size()<<" reachable cells, "<<stations.size()-2<<" stops, "<<visits<<" choices/lines restored and "<<total<<" complete routes.\n";
+    for(const auto t:{1,2}){
+        Drive69::State d;
+        assert(Drive69::Go(d,t));
+        for(int i=0;i<3600&&d.Target>=0;++i)Drive69::Step(d,1./60,0,0,false,true,2);
+        assert(Drive69::Parked(d)==t);
+        double x=0,y=0;
+        assert(Drive69::Exit(d,x,y));
+        FStep68 p{x,y},dest{Drive69::Stops[t].X,t==1?-224.:-2270.};
+        assert(Drive69::CanBoard(d,x,y));
+        assert(!Walkable(d.X,d.Y,d)&&Walkable(130,-665,d));
+        for(auto q:Guide68(p,dest,d)){assert(Segment68(p,q,d));p=q;}
+        assert(p.X==dest.X&&p.Y==dest.Y);
+    }
+    const std::string night=NightPreset;
+    assert(Restore(night,int(night.size()),invalid)&&Lines[invalid].Trip==9);
+    for(auto n:totals)assert(n>0);
+    std::cout<<stations.size()-2<<" stops, "<<visits<<" choices/lines restored and "<<total<<" complete routes.\n";
 }

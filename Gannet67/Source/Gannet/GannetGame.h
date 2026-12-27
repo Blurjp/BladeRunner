@@ -3,6 +3,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/HUD.h"
 #include "GameFramework/Pawn.h"
+#include "Drive69.h"
 #include "GannetGame.generated.h"
 
 class UAudioComponent;
@@ -44,6 +45,17 @@ private:
     UPROPERTY() TArray<TObjectPtr<UStaticMesh>> Fleet;
     UPROPERTY() TObjectPtr<UPointLightComponent> Fire;
     UPROPERTY() TObjectPtr<UPointLightComponent> Window;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Road;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Signals;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Wheels;
+    UPROPERTY() TObjectPtr<UPointLightComponent> Beam;
+    UPROPERTY() TObjectPtr<UPointLightComponent> BrakeLight;
+    Drive69::State Hire;
+    bool bDriving=false,bFront=false,bToDoor=false,bNight=false;
+    void SelectCar();
+    void PoseCar(bool Brake=false);
+    void RestoreFooting();
+    void Door();
     FVector Feet=FVector(0,-255,0);
     TArray<FVector2D> Route;
     int32 Stop=0;

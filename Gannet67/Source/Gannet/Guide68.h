@@ -6,42 +6,46 @@
 namespace GannetService
 {
     struct FStep68 { double X,Y; };
-    inline bool Segment68(FStep68 P,FStep68 Q)
+    inline bool Segment68(FStep68 P,FStep68 Q,const Drive69::State& D=Drive69::State{})
     {
         const double X=Q.X-P.X,Y=Q.Y-P.Y;
         const int Steps=1+int(std::sqrt(X*X+Y*Y)*.5);
         for(int I=1;I<=Steps;++I){
             const double K=double(I)/Steps;
-            if(!Walkable(P.X+K*X,P.Y+K*Y))return false;
+            if(!Walkable(P.X+K*X,P.Y+K*Y,D))return false;
         }
         return true;
     }
 
     // Requested only on G. The same padded shop, car, furniture and actor
     // bounds also constrain free walking. Both ends can be off the grid.
-    inline std::vector<FStep68> Guide68(FStep68 P,FStep68 Goal)
+    inline std::vector<FStep68> Guide68(FStep68 P,FStep68 Goal,const Drive69::State& D=Drive69::State{})
     {
-        if(!Walkable(P.X,P.Y)||!Walkable(Goal.X,Goal.Y))return {};
-        if(Segment68(P,Goal))return {Goal};
-        constexpr int Width=91,Height=361;
-        auto Point=[](int Id)->FStep68{return {10.*(Id%Width)-450,10.*(Id/Width)-3050};};
+        if(!Walkable(P.X,P.Y,D)||!Walkable(Goal.X,Goal.Y,D))return {};
+        if(Segment68(P,Goal,D))return {Goal};
+        // 10 cm sample spacing near furniture, 40 cm along the open road.
+        constexpr int Width=595,Height=361;
+        auto Point=[](int Id)->FStep68{
+            const int U=Id%Width-297;
+            return {U<-50?-500.+40*(U+50):U>50?500.+40*(U-50):10.*U,10.*(Id/Width)-3050};
+        };
         auto Sq=[](FStep68 A,FStep68 B){const double X=A.X-B.X,Y=A.Y-B.Y;return X*X+Y*Y;};
         std::vector<int> Prev(Width*Height,-1),Open;
         Open.reserve(Width*Height);
         for(int Id=0;Id<Width*Height;++Id){
             const auto C=Point(Id);
-            if(Sq(C,P)>24*24||!Segment68(P,C))continue;
+            if(Sq(C,P)>43*43||!Segment68(P,C,D))continue;
             Prev[Id]=Id;Open.push_back(Id);
         }
         int Last=-1;
         for(int Head=0;Head<int(Open.size());Head++){
             const int Id=Open[Head];
             const FStep68 C=Point(Id);
-            if(Sq(C,Goal)<20*20&&Segment68(C,Goal)){Last=Id;break;}
+            if(Sq(C,Goal)<43*43&&Segment68(C,Goal,D)){Last=Id;break;}
             for(const int J:{Id-1,Id+1,Id-Width,Id+Width}){
                 if(J<0||J>=Width*Height||Prev[J]>=0)continue;
                 const auto Next=Point(J);
-                if(Sq(C,Next)>101||!Walkable(Next.X,Next.Y)||!Segment68(C,Next))continue;
+                if(Sq(C,Next)>1601||!Walkable(Next.X,Next.Y,D)||!Segment68(C,Next,D))continue;
                 Prev[J]=Id;Open.push_back(J);
             }
         }
@@ -56,7 +60,11 @@ namespace GannetService
         // pavement stays cheap even when its end is around a corner.
         for(int I=int(Back.size())-1;I>=0;){
             int To=I;
-            while(To>0&&Segment68(P,Back[To-1]))--To;
+            // Check distant targets first, so a long straight takes one trace.
+            if(To>0){
+                if(Segment68(P,Back[0],D))To=0;
+                else while(To>1&&Segment68(P,Back[To-1],D))--To;
+            }
             P=Back[To];Route.push_back(P);I=To-1;
         }
         return Route;
