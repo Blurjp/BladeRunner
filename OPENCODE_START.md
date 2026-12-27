@@ -1,3 +1,9 @@
+# The Ebb Line | The Sixth Window · V87
+
+Use [OpenCode_Sixth_Window.txt](OpenCode_Sixth_Window.txt) and [the Windows build guide](SIXTH_WINDOW.md). Start from sixth-window or compatible newer local work. Build and test the native GannetEditor target first.
+
+## Earlier releases
+
 # The Ebb Line | The Second Cup · V86
 
 Use [OpenCode_Second_Cup.txt](OpenCode_Second_Cup.txt) and the [V86 build guide](SECOND_CUP.md). Check the second-cup branch or compatible newer local work. Build and test GannetEditor Win64 Development before extending the case.

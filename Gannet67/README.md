@@ -1,3 +1,9 @@
+# The Ebb Line | The Sixth Window · V87
+
+Use [the V87 play and build guide](../SIXTH_WINDOW.md). Run Route87_test.cpp and Window87_test.cpp with assertions enabled. In Play In Editor press X then L then G. Verify both ways across the viaduct, boarding and walking on a moving bus, a moving checkpoint, the hospital transfer and the return trip. Keep the earlier lift and ferry checks.
+
+## Earlier releases
+
 # The Ebb Line | The Second Cup · V86
 
 Read the [V86 build and route guide](../SECOND_CUP.md). Run Ward86_test.cpp and Relief86_test.cpp with assertions enabled. Use X then S then G in Play In Editor. Test the service lift, both telephone leads, gate access, the two bridge entrances, earlier tower lifts and the return to East Tide.

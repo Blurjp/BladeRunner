@@ -2,7 +2,7 @@
  "FileVersion": 3,
  "EngineAssociation": "5.4",
  "Category": "Games",
- "Description": "The Ebb Line | The Second Cup",
+ "Description": "The Ebb Line | The Sixth Window",
  "Modules": [
   {"Name":"Gannet","Type":"Runtime","LoadingPhase":"Default"}
  ],

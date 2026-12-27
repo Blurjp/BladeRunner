@@ -9,7 +9,7 @@ export const outcomes87=['sealed','run','move','table']
 export const promises87=['carry','stay']
 const receipts=['ONE WINDOW LIT','FIRST SERVICE','VACANT POSSESSION','SUNDAY TABLE']
 const history={
- bed:'Leon is still asleep in the bed you found him. The depot sends an empty bus to collect him anyway.',
+ bed:'Leon left a note on the pillow. “Six hours, all in a row. Saved the clean side for Mara.” The depot sends an empty bus to collect him anyway.',
  relief:'The boy from Ward Six drew you a route in the margin of your time sheet. His bus goes straight through a kitchen.',
  claim:'Mara has brought the white notice from the hospital. She has folded it into a little tent over her name on the board.',
  share:'The receiver at dispatch is warm. You can hear the two of them inventing stops for the children. Mara hangs up first.'
@@ -29,7 +29,7 @@ const line=(i,actor,text,choices,dial=false)=>({place:sites87[i],actor,text,choi
 const one=(...args)=>[line(...args)]
 function houses(p){
  const baker=line(3,'Edie Lark · Sunroom Bakery',(p.knock===undefined?traces[p.slot]:p.knock?'Edie sees the lunchbox. “He kept the handle fixed. I’ll give him that.”':'Edie wipes the icing off her thumb. “He still makes you go round the back?”')+
-  ' She cuts a bun into six pieces and eats the smallest. “That bit was mine.”',
+  ' She cuts a bun into six and eats the smallest piece. “That bit was mine. We used to set a place for anyone who rang twice.”',
   [['box','Ask her to pack the other bun for Leon'],['eat','Sit down. Ask who had the largest piece']])
  const flat=line(4,'Lantern Hill · 6 North Row',(p.parcel===undefined?traces[p.slot]:p.parcel?'The bun fits the round dent in the lunchbox exactly.':'There are six little notches in the lid. The shortest one has an E beside it.')+
   ' The front door is open. On the inside is a second doorbell, just low enough for a child.',

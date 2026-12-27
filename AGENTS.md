@@ -1,3 +1,9 @@
+# The Ebb Line | The Sixth Window · V87
+
+Read [SIXTH_WINDOW.md](SIXTH_WINDOW.md) and [OpenCode_Sixth_Window.txt](OpenCode_Sixth_Window.txt). Develop Gannet67/Gannet.uproject and keep the browser version in sync. Preserve English content, stable reply numbers, old saves, the sample and local work. Edit window87.mjs and regenerate the table with node makeWindow87.mjs. Run test:window87, check:native-story, test:city, check:preview and the standalone C++ tests. Verify actual travel, the shelter, the hospital transfer and both sets of tower lifts in PIE. Use older guides for earlier assets.
+
+## Earlier releases
+
 # The Ebb Line | The Second Cup · V86
 
 Start with [SECOND_CUP.md](SECOND_CUP.md) and [OpenCode_Second_Cup.txt](OpenCode_Second_Cup.txt). Continue the existing Unreal project in Gannet67/Gannet.uproject. Keep the browser implementation in sync. Preserve English text, saved reply indices, both save slots and local changes. Edit relief86.mjs, regenerate via node makeRelief86.mjs and check the table. Run test:relief, check:native-story, test:city, check:preview and the C++ tests. Verify service lift travel, recording selection, access, the landing and the older routes in PIE. Earlier guides cover older assets and builds.

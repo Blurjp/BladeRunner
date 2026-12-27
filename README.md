@@ -1,3 +1,11 @@
+# The Ebb Line | The Sixth Window · V87
+
+Mara Finch sends an empty bus to Lantern Hill. The fare box counts six people aboard. Ride out to Lantern Hill or take the covered footway. The promise you made on Ward Six goes with you.
+
+Download the raw [The_Sixth_Window.html](play/The_Sixth_Window.html) and open the saved file. Press B then L then G. In Unreal Editor press Play, focus the viewport and press X then L then G. Read the [controls and development guide](SIXTH_WINDOW.md) or use the [OpenCode handoff](OpenCode_Sixth_Window.txt).
+
+## Earlier releases
+
 # The Ebb Line | The Second Cup · V86
 
 The last bus stopped running years ago. At two every morning, the children on Ward Six still wait for it. Follow a telephone line through a three-floor hospital in a case that remembers what you did at the school.
