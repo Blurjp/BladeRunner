@@ -1,0 +1,535 @@
+// CPU smoke test of the playable browser preview with Three scene construction.
+// Canvas, DOM, storage and GPU draw submissions are simulated. No pixels are compared.
+import {read,bindings,link81} from './makeSoundingPreview81.mjs'
+function stage(){
+const hook='window.ctl={V:He,Ray:Jd,s,case81,go81,near81,harbour81,stats,update,show76,return77,near77,case80,go80,archive80,fitting80,case79,near79,open79,turn79,fare78,near78,handleTin78,guide,atFilm,atWorks,screening,restore,serialize,resume,visit,transfer,filmStart,loadLens(v){lens=v},lens:()=>lens,menu:()=>menuChoices,route:()=>route};'
+const page=link81(read,bindings,hook)
+const script=page.slice(page.indexOf('<script>')+8,page.lastIndexOf('</script>'))
+let N=0,els={},events={},req=[],saves={}
+const noop=()=>{},ctx=new Proxy({createLinearGradient:()=>ctx,createRadialGradient:()=>ctx,createPattern:()=>ctx,measureText:t=>({width:String(t).length*10}),createImageData:(w,h)=>({data:new Uint8ClampedArray(4*w*h)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(4*w*h)})},{get:(o,k)=>o[k]??noop})
+const make=(key='node'+(++N))=>els[key]??(els[key]={id:key,clientWidth:1280,clientHeight:720,width:1,height:1,hidden:['gate76','panel','banner'].includes(key),value:0,classList:{add:noop,toggle:noop,remove:noop},textContent:'',style:{},dataset:{},children:[],append(...args){this.children.push(...args);this.lastElementChild=args.at(-1)},replaceChildren(...args){this.children=args},addEventListener:noop,removeEventListener:noop,querySelector:s=>make(key+s),querySelectorAll:()=>[],blur:noop,focus:noop,click(){this.onclick?.()},setAttribute:noop,getContext:()=>ctx})
+const win={devicePixelRatio:1,innerWidth:1280,innerHeight:720,addEventListener:(k,f)=>{(events[k]??=[]).push(f)}},doc={createElement:()=>make(),createElementNS:()=>make(),getElementById:make,addEventListener:noop,querySelector:()=>null,querySelectorAll:()=>[],createTextNode:t=>t,hidden:false}
+const globals={window:win,document:doc,globalThis:{document:doc},localStorage:{getItem:k=>saves[k]??null,setItem:(k,v)=>saves[k]=v},requestAnimationFrame:f=>req.push(f),setTimeout:noop,clearTimeout:noop,console:{error:e=>{throw e},log:noop,warn:noop},devicePixelRatio:1,performance:{now:()=>0},self:win}
+let draws=0
+globals.Renderer=class{constructor(){this.shadowMap={};this.extensions={has:()=>false}}setSize(){}setRenderTarget(){}render(s,c){s.updateMatrixWorld();c.updateMatrixWorld();draws++}}
+Function(...Object.keys(globals),script.replace('WebGLRenderer:oA','WebGLRenderer:Renderer'))(...Object.values(globals))
+const ctl=win.ctl
+req.shift()()
+const key=(...keys)=>{for(const k of keys)for(const evt of ['keydown','keyup'])for(const h of events[evt]||[])h({key:k,preventDefault:noop})}
+const walk=(limit=6000)=>{let i=0;while(ctl.route().length&&i<limit){ctl.update(.0125);i++}ctl.stats();return i}
+const next=()=>{key('g');let count=walk();return [ctl.s.contact?.focus,count,els.panel.dataset.kind,els.banner.textContent,ctl.s.walk?.x,ctl.s.walk?.z]}
+return {ctl,key,next,walk,els,win,req,saves,draws:()=>draws}
+}
+function check(){
+ const {ctl:c,els,key,next,draws,walk,saves}=stage()
+ let checks=0
+ function ok(b,l){if(!b)throw Error(l+' '+JSON.stringify([c.s.walk,c.route().length,els.panel.dataset.kind,els.banner.textContent,c.serialize().film,c.show76()?.label]));checks++}
+ const arrive=name=>{const [site,n]=next();ok(site===name&&!els.panel.hidden,'expected '+name+' saw '+site);ok(c.restore(c.serialize()),'save at '+site);{c.lens().render(c.s,.03);ok(c.lens().camera.position.toArray().every(Number.isFinite),'camera '+name)}}
+ const reload=()=>{let save=c.restore(JSON.parse(JSON.stringify(c.serialize())));ok(save,'reload');c.resume(save);c.stats()}
+ key('b','x');const sample=c.serialize();ok(sample.work.at(-1)==='name'&&sample.wheel===0,'sample')
+ for(const o of [{wheel:2},{film:null},{film:['thread']},{work:[],film:['work']},{film:['work','thread'],wheel:3},{walk:{x:-66,z:-17.1,a:0}},{walk:{x:-74,z:-12.56,a:0}}])ok(c.restore({...sample,...o})===null,'reject '+JSON.stringify(o))
+ let old={...sample,format:'ebb.market.75',walk:{x:-56,z:15.75,a:1.57}};delete old.film;delete old.wheel;delete old.echo
+ const oldCase=c.restore(old);ok(oldCase?.film.length===0,'legacy');c.resume(oldCase)
+ for(let dial=0;dial<3;dial++){
+  if(dial){key('b','x');c.stats()}
+  arrive('booth76');key(dial?'2':'1','1');arrive('reel76')
+  key('ArrowRight');ok(c.serialize().wheel===1&&els.cut76.textContent.includes('APERTURE'),'preview 1')
+  els.fwd76.click();ok(c.serialize().wheel===2,'preview 2');reload();arrive('reel76');ok(els.dial76.value==='2','persist dial')
+  for(let i=dial;i<2;i++)key('ArrowLeft')
+  key('1');arrive('screen76');key(dial?'2':'1')
+  if(!dial){arrive('desk75');key('1');reload();arrive('desk75');key('1')}
+  arrive('booth76');key(dial?'2':'1');ok(c.menu().length===3-dial,'unlock')
+  key('1');arrive('screen76');key(dial?'2':'1');arrive('booth76');key('1','1')
+  const after=c.serialize();ok(after.film.at(-1)==='file'&&after.film.at(-3)===['show','mask','quiet'][dial],'finish')
+  reload();ok(c.show76().done,'retained')
+  if(!dial){
+   key('l','4');walk();ok(c.s.contact?.focus==='desk75'&&els.copy.textContent.includes('stub'),'revisit desk')
+   key('1','l','3');walk();ok(c.s.contact?.focus==='screen76'&&els.copy.textContent.includes('Two ticket halves'),'revisit seat')
+   key('1','l','7');walk(15000);ok(c.s.transit.level===2&&c.show76().done,'return to N2')
+   if(!els.panel.hidden)key('Escape')
+  }
+ }
+ // Continue the last playthrough. The new episode accepts the old V76 slot.
+ const post=c.serialize(),legacy={...post,format:'ebb.market.76'}
+ delete legacy.echo
+ const imported=c.restore(legacy)
+ ok(imported?.echo.length===0,'v76 transfer')
+ c.resume(imported)
+ ok(c.return77().open&&!c.return77().done,'open after film')
+ ok(!c.restore({...post,echo:['carry']}),'skip rejected')
+ ok(!c.restore({...post,film:[],echo:['edge']}),'no film')
+ ok(!c.restore({...post,echo:null}),'malformed log')
+ // Shoot real mesh rays from the preview camera. The edition embeds the
+ // same pinned Three build as the CPU renderer adapter above.
+ function sight(eyes=false){
+  const {scene,camera}=c.lens(),{V,Ray}=c,up=c.s.contact.focus==='piano72'
+  const name=up?'Salt Terrace / cream ticket':'Low Tide / blue strip'
+  let target
+  scene.traverseVisible(m=>{if(m.name===(eyes?'Eye midpoint':name))target=m})
+  ok(!!target,'visible '+name)
+  const half=target.position.x ? .0775 : .155
+  const samples=eyes?[[0,0]]:[[-half+.006,0],[half-.006,0],[0,.054],[0,-.054]]
+  if(!eyes&&target.userData.punches===3)
+   samples.push([-.09,-.023,true],[0,.023,true],[.09,-.023,true])
+  for(const [x,z,hole] of samples){
+   const focus=target.localToWorld(new V(x,eyes?0:.0011,z))
+   const screen=focus.clone().project(camera)
+   const safe=c.s.clean||(camera.aspect>=1.18?screen.x<.036:screen.y>.16)
+   ok(safe&&Math.abs(screen.x)<.99&&Math.abs(screen.y)<.99&&Math.abs(screen.z)<1,'outside dialogue panel '+name)
+   const delta=focus.sub(camera.position),far=delta.length()+.006
+   const ray=new Ray(camera.position,delta.normalize()),hits=[]
+   scene.traverseVisible(m=>{
+    if(m.isMesh&&m.material?.visible!==false&&!(m.material?.transparent&&m.material.opacity<.15))
+     m.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)
+   })
+   const front=hits.sort((a,b)=>a.distance-b.distance)[0]?.object
+   if(hole)ok(!hits.some(h=>h.object===target),'uncut paper at punch')
+   else ok(eyes?front?.name==='Gabriel Vega / portrait':front===target,'occluded by '+front?.name)
+  }
+ }
+ function viewports(eyes=false){
+  for(const [w,h,clean] of [[2560,1440,false],[1024,768,false],[844,390,false],[390,844,false],[390,844,true]]){
+   els.road.clientWidth=w;els.road.clientHeight=h;c.s.clean=clean
+   c.lens().render(c.s,.06);sight(eyes)
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720;c.s.clean=false
+ }
+ function review(){
+  const up=c.s.contact.focus==='piano72'
+  viewports()
+  key('2');c.stats();c.lens().render(c.s,.06)
+  ok(els.panel.dataset.kind===(up?'review':'film')&&!c.s.contact?.ticket,'previous case at this station')
+  ok(!c.lens().camera.view?.enabled,'reset the ticket camera')
+  let ticket=false
+  c.lens().scene.traverseVisible(m=>{if(m.userData.punches!==undefined)ticket=true})
+  ok(!ticket,'old document uncovered')
+  key('Escape','e');ok(els.panel.dataset.kind==='echo','back to ticket')
+ }
+ const proof=()=>{c.stats();c.lens().render(c.s,.08);ok(c.restore(c.serialize()),'ticket proof')}
+ for(const end of ['pocket','counter','pair','rows']){
+  if(end!=='pocket'){
+   key('b','j')
+   ok(c.show76().done&&c.return77().open,'direct sample')
+  }
+  key('g');walk(17000)
+  ok(c.s.transit.level===3&&c.s.contact?.focus==='piano72','guided lift to S3')
+  ok(els.panel.dataset.kind==='echo','talk at the stool')
+  proof();if(end==='rows')viewports(true)
+  key(end==='pair'?'2':'1','1',end==='counter'?'1':'2')
+  key('Escape');reload();key('e')
+  ok(c.s.contact?.focus==='piano72'&&c.serialize().echo.length===3,'resume on third floor')
+  key(end==='rows'?'2':'1',end==='pocket'?'1':'2')
+  if(end!=='pocket'){
+   key('g');walk(17000)
+   ok(!c.s.transit.level&&c.s.contact?.focus==='booth76','return to the cinema')
+   proof()
+   key(end==='rows'?'2':'1',end==='counter'?'1':'2')
+  }
+  ok(c.return77().done&&c.return77().decision===end,'ticket outcome '+end)
+  proof();key('1');reload()
+  ok(c.return77().decision===end,'filed ticket')
+  c.visit('piano72');walk(17000)
+  ok(c.s.contact?.focus==='piano72'&&els.panel.dataset.kind==='echo','stool trace')
+  proof();if(end==='rows')review();key('1')
+  c.visit('booth76');walk(17000)
+  ok(c.s.contact?.focus==='booth76'&&els.panel.dataset.kind==='echo','grille trace')
+  proof();if(end==='rows')review();key('1')
+ }
+ // Carry a real filed ticket through the version boundary.
+ const earlier={...c.serialize(),format:'ebb.market.77'}
+ delete earlier.fareLog
+ const imported77=c.restore(earlier)
+ ok(imported77?.fareLog?.length===0,'V77 import')
+ c.resume(imported77);c.stats()
+ ok(c.fare78()?.open,'tin unlocked')
+ ok(!c.restore({...c.serialize(),fareLog:null}),'unreadable log')
+ ok(!c.restore({...c.serialize(),fareLog:['driver']}),'jump to booth')
+ ok(!c.restore({...c.serialize(),echo:[],fareLog:['wire']}),'no earlier ticket')
+ const frame=()=>{c.stats();c.lens().render(c.s,.07)}
+ const wait=(n=8)=>{for(let i=0;i<n;i++)frame()}
+ function tinSight(){
+  const {scene,camera}=c.lens(),{V,Ray}=c
+  const tin=scene.getObjectByName(c.s.contact.focus==='tray72'?'Exchange / cream tin':'Low Tide / blue tin')
+  wait()
+  for(const [w,h,clean] of [[2560,1440,false],[1024,768,false],[390,844,false],[390,844,true]]){
+   els.road.clientWidth=w;els.road.clientHeight=h;c.s.clean=clean;frame()
+   for(const tag of ['Bell / spun brass','Service / lamp','Brass token']){
+    const target=tin.getObjectByName(tag)
+    const focus=target.localToWorld(new V(tag==='Brass token' ? .021 : 0,0,0))
+    const screen=focus.clone().project(camera)
+    const safe=clean||(camera.aspect>=1.18?screen.x<.036:screen.y>.16)
+    ok(safe&&Math.abs(screen.x)<.98&&Math.abs(screen.y)<.98,'clear framing '+tag)
+    const delta=focus.sub(camera.position),far=delta.length()+.006
+    const ray=new Ray(camera.position,delta.normalize()),hits=[]
+    scene.traverseVisible(m=>{
+     if(m.isMesh&&m.material?.visible!==false&&!(m.material?.transparent&&m.material.opacity<.15))
+      m.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)
+    })
+    const front=hits.sort((a,b)=>a.distance-b.distance)[0]?.object
+    ok(front===target,'front of '+tag+' hit '+front?.name)
+   }
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720;c.s.clean=false
+ }
+ for(const [i,last] of ['leave','fare','stop','round'].entries()){
+  if(i){key('b','k');ok(c.return77()?.decision==='pair'&&c.fare78()?.open,'K preview')}
+  key('g');walk(19000)
+  ok(els.panel.dataset.kind==='chime'&&c.s.contact?.focus==='tray72'&&c.s.transit.level===2,'breakfast hatch')
+  frame();if(!i)tinSight()
+  key(i%2===0?'2':'1',i===2?'2':'1')
+  ok(c.fare78().row?.bell&&!els.practice78.hidden,'practice')
+  const snapshot=JSON.stringify(c.serialize())
+  key('z');frame();ok(c.s.ring78?.kind==='single','single rehearsal')
+  key('v');frame();ok(c.s.ring78?.kind==='double','three-tap rehearsal')
+  ok(JSON.stringify(c.serialize())===snapshot,'rehearsal cannot change a reply')
+  key('Escape');reload();key('e');ok(c.fare78().row?.bell&&!c.s.ring78,'rehearsal interrupted')
+  key(i===0?'3':i===1?'2':'1')
+  ok(!c.fare78().row.bell&&els.practice78.hidden,'send reply')
+  ok(c.fare78().answer===(i!==1),'heard or missed')
+  key(!i?'1':i===2?'3':'2')
+  if(i){
+   key('g');walk(20000)
+   ok(c.s.contact?.focus==='booth76'&&els.panel.dataset.kind==='chime','arrived at sweet counter')
+   frame();if(i===1)tinSight();key('1','2');reload();key('e')
+   ok(c.fare78().row.actor==='Dot Harlan','driver holds the line')
+   key(String(i))
+  }
+  ok(c.fare78().decision===last,'disposition '+last)
+  const done=c.serialize()
+  ok(!c.restore({...done,fareLog:[...done.fareLog,'fare']}),'reject postscript')
+  key('1');reload();ok(c.fare78().decision===last,'filed '+last)
+  for(const station of ['tray72','booth76']){
+   c.visit(station);walk(21000)
+   ok(c.s.contact?.focus===station&&els.panel.dataset.kind==='chime','physical return '+station)
+   wait()
+   const tin=c.lens().scene.getObjectByName(station==='tray72'?'Exchange / cream tin':'Low Tide / blue tin')
+   ok(tin.visible&&tin.parent.visible,'visible on return')
+   ok(tin.getObjectByName('Wafer sleeves').visible===(i===3),'visible stock')
+   ok(tin.getObjectByName('Night fare').visible===(!i),'fare clip')
+   ok((tin.getObjectByName('Fare lid').rotation.x< -1.5)===(i%2===1),'lid position')
+   key('2');frame()
+   ok(!tin.parent.visible&&els.panel.dataset.kind===(station==='tray72'?'review':'echo'),'read old record')
+   if(station==='booth76'){key('2');ok(els.panel.dataset.kind==='film','reach the earlier screening')}
+   key('Escape','e');frame()
+   ok(c.fare78().decision===last&&els.panel.dataset.kind==='chime','return safely')
+   key('1')
+  }
+ }
+ // Import the previous city after completing the real service-line call.
+ const before79={...c.serialize(),format:'ebb.market.78'}
+ delete before79.toothLog
+ const from78=c.restore(before79)
+ ok(from78?.toothLog?.length===0,'V78 inherited')
+ c.resume(from78);frame()
+ ok(c.case79().open&&!c.case79().done,'Salt Steps available')
+ const saved80=[]
+ const fresh=c.serialize()
+ for(const patch of [{toothLog:null},{toothLog:['hem']},{toothLog:['hook'],fareLog:[]},
+  {walk:{x:-42,z:-19.48,a:0}},{walk:{x:-46,z:-18.53,a:0}},{walk:{x:-38,z:-18.75,a:0}},
+  {walk:{x:-44,z:-12.56,a:0}},{walk:{x:-39,z:-12.55,a:0}}])
+  ok(!c.restore({...fresh,...patch}),'reject invalid station '+JSON.stringify(patch))
+ function sight79(onDrum,view){
+  const {V,Ray}=c,{scene,camera}=c.lens()
+function projected(t){return t.clone().project(camera).toArray().slice(0,2).map(n=>Math.round(n*100))}
+function first(t){
+ const eyes=camera.position,a=t.clone().sub(eyes),far=a.length()+.006,ray=new Ray(eyes,a.normalize())
+ const hits=[]
+ scene.traverseVisible(m=>{if(m.isMesh && m.material?.visible!==false && !(m.material?.transparent&&m.material.opacity<.15)){
+   m.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)
+ }})
+ return hits.sort((a,b)=>a.distance-b.distance).slice(0,3).map(h=>[h.object.name||h.object.parent?.name||h.object.material?.name||h.object.id,+h.distance.toFixed(3)])
+}
+
+
+  const focus=new V(...(onDrum?[-46.37+view*.37,1.512,-18.025]:[-37.56,1.882,-18.60]))
+  for(const [w,h] of [[1440,810],[393,852]]){
+   els.road.clientWidth=w;els.road.clientHeight=h;frame()
+   const [x,y]=projected(focus)
+   ok(Math.abs(x)<96&&Math.abs(y)<90&&(w>h?x< -15:y>42),'outside of panel '+[x,y,w,view])
+   const hit=first(focus)
+   ok(hit[0]?.[0]===(onDrum?'Narrow ray':'Work light'),'occlusion '+JSON.stringify([hit,view,w]))
+   if(onDrum)ok(scene.getObjectByName('Salt Steps').userData.view===view,'physical detent')
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720;frame()
+ }
+ const station=()=>{
+  const page=c.case79()
+  if(c.s.contact?.focus!==page.place||els.panel.hidden){
+   key('g');walk(24000)
+  }
+  ok(c.s.contact?.focus===page.place&&els.panel.dataset.kind==='salt','guide '+page.place)
+  ok(c.restore(c.serialize()),'valid station position')
+  frame()
+  ok(c.lens().camera.position.toArray().every(Number.isFinite),'station framing')
+ }
+ for(const [i,outcome] of ['still','call','carry','flood'].entries()){
+  if(i){key('b','y');frame();ok(c.case79().open&&c.case79().prior==='stop','Y sample')}
+  station();ok(els.glass79.hidden,'hide the contact print before inspection')
+  key(i%2?'1':'2');station();if(!i)sight79(false)
+  ok(els.glass79.hidden,'no clues through the closed chute')
+  key(i%2?'2':'1');station()
+  ok(!els.glass79.hidden&&els.hold79.textContent==='Hold the image','exposure available')
+  if(!i)sight79(true,0)
+  els.glass79.click();ok(els.hold79.textContent==='Release the image','hold')
+  els.glass79.click();ok(els.hold79.textContent==='Hold the image','release')
+  ok(c.case79().row.crank&&!els.crank79.hidden,'crank available')
+  const history=JSON.stringify(c.serialize())
+  key('ArrowLeft');frame()
+  if(!i)sight79(true,2)
+  ok(c.s.contact.view===2&&els.position79.textContent.includes('EYE'),'wrap to eye')
+  els.next79.click();ok(c.s.contact.view===0,'rotate the other way')
+  key('ArrowRight');frame()
+  if(!i)sight79(true,1)
+  ok(JSON.stringify(c.serialize())===history,'preview does not change held case')
+  key('Escape');reload();key('e')
+  ok(c.s.contact?.view===0&&c.case79().row.crank,'transient aperture cleared')
+  key('ArrowRight','e')
+  ok(c.case79().first===1&&c.case79().place==='chute79','commit hem')
+  station();key('2');station()
+  ok(c.s.contact.view===1&&c.case79().row.crank,'stored first exposure')
+  key(i===2?'3':'2')
+  ok(c.case79().aligned===(i!==2)&&els.crank79.hidden,'comparison')
+  reload();key('e');station();key(i%2?'1':'2');station()
+  ok(c.case79().row.choices[2][0]===(i===2?'carry':'flood'),'history-dependent choice')
+  key(String(Math.min(i+1,3)))
+  ok(c.case79().decision===outcome,'decision '+outcome)
+  const prior80={...c.serialize(),format:'ebb.market.79'}
+  delete prior80.needleLog
+  saved80.push(prior80)
+  ok(c.restore(c.serialize())&&!c.restore({...c.serialize(),toothLog:[...c.serialize().toothLog,'call']}),'closed case')
+  key('1');reload()
+  for(const spot of ['gallery79','chute79']){
+   c.visit(spot);walk(16000);frame()
+   ok(c.s.contact?.focus===spot&&els.panel.dataset.kind==='salt','revisit '+spot)
+   const state=c.lens().scene.getObjectByName('Salt Steps').userData
+   ok(state.decision===outcome&&state.grille===[0,.29,.74,1][i]&&state.cord===['slack','taut','tied','slack'][i],'physical return '+outcome)
+   ok(els.glass79.hidden===(spot==='chute79'),'read the machine on return')
+   ok(c.case79().decision===outcome,'remember '+outcome)
+   key('1')
+  }
+ }
+ c.visit('booth76');walk(21000);frame()
+ ok(c.s.contact?.focus==='booth76'&&els.panel.dataset.kind==='chime','walk back into Low Tide')
+ key('1');c.visit('piano72');walk(32000);frame()
+ ok(c.s.transit.level===3&&c.s.contact?.focus==='piano72','from the south pavement to S3')
+ key('1');c.visit('chute79');walk(32000);frame()
+ ok(!c.s.transit.level&&c.s.contact?.focus==='chute79','from S3 back to the new shop')
+ const rig=()=>c.lens().scene.getObjectByName('The First Fitting')
+ function sight80(){
+  const {V,Ray}=c,{scene,camera}=c.lens()
+function projected(t){return t.clone().project(camera).toArray().slice(0,2).map(n=>Math.round(n*100))}
+function first(t){
+ const eyes=camera.position,a=t.clone().sub(eyes),far=a.length()+.006,ray=new Ray(eyes,a.normalize())
+ const hits=[]
+ scene.traverseVisible(m=>{if(m.isMesh && m.material?.visible!==false && !(m.material?.transparent&&m.material.opacity<.15)){
+   m.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)
+ }})
+ return hits.sort((a,b)=>a.distance-b.distance).slice(0,3).map(h=>[h.object.name||h.object.parent?.name||h.object.material?.name||h.object.id,+h.distance.toFixed(3)])
+}
+
+
+  const work=rig().getObjectByName('First fitting / work')
+  for(const [w,h] of [[1440,810],[390,844]]){
+   els.road.clientWidth=w;els.road.clientHeight=h
+   for(const light of [0,1,2]){
+    frame()
+    const center=work.localToWorld(new V(0,.00357,0))
+    const [x,y]=projected(center),hit=first(center)
+    ok(work.visible&&rig().visible&&rig().userData.preview===light,'present the correct carbon at '+w)
+    ok(Math.abs(x)<90&&Math.abs(y)<88&&(w>h?x< -20:y>40),'clear of the dialogue panel '+[x,y])
+    ok(hit[0]?.[0]==='Sleeve pattern / Cream pattern','carbon obstructed '+JSON.stringify(hit))
+    key('ArrowRight')
+   }
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720;frame()
+ }
+ const visit80=()=>{
+  const page=c.case80()
+  if(els.panel.hidden||!c.s.contact?.fitting||page.place!==c.s.contact.focus){
+   key('g');walk(28000)
+  }
+  ok(c.s.contact?.fitting&&c.s.contact.focus===page.place&&!els.paper80.hidden,'reached '+page.place)
+  ok(c.s.transit.level===({cot72:1,tray72:2,piano72:3})[page.place]&&!c.s.transit.riding,'correct lift')
+  ok(c.restore(c.serialize()),'save at '+page.place)
+  frame()
+  ok(c.lens().camera.position.toArray().every(Number.isFinite),'fitting camera')
+ }
+ const choose80=token=>{
+  const p=c.case80(),idx=p.row?.choices.findIndex(pair=>pair[0]===token)
+  ok(idx>=0&&idx<=3,'available answer '+token)
+  key(String(idx+1))
+  ok(c.serialize().needleLog.at(-1)===token,'accepted answer '+token)
+  frame()
+ }
+ const fittingRecords=[]
+ for(const [i,decision] of ['uncut','mend','pocket','post'].entries()){
+  const inherited=c.restore(saved80[i])
+  ok(inherited?.needleLog?.length===0,'V79 migration')
+  c.resume(inherited);frame()
+  const start=c.serialize()
+  ok(c.case80().open&&c.case80().prior===['still','call','carry','flood'][i],'carry Salt Steps consequence')
+  for(const patch of [{needleLog:null},{needleLog:['wrong']},{needleLog:['rail']},{needleLog:['self'],toothLog:[]}])
+   ok(!c.restore({...start,...patch}),'invalid inherited log')
+  visit80()
+  if(i===0)sight80()
+  const history=JSON.stringify(c.serialize())
+  key('ArrowLeft');frame()
+  ok(c.s.contact.preview===2&&els.lamp80.textContent.includes('Backlight'),'backlight')
+  els.next80.click();ok(c.s.contact.preview===0,'mouse control')
+  key('ArrowRight');frame()
+  ok(c.s.contact.preview===1&&JSON.stringify(c.serialize())===history,'inspection is transient')
+  key('h');frame();ok(els.hud.hidden,'hide controls')
+  key('h','n');frame()
+  ok(els.panel.dataset.kind==='review'&&els.paper80.hidden,'earlier private line')
+  key('Escape','e');frame()
+  ok(c.s.contact.preview===0&&c.case80().row,'return to new docket')
+  choose80(i===1?'stitch':'self');choose80(i%2?'lid':'rail')
+  visit80();ok(!c.case80().first,'do not stamp while opening')
+  if(i<2)sight80()
+  choose80(i===2?'press':'guide')
+  const origin=i%2?'piano72':'tray72'
+  ok(c.case80().first===origin,'single impression')
+  key('Escape');reload();key('e');visit80()
+  ok(c.case80().first===origin,'restore impression')
+  choose80(i===2||i===1?'face':'back')
+  visit80()
+  if(i<2)sight80()
+  ok(c.case80().place!==origin&&c.case80().first===origin,'one spent sheet at second surface')
+  ok(c.case80().revealed===(i!==1&&i!==2),'reverse only on request')
+  els.older80.click();frame()
+  ok(els.panel.dataset.kind===(i%2?'chime':'echo')&&els.paper80.hidden,'older record at second station')
+  key('Escape','e');visit80()
+  choose80(i===2?'dates':'ask');choose80(i===2?'wait':'both')
+  visit80();choose80(i%2?'coat':'time')
+  const options=c.case80().row.choices.map(c=>c[0])
+  ok(options.includes('post')===(i===1||i===3),'notice requires consent and witnesses')
+  choose80(decision)
+  ok(c.case80().done&&c.case80().decision===decision,'result '+decision)
+  const completed=c.serialize()
+  const old80=JSON.parse(JSON.stringify({...completed,format:'ebb.market.80'}))
+  delete old80.signalLog
+  fittingRecords.push(old80)
+  ok(!c.restore({...completed,needleLog:[...completed.needleLog,'post']}),'reject postscript')
+  key('1');reload()
+  for(const station of ['piano72','tray72','cot72']){
+   c.go80(station);walk(28000);frame()
+   ok(c.s.contact?.fitting&&c.s.contact.focus===station,'revisit '+station)
+   ok(c.case80().decision===decision&&els.copy.textContent.length>32,'return '+decision+' at '+station)
+   const expected=decision==='uncut'?'cot72':decision==='pocket'?null:'tray72'
+   ok(rig().visible&&rig().userData.address===expected,'right room to keep original')
+   ok(rig().getObjectByName('First fitting / work').visible===(expected===station),'actual prop placement')
+   ok(rig().userData.first===origin,'saved source of impression')
+   for(const key of ['piano72','tray72','cot72'])
+    ok(rig().getObjectByName(key).visible===(key===station),'other room hidden')
+   key('1')
+  }
+ }
+ for(const [record,chapter] of [[earlier,77],[before79,78],[saved80[1],79],[c.serialize(),80]]){
+  const former=JSON.parse(JSON.stringify(record))
+  c.transfer(former)
+  ok(els.panel.dataset.kind==='confirm','file transfer confirmation V'+chapter)
+  key('1');frame()
+  ok(c.serialize().format==='ebb.market.81','upgrade to new slot')
+  ok(c.case80().open===(chapter>=79)&&c.case80().done===(chapter===80),'correct case from V'+chapter)
+ }
+ const mainSnapshot=JSON.stringify(c.serialize())
+ key('b','f');frame()
+ ok(saves['ebb.market.81']===mainSnapshot,'entering a sample keeps the main case')
+ ok(saves['ebb.market.81.sample']===JSON.stringify(c.serialize()),'separate sample slot')
+ ok(c.case80().open&&!c.case80().done&&c.case80().prior==='still','F sample')
+ ok(c.restore(c.serialize()),'F sample save')
+ visit80();choose80('self')
+ key('Escape','b','m');frame()
+ ok(c.case80().decision==='post'&&JSON.stringify(c.serialize())===mainSnapshot,'back to main case')
+ const sampleSave=saves['ebb.market.81.sample']
+ key('b','z');frame()
+ ok(JSON.stringify(c.serialize())===sampleSave&&c.serialize().needleLog[0]==='self','resume sample')
+ ok(saves['ebb.market.81']===mainSnapshot,'unchanged campaign')
+ key('b','m');frame()
+ ok(c.case80().decision==='post'&&saves['ebb.market.81.sample']===sampleSave,'independent slots')
+ function sight81(){
+  const {V,Ray}=c,{scene,camera}=c.lens()
+function projected(t){return t.clone().project(camera).toArray().slice(0,2).map(n=>Math.round(n*100))}
+function first(t){
+ const eyes=camera.position,a=t.clone().sub(eyes),far=a.length()+.006,ray=new Ray(eyes,a.normalize())
+ const hits=[]
+ scene.traverseVisible(m=>{if(m.isMesh && m.material?.visible!==false && !(m.material?.transparent&&m.material.opacity<.15)){
+   m.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)
+ }})
+ return hits.sort((a,b)=>a.distance-b.distance).slice(0,3).map(h=>[h.object.name||h.object.parent?.name||h.object.material?.name||h.object.id,+h.distance.toFixed(3)])
+}
+
+
+
+  const dial=c.s.contact.dial
+  for(const [w,h] of [[1440,810],[390,844]]){
+   els.road.clientWidth=w;els.road.clientHeight=h;frame()
+   const target=scene.getObjectByName(dial?'Quay receiver':'Launch 6').position.clone()
+   if(!dial)target.y+=1.58
+   const [x,y]=projected(target),hit=first(target)
+   ok(Math.abs(x)<90&&Math.abs(y)<88&&(w>h?x< -15:y>36),'keep harbour subject clear of dialogue '+[dial,x,y])
+   ok(hit[0]?.[0]==='Salt and enamel','obstructed harbour '+[dial,x,y]+JSON.stringify(hit))
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720;frame()
+ }
+ function lead81(){
+  const focus=c.case81().place
+  if(els.panel.hidden||!c.s.contact?.sound81||c.s.contact.focus!==focus){key('g');walk(28000)}
+  frame()
+  ok(c.s.contact?.sound81&&c.s.contact.focus===focus&&!els.panel.hidden,'walk to '+focus)
+  ok(c.near81()===focus&&c.restore(c.serialize()),'location and save '+focus)
+ }
+ for(const [i,decision] of ['along','out','relay','silent'].entries()){
+  const inherited=c.restore(fittingRecords[i])
+  ok(inherited?.signalLog?.length===0,'V80 migration')
+  c.resume(inherited);frame()
+  ok(c.case81().prior===['uncut','mend','pocket','post'][i],'carry the first fitting')
+  const start=c.serialize()
+  for(const patch of [{signalLog:null},{signalLog:['out']},{signalLog:['shoe'],needleLog:[]}])
+   ok(!c.restore({...start,...patch}),'reject invalid signal')
+  lead81();key('1','1');lead81();key('1');lead81()
+  if(i===0)sight81()
+  const before=JSON.stringify(c.serialize())
+  key('ArrowLeft');frame()
+  ok(c.s.contact?.dial&&c.s.contact.band===2&&els.band81.textContent.includes('VOICE'),'wrap to speaking tube')
+  els.right81.click();els.again81.click()
+  ok(c.s.contact.band===0&&JSON.stringify(c.serialize())===before,'preview and replay leave no record')
+  key('Escape');reload();key('e');lead81()
+  ok(c.s.contact.band===0,'discard preview on load')
+  key('ArrowRight','e');frame()
+  ok(c.case81().first===1&&c.s.contact.band===1,'keep first pickup')
+  key('Escape');reload();key('e');lead81()
+  if(i%2)key('ArrowRight')
+  key('e');frame()
+  ok(!c.s.contact.dial&&c.case81().same===!(i%2),'same and cross-channel checks')
+  if(i===0)sight81()
+  key('1');lead81();key('1');lead81();key(i===3?'2':'1');lead81()
+  const option=c.case81().row.choices.findIndex(v=>v[0]===decision)
+  ok(option>=0,'signal enabled '+decision);key(String(option+1));frame()
+  ok(c.case81().done&&c.case81().decision===decision,'signal '+decision)
+  ok(!c.restore({...c.serialize(),signalLog:[...c.serialize().signalLog,'out']}),'reject extra signal')
+  key('1');reload()
+  for(const station of ['grace81','anna81','listen81']){
+   c.go81(station);walk(28000);frame()
+   ok(c.s.contact?.sound81&&c.s.contact.focus===station,'revisit '+station)
+   ok(c.case81().decision===decision&&els.copy.textContent.length>32,'return '+decision+' at '+station)
+   if(station!=='listen81')ok(c.lens().scene.getObjectByName('East Steps / Anna').visible===(i>=2),'departure and empty chair')
+   key('1')
+  }
+ }
+ const campaign81=JSON.stringify(c.serialize())
+ key('b','d');frame()
+ ok(c.case81().open&&!c.case81().done&&saves['ebb.market.81']===campaign81,'separate D rehearsal')
+ lead81();key('1','Escape')
+ const sample81=saves['ebb.market.81.sample']
+ key('b','m');frame()
+ ok(c.case81().decision==='silent'&&JSON.stringify(c.serialize())===campaign81,'return campaign')
+ key('b','z');frame()
+ ok(c.serialize().signalLog[0]==='shoe'&&JSON.stringify(c.serialize())===sample81,'resume rehearsal')
+ key('b','m');frame()
+ ok(saves['ebb.market.81']===campaign81,'main slot safe')
+ return {checks,draws:draws(),last:c.case81().label}
+}
+const results=check()
+if(results.checks<1390||results.draws<1832)throw Error('Scene coverage incomplete')
+console.log(results.checks,'controller checks,',results.draws,'simulated draw calls')

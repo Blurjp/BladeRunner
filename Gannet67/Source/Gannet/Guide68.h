@@ -49,9 +49,32 @@ namespace GannetService
         }
         return true;
     }
+    // Clip both re-entrant corners of the pier and sweep the complete
+    // centre line against each mooring post. A tiny chord through a post
+    // can otherwise lie between two samples at one frame rate but not another.
+    inline bool ClearsQuay81(FStep68 P,FStep68 Q)
+    {
+        if(P.X<=EastKerb81&&Q.X<=EastKerb81)return true;
+        if(P.X>Q.X){const auto A=P;P=Q;Q=A;}
+        const double X=Q.X-P.X,Y=Q.Y-P.Y;
+        const auto At=[&](double U){return P.Y+Y*((U-P.X)/X);};
+        // At is evaluated only when the endpoints straddle a vertical cut.
+        const double Entry=P.X<EastKerb81?At(EastKerb81):P.Y;
+        if(Entry<QuayLow81||Q.Y<QuayLow81)return false;
+        if(P.X<QuayTurn81&&(Entry>QuaySeam81||(Q.X>QuayTurn81?At(QuayTurn81):Q.Y)>QuaySeam81))return false;
+        if(Q.X<QuayTurn81)return true;
+        const double Length2=X*X+Y*Y;
+        for(double B:Bollards81){
+            const double U=B-P.X,V=BollardY81-P.Y;
+            const double T=Length2>0.?Drive69::Clamp((U*X+V*Y)/Length2,0.,1.):0.;
+            const double A=U-X*T,C=V-Y*T;
+            if(A*A+C*C<BollardRadius81*BollardRadius81)return false;
+        }
+        return true;
+    }
     inline bool Segment68(FStep68 P,FStep68 Q,const Drive69::State& D=Drive69::State{},bool Cinema=false,bool Salt=false)
     {
-        if(!ClearsCar68(P,Q,D)||(Salt&&!ClearsSalt68(P,Q)))return false;
+        if(!ClearsQuay81(P,Q)||!ClearsCar68(P,Q,D)||(Salt&&!ClearsSalt68(P,Q)))return false;
         const double X=Q.X-P.X,Y=Q.Y-P.Y;
         const int Steps=1+int(std::sqrt(X*X+Y*Y)*.5);
         for(int I=1;I<=Steps;++I){
@@ -63,13 +86,15 @@ namespace GannetService
 
     // Requested only on G. The same padded shop, car, furniture and actor
     // bounds also constrain free walking. Both ends can be off the grid.
-    inline std::vector<FStep68> Guide68(FStep68 P,FStep68 Goal,const Drive69::State& D=Drive69::State{},bool Cinema=false,bool Salt=false)
+    inline std::vector<FStep68> Grid68(FStep68 P,FStep68 Goal,const Drive69::State& D=Drive69::State{},bool Cinema=false,bool Salt=false)
     {
         if(!Walkable(P.X,P.Y,D,Cinema,Salt)||!Walkable(Goal.X,Goal.Y,D,Cinema,Salt))return {};
         if(Segment68(P,Goal,D,Cinema,Salt))return {Goal};
         // 10 cm sample spacing near furniture, 40 cm along the open road.
-        constexpr int Width=595,Height=391;
-        auto Point=[](int Id)->FStep68{
+        // Keep the previous grid size and indexing for every earlier destination.
+        const bool East=P.X>EastKerb81||Goal.X>EastKerb81;
+        const int Width=East?665:595,Height=East?436:391;
+        auto Point=[Width](int Id)->FStep68{
             const int U=Id%Width-297;
             return {U<-50?-500.+40*(U+50):U>50?500.+40*(U-50):10.*U,10.*(Id/Width)-3200};
         };
@@ -110,6 +135,50 @@ namespace GannetService
                 else while(To>1&&Segment68(P,Back[To-1],D,Cinema,Salt))--To;
             }
             P=Back[To];Route.push_back(P);I=To-1;
+        }
+        return Route;
+    }
+
+    inline bool QuayTrip81(FStep68 P,FStep68 Goal)
+    {
+        return (P.X>EastKerb81)!=(Goal.X>EastKerb81);
+    }
+    // For a cross-bank walk to the pier, cross at right angles near East
+    // Steps. If a vehicle occupies that line, use the other side of the bay.
+    // Keep the old grid search for entrances and destinations off the grid.
+    inline std::vector<FStep68> Guide68(FStep68 P,FStep68 Goal,const Drive69::State& D=Drive69::State{},bool Cinema=false,bool Salt=false)
+    {
+        if(!QuayTrip81(P,Goal))return Grid68(P,Goal,D,Cinema,Salt);
+        const bool Inbound=P.X>EastKerb81;
+        const FStep68 Start=Inbound?Goal:P,End=Inbound?P:Goal;
+        if(!Walkable(Start.X,Start.Y,D,Cinema,Salt)||!Walkable(End.X,End.Y,D,Cinema,Salt))return {};
+        std::vector<FStep68> Stops{Start};
+        if(Start.Y<=Drive69::Low){
+            constexpr double South=-2355.,North=-255.;
+            if(Start.Y< -2430.&&std::abs(Start.X+3000.)<=125.)Stops.push_back({-3000.,South});
+            const double Crossing=Segment68({6620.,South},{6620.,North},D,Cinema,Salt)?6620.:7380.;
+            Stops.push_back({Crossing,South});
+            Stops.push_back({Crossing,North});
+        }else if(Start.Y> -80.&&Start.X>6400.&&Start.X<7800.){
+            if(Start.Y>97.)Stops.push_back({6740.,228.});
+            Stops.push_back({6740.,-255.});
+        }else if(Start.X<6400.||Start.Y<QuayLow81){
+            const double X=std::abs(Start.X+3000.)<=125.?-3000.:Start.X;
+            Stops.push_back({X,-255.});
+        }
+        const FStep68 Last=Stops.back();
+        if(Last.X<7800.)Stops.push_back({10370.,-255.});
+        if(End.Y>QuaySeam81)Stops.push_back({11970.,-255.});
+        Stops.push_back(End);
+        std::vector<FStep68> Route;
+        FStep68 From=P;
+        for(int I=1;I<int(Stops.size());++I){
+            const auto To=Stops[Inbound?int(Stops.size())-1-I:I];
+            if(To.X==From.X&&To.Y==From.Y)continue;
+            const auto Leg=Grid68(From,To,D,Cinema,Salt);
+            if(Leg.empty())return {};
+            Route.insert(Route.end(),Leg.begin(),Leg.end());
+            From=To;
         }
         return Route;
     }

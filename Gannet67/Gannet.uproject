@@ -2,7 +2,7 @@
  "FileVersion": 3,
  "EngineAssociation": "5.4",
  "Category": "Games",
- "Description": "The Ebb Line | The First Fitting",
+ "Description": "The Ebb Line | The Sounding Line",
  "Modules": [
   {"Name":"Gannet","Type":"Runtime","LoadingPhase":"Default"}
  ],

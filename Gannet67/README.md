@@ -1,3 +1,9 @@
+# The Ebb Line | The Sounding Line · V81
+
+Read [the V81 guide](../SOUNDING_LINE.md) before building. The harbour uses generated mechanical effects and the existing Salt Steps art chain. Start the sample with X then D. Preserve both save slots and older builds.
+
+## Earlier releases
+
 # The First Fitting | V80
 
 Follow [the V80 guide](../FIRST_FITTING.md). The V79 asset chain is unchanged. X then F starts the new sample. Test the current campaign and the sample separately and keep both previous files.

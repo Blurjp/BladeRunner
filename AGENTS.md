@@ -1,3 +1,9 @@
+# The Ebb Line | The Sounding Line · V81
+
+Read [SOUNDING_LINE.md](SOUNDING_LINE.md) and [OpenCode_Sounding_Line.txt](OpenCode_Sounding_Line.txt). The primary project is Gannet67/Gannet.uproject. Keep the game in English, preserve earlier choices, saves, local exports and user edits. Edit sounding81.mjs and regenerate with node makeSounding81.mjs. Run npm run test:sounding, npm run test:city and the native tests. Use import_sounding81.py for the previous art chain and new harbour effects. The following notes apply to older builds.
+
+## Earlier releases
+
 # The Ebb Line | The First Fitting · V80
 
 Start with [FIRST_FITTING.md](FIRST_FITTING.md) and [OpenCode_First_Fitting.txt](OpenCode_First_Fitting.txt). Use Gannet67/Gannet.uproject for Unreal and import_salt79.py for the native art chain. Preserve the V75 kit, local edits, older saves and reply IDs. Edit needle80.mjs and regenerate with node makeNeedle80.mjs. Keep the game in English. Check npm run test:fitting and npm run test:city alongside the native build. Prior notes describe their own versions.

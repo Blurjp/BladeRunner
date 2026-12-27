@@ -5,6 +5,7 @@
 #include "Chime78.h"
 #include "Undertow79.h"
 #include "Needle80.h"
+#include "Sounding81.h"
 #include <string>
 
 namespace Towels74
@@ -49,6 +50,7 @@ namespace Towels74
         Chime78::Run Chime;
         Undertow79::Run Undertow;
         Needle80::Run Needle;
+        Sounding81::Run Sounding;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -119,7 +121,7 @@ namespace Towels74
     // every choice through the same dialogue transitions as a regular save.
     inline bool SaltSample(Run& Story)
     {
-        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready())return false;
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready())return false;
         Run Next=Story;
         for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
         if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
@@ -138,6 +140,18 @@ namespace Towels74
         if(!SaltSample(Next)||
            !Undertow79::Restore(Next.Chime,"1111111",Next.Undertow)||!Next.Undertow.Done()||
            !Needle80::Restore(Next.Undertow,"",Next.Needle)||!Next.Needle.ActiveAt(1))return false;
+        Story=Next;
+        return true;
+    }
+
+    // Rehearse the fitting on a copy. Only a complete validated handoff
+    // can put a sample at East Steps with an unanswered first question.
+    inline bool SoundingSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!FittingSample(Next)||
+           !Needle80::Restore(Next.Undertow,"11111111",Next.Needle)||!Next.Needle.Done()||
+           !Sounding81::Restore(Next.Needle,"",Next.Sounding)||!Next.Sounding.ActiveAt(0))return false;
         Story=Next;
         return true;
     }

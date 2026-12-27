@@ -44,7 +44,7 @@ function* watch(p){
  const anna=(text,...choices)=>at(1,'Anna Palmer',text,...choices)
  const dial=text=>({...at(2,'Launch Six · Shore pickup',text,
   ['keel','KEEL   /   Take the contact on the hull'],['bell','BELL   /   Take the arrival circuit'],['voice','VOICE   /   Take the speaking tube']),dial:true})
- const proof=p.rail?"She brought me that last little loop from the rail. I put my thumb in it.":"She brought me the hand from the piano. I could tell you where the missing fingertip went."
+ const proof=p.prior==='uncut'?(p.rail?"She drew me a little loop in the dust on the counter. Said she remembered the rail.":"She traced a hand in the dust on the counter. I knew which piano she meant."):p.rail?"She brought me that last little loop from the rail. I put my thumb in it.":"She brought me the hand from the piano. I could tell you where the missing fingertip went."
  p.shoe=(yield grace(approach[p.prior]+' '+proof+" Rowan was wearing my right shoe when she came ashore.",
   ['shoe','“Why was she wearing your shoe?”'],['ink','“Would you put your name beside the date?”']))==='shoe'
  const answer=p.shoe?"I raised the heel on the right. Just enough to make the landing bell work. There was a treadle where the children lined up.":

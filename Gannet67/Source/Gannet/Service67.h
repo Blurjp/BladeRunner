@@ -73,8 +73,21 @@ namespace GannetService
         if(D> -22.&&D<47.&&U>128.)return false;
         return D<=518.||U<=208.||U>=592.;
     }
+    // East Quay extends the north pavement only. All limits describe
+    // foot centres, already inset from the rail and from the water.
+    inline constexpr double EastKerb81=10380.,QuayTurn81=11900.,QuayLow81=-328.,QuaySeam81=-70.;
+    inline constexpr double Bollards81[]={12100.,13070.};
+    inline constexpr double BollardY81=1040.,BollardRadius81=55.;
+    inline bool QuayFloor81(double X,double Y)
+    {
+        if(!(X>=10360.&&X<=13200.&&Y>=QuayLow81&&Y<=(X<QuayTurn81?QuaySeam81:1150.)))return false;
+        for(double B:Bollards81)
+            if((X-B)*(X-B)+(Y-BollardY81)*(Y-BollardY81)<BollardRadius81*BollardRadius81)return false;
+        return true;
+    }
     inline bool Walkable(double X,double Y,const Drive69::State& Car=Drive69::State{},bool Cinema=false,bool Salt=false)
     {
+        if(X>EastKerb81)return QuayFloor81(X,Y)&&!Drive69::Blocks(Car,X,Y,30);
         const bool Arcade=X>=-454 && X<=454 && Y>=-3055 && Y<=559;
         const bool Steps=X>6400&&X<7800&&Y>=-80&&Y<=700;
         const bool Lobby=X>=-3125&&X<=-2875&&std::abs(Y+1250.)>=1180&&std::abs(Y+1250.)<=1815;

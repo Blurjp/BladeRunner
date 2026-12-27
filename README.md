@@ -1,3 +1,11 @@
+# The Ebb Line | The Sounding Line · V81
+
+An arrival bell, a borrowed shoe and a launch holding off the wall. Follow the case from the East Steps repair shop to the listening post at East Quay.
+
+Download [The_Sounding_Line.html](play/The_Sounding_Line.html) and open it locally. B then D starts a sample. G follows a lead. See [controls and Windows setup](SOUNDING_LINE.md) and [the OpenCode handoff](OpenCode_Sounding_Line.txt). The Unreal sample starts with X then D.
+
+## Earlier releases
+
 # The Ebb Line
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.

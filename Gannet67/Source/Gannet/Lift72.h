@@ -189,7 +189,7 @@ namespace Lift72
     {
         if(!Free(S,P,D)||!Free(S,Q,D))return false;
         if(!S.Level){
-            if(!GannetService::ClearsCar68(P,Q,D)||(S.SaltOpen&&!GannetService::ClearsSalt68(P,Q)))return false;
+            if(!GannetService::ClearsQuay81(P,Q)||!GannetService::ClearsCar68(P,Q,D)||(S.SaltOpen&&!GannetService::ClearsSalt68(P,Q)))return false;
             const int Count=1+int(Detail::Distance(P,Q)*.5);
             for(int I=1;I<Count;++I){
                 const double K=double(I)/Count;
@@ -260,6 +260,7 @@ namespace Lift72
         inline std::vector<Point> Walk(const State& S,Point P,Point Q,const Car& D)
         {
             if(!Free(S,P,D)||!Free(S,Q,D))return {};
+            if(!S.Level&&GannetService::QuayTrip81(P,Q))return Street(S,P,Q,D);
             if(Segment(S,P,Q,D))return {Q};
             if(!S.Level)return Street(S,P,Q,D);
             struct Node { Point At; double Cost=1e20; int Prev=-1; bool Done=false; };
