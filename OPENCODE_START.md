@@ -1,3 +1,9 @@
+# The Ebb Line | The Spare Key · V92
+
+Paste [OpenCode_Spare_Key.txt](OpenCode_Spare_Key.txt) into OpenCode. Use spare-key or newer compatible work. Read the [Windows and Unreal guide](SPARE_KEY.md) and build GannetEditor first.
+
+## Earlier releases
+
 # The Ebb Line | The Other Foot · V91
 
 Paste [OpenCode_Other_Foot.txt](OpenCode_Other_Foot.txt) into OpenCode on Windows. Use other-foot or compatible newer work. Read the [Windows and Unreal guide](OTHER_FOOT.md) and build GannetEditor first.

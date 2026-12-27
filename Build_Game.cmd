@@ -7,12 +7,12 @@ if not exist "node_modules\esbuild\package.json" call npm.cmd ci --include=optio
 if errorlevel 1 goto fail
 call npm.cmd run build
 if errorlevel 1 goto fail
-echo Built The_Ebb_Line_Other_Foot_V91.html
-start "" "%~dp0The_Ebb_Line_Other_Foot_V91.html"
+echo Built The_Ebb_Line_Spare_Key_V92.html
+start "" "%~dp0The_Ebb_Line_Spare_Key_V92.html"
 popd
 exit /b 0
 :tools
-echo This build needs Node.js 24 with npm. The offline preview is play\The_Other_Foot.html.
+echo This build needs Node.js 24 with npm. The offline preview is play\The_Spare_Key.html.
 :fail
 popd
 pause

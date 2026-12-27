@@ -15,6 +15,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Key92.case"),TEXT("Key92.sample")},
         {TEXT("Sole91.case"),TEXT("Sole91.sample")},
         {TEXT("Reel90.case"),TEXT("Reel90.sample")},
         {TEXT("Towel89.case"),TEXT("Towel89.sample")},
@@ -147,7 +148,10 @@ namespace Wake74
         const bool Watching=Screen<Mark;
         const auto Shoe=Watching?S.find('.',Screen+1):std::string::npos;
         const bool Repairing=Shoe<Mark;
-        if(Repairing&&Shoe+1>=Mark)return false;
+        const auto Pier=Repairing?S.find('.',Shoe+1):std::string::npos;
+        const bool Listening=Pier<Mark;
+        if(Listening&&Pier+1>=Mark)return false;
+        if(Repairing&&Shoe+1>=(Listening?Pier:Mark))return false;
         if(Watching&&Screen+1>=(Repairing?Shoe:Mark))return false;
         if(Entered&&Wash+1>=(Watching?Screen:Mark))return false;
         if(Witnessed&&Receipt+1>=(Entered?Wash:Mark))return false;
@@ -223,8 +227,11 @@ namespace Wake74
         const auto ReelLog=Watching?S.substr(Screen+1,(Repairing?Shoe:Mark)-Screen-1):std::string{};
         if(!Reel90::Restore(R.Story.Towel,ReelLog,R.Story.Reel))return false;
         if(Repairing&&!R.Story.Reel.Done())return false;
-        const auto SoleLog=Repairing?S.substr(Shoe+1,Mark-Shoe-1):std::string{};
+        const auto SoleLog=Repairing?S.substr(Shoe+1,(Listening?Pier:Mark)-Shoe-1):std::string{};
         if(!Sole91::Restore(R.Story.Reel,SoleLog,R.Story.Sole))return false;
+        if(Listening&&!R.Story.Sole.Done())return false;
+        const auto KeyLog=Listening?S.substr(Pier+1,Mark-Pier-1):std::string{};
+        if(!Key92::Restore(R.Story.Sole,KeyLog,R.Story.Spare))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -344,6 +351,10 @@ namespace Wake74
                 if(!R.Story.Reel.Done()||!R.Story.Sole.Ready()||R.Story.Reel.Log.empty())return {};
                 S+="."+R.Story.Sole.Log;
             }
+            if(!R.Story.Spare.Log.empty()){
+                if(!R.Story.Sole.Done()||!R.Story.Spare.Ready()||R.Story.Sole.Log.empty())return {};
+                S+="."+R.Story.Spare.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -394,6 +405,8 @@ namespace Wake74
            (R.Story.Manifest.Ready()&&Back.Story.Manifest.Id!=R.Story.Manifest.Id)||
            Back.Story.Relief.Log!=R.Story.Relief.Log||
            (R.Story.Relief.Ready()&&Back.Story.Relief.Id!=R.Story.Relief.Id)||
+           Back.Story.Spare.Log!=R.Story.Spare.Log||
+           (R.Story.Spare.Ready()&&Back.Story.Spare.Id!=R.Story.Spare.Id)||
            Back.Story.Sole.Log!=R.Story.Sole.Log||
            (R.Story.Sole.Ready()&&Back.Story.Sole.Id!=R.Story.Sole.Id)||
            Back.Story.Reel.Log!=R.Story.Reel.Log||

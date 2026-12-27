@@ -6,7 +6,7 @@
 #include "Undertow79.h"
 #include "Needle80.h"
 #include "Sounding81.h"
-#include "Sole91.h"
+#include "Key92.h"
 #include <string>
 
 namespace Towels74
@@ -62,6 +62,7 @@ namespace Towels74
         Towel89::Run Towel;
         Reel90::Run Reel;
         Sole91::Run Sole;
+        Key92::Run Spare;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -132,7 +133,7 @@ namespace Towels74
     // every choice through the same dialogue transitions as a regular save.
     inline bool SaltSample(Run& Story)
     {
-        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready()||Story.Passenger.Ready()||Story.Manifest.Ready()||Story.Relief.Ready()||Story.Window.Ready()||Story.Signature.Ready()||Story.Towel.Ready()||Story.Reel.Ready()||Story.Sole.Ready())return false;
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready()||Story.Passenger.Ready()||Story.Manifest.Ready()||Story.Relief.Ready()||Story.Window.Ready()||Story.Signature.Ready()||Story.Towel.Ready()||Story.Reel.Ready()||Story.Sole.Ready()||Story.Spare.Ready())return false;
         Run Next=Story;
         for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
         if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
@@ -265,6 +266,16 @@ namespace Towels74
         if(!ReelSample(Next)||
            !Reel90::Restore(Next.Towel,"11113141",Next.Reel)||!Next.Reel.Done()||
            !Sole91::Restore(Next.Reel,"",Next.Sole)||!Next.Sole.ActiveAt(0))return false;
+        Story=Next;
+        return true;
+    }
+
+    inline bool KeySample(Run& Story)
+    {
+        Run Next=Story;
+        if(!SoleSample(Next)||
+           !Sole91::Restore(Next.Reel,"111513241",Next.Sole)||!Next.Sole.Done()||
+           !Key92::Restore(Next.Sole,"",Next.Spare)||!Next.Spare.ActiveAt(0))return false;
         Story=Next;
         return true;
     }

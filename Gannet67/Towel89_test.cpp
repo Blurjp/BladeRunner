@@ -264,7 +264,7 @@ namespace
         auto Find=[&](bool IsSample){
             return Wake74::SourceSlot(Files,IsSample,[](const char* Name){return std::string(Name);});
         };
-        assert(Find(false)=="Sole91.case"&&Find(true)=="Sole91.sample");
+        assert(Find(false)=="Key92.case"&&Find(true)=="Key92.sample");
         Files.Names={"Signature88.case","Signature88.sample.previous","Window87.sample"};
         assert(Find(false)=="Signature88.case"&&Find(true)=="Signature88.sample.previous");
         Files.Names.insert("Towel89.case.previous");
