@@ -7,6 +7,7 @@
 // the city. 7 and 8 are the platforms, 9 to 14 serve Low Water Post,
 // 15 to 20 cover Argent Baths, 21 to 27 the tram and The Cameo.
 // 28 to 35 run along the fish market. The lower arcade is at y=-4.4.
+// 36 to 43 cover the radio booth, passenger ferry and lodge.
 namespace Route87
 {
     struct State
@@ -17,12 +18,17 @@ namespace Route87
         double y=0.,height=0.,gate=1.,clock89=0.;
         int marketLevel=0;
         double marketHeight=0.,marketGate=1.;
+        double ferry=449.,ferryDoor=1.,ferryClock=0.,ferrySpeed=0.;
+        int ferryPhase=0;
+        bool ferryRider=false;
         bool exit=false,wet=false;
 
         void reset(){*this=State{};}
         bool moving()const{return phase==1||phase==3;}
         bool tramMoving()const{return tramPhase==1||tramPhase==3;}
-        bool onTram()const{return onboard()&&x>250.;}
+        bool ferryMoving()const{return ferryPhase==1||ferryPhase==3;}
+        bool onFerry()const{return onboard()&&x>421.78;}
+        bool onTram()const{return onboard()&&x>250.&&x<=421.78;}
         bool onboard()const{return !exit&&z>1.45;}
         bool marketInside()const{
             return x>=392.85-1.e-10&&x<=395.15+1.e-10&&z<=-17.87;
@@ -113,7 +119,10 @@ namespace Route87
         }
         int station()const{
             if(exit)return -1;
-            if(onTram()){
+            if(onFerry()){
+                if(closeTo(ferry-4.,4.95))return 39;
+                if(closeTo(ferry+4.,4.95))return 40;
+            }else if(onTram()){
                 if(closeTo(rail-3.,2.95))return 22;
                 if(closeTo(rail+3.,2.95))return 23;
             }else if(onboard()){
@@ -146,23 +155,38 @@ namespace Route87
                 if(marketLevel&&closeTo(402.,-15.95))return 33;
                 if(marketLevel&&closeTo(410.,-15.95))return 34;
                 if(closeTo(419.,0.))return 35;
+                if(closeTo(424.,0.))return 36;
+                if(closeTo(429.,-9.65))return 37;
+                if(closeTo(439.,-9.65))return 38;
+                if(closeTo(517.,0.))return 41;
+                if(closeTo(524.,-9.65))return 42;
+                if(closeTo(537.,-9.65))return 43;
             }
             return -1;
         }
         bool guide(int i){
-            if(exit||i<0||i>35)return false;
+            if(exit||i<0||i>43)return false;
             target=i;
             return true;
         }
         void cancel(){target=-1;}
         bool depart(){
-            if(exit||z<2.41||!clear(x,z)||(onTram()?tramMoving():moving()))return false;
+            if(exit||z<2.41||!clear(x,z)||(onFerry()?ferryMoving():onTram()?tramMoving():moving()))return false;
             cancel();
-            if(onTram())tramStart(true);
+            if(onFerry())ferryStart(true);
+            else if(onTram())tramStart(true);
             else start(true);
             return true;
         }
         bool call(){
+            if(x>421.78){
+                const bool island=x>=510.;
+                const double berth=x-(island?513.:449.),edge=z-.65;
+                if(exit||ferryMoving()||z>1.23||berth*berth+edge*edge>1.69)return false;
+                cancel();
+                if(island!=(ferryPhase==2))ferryStart(false);
+                return true;
+            }
             if(x>250.){
                 const double railGap=x-(x>304.?344.:264.),edge=z-.65;
                 if(exit||tramMoving()||z>1.23||railGap*railGap+edge*edge>1.69)return false;
@@ -200,6 +224,7 @@ namespace Route87
                 }
                 syncFeet();
                 if(x<=1.e-10){x=0.;exit=true;cancel();}
+                if(ferryMoving())ferryTick(h);
                 if(tramMoving())tramTick(h);
                 if(moving()){
                     const double offset=x-centre();
@@ -216,21 +241,21 @@ namespace Route87
         }
 
         // Weather belongs to the city and is applied before load(). Rider
-        // feet are stored in deck space. Each lift or tram section
+        // feet are stored in deck space. Each lift, tram or ferry section
         // adds eight bytes. Omit trailing empty sections, so existing
-        // 25, 33 and 41 byte checkpoints round trip unchanged.
+        // 25, 33, 41 and 49 byte checkpoints round trip unchanged.
         std::string save()const{
             if(!valid())return {};
             const bool post=x>=164.-.00005;
             std::string s=post?"p":"r";
             s+=char('0'+phase);s+=(rider?'1':'0');s+=(exit?'1':'0');
-            const double px=tramRider?x-rail+6.:rider?x-centre()+5.:x;
+            const double px=ferryRider?x-ferry+7.:tramRider?x-rail+6.:rider?x-centre()+5.:x;
             append(s,std::max(exit?0:1,int(std::floor(px*10000.+.5))),6);
             const int depth=int(std::floor((shelter(x,z)+(post?20.:10.))*10000.+.5));
             append(s,depth,5);
             // Match the ramp level to the stored, rounded foot position.
             const int deck=marketRamp()?(depth<=53500?1:0):marketLevel;
-            const bool market=deck||marketFrom||marketTo;
+            const bool market=deck||marketFrom||marketTo||ferryPhase;
             append(s,std::min(2179999,int(std::floor(elapsed*100000.+.5))),6);
             if(level||from89||to89||tramPhase||market){
                 s+=char('0'+level);s+=char('0'+from89);s+=char('0'+to89);
@@ -244,11 +269,15 @@ namespace Route87
                 s+=char('0'+deck);s+=char('0'+marketFrom);s+=char('0'+marketTo);
                 append(s,std::min(519999,int(std::floor(marketClock*100000.+.5))),5);
             }
+            if(ferryPhase){
+                s+=char('0'+ferryPhase);s+=(ferryRider?'1':'0');
+                append(s,std::min(1779999,int(std::floor(ferryClock*100000.+.5))),6);
+            }
             append(s,journalCheck(s),4);
             return s;
         }
         bool load(const std::string& s){
-            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
+            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49&&s.size()!=57)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
                s[3]<'0'||s[3]>'1')return false;
             for(std::size_t i=4;i<s.size();++i){
                 const char c=s[i];
@@ -268,7 +297,14 @@ namespace Route87
                 r.tramClock=parse(s,31,6)/100000.;
                 r.tramPose();
             }
-            r.x=parse(s,4,6)/10000.+(r.tramRider?r.rail-6.:r.rider?r.centre()-5.:0.);
+            if(end==53){
+                if(s[45]<'1'||s[45]>'3'||s[46]>'1')return false;
+                r.ferryPhase=s[45]-'0';
+                r.ferryRider=s[46]=='1';
+                r.ferryClock=parse(s,47,6)/100000.;
+                r.ferryPose();
+            }
+            r.x=parse(s,4,6)/10000.+(r.ferryRider?r.ferry-7.:r.tramRider?r.rail-6.:r.rider?r.centre()-5.:0.);
             const bool post=s[0]=='p';
             if(post!=(r.x>=164.))return false;
             r.z=(parse(s,10,5)-(post?200000:100000))/10000.;
@@ -279,11 +315,11 @@ namespace Route87
                 if(end==29&&!r.level&&!r.from89&&!r.to89)return false;
                 r.liftPose89();
             }
-            if(end==45){
+            if(end>=45){
                 if(s[37]>'1'||s[38]>'1'||s[39]>'1')return false;
                 r.marketLevel=s[37]-'0';r.marketFrom=s[38]-'0';r.marketTo=s[39]-'0';
                 r.marketClock=parse(s,40,5)/100000.;
-                if(!r.marketLevel&&!r.marketFrom&&!r.marketTo)return false;
+                if(end==45&&!r.marketLevel&&!r.marketFrom&&!r.marketTo)return false;
                 r.marketPose();
             }
             if(!r.valid())return false;
@@ -399,8 +435,14 @@ namespace Route87
         }
         double room(double px)const{return px<72.?9.:px<144.?135.:153.;}
         bool clear(double px,double pz)const{
-            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>421.78)return false;
+            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>544.78)return false;
             if(pz>1.23){
+                if(px>421.78){
+                    if(ferryMoving()&&!ferryRider)return false;
+                    const double span=std::abs(px-ferry);
+                    if(pz<2.41)return !ferryMoving()&&span<=.78+1.e-10;
+                    return span<=6.28+1.e-10&&pz<=5.49;
+                }
                 if(px>250.){
                     if(tramMoving()&&!tramRider)return false;
                     const double side=std::abs(px-rail);
@@ -412,7 +454,14 @@ namespace Route87
                 if(pz<2.41)return !moving()&&d<=.78+1.e-10;
                 return d<=4.78+1.e-10&&pz<=3.49;
             }
-            if(rider||tramRider)return false;
+            if(rider||tramRider||ferryRider)return false;
+            if(px>421.78){
+                if(level||marketLevel||(px>452.&&px<510.))return false;
+                if(pz>=-1.23)return true;
+                const bool island=px>=510.;
+                if(pz> -2.1)return std::abs(px-(island?530.:434.))<=.78+1.e-10;
+                return pz>=-10.12&&(island?(px>=520.35&&px<=540.65):(px>=425.35&&px<=442.65));
+            }
             if(px>=358.)return marketClear(px,pz);
             if(px>=258.){
                 if(level)return false;
@@ -439,9 +488,13 @@ namespace Route87
             if(level&&(x<212||z> -2.1))return false;
             if(rising()?clock89<0||clock89>=5.2:clock89!=0)return false;
             if(phase<0||phase>3||exit!=(x==0.)||!clear(x,shelter(x,z)))return false;
+            if(ferryPhase<0||ferryPhase>3)return false;
+            if(ferryMoving()){
+                if(!(ferryClock>=0.&&ferryClock<17.8)||ferryRider!=(z>=2.41&&x>421.78))return false;
+            }else if(ferryRider||ferryClock!=0.)return false;
             if(tramPhase<0||tramPhase>3)return false;
             if(tramMoving()){
-                if(!(tramClock>=0.&&tramClock<15.8)||tramRider!=(z>=2.41&&x>250.))return false;
+                if(!(tramClock>=0.&&tramClock<15.8)||tramRider!=(z>=2.41&&x>250.&&x<=421.78))return false;
             }else if(tramRider||tramClock!=0.)return false;
             if(!moving())return !rider&&elapsed==0.;
             return elapsed>=0.&&elapsed<21.8&&rider==(z>=2.41&&x<=250.);
@@ -494,6 +547,33 @@ namespace Route87
             tramPose();
             if(riding)x=rail+across;
         }
+        // Four ferry phases: west, outbound, east, inbound. There is
+        // no path on foot across the water between x=452 and x=510.
+        void ferryPose(){
+            if(!ferryMoving()){
+                ferry=ferryPhase==2?513.:449.;ferryDoor=1.;ferrySpeed=0.;return;
+            }
+            const double u=std::min(1.,std::max(0.,(ferryClock-.9)/16.));
+            ferry=449.+64.*(ferryPhase==1?ease(u):1.-ease(u));
+            ferrySpeed=std::min(1.,16.*u*u*(1.-u)*(1.-u));
+            ferryDoor=1.-ease(ferryClock/.9)+ease((ferryClock-16.9)/.9);
+        }
+        void ferryStart(bool occupied){
+            ferryPhase=ferryPhase==0?1:3;
+            ferryClock=0.;ferryRider=occupied;
+            ferryPose();
+        }
+        void ferryTick(double dt){
+            const double across=x-ferry;
+            const bool riding=ferryRider;
+            ferryClock+=dt;
+            if(ferryClock>=17.8-1.e-10){
+                ferryPhase=ferryPhase==1?2:0;
+                ferryClock=0.;ferryRider=false;
+            }
+            ferryPose();
+            if(riding)x=ferry+across;
+        }
         bool walk(double tx,double tz,double budget,bool finish=false){
             const double dx=tx-x,dz=tz-z,gap=std::hypot(dx,dz);
             if(gap<=budget){
@@ -510,9 +590,28 @@ namespace Route87
             const bool building=i==0||i==3||i==4;
             const bool tram=i==22||i==23;
             const bool cameo=i==25||i==26;
-            const double tx=i==28?361.:i==35?419.:i>=29?380.:
+            const bool deck=i==39||i==40;
+            const bool booth=i==37||i==38;
+            const bool lodge=i==42||i==43;
+            const double tx=i==36?424.:i==37?429.:i==38?439.:deck?449.:i==41?517.:i==42?524.:i==43?537.:
+                i==28?361.:i==35?419.:i>=29?380.:
                 i==21?261.:tram?264.:i==24?303.:i==25?336.:i==26?350.:i==27?356.:
                 i==15?216:i>=16?225:i==9?170:i==10?178:i==11?201:i==12?185:i==13?196:i==14?208:i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
+            if(z>1.23&&x>421.78){
+                if(deck){
+                    if(z<2.41)walk(ferry,2.95,budget);
+                    else walk(ferry+(i==39?-4.:4.),4.95,budget,true);
+                    return;
+                }
+                if(ferryMoving())return;
+                if((i>=41)!=(ferryPhase==2)){
+                    if(walk(ferry,2.95,budget))ferryStart(true);
+                    return;
+                }
+                if(std::abs(x-ferry)>.78)walk(ferry,z,budget);
+                else walk(ferry,.65,budget);
+                return;
+            }
             if(z>1.23&&x>250.){
                 if(tram){
                     if(z<2.41)walk(rail,2.95,budget);
@@ -544,6 +643,16 @@ namespace Route87
                 }
                 if(std::abs(x-dock)>.78)walk(dock,z,budget);
                 else walk(dock,.65,budget);
+                return;
+            }
+            if(z< -1.23&&x>421.78){
+                const bool island=x>=510.;
+                const double entrance=island?530.:434.;
+                if(island?lodge:booth){
+                    if(z> -2.1)walk(entrance,-3.,budget);
+                    else walk(tx,-9.65,budget,true);
+                }else if(std::abs(x-entrance)>.78)walk(entrance,z,budget);
+                else walk(entrance,0.,budget);
                 return;
             }
             if(z< -1.23&&x>=358.){marketStep(i,budget);return;}
@@ -584,6 +693,17 @@ namespace Route87
                 else walk(x>81.?101.:54.,z,budget);
                 return;
             }
+            // Exit the island before choosing westward transport. From
+            // the far west take the bus before approaching the ferry.
+            const bool islandSide=x>=510.;
+            if(x>81.&&(deck||islandSide!=(i>=41))){
+                const double pier=islandSide?513.:449.;
+                if(ferryMoving()||(ferryPhase==2)!=islandSide){
+                    if(walk(pier,.65,budget)&&!ferryMoving())ferryStart(false);
+                }else if(std::abs(x-pier)>.78)walk(pier,.65,budget);
+                else walk(pier,2.95,budget);
+                return;
+            }
             const bool east=x>81.;
             if(cab||(tx>81.)!=east){
                 const double dock=east?153.:9.;
@@ -600,6 +720,10 @@ namespace Route87
                     if(walk(platform,.65,budget)&&!tramMoving())tramStart(false);
                 }else if(std::abs(x-platform)>.78)walk(platform,.65,budget);
                 else walk(platform,2.95,budget);
+            }else if(booth||lodge){
+                const double entrance=lodge?530.:434.;
+                if(std::abs(x-entrance)>.78)walk(entrance,0.,budget);
+                else walk(entrance,-3.,budget);
             }else if(i>=29&&i<=34){
                 if(std::abs(x-380.)>.78)walk(380.,0.,budget);
                 else walk(380.,-3.,budget);
