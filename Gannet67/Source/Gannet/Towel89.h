@@ -56,6 +56,8 @@ namespace Towel89
     struct Run
     {
         int Id=-1;
+        // Rebuild the two visible actions even when later dialogue converges.
+        bool Carried=false,Heated=false;
         std::string Log;
         bool Ready()const{return Id>=0;}
         const Page& Current()const{return Pages[Id];}
@@ -74,6 +76,15 @@ namespace Towel89
             if(!Ready()||Log.size()>=8||Key<1||Key>Current().Count)return false;
             const int Next=Current().Choices[Key-1].Next;
             if(Next<0||Next>=int(sizeof Pages/sizeof Pages[0]))return false;
+            if(Log.size()==2||Log.size()==3){
+                for(int I=0;I<Current().Rooms;++I){
+                    const auto& Row=Current().At[I];
+                    const int Reply=Key-Row.Offset;
+                    if(Reply<1||Reply>Row.Count)continue;
+                    if(Row.Site==2)Carried=Reply==2;
+                    if(Row.Site==4)Heated=Reply==1;
+                }
+            }
             Log+=char('0'+Key);
             Id=Next;
             return true;

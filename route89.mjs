@@ -21,7 +21,7 @@ class RouteState87 {
     moving(){return this._phase==1||this._phase==3;}
     onboard(){return !this.exit&&this.z>1.45;}
     rising(){return this.from89!=this.to89;}
-    inside(){return this.x>=234.85&&this.x<=237.15&&this.z<=-12.42;}
+    inside(){return this.x>=234.85-1e-10&&this.x<=237.15+1e-10&&this.z<=-12.42+1e-10;}
     atLift(){return !this.inside()&&this.x>212&&this.z>=-11.1&&Math.hypot(this.x-236,this.z+10.45)<1.46;}
     summon(){
         if(!this.atLift()||this.rising())return false;
@@ -63,7 +63,7 @@ class RouteState87 {
             return Math.abs(px-236)<=.78+1e-10&&!this.rising()&&this.from89==this.level;
         }
         if(px<220.45||px>251.55||(this.inside()&&this.rising()))return false;
-        if(Math.abs(px-232)<.32||Math.abs(px-244)<.32)return Math.abs(pz+6.5)<=1.17;
+        if(Math.abs(px-232)<.32-1e-10||Math.abs(px-244)<.32-1e-10)return Math.abs(pz+6.5)<=1.17+1e-10;
         return true;
     }
     bathStep89(i,budget){

@@ -16,7 +16,7 @@ namespace
     void Inspect(const State& B){
         ++Frames;
         const double X=B.x,Z=B.z;
-        assert(X>=0.&&X<=211.78+Eps&&B.progress>=0.&&B.progress<=1.);
+        assert(X>=0.&&X<=257.78+Eps&&B.progress>=0.&&B.progress<=1.);
         assert(B.speed>=0.&&B.speed<=1.&&B.door>=0.&&B.door<=1.);
         if(B.speed>Eps)Close(B.door,0.);
         if(B.door>Eps)Close(B.progress,std::round(B.progress));
@@ -26,6 +26,16 @@ namespace
             const double U=std::abs(X-9.-144.*B.progress);
             if(Z<2.41-Eps)assert(U<=.78+Eps&&!B.moving());
             else assert(B.onboard()&&U<=4.78+Eps&&Z<=3.49+Eps);
+        }else if(X>=212.&&Z< -1.23-Eps){
+            if(Z> -2.1+Eps)assert(!B.level&&std::abs(X-225.)<=.78+Eps);
+            else if(Z< -10.9-Eps){
+                if(Z> -12.42+Eps)assert(std::abs(X-236.)<=.78+Eps&&B.gate==1.);
+                else assert(std::abs(X-236.)<=1.15+Eps&&Z>=-14.55-Eps);
+            }else{
+                assert(X>=220.45-Eps&&X<=251.55+Eps);
+                if(std::abs(X-232.)<.32-Eps||std::abs(X-244.)<.32-Eps)assert(std::abs(Z+6.5)<=1.17+Eps);
+            }
+            Close(B.y,B.inside()?B.height:4.4*B.level);
         }else if(X>=164.&&Z< -1.23-Eps){
             if(Z<=-9.22+Eps)assert(X>=172.22-Eps&&X<=206.78+Eps&&Z>=-15.24-Eps);
             else assert(std::min(std::abs(X-178.),std::abs(X-201.))<=.78+Eps);
@@ -38,16 +48,18 @@ namespace
         State R;
         const auto S=B.save();
         R.wet=B.wet;
-        assert(S.size()==25&&R.load(S)&&R.save()==S&&R.target==-1);
+        assert((S.size()==25||S.size()==33)&&R.load(S)&&R.save()==S&&R.target==-1);
         assert(R.moving()==B.moving()&&R.exit==B.exit&&R.onboard()==B.onboard());
         Close(R.x,B.x,.00014);Close(R.z,B.z,.00006);
         Close(R.progress,B.progress,.00002);
+        assert(R.rising()==B.rising()&&R.level==B.level);
+        Close(R.height,B.height,.00002);Close(R.gate,B.gate,.00002);Close(R.y,B.y,.00002);
         Close(R.speed,B.speed,.00002);Close(R.door,B.door,.00002);
         Inspect(R);
     }
     void Trip(State& B,int I,int Hz){
         assert(B.guide(I));
-        for(int N=0;N<Hz*147&&B.target>=0;++N){
+        for(int N=0;N<Hz*170&&B.target>=0;++N){
             const double X=B.x,Z=B.z,P=B.progress;
             const bool Aboard=B.onboard();
             B.tick(1./Hz);
@@ -143,6 +155,9 @@ namespace
 
 int main(){
     Manual();Weather();Malformed();
+    for(double X:{231.67999,232.32001,243.67999,244.32001}){
+        State Edge;Edge.x=X;Edge.z=-10.28;Checkpoint(Edge);
+    }
     State Town; Town.x=178.;Town.wet=true;
     Town.tick(1.,0.,-5.);Close(Town.z,-1.23,.026);
     Town.wet=false;Town.tick(1.,0.,-4.);
@@ -151,7 +166,7 @@ int main(){
     Town.tick(4.,0.,15.);Close(Town.z,-9.22,.026);
     Trip(Town,9,60);Trip(Town,12,60);Trip(Town,6,60);
     for(int Hz:{24,60,144}){
-        for(int I:{0,1,2,3,4,5,7,8,9,10,11,12,13,14})for(int J=0;J<15;++J){
+        for(int I:{0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20})for(int J=0;J<21;++J){
             State B;
             B.wet=(I+J)%2==0;
             Trip(B,I,Hz);Trip(B,J,Hz);
@@ -163,7 +178,7 @@ int main(){
             "r3000c5c101569406ddd07387","r000017e081b83c000000c16b","r200169dd81e4c40000001ed6",
             "r110017e0820ef403f7a019ac","r3100008981e4c411da50166b","r000085bd8156940000005f2f",
             "r2000f4ad815694000000b61f"
-        })for(int I=0;I<15;++I){
+        })for(int I=0;I<21;++I){
             State B;B.wet=true;
             assert(B.load(S));
             Trip(B,I,Hz);

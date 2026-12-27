@@ -19,7 +19,7 @@ namespace Route87
         bool moving()const{return phase==1||phase==3;}
         bool onboard()const{return !exit&&z>1.45;}
         bool rising()const{return from89!=to89;}
-        bool inside()const{return x>=234.85&&x<=237.15&&z<=-12.42;}
+        bool inside()const{return x>=234.85-1e-10&&x<=237.15+1e-10&&z<=-12.42+1e-10;}
         bool atLift()const{return !inside()&&x>212&&z>=-11.1&&std::hypot(x-236,z+10.45)<1.46;}
         bool summon(){
             if(!atLift()||rising())return false;
@@ -60,7 +60,7 @@ namespace Route87
                 return std::abs(px-236)<=.78+1e-10&&!rising()&&from89==level;
             }
             if(px<220.45||px>251.55||(inside()&&rising()))return false;
-            if(std::abs(px-232)<.32||std::abs(px-244)<.32)return std::abs(pz+6.5)<=1.17;
+            if(std::abs(px-232)<.32-1e-10||std::abs(px-244)<.32-1e-10)return std::abs(pz+6.5)<=1.17+1e-10;
             return true;
         }
         void bathStep89(int i,double budget){
