@@ -4,18 +4,91 @@
 #include <string>
 
 // Local metres. x includes the bus translation. Guide 6 goes back to
-// the city. Guides 7 and 8 are the platforms. 9 to 14 serve Low Water Post.
+// the city. 7 and 8 are the platforms, 9 to 14 serve Low Water Post,
+// 15 to 20 cover Argent Baths and its upper service floor.
 namespace Route87
 {
     struct State
     {
         double x=.55,z=0.,progress=0.,door=1.,speed=0.;
-        int target=-1;
+        int target=-1,level=0,from89=0,to89=0;
+        double y=0.,height=0.,gate=1.,clock89=0.;
         bool exit=false,wet=false;
 
         void reset(){*this=State{};}
         bool moving()const{return phase==1||phase==3;}
         bool onboard()const{return !exit&&z>1.45;}
+        bool rising()const{return from89!=to89;}
+        bool inside()const{return x>=234.85&&x<=237.15&&z<=-12.42;}
+        bool atLift()const{return !inside()&&x>212&&z>=-11.1&&std::hypot(x-236,z+10.45)<1.46;}
+        bool summon(){
+            if(!atLift()||rising())return false;
+            cancel();to89=level;return true;
+        }
+        bool floor(int dest){
+            if(!inside()||rising()||dest<0||dest>1||dest==level)return false;
+            cancel();to89=dest;return true;
+        }
+        void liftPose89(){
+            if(!rising()){
+                height=4.4*from89;
+                gate=1.;
+            }else{
+                const double t89=ease((clock89-.85)/3.5);
+                height=4.4*(from89+(to89-from89)*t89);
+                gate=1.-ease(clock89/.85)+ease((clock89-4.35)/.85);
+            }
+            y=inside()?height:4.4*level;
+        }
+        void liftTick89(double dt){
+            if(rising()){
+                clock89+=dt;
+                if(clock89>=5.2-1e-10){
+                    from89=to89;
+                    clock89=0.;
+                    if(inside())level=from89;
+                }
+                liftPose89();
+            }
+        }
+        bool clearBath89(double px,double pz)const{
+            if(pz>=-1.23)return level==0;
+            if(pz> -2.1)return level==0&&std::abs(px-225)<=.78+1e-10;
+            if(pz< -10.9){
+                if(pz<=-12.42)return pz>=-14.55&&std::abs(px-236)<=1.15+1e-10&&
+                    (from89==level&&(!rising()||inside()));
+                return std::abs(px-236)<=.78+1e-10&&!rising()&&from89==level;
+            }
+            if(px<220.45||px>251.55||(inside()&&rising()))return false;
+            if(std::abs(px-232)<.32||std::abs(px-244)<.32)return std::abs(pz+6.5)<=1.17;
+            return true;
+        }
+        void bathStep89(int i,double budget){
+            const bool visit=i>=16&&i<=20;
+            const int dest=i==18||i==19?1:0;
+            const bool ride=level!=dest;
+            if(inside()){
+                if(rising())return;
+                if(ride){to89=dest;return;}
+                if(std::abs(x-236)>.78)walk(236,z,budget);
+                else walk(236,-6.5,budget);
+                return;
+            }
+            if(z< -10.9){
+                walk(236,ride?-13.5:-6.5,budget);
+                return;
+            }
+            const double gx=ride?236:i==17||i==19?248:i==20?241:225;
+            if(std::abs(x-gx)>1e-9){
+                if(std::abs(z+6.5)>.00001)walk(x,-6.5,budget);
+                else walk(gx,-6.5,budget);
+            }else if(ride){
+                if(rising()||from89!=level){
+                    if(walk(236,-10.45,budget)&&!rising())to89=level;
+                }else walk(236,-13.5,budget);
+            }else if(visit)walk(gx,-10.28,budget,true);
+            else walk(225,0,budget);
+        }
         int station()const{
             if(exit)return -1;
             if(onboard()){
@@ -32,11 +105,15 @@ namespace Route87
                 if(closeTo(185,-14.65))return 12;
                 if(closeTo(196,-14.65))return 13;
                 if(closeTo(208,0))return 14;
+                if(closeTo(216,0))return 15;
+                if(closeTo(225,-10.28))return level?18:16;
+                if(closeTo(248,-10.28))return level?19:17;
+                if(!level&&closeTo(241,-10.28))return 20;
             }
             return -1;
         }
         bool guide(int i){
-            if(exit||i<0||i>14)return false;
+            if(exit||i<0||i>20)return false;
             target=i;
             return true;
         }
@@ -67,6 +144,7 @@ namespace Route87
             const int steps=std::max({1,int(std::ceil(dt/.04)),int(std::ceil((std::abs(dx)+std::abs(dz))/.025))});
             const double h=dt/steps;
             for(int j=0;j<steps&&!exit;++j){
+                liftTick89(h);
                 if(target>=0)direct(2.8*h);
                 else if(manual){
                     const double nx=std::max(0.,x+dx/steps);
@@ -99,17 +177,22 @@ namespace Route87
             append(s,std::max(exit?0:1,int(std::floor(px*10000.+.5))),6);
             append(s,int(std::floor((shelter(x,z)+(post?20.:10.))*10000.+.5)),5);
             append(s,std::min(2179999,int(std::floor(elapsed*100000.+.5))),6);
+            if(level||from89||to89){
+                s+=char('0'+level);s+=char('0'+from89);s+=char('0'+to89);
+                append(s,std::min(519999,int(std::floor(clock89*100000.+.5))),5);
+            }
             append(s,journalCheck(s),4);
             return s;
         }
         bool load(const std::string& s){
-            if(s.size()!=25||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
+            if((s.size()!=25&&s.size()!=33)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
                s[3]<'0'||s[3]>'1')return false;
             for(std::size_t i=4;i<s.size();++i){
                 const char c=s[i];
                 if((c<'0'||c>'9')&&(c<'a'||c>'f'))return false;
             }
-            if(journalCheck(s)!=parse(s,21,4))return false;
+            const int end=int(s.size())-4;
+            if(journalCheck(s.substr(0,end))!=parse(s,end,4))return false;
             State r;
             r.wet=wet;
             r.phase=s[1]-'0';r.rider=s[2]=='1';r.exit=s[3]=='1';
@@ -119,6 +202,13 @@ namespace Route87
             const bool post=s[0]=='p';
             if(post!=(r.x>=164.))return false;
             r.z=(parse(s,10,5)-(post?200000:100000))/10000.;
+            if(end==29){
+                if(s[21]>'1'||s[22]>'1'||s[23]>'1')return false;
+                r.level=s[21]-'0';r.from89=s[22]-'0';r.to89=s[23]-'0';
+                r.clock89=parse(s,24,5)/100000.;
+                if(!r.level&&!r.from89&&!r.to89)return false;
+                r.liftPose89();
+            }
             if(!r.valid())return false;
             r.z=r.shelter(r.x,r.z);
             *this=r;
@@ -141,7 +231,7 @@ namespace Route87
         }
         double room(double px)const{return px<72.?9.:px<144.?135.:153.;}
         bool clear(double px,double pz)const{
-            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>211.78)return false;
+            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>257.78)return false;
             if(pz>1.23){
                 if(moving()&&!rider)return false;
                 const double d=std::abs(px-centre());
@@ -149,6 +239,7 @@ namespace Route87
                 return d<=4.78+1.e-10&&pz<=3.49;
             }
             if(rider)return false;
+            if(px>=212)return clearBath89(px,pz);
             if(pz>=-1.23)return pz==shelter(px,pz);
             if(px>=164){
                 if(pz<=-9.22)return pz>=-15.24&&px>=172.22&&px<=206.78;
@@ -161,6 +252,8 @@ namespace Route87
             return pz>=-9.18&&std::abs(px-room(px))<=(pz>-1.67?.78:5.78)+1.e-10;
         }
         bool valid()const{
+            if(level&&(x<212||z> -2.1))return false;
+            if(rising()?clock89<0||clock89>=5.2:clock89!=0)return false;
             if(phase<0||phase>3||exit!=(x==0.)||!clear(x,shelter(x,z)))return false;
             if(!moving())return !rider&&elapsed==0.;
             return elapsed>=0.&&elapsed<21.8&&rider==(z>=2.41);
@@ -200,7 +293,7 @@ namespace Route87
             const int i=target;
             const bool cab=i==1||i==2;
             const bool building=i==0||i==3||i==4;
-            const double tx=i==9?170:i==10?178:i==11?201:i==12?185:i==13?196:i==14?208:i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
+            const double tx=i==15?216:i>=16?225:i==9?170:i==10?178:i==11?201:i==12?185:i==13?196:i==14?208:i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
             if(z>1.23){
                 const double dock=centre();
                 if(cab){
@@ -217,6 +310,7 @@ namespace Route87
                 else walk(dock,.65,budget);
                 return;
             }
+            if(z< -1.23&&x>=212){bathStep89(i,budget);return;}
             if(z< -1.23&&x>=164){
                 const bool inside=i==12||i==13;
                 if(z<=-9.22){
@@ -254,7 +348,10 @@ namespace Route87
                 else walk(dock,2.95,budget);
                 return;
             }
-            if(i==12||i==13){
+            if(i>=16){
+                if(std::abs(x-225)>.78)walk(225,0,budget);
+                else walk(225,-6.5,budget);
+            }else if(i==12||i==13){
                 const double gate=wet||i==13?201:178;
                 if(std::abs(x-gate)>.78)walk(gate,0,budget);
                 else walk(gate,-11,budget);
@@ -276,7 +373,7 @@ namespace Route87
         }
         static int journalCheck(const std::string& s){
             int n=87;
-            for(std::size_t i=0;i<21;++i)n=(n*31+int(s[i]))&65535;
+            for(std::size_t i=0;i<s.size();++i)n=(n*31+int(s[i]))&65535;
             return n;
         }
     };

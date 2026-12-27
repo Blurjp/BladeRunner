@@ -265,8 +265,6 @@ namespace Mailroom88
                     if(J%7==1)W.Box(Amber,{X,136.*S,91.},{23.,4.,7.});
                 }
             }
-            W.Box(Lead,{21201.,0.,57.},{8.,289.,114.});
-            W.Box(Orange,{21196.,0.,91.},{4.,271.,10.});
             for(int J=0;J<12;++J){
                 const double X=16556.+401.*J;
                 W.Post(Indigo,{X,0.,-208.},71.,313.);
