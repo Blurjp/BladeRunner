@@ -29,6 +29,7 @@ namespace Stairs96
     class Scene : private Causeway94::Scene
     {
         friend class Waterline97::Scene;
+        friend class Print98::Scene;
         static constexpr Group Quay=Pier,Hall=Shed,Set=Exchange,City=Channel,Gloss=Buoys,Drum=Wander;
         static constexpr Group June=Hull,JuneEyes=Starboard,Omar=Leon,OmarEyes=LeonLid;
         static constexpr Group Ruth=Arthur,Steam=Churn,LockedDoor=Hydro1,Sealed=Hydro2;

@@ -1,3 +1,9 @@
+# The Ebb Line | The Blue Hour · V98
+
+Copy [OpenCode_Rill_Baths.txt](OpenCode_Rill_Baths.txt). See [RILL_BATHS.md](RILL_BATHS.md) for the Windows tests and the optional photograph import.
+
+## Earlier releases
+
 # The Ebb Line | The Wake-Up Call · V97
 
 Use [OpenCode_Spindle_Sound.txt](OpenCode_Spindle_Sound.txt) with the spindle-sound branch or compatible newer work. Find Windows instructions in [SPINDLE_SOUND.md](SPINDLE_SOUND.md).

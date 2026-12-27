@@ -128,8 +128,8 @@ namespace
 }
 
 int main(){
-    assert(std::string(Wake74::CurrentSlot(false))=="Call97.case");
-    assert(std::string(Wake74::CurrentSlot(true))=="Call97.sample");
+    assert(std::string(Wake74::CurrentSlot(false))=="Blue98.case");
+    assert(std::string(Wake74::CurrentSlot(true))=="Blue98.sample");
     Directory Files;
     Files.Names={"Bed93.case","Bed93.sample.previous","Key92.sample"};
     for(bool Sample:{false,true}){

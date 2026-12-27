@@ -1,3 +1,9 @@
+# The Ebb Line | The Blue Hour · V98
+
+The baseline is rill-baths. Read [RILL_BATHS.md](RILL_BATHS.md) and [OpenCode_Rill_Baths.txt](OpenCode_Rill_Baths.txt). Keep content in English, preserve older saves, choice IDs and route indices, and protect private assets. Regenerate Blue98.inl and the portable preview from source. Run test:blue98, test:city, check:native-story, check:preview, build, check and the native tests. Validate the editor and packaged build separately.
+
+## Earlier releases
+
 # The Ebb Line | The Wake-Up Call · V97
 
 Current baseline is spindle-sound. Read [SPINDLE_SOUND.md](SPINDLE_SOUND.md) and [OpenCode_Spindle_Sound.txt](OpenCode_Spindle_Sound.txt). The entries below describe their own releases. Keep all content in English. Preserve local assets, prior response order, route indices and save formats. Edit call97.mjs and wax97.mjs before regenerating their native tables. Run test:call97, test:city, check:native-story, check:preview, build, check, npm test and the documented C++ tests. Verify the Windows editor, audio and packaged build separately.

@@ -15,6 +15,7 @@
 // Route Four. The sprung body and the two landings share the East Quay
 // datum. Centre takes the bus position in metres, Door and Speed are
 // normalized. A moving frame holds both the cabin and its passengers.
+namespace Print98 { class Scene; }
 namespace Waterline97 { class Scene; }
 namespace Stairs96 { class Scene; }
 namespace Lane95 { class Scene; }
@@ -44,6 +45,7 @@ namespace Causeway94
     {
         friend class Lane95::Scene;
         friend class Waterline97::Scene;
+        friend class Print98::Scene;
         friend class Stairs96::Scene;
         // Every node before Pier is a child of the vehicle.
         enum Group { Hull, Port, Starboard, Droplets, Churn, RoofFan,

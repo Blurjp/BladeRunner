@@ -1,4 +1,4 @@
-// g++ -std=c++17 -O2 Route87_test.cpp -o route97 && ./route97
+// g++ -std=c++17 -O2 Route87_test.cpp -o route98 && ./route98
 #ifdef NDEBUG
 #error Enable assertions for the transport audit
 #endif
@@ -16,7 +16,7 @@ namespace
     void Inspect(const State& B){
         ++Frames;
         const double X=B.x,Z=B.z;
-        assert(X>=0.&&X<=1148.78+Eps&&B.progress>=0.&&B.progress<=1.);
+        assert(X>=0.&&X<=1236.78+Eps&&B.progress>=0.&&B.progress<=1.);
         assert(B.speed>=0.&&B.speed<=1.&&B.door>=0.&&B.door<=1.);
         if(B.speed>Eps)Close(B.door,0.);
         if(B.door>Eps)Close(B.progress,std::round(B.progress));
@@ -57,12 +57,13 @@ namespace
             if(Gate>Eps)Close(Height,Height>2.2?4.4:0.);
             if(!B.worksRising(k))Close(Gate,1.);
         }
-        if(B.towerInside())Close(B.y,B.towerHeight);
+        if(B.rillInside())Close(B.y,B.rillHeight);
+        else if(B.towerInside())Close(B.y,B.towerHeight);
         else if(B.towerStair())Close(B.y,4.4*std::max(0.,std::min(1.,(X-904.)/14.)));
         else if(B.marketRamp())Close(B.y,std::max(-4.4,std::min(0.,(Z+1.45)/3.)));
         else if(B.marketInside())Close(B.y,B.marketHeight);
         else if(B.worksInside()>=0)Close(B.y,B.worksHeight[B.worksInside()]);
-        else if(!B.inside())Close(B.y,4.4*(B.level-B.marketLevel+B.worksLevel+B.towerLevel));
+        else if(!B.inside())Close(B.y,4.4*(B.level-B.marketLevel+B.worksLevel+B.towerLevel+B.rillLevel));
         if(B.exit)assert(X==0.&&B.station()==-1&&B.target==-1);
         if(Z>1.23+Eps&&X>960.78){
             const double U=std::abs(X-B.launch);
@@ -81,6 +82,15 @@ namespace
             const double U=std::abs(X-(IsTram?B.rail:9.+144.*B.progress));
             if(Z<2.41-Eps)assert(U<=.78+Eps&&!(IsTram?B.tramMoving():B.moving()));
             else assert(B.onboard()&&U<=(IsTram?5.28:4.78)+Eps&&Z<=3.49+Eps);
+        }else if(X>1148.78&&Z< -1.23-Eps){
+            assert(!B.level&&!B.marketLevel&&!B.worksLevel&&!B.towerLevel&&X>=1156.-Eps&&X<=1222.+Eps);
+            if(Z> -2.1+Eps)assert(!B.rillLevel&&std::min(std::abs(X-1161.),std::abs(X-1217.))<=.78+Eps);
+            if(Z< -10.12-Eps){
+                assert(B.rillLevel==B.rillFrom);
+                if(Z> -11.55+Eps)assert(!B.rillRising()&&std::abs(X-1186.)<=.78+Eps);
+                else assert(Z>=-14.-Eps&&std::abs(X-1186.)<=1.15+Eps);
+            }
+            if(std::min(std::abs(X-1180.),std::abs(X-1192.))<.65-Eps)assert(std::abs(Z+6.)<=1.23+Eps);
         }else if(X>960.78&&Z< -1.23-Eps){
             assert(!B.level&&!B.marketLevel&&!B.worksLevel&&!B.towerLevel&&X>=1103.-Eps&&X<=1144.+Eps&&Z>=-12.5-Eps);
             if(Z> -2.1+Eps)assert(std::min(std::abs(X-1106.),std::abs(X-1140.))<=.78+Eps);
@@ -153,7 +163,9 @@ namespace
         State R;
         const auto S=B.save();
         R.wet=B.wet;R.setWestShut(B.westShut);
-        assert((S.size()==25||S.size()==33||S.size()==41||S.size()==49||S.size()==57||S.size()==72||S.size()==80||S.size()==88||S.size()==96)&&R.load(S)&&R.save()==S&&R.target==-1);
+        assert((S.size()==25||S.size()==33||S.size()==41||S.size()==49||S.size()==57||S.size()==72||S.size()==80||S.size()==88||S.size()==96||S.size()==104)&&R.load(S)&&R.save()==S&&R.target==-1);
+        assert(R.rillLevel==B.rillLevel&&R.rillFrom==B.rillFrom&&R.rillTo==B.rillTo);
+        Close(R.rillClock,B.rillClock,.00002);Close(R.rillGate,B.rillGate,.00002);Close(R.rillHeight,B.rillHeight,.00002);
         assert(R.westShut==B.westShut&&R.towerFrom==B.towerFrom&&R.towerTo==B.towerTo);
         if(std::abs(B.x-911.)>.00006)assert(R.towerLevel==B.towerLevel);
         Close(R.towerClock,B.towerClock,.00002);Close(R.towerGate,B.towerGate,.00002);Close(R.towerHeight,B.towerHeight,.00002);
@@ -188,7 +200,7 @@ namespace
     }
     void Trip(State& B,int I,int Hz){
         assert(B.guide(I));
-        for(int N=0;N<Hz*480&&B.target>=0;++N){
+        for(int N=0;N<Hz*600&&B.target>=0;++N){
             const double X=B.x,Z=B.z,P=B.progress,Rail=B.rail,Y=B.y,Ferry=B.ferry,Reed=B.reed,Launch=B.launch;
             const bool Aboard=B.onboard(),Tram=B.onTram(),Boat=B.onFerry();
             B.tick(1./Hz);
@@ -211,7 +223,7 @@ namespace
     void Manual(){
         State B;
         assert(B.save()=="r00000157c186a000000061b9");
-        assert(!B.call()&&!B.depart()&&!B.guide(-1)&&!B.guide(84));
+        assert(!B.call()&&!B.depart()&&!B.guide(-1)&&!B.guide(92));
         B.tick(.3,-1.,0.);
         assert(B.exit&&B.save()=="r001000000186a0000000ca08"&&!B.guide(1));
         B.reset();
@@ -281,7 +293,29 @@ namespace
             "p1100111703807c000000000000000000000000000000000000000000000000000001110a1d02b45",
             "p0000111703807c000000000000000000000000000000110000000000000000000001110a1d07b45",
             "p0000111703807c000000000000000000000000000000000000001000000000000001110a1d0a0a6",
-            "p000af4a3930d4000000057f4",
+            "p000bcb7b930d40000000d19f",
+            "p000af52d02dcd00000006eb8",
+            "p000b146092cec0000000d7f0",
+            "p000b9d1892cec0000000f705",
+            "p000b40dc01f2d3000000e082",
+            "p000b5e280252ed000000d53f",
+            "p000b51699153d80000009d94",
+            "p000b5250d111700000006ae9",
+            "p000b4f8200ea5f0000003284",
+            "p000b4f8201194000000000000000000000000000000000000000000000000000000000000000000000000000000011000002454",
+            "p000b4f820153d80000000000000000000000000000000000000000000000000000000000000000000000000000000100000c505",
+            "p000b4f820163780000000000000000000000000000000000000000000000000000000000000000000000000000001000000e43b",
+            "p000b4f8201944c00000000000000000000000000000000000000000000000000000000000000000000000000000111000014c8e",
+            "p000b4f8201944c0000000000000000000000000000000000000000000000000000000000000000000000000000011200000252c",
+            "p000b4f8201944c000000000000000000000000000000000000000000000000000000000000000000000000000001017ef4098b0",
+            "p000b4f8201944c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000bce",
+            "p000b4f8201944c0000000000000000000000000000000000000000000000000000000000000000000000000000012000000af2f",
+            "p000b4f8201944c00000000000000000000000000000000000000000000000000000000000000000000000000000201000003e2b",
+            "p000b4f8201944c00000000000000000000000000000000000000000000000000000000000000000000000000000010fffff99c5",
+            "p000b127902c4fc000000000000000000000000000000000000000000000000000000000000000000000000000001000000016b1",
+            "p000b5464030d400000000000000000000000000000000000000000000000000000000000000000000000000000011100000aad4",
+            "p000a73c8030d400000000000000000000000000000000000000000000000000000000000000000000000000000011100000b001",
+            "p000b40dc01d4c00000000000000000000000000000000000000000000000000000000000000000000000000000011100000bccb",
             "p0009f4d4030d400000003ad3",
             "p000999f59347d80000003d22",
             "p0009980e03e3b5000000929a",
@@ -895,7 +929,7 @@ namespace
         r.tick(1.,6.,0.);r.tick(1.,0.,-4.);Close(r.z,-12.5,.026);
         Checkpoint(r);
         Trip(r,82,60);Trip(r,83,60);
-        r.tick(1.,0.,9.65);r.tick(1.,20.,0.);Close(r.x,1148.78,.026);
+        r.tick(1.,0.,9.65);r.tick(1.,120.,0.);Close(r.x,1236.78,.026);
         Trip(r,80,60);Trip(r,79,60);
         assert(r.launchUse()&&r.launchPhase==3);
         r.tick(10.9);Close(r.launch,1051.);Checkpoint(r);
@@ -917,6 +951,56 @@ namespace
         assert(mixed.save().size()==96&&mixed.reedRider&&mixed.launchMoving());
         Trip(mixed,83,60);Trip(mixed,6,60);
     }
+    void Rill(){
+        State b;
+        b.x=1149.;assert(!b.rillCall()&&!b.rillSummon()&&!b.rillFloor(1));
+        b.tick(1.,12.,0.);b.tick(1.,0.,-9.65);
+        assert(b.station()==84);Checkpoint(b);
+        b.tick(1.,14.,0.);assert(b.station()==86);
+        b.tick(1.,7.,0.);Close(b.x,1179.35,.026);
+        b.tick(1.,0.,-6.-b.z);b.tick(1.,1186.-b.x,0.);
+        b.tick(1.,0.,-9.65-b.z);assert(b.rillCall()&&b.rillSummon()&&!b.rillRising());
+        b.tick(1.,0.,-1.55);assert(!b.rillCall()&&!b.rillInside()&&!b.rillFloor(1));
+        b.tick(1.,0.,-12.8-b.z);assert(b.rillInside()&&!b.rillFloor(0)&&!b.rillFloor(-1)&&!b.rillFloor(2));
+        assert(b.rillFloor(1)&&!b.rillFloor(1));
+        b.tick(.425);Close(b.rillGate,.5);
+        b.tick(2.175);Close(b.y,2.2);Close(b.rillGate,0.);
+        assert(b.save()=="p000b4f82011940000000000000000000000000000000000000000000000000000000000000000000000000000000013f7a0dbd6");
+        Checkpoint(b);
+        State r;
+        assert(r.load(b.save())&&r.rillInside()&&r.rillRising()&&!r.rillFloor(0));
+        r.tick(.5,0.,4.);assert(r.rillInside());Close(r.z,-11.55,.026);
+        r.tick(2.1);assert(r.rillLevel==1&&!r.rillRising());Close(r.y,4.4);
+        r.tick(1.,0.,-6.-r.z);r.tick(1.,31.,0.);
+        r.tick(1.,0.,9.);Close(r.z,-2.1,.026);Checkpoint(r);
+        r.tick(1.,0.,-9.65-r.z);assert(r.station()==91);
+        Trip(r,89,60);Trip(r,88,60);Trip(r,87,60);
+        assert(!r.rillLevel&&r.rillGate==1.);
+        Trip(r,85,60);r.tick(1.,0.,9.65);r.tick(1.,80.,0.);Close(r.x,1236.78,.026);
+        Trip(r,90,60);Trip(r,81,60);Trip(r,91,60);
+        // Walking on one floor while the empty car is arriving cannot
+        // change the visitor's height. Preserve both the lift and the boat.
+        State mixed;
+        mixed.x=1186.;mixed.z=-9.65;mixed.rillLevel=1;
+        assert(mixed.rillSummon()&&mixed.rillRising());
+        mixed.tick(.9,0.,-3.);Close(mixed.z,-10.12,.026);Close(mixed.y,4.4);
+        mixed.x=1002.;mixed.z=4.95;mixed.rillLevel=0;
+        assert(mixed.launchUse());mixed.tick(1.7);Checkpoint(mixed);
+        assert(mixed.save().size()==104&&mixed.launchRider&&mixed.rillRising());
+        State q;assert(q.load(mixed.save())&&q.launchMoving()&&q.rillRising());
+        Trip(q,89,60);Trip(q,78,60);Trip(q,90,60);
+        for(int goal:{6,73,79,81,84,85,87,88,89,90,91}){
+            for(double pos:{1161.,1217.}){
+                State h;h.wet=pos>1186.;h.x=pos;h.z=-1.75;
+                Checkpoint(h);Trip(h,goal,24);
+            }
+            for(double pos:{1180.,1192.}){
+                State h;h.wet=goal%2==1;h.x=pos;h.z=pos>1186.?-4.77:-7.23;
+                h.rillLevel=pos>1186.?1:0;h.tick(.01);
+                Checkpoint(h);Trip(h,goal,24);
+            }
+        }
+    }
 }
 
 int main(){
@@ -927,7 +1011,7 @@ int main(){
         assert(!Door.onboard());Checkpoint(Door);
         Door.z=1.451;assert(Door.onTram());Checkpoint(Door);
     }
-    Manual();Weather();Malformed();TramRide();Independent();Market();FerryRide();Bridge();Causeway();Lane();Court();Kite();
+    Manual();Weather();Malformed();TramRide();Independent();Market();FerryRide();Bridge();Causeway();Lane();Court();Kite();Rill();
     for(double X:{231.67999,232.32001,243.67999,244.32001}){
         State Edge;Edge.x=X;Edge.z=-10.28;Checkpoint(Edge);
     }
@@ -941,12 +1025,12 @@ int main(){
     for(int Hz:{24,60,144}){
         // Reuse the two weather-dependent origins without repeating
         // every inbound walk. Preserve precise vehicle and lift positions.
-        for(int I=0;I<84;++I){
+        for(int I=0;I<92;++I){
             if(I==6)continue;
             State Starts[2];
             Starts[0].wet=true;Starts[0].setWestShut(true);
             for(State& B:Starts)Trip(B,I,Hz);
-            for(int J=0;J<84;++J){
+            for(int J=0;J<92;++J){
                 const State& Origin=Starts[(I+J)%2];
                 State B;B.wet=Origin.wet;B.setWestShut(Origin.westShut);
                 assert(B.load(Origin.save()));
@@ -960,7 +1044,7 @@ int main(){
             "r3000c5c101569406ddd07387","r000017e081b83c000000c16b","r200169dd81e4c40000001ed6",
             "r110017e0820ef403f7a019ac","r3100008981e4c411da50166b","r000085bd8156940000005f2f",
             "r2000f4ad815694000000b61f"
-        })for(int I=0;I<84;++I){
+        })for(int I=0;I<92;++I){
             State B;B.wet=true;
             assert(B.load(S));
             Trip(B,I,Hz);

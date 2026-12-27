@@ -1,0 +1,115 @@
+// The Blue Hour. Store choices in order. Keep the four upstream decisions,
+// the appointment, the live recording and June's contract independent.
+import {outcomes97,promises97} from './call97.mjs'
+export const title98='The Blue Hour'
+export const sites98=['june98','omar98','proof98','rosa98','mae98','light98','case98','lane98']
+export const stops98=Object.fromEntries(['Night press · June Ford','Rill Baths · Omar Bell','Print works · Proof table','Bath entrance · Rosa Ortiz','Type loft · Mae Clarke','Type loft · Light table','Rill Street · Notice case','Rill Baths · Lane gate'].map((n,i)=>[sites98[i],[n,231,10.34,0]]))
+export const outcomes98=['signed','blank','recall','hand']
+export const promises98=['locker','pilot']
+const verdict=['SIGNED CORRECTION','BLANK LIST','BOAT RECALLED','HAND TO HAND']
+const earlier={
+ release:'Your shift book hangs from a nail. Three operators have cut their names out with a razor.',
+ whisper:'A man at Meridian Court has used the private line to ask for a swimming towel. Size small.',
+ cut:'The paid watch has lit an oil lamp in the dead booth. On the wall a shadow is doing the crawl.',
+ duet:'A bell rings once for the bed switch. You have four hours before you owe the watch a shift.'
+}
+const ink=['The clear wash raises a blind stamp. A child balanced on a stool.','Blue parts around six small fingerprints. The smallest has gone back for a second try.','In black, the inspector’s signature crosses a crease. Both halves are on the same side.']
+const film=['The front sheet shows a train marked HIGH BRIDGE. Light through its windows picks out six empty chairs.','On the middle sheet, STORM QUAY. The roof of the baths is already gone. A tram is still on the bridge.','The back sheet shows the tile invoice in reverse. Someone has billed the baths for six school stools.']
+export const taps98=[['CLEAR','BLUE','BLACK'],['FRONT','MIDDLE','BACK'],['SHALLOW','CENTER','DEEP']]
+export const ambient98=['A brass key rests in a dish of pins.','A paper crown on the high hook.','Two photographs hang beside the press.','A school pump with a bicycle grip.','Wet type on a square of felt.','A tiny square cut out of a negative.','The last assisted boat has six seats.','The pool is dry. Six stools stand on the tiles.']
+export function target98(p){return p.slot<0||p.cycle<0?-1:(p.slot+p.cycle)%3}
+export const match98=(p,i)=>i>=0&&target98(p)===i
+export function cue98(p,site,i){
+ if(site===2)return ink[i]
+ if(site===5)return film[i]
+ return match98(p,i)?'Both torn edges meet. E to lift the latch.':'A strip of white shows between the torn edges.'
+}
+export function accept98(p,site,id,dial){
+ return site!=='lane98'||match98(p,dial)&&id==='lift'+dial
+}
+const line=(i,actor,text,choices,dial=false)=>({place:sites98[i],actor,text,choices,dial})
+function* play(p){
+ const press=p.last==='press'
+ const offer=p.job?'June has six months at the sail loft. She’s using her first wage to buy back a page.':'The sailmaker wants June back for a second trial. She’s giving up the morning to be here.'
+ const wax=p.recording?'On your wax a woman counts strokes in groups of six.':'In the shaved interval the needle floats, weightless, for six minutes.'
+ const intro=earlier[p.prior]+' '+(press?'June has kept the press running for you.':'You promised to bring Omar the paper crown.')
+ const a=line(0,'June Ford · Make ready',intro+' '+offer+' “I know that coat.” She pulls the carbon through the rollers. Inside out, the lining is a child’s swimming card. “Eli. Why did you let me think that was your blood?”',
+  [['spend','Help June buy the sheet before the press eats it']])
+ const b=line(1,'Omar Bell · Under the high hook',intro+' '+wax+' Omar balances the crown on his knuckles. “Lena was nineteen when she died. People keep bringing me this size.” He holds his hand out flat, as if expecting a bird.',
+  [['fold','Unfold the crown with Omar before the paper sets']])
+ p.west=(yield press?[a,b]:[b,a])==='spend'
+ p.kept=p.west===press
+ const lost=p.west?'Omar has had to tear one point off the crown to get it flat. '+wax:'June has a red line down her palm where she stopped the rollers. '+offer
+ const given=p.west?'The page cost her a week’s pay.':'The back of the crown says BEGINNERS.'
+ p.slot=['clear','blue','black'].indexOf(yield [line(2,'Proof table · A school of six',given+' '+lost+' On the wall, a working railway and a harbor under lightning. Both mounting slips bear the date on the card. Take a single impression before the paper comes apart.',
+  [['clear','Lift the relief without ink'],['blue','Wash the margin in blue'],['black','Take the signature in black']],true)])
+ const take=(yield [line(3,'Rosa Ortiz · Six missing seats',ink[p.slot]+' Rosa has brought the pump from the island school. “They took six children off the assisted boat. See that tick? It tells the skipper they can swim.” She’s rubbing a towel between her hands. “It’s my son’s. Will you take it upstairs to the woman who signed?”',
+  [['towel','Carry the damp towel upstairs for Rosa'],['list','Ask for the roster. Let Rosa keep the towel']])])==='towel'
+ if(take)p.side=1
+ const face=take?'Mae recognizes a crooked blue hem. “He won’t put his face in the water unless I go first.”':'Mae puts a piece of type in your hand. A little square of lead with a tick on it.'
+ const way=yield [line(4,'Mae Clarke · The blue hour',face+' “We lost the roof. I kept the night class on stools till they mended it. I put a tick for every child who showed up.” She sits on her hands. “It was the only hot room on the island.”',
+  take?[['warm','Steam out the transfer. Bring the warm towel back to Rosa'],['keep','Keep the ink damp. Preserve the original transfer for the hearing']]:
+       [['cover','Protect the families. Fold the names under'],['copy','Keep the names on the roster as evidence']])]
+ p.privateRun=way==='warm'||way==='cover'
+ if(way==='warm'){
+  yield [line(3,'Rosa Ortiz · One length','Rosa puts the towel around her own neck. “I said it was for my boy because I didn’t know how to ask.” In the steam, six squares of ink bleed away. She opens the pump shed list. “We can take one child each. Somebody still has to keep the water down.”',
+   [['return','Give the towel back. Copy the six pump hands onto your cuff']])]
+  p.side=2
+ }
+ const cost=['Mae has given you her teacher’s copy.','The wet hem bears the skipper’s stamp. Rosa is waiting downstairs.','The transfer is gone. Six pump hands have put their names beside yours.'][p.side]
+ p.cycle=['front','middle','back'].indexOf(yield [line(5,'Light table · The other half',cost+' The two photographs overlap. Beneath the emulsion are three separate sheets. Pick one to lay over the fold. A pinhole in each sheet marks a different point on the tiled floor.',
+  [['front','Read the train windows'],['middle','Follow the lightning'],['back','Turn the invoice over']],true)])
+ const i=target98(p)
+ const depth=taps98[2][p.slot]
+ yield [line(7,'Lane gate · The dry end',film[p.cycle]+' Below the starting blocks, the torn half of a swimming card is wedged under a latch. Start at '+depth+'. Move right '+p.cycle+' place'+(p.cycle===1?'':'s')+', wrapping around. Match both edges.',
+  [['lift'+i,'Lift the latch. Recover the other half']],true)]
+ const held=p.privateRun?'You kept the children’s names out of the file. A signed correction would expose the teacher alone.':(p.side?'The transfer on the towel includes a home address.':'The roster is still legible.')+' A signed correction would put that evidence in the office file.'
+ const actions=[['signed','File Mae’s correction under her name. Restore the six seats'],
+  ['blank','Post a blank list. Make both queues draw lots for seats'],
+  ['recall','Recall the boat for a second run. Break the hospital connection']]
+ if(p.side===2)actions.push(['hand','Take the pump shift. Let the six volunteers escort the children'])
+ p.decision=yield [line(6,'Rill Street · What a tick buys','The halves read PRESENT and SWIMS UNAIDED. Same square. Two offices. The second form went to the boatyard before Mae ever saw it. '+held+' The skipper wants an order in writing.',
+  actions)]
+ const result={
+ signed:p.privateRun?'All six board. Mae slides her key under the office door. Her name is the only one the inspector reads.':'All six board. The inspector is making a second copy of your evidence. Mae clears her locker.',
+ blank:'Four children draw blue. Two families unfold blankets on the tiles. A woman offers them her place. The clerk says the draw is binding.',
+ recall:'The boat comes back. Six school bags go under the seats. At the hospital a refrigerated case is wheeled back inside.',
+ hand:'Six pairs walk aboard. At the pump your sleeve goes under on the first stroke. The names on your cuff begin to run.'
+ }[p.decision]
+ const debt=p.kept?'“I know. You promised.” ':'“I waited. I won’t do it again.” '
+ const end=p.west?debt+'Omar fits the crown on his wrist. June has sewn the point back on. “She made it for me. I was the one afraid of the water.”':debt+'June lets Omar rinse her palm. “My father taught me to stop the press. Never did tell me how to let go.”'
+ yield [line(p.west?1:0,p.west?'Omar Bell · A good fit':'June Ford · The stop bar',result+' '+end,
+  [['look','Ask who checked the very first card']])]
+ const residue=['A name is missing from Mae’s class book.','The damp towel has printed a second date on your coat.','Rosa has pinned a clean towel over the square where a name was cut out.'][p.side]
+ p.promise=yield [line(4,'Mae Clarke · Before the lesson',residue+' A thumb-sized hole in the first card fits the window of an old left-luggage ticket. Through it you can read the name ELI. Mae looks at you. “There were two of you on the steps. Only one of you raised a hand.”',
+  [['locker','Take June to the night lockers. Find the coat that stayed behind'],['pilot','Meet Omar at the pilot house. Ask who was allowed aboard']])]
+}
+export function blue98(before,log=[]){
+ if(!Array.isArray(log)||log.length>12)return null
+ if(!before?.done)return log.length?null:{open:false,done:false,rows:[],place:null,label:'',slot:-1,cycle:-1,side:0,decision:null}
+ if(before.done!==true||!outcomes97.includes(before.decision)||!promises97.includes(before.promise)||typeof before.west!=='boolean'||typeof before.live!=='boolean'||![0,1,2].includes(before.side))return null
+ const p={open:true,prior:before.decision,last:before.promise,recording:before.live,job:before.west||before.side===2,slot:-1,cycle:-1,side:0,decision:null}
+ const walk=play(p)
+ let r=walk.next()
+ for(const id of log){
+  if(r.done||!r.value.some(item=>item.choices.some(([k])=>k===id)))return null
+  r=walk.next(id)
+ }
+ p.done=r.done;p.rows=r.value??[];p.place=p.rows[0]?.place??(p.west?'omar98':'june98')
+ p.label=p.done?verdict[outcomes98.indexOf(p.decision)]:stops98[p.place][0]
+ return p
+}
+export const reports98=['Mae’s hook is empty.','Two folded blankets lie on the tiles.','The cold box has gone back to the ward.','Six pairs of wet shoes stand in a row.']
+export function visit98(p,site){
+ if(!p?.done||!['june97','omar97'].includes(site))return ''
+ const june=site==='june97'
+ const first=(p.west===june?(p.kept?'“Right on time.” ':june?'“I thought you owed someone a crown.” ':'“I thought you had a date at the press.” '):p.kept?'“You were where you said you’d be.” ':'“I waited an hour.” ')
+ const job=june?['June is teaching a girl the stop bar.','June is tracing a line of salt on the hem.','June is sewing the sixth loop on a safety line.'][p.side]:['Omar has put the crown away.','Omar wrings the towel out over the tide.','Omar dries Rosa’s pump handle with his cuff.'][p.side]
+ return first+job+' '+reports98[outcomes98.indexOf(p.decision)]
+}
+export function trace98(p,site){
+ const i=sites98.indexOf(site)
+ if(!p?.open||i<0)return ''
+ if(p.done&&(i===4||i===(p.west?1:0)))return p.promise==='locker'?'Meet June at the night lockers.':'Join Omar at the pilot house.'
+ return [p.west===undefined?'':p.west?'A week’s wages in the dish.':'A red mark on the stop bar.',p.west===undefined?'':p.west?'One point is torn.':'The crown lies open.',p.slot<0?'':ink[p.slot],['Rosa watches the ferry.','Rosa keeps a place beside the pump.','A warm towel hangs on the rail.'][p.side],p.decision?reports98[outcomes98.indexOf(p.decision)]:p.privateRun?'The names are safe.':'',p.cycle<0?'':film[p.cycle],p.decision?verdict[outcomes98.indexOf(p.decision)]:'',p.cycle<0?'':taps98[2][target98(p)]+'   /   both edges match'][i]||ambient98[i]
+}

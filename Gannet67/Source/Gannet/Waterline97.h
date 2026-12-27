@@ -91,10 +91,6 @@ namespace Waterline97
             const double End=East?A-5.:B+5.;
             W.Box(Lead,{End,0.,52.},{8.,295.,104.});
             W.Box(Amber,{End,0.,104.},{8.,293.,8.});
-            if(East){
-                W.Box(Lead,{114905.,0.,55.},{8.,299.,110.});
-                W.Box(Copper,{114905.,0.,112.},{9.,299.,8.});
-            }
             for(int I=0;I<int(Span/100.);++I){
                 const double U=A+50.+100.*I;
                 W.Box(I%8?Tile:Lead,{U,0.,-3.},{99.,289.,6.});

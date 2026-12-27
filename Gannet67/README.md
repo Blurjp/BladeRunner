@@ -1,3 +1,9 @@
+# The Ebb Line | The Blue Hour · V98
+
+Use Unreal Engine 5.4. Back up Saved and any local content. [Rill Baths](../RILL_BATHS.md) covers import, build, packaging and save checks. X then I starts a shared rehearsal. G follows a lead, and X then Tab returns to the campaign. P compares imported photographs at the proof table.
+
+## Earlier releases
+
 # The Ebb Line | The Wake-Up Call · V97
 
 Open [Gannet.uproject](Gannet.uproject) with UE 5.4. Read [SPINDLE_SOUND.md](../SPINDLE_SOUND.md) for build steps. Protect the shared sample before starting a new one with X then Q. G guides you. X then E resumes a sample, and X then Tab returns to the campaign. Test crossing and returning in both weather states, include mid-voyage saves and check the recorder with M.

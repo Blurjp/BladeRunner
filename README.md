@@ -1,3 +1,13 @@
+# The Ebb Line | The Blue Hour · V98
+
+Two people are waiting at the baths. A night printer has time for one last impression.
+
+Extract the full source ZIP. Open [Open_Rill_Baths.html](Open_Rill_Baths.html) for a separate rehearsal or [The Blue Hour](play/The_Blue_Hour.html) for the campaign. G follows a lead, E inspects and P compares the two prints at the proof table. Use [Open_Artwork.cmd](Open_Artwork.cmd) to browse the 306 archived JPEGs on Windows with Python 3.
+
+See [RILL_BATHS.md](RILL_BATHS.md) for controls, assets, UE 5.4 and Windows build checks. The OpenCode handoff is [OpenCode_Rill_Baths.txt](OpenCode_Rill_Baths.txt).
+
+## Earlier releases
+
 # The Ebb Line | The Wake-Up Call · V97
 
 A motor launch, a shift clock and two people waiting at the same landing.

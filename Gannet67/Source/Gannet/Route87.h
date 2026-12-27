@@ -13,8 +13,10 @@
 // 60 to 67 cover three island shops, their rear lane and the east gate.
 // 68 to 75 extend the waterfront through three floors of Meridian Court.
 // 76 to 83 run from the launch steps across to the sail loft.
+// 84 to 91 link Rill Baths and the print works on both floors.
 namespace Route87
 {
+    inline constexpr double rillStops98[]={1161.,1217.,1175.,1204.,1161.,1194.,1188.,1217.};
     inline constexpr double towerStops96[]={890.,899.,920.,895.,930.,899.,928.,955.};
     inline constexpr double laneStops95[]={802.,814.,830.,842.,858.,870.,822.,878.};
     inline double laneDoor95(double px){return px<822.?808.:px<850.?836.:864.;}
@@ -29,6 +31,8 @@ namespace Route87
         double ferry=449.,ferryDoor=1.,ferryClock=0.,ferrySpeed=0.;
         int ferryPhase=0;
         bool ferryRider=false;
+        int rillLevel=0,rillFrom=0,rillTo=0;
+        double rillHeight=0.,rillClock=0.,rillGate=1.;
         int towerLevel=0,towerFrom=0,towerTo=0;
         double towerHeight=0.,towerClock=0.,towerGate=1.;
         bool westShut=false;
@@ -48,6 +52,86 @@ namespace Route87
             westShut=shut;
             if(shut&&!towerLevel&&std::abs(x-895.)<=.78+1.e-10&&z< -1.23&&z> -2.1)
                 z=z< -1.665?-2.1:-1.23;
+        }
+        bool rillInside()const{return z<=-11.55&&std::abs(x-1186.)<=1.15+1.e-10;}
+        bool rillCall()const{return z>=-10.12&&std::hypot(x-1186.,z+9.65)<1.46;}
+        bool rillRising()const{return rillFrom!=rillTo;}
+        bool rillSummon(){
+            if(!rillCall()||rillRising())return false;
+            cancel();rillTo=rillLevel;return true;
+        }
+        bool rillFloor(int dest){
+            if(!rillInside()||rillRising()||dest<0||dest>1||dest==rillLevel)return false;
+            cancel();rillTo=dest;return true;
+        }
+        void rillPose(){
+            if(!rillRising()){
+                rillGate=1.;rillHeight=4.4*rillFrom;return;
+            }
+            rillGate=1.-ease(rillClock/.85)+ease((rillClock-4.35)/.85);
+            rillHeight=4.4*(rillFrom+(rillTo-rillFrom)*ease((rillClock-.85)/3.5));
+        }
+        void rillTick(double dt){
+            rillClock+=dt;
+            if(rillClock>=5.2-1.e-10){
+                rillFrom=rillTo;rillClock=0.;
+                if(rillInside())rillLevel=rillFrom;
+            }
+            rillPose();
+        }
+        // The print shop and the pool each open onto the same lift lobby.
+        // Region 3 is a doorway in either partition, never a destination.
+        int rillRoom(double px)const{
+            if(px<=1179.35)return 0;
+            if(px>=1192.65)return 2;
+            if(px>=1180.65&&px<=1191.35)return 1;
+            return 3;
+        }
+        bool rillClear(double px,double pz)const{
+            if(pz>=-1.23)return !rillLevel;
+            if(px<1156.||px>1222.)return false;
+            if(pz> -2.1)return !rillLevel&&std::min(std::abs(px-1161.),std::abs(px-1217.))<=.78+1.e-10;
+            if(pz< -10.12){
+                if(rillFrom!=rillLevel)return false;
+                const double across=std::abs(px-1186.);
+                if(pz> -11.55)return !rillRising()&&across<=.78+1.e-10;
+                return pz>=-14.&&across<=1.15+1.e-10&&(!rillRising()||rillInside());
+            }
+            return rillRoom(px)!=3||std::abs(pz+6.)<=1.23+1.e-10;
+        }
+        bool rillHall(double tx,double tz,double budget,bool finish=false){
+            if(rillRoom(x)==rillRoom(tx))return walk(tx,tz,budget,finish);
+            if(std::abs(z+6.)>1.23)walk(x,-6.,budget);
+            else walk(tx,-6.,budget);
+            return false;
+        }
+        void rillStep(int i,double tx,double budget){
+            const bool visit=i>=84&&i!=90;
+            const int dest=visit&&i>=88?1:0;
+            const bool change=dest!=rillLevel;
+            if(rillInside()){
+                if(rillRising())return;
+                if(change){rillTo=dest;return;}
+                if(std::abs(x-1186.)>.78)walk(1186.,z,budget);
+                else walk(1186.,-9.65,budget);
+                return;
+            }
+            if(z< -10.12){
+                walk(1186.,change?-12.8:-9.65,budget);
+                return;
+            }
+            const double entry=x<=1186.?1161.:1217.;
+            if(z> -2.1){
+                walk(entry,visit?-3.:0.,budget);
+                return;
+            }
+            if(change){
+                if(rillRising()||rillFrom!=rillLevel||std::abs(x-1186.)>.78){
+                    if(rillHall(1186.,-9.65,budget)&&!rillRising())rillTo=rillLevel;
+                }else walk(1186.,-12.8,budget);
+            }else if(visit)rillHall(tx,-9.65,budget,true);
+            else if(std::abs(x-entry)>.78)rillHall(entry,-3.,budget);
+            else walk(entry,0.,budget);
         }
         bool towerInside()const{return z<=-11.55&&std::abs(x-943.)<=1.15+1.e-10;}
         bool towerCall()const{return z>=-10.12&&std::hypot(x-943.,z+9.65)<1.46;}
@@ -369,6 +453,13 @@ namespace Route87
                 if(closeTo(755.,0.))return 57;
                 if(closeTo(766.,-9.65))return 58;
                 if(closeTo(782.,-9.65))return 59;
+                if(x>1148.78){
+                    for(int k=0;k<8;++k){
+                        const int deck=k>=4&&k!=6?1:0;
+                        if(rillLevel==deck&&closeTo(rillStops98[k],k==6?0.:-9.65))return 84+k;
+                    }
+                    return -1;
+                }
                 if(x>960.78){
                     if(closeTo(968.,0.))return 76;
                     if(closeTo(984.,0.))return 77;
@@ -388,7 +479,7 @@ namespace Route87
             return -1;
         }
         bool guide(int i){
-            if(exit||i<0||i>83)return false;
+            if(exit||i<0||i>91)return false;
             target=i;
             return true;
         }
@@ -442,6 +533,7 @@ namespace Route87
             const double h=dt/steps;
             for(int j=0;j<steps&&!exit;++j){
                 liftTick89(h);
+                if(rillRising())rillTick(h);
                 if(towerRising())towerTick(h);
                 if(marketRising())marketTick(h);
                 for(int k=0;k<2;++k)if(worksRising(k))worksTick(k,h);
@@ -488,7 +580,8 @@ namespace Route87
             // Match the ramp level to the stored, rounded foot position.
             const int deck=marketRamp()?(depth<=53500?1:0):marketLevel;
             const int storey=towerStair()?(std::floor(x*10000.+.5)>=9110000.?1:0):towerLevel;
-            const bool tower=launchPhase||storey||towerFrom||towerTo;
+            const bool rill=rillLevel||rillFrom||rillTo;
+            const bool tower=rill||launchPhase||storey||towerFrom||towerTo;
             const bool works=tower||worksLevel||worksFrom[0]||worksTo[0]||worksFrom[1]||worksTo[1]||reedPhase;
             const bool market=deck||marketFrom||marketTo||ferryPhase||works;
             append(s,std::min(2179999,int(std::floor(elapsed*100000.+.5))),6);
@@ -524,15 +617,19 @@ namespace Route87
                 s+=char('0'+storey);s+=char('0'+towerFrom);s+=char('0'+towerTo);
                 append(s,std::min(towerDuration()>6.?869999:519999,int(std::floor(towerClock*100000.+.5))),5);
             }
-            if(launchPhase){
+            if(launchPhase||rill){
                 s+=char('0'+launchPhase);s+=(launchRider?'1':'0');
                 append(s,std::min(2179999,int(std::floor(launchClock*100000.+.5))),6);
+            }
+            if(rill){
+                s+=char('0'+rillLevel);s+=char('0'+rillFrom);s+=char('0'+rillTo);
+                append(s,std::min(519999,int(std::floor(rillClock*100000.+.5))),5);
             }
             append(s,journalCheck(s),4);
             return s;
         }
         bool load(const std::string& s){
-            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49&&s.size()!=57&&s.size()!=72&&s.size()!=80&&s.size()!=88&&s.size()!=96)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
+            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49&&s.size()!=57&&s.size()!=72&&s.size()!=80&&s.size()!=88&&s.size()!=96&&s.size()!=104)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
                s[3]<'0'||s[3]>'1')return false;
             for(std::size_t i=4;i<s.size();++i){
                 const char c=s[i];
@@ -566,8 +663,8 @@ namespace Route87
                 r.reedClock=parse(s,70,6)/100000.;
                 r.reedPose();
             }
-            if(end==92){
-                if(s[84]<'1'||s[84]>'3'||s[85]>'1')return false;
+            if(end>=92){
+                if((end==92&&s[84]=='0')||s[84]>'3'||s[85]>'1')return false;
                 r.launchPhase=s[84]-'0';r.launchRider=s[85]=='1';
                 r.launchClock=parse(s,86,6)/100000.;
                 r.launchPose();
@@ -608,6 +705,13 @@ namespace Route87
                 if(end==84&&!r.towerLevel&&!r.towerFrom&&!r.towerTo)return false;
                 r.towerClock=parse(s,79,5)/100000.;
                 r.towerPose();
+            }
+            if(end==100){
+                if(s[92]>'1'||s[93]>'1'||s[94]>'1')return false;
+                r.rillLevel=s[92]-'0';r.rillFrom=s[93]-'0';r.rillTo=s[94]-'0';
+                if(!r.rillLevel&&!r.rillFrom&&!r.rillTo)return false;
+                r.rillClock=parse(s,95,5)/100000.;
+                r.rillPose();
             }
             if(!r.valid())return false;
             r.setWestShut(westShut);
@@ -708,6 +812,10 @@ namespace Route87
         // Cars can travel empty at the same time. Only the lift carrying
         // the visitor changes their level. Elsewhere, use the walking surface.
         void syncFeet(){
+            if(x>1148.78){
+                y=rillInside()?rillHeight:4.4*rillLevel;
+                return;
+            }
             if(x>882.78){
                 if(towerStair()){
                     towerLevel=x>=911.?1:0;
@@ -813,7 +921,7 @@ namespace Route87
         }
         double room(double px)const{return px<72.?9.:px<144.?135.:153.;}
         bool clear(double px,double pz)const{
-            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>1148.78)return false;
+            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>1236.78)return false;
             if(pz>1.23){
                 if(px>960.78){
                     if(launchMoving()&&!launchRider)return false;
@@ -849,6 +957,7 @@ namespace Route87
                 if(level||marketLevel||worksLevel||(px>663.78&&px<746.22))return false;
                 if(px>960.78){
                     if(towerLevel||(px>1009.78&&px<1092.22))return false;
+                    if(px>1148.78)return rillClear(px,pz);
                     if(pz>=-1.23)return true;
                     if(px<1103.||px>1144.||pz< -12.5)return false;
                     const double left=std::abs(px-1106.),right=std::abs(px-1140.);
@@ -895,6 +1004,9 @@ namespace Route87
             return pz>=-9.18&&std::abs(px-room(px))<=(pz>-1.67?.78:5.78)+1.e-10;
         }
         bool valid()const{
+            if(rillLevel<0||rillLevel>1||rillFrom<0||rillFrom>1||rillTo<0||rillTo>1)return false;
+            if(rillLevel&&(x<1156.||x>1222.||z> -2.1))return false;
+            if(rillRising()?!(rillClock>=0.&&rillClock<5.2):rillClock!=0.)return false;
             if(towerLevel<0||towerLevel>2||towerFrom<0||towerFrom>2||towerTo<0||towerTo>2)return false;
             if(towerLevel&&(x<888.||z> -2.1))return false;
             if(towerStair()&&towerLevel!=(x>=911.?1:0))return false;
@@ -1097,7 +1209,7 @@ namespace Route87
             const bool houses=i==58||i==59;
             const bool shop=i>=60&&i<66;
             const bool kite=i==79||i==80;
-            const double tx=i==76?968.:i==77?984.:i==78?1000.:kite?1006.:i==81?1106.:i==82?1123.:i==83?1140.:
+            const double tx=i>=84?rillStops98[i-84]:i==76?968.:i==77?984.:i==78?1000.:kite?1006.:i==81?1106.:i==82?1123.:i==83?1140.:
                 i>=68&&i<=75?towerStops96[i-68]:i>=60&&i<=67?laneStops95[i-60]:i==52?625.:i==53?638.:i==54?650.:passenger?660.:i==57?755.:i==58?766.:i==59?782.:
                 i==44?548.:i>=45?584.:
                 i==36?424.:i==37?429.:i==38?439.:deck?449.:i==41?517.:i==42?524.:i==43?537.:
@@ -1182,11 +1294,12 @@ namespace Route87
                 else walk(dock,.65,budget);
                 return;
             }
+            if(z< -1.23&&x>1148.78){rillStep(i,tx,budget);return;}
             if(z< -1.23&&x>960.78){
                 const double entry=x<1123.?1106.:1140.;
-                if(z> -2.1)walk(entry,i>=81?-3.:0.,budget);
+                if(z> -2.1)walk(entry,i>=81&&i<=83?-3.:0.,budget);
                 else if(z< -10.12)walk(x,-9.65,budget);
-                else if(i>=81)walk(tx,-9.65,budget,true);
+                else if(i>=81&&i<=83)walk(tx,-9.65,budget,true);
                 else if(std::abs(x-entry)>.78)walk(entry,z,budget);
                 else walk(entry,0.,budget);
                 return;
@@ -1297,6 +1410,12 @@ namespace Route87
                     if(walk(platform,.65,budget)&&!tramMoving())tramStart(false);
                 }else if(std::abs(x-platform)>.78)walk(platform,.65,budget);
                 else walk(platform,2.95,budget);
+            }else if(i==90){
+                walk(tx,0.,budget,true);
+            }else if(i>=84){
+                const double entry=tx<1186.?1161.:1217.;
+                if(std::abs(x-entry)>.78)walk(entry,0.,budget);
+                else walk(entry,-3.,budget);
             }else if(i>=81){
                 const double entry=i==83?1140.:1106.;
                 if(std::abs(x-entry)>.78)walk(entry,0.,budget);
