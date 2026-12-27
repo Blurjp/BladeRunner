@@ -23,6 +23,7 @@ namespace Lane95
     // crossing. All geometry, mask bits and transforms remain local.
     class Scene : private Causeway94::Scene
     {
+        friend class Stairs96::Scene;
         static constexpr Group Walk=Pier, Interior=Shed, Machines=Exchange, Horizon=Channel;
         static constexpr Group Ruth=Arthur, RuthHead=ArthurHead, RuthBlink=ArthurLid, RuthHands=ArthurHand;
         static constexpr Group VaporA=Droplets, VaporB=Churn, Pot=HydroPointer, Registration=PressArm;
@@ -66,8 +67,8 @@ namespace Lane95
             Rail(W,81900.,82500.,-152.);
             Rail(W,84700.,85300.,-152.);
             Rail(W,87500.,88300.,-152.);
-            W.Box(Lead,{88308.,0.,53.},{8.,305.,106.});
-            W.Box(Copper,{88308.,0.,107.},{11.,305.,10.});
+
+
             for(int I=0;I<90;++I){
                 const double X=79350.+100.*I;
                 W.Box(I%9?Tile:Lead,{X,0.,-3.},{99.,288.,6.});
@@ -273,7 +274,7 @@ namespace Lane95
             W.Offset=FVector::ZeroVector;
         }
 
-        static void Breakfast(Workshop& W)
+        void Breakfast(Workshop& W)
         {
             W.Offset={Stations[0],-1088.,0.};
             W.Base=Machines;

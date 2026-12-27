@@ -2,7 +2,7 @@
  "FileVersion": 3,
  "EngineAssociation": "5.4",
  "Category": "Games",
- "Description": "The Ebb Line | A Place Laid Twice",
+ "Description": "The Ebb Line | The Morning Answer",
  "Modules": [
   {"Name":"Gannet","Type":"Runtime","LoadingPhase":"Default"}
  ],

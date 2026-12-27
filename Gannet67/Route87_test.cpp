@@ -1,4 +1,4 @@
-// g++ -std=c++17 -O2 Route87_test.cpp -o route95 && ./route95
+// g++ -std=c++17 -O2 Route87_test.cpp -o route96 && ./route96
 #ifdef NDEBUG
 #error Enable assertions for the transport audit
 #endif
@@ -16,7 +16,7 @@ namespace
     void Inspect(const State& B){
         ++Frames;
         const double X=B.x,Z=B.z;
-        assert(X>=0.&&X<=882.78+Eps&&B.progress>=0.&&B.progress<=1.);
+        assert(X>=0.&&X<=960.78+Eps&&B.progress>=0.&&B.progress<=1.);
         assert(B.speed>=0.&&B.speed<=1.&&B.door>=0.&&B.door<=1.);
         if(B.speed>Eps)Close(B.door,0.);
         if(B.door>Eps)Close(B.progress,std::round(B.progress));
@@ -50,10 +50,12 @@ namespace
             if(Gate>Eps)Close(Height,Height>2.2?4.4:0.);
             if(!B.worksRising(k))Close(Gate,1.);
         }
-        if(B.marketRamp())Close(B.y,std::max(-4.4,std::min(0.,(Z+1.45)/3.)));
+        if(B.towerInside())Close(B.y,B.towerHeight);
+        else if(B.towerStair())Close(B.y,4.4*std::max(0.,std::min(1.,(X-904.)/14.)));
+        else if(B.marketRamp())Close(B.y,std::max(-4.4,std::min(0.,(Z+1.45)/3.)));
         else if(B.marketInside())Close(B.y,B.marketHeight);
         else if(B.worksInside()>=0)Close(B.y,B.worksHeight[B.worksInside()]);
-        else if(!B.inside())Close(B.y,4.4*(B.level-B.marketLevel+B.worksLevel));
+        else if(!B.inside())Close(B.y,4.4*(B.level-B.marketLevel+B.worksLevel+B.towerLevel));
         if(B.exit)assert(X==0.&&B.station()==-1&&B.target==-1);
         if(Z>1.23+Eps&&X>622.78){
             const double U=std::abs(X-B.reed);
@@ -68,6 +70,16 @@ namespace
             const double U=std::abs(X-(IsTram?B.rail:9.+144.*B.progress));
             if(Z<2.41-Eps)assert(U<=.78+Eps&&!(IsTram?B.tramMoving():B.moving()));
             else assert(B.onboard()&&U<=(IsTram?5.28:4.78)+Eps&&Z<=3.49+Eps);
+        }else if(X>882.78&&Z< -1.23-Eps){
+            assert(!B.level&&!B.marketLevel&&!B.worksLevel&&X>=888.-Eps&&X<=951.+Eps);
+            if(Z> -2.1+Eps)assert(!B.towerLevel&&(std::abs(X-943.)<=.78+Eps||(!B.westShut&&std::abs(X-895.)<=.78+Eps)));
+            if(Z< -10.12-Eps){
+                assert(B.towerLevel==B.towerFrom);
+                if(Z> -11.55+Eps)assert(!B.towerRising()&&std::abs(X-943.)<=.78+Eps);
+                else assert(std::abs(X-943.)<=1.15+Eps&&Z>=-14.-Eps);
+            }
+            if(B.towerLevel<2&&X>903.78+Eps&&X<918.22-Eps&&Z> -8.72+Eps&&Z< -5.28-Eps)
+                assert(B.towerStair()&&std::abs(Z+7.)<=1.23+Eps&&B.towerLevel==int(X>=911.));
         }else if(X>792.78&&Z< -1.23-Eps){
             assert(!B.level&&!B.marketLevel&&!B.worksLevel);
             const double Gap=std::min({std::abs(X-808.),std::abs(X-836.),std::abs(X-864.)});
@@ -125,8 +137,11 @@ namespace
     void Checkpoint(const State& B){
         State R;
         const auto S=B.save();
-        R.wet=B.wet;
-        assert((S.size()==25||S.size()==33||S.size()==41||S.size()==49||S.size()==57||S.size()==72||S.size()==80)&&R.load(S)&&R.save()==S&&R.target==-1);
+        R.wet=B.wet;R.setWestShut(B.westShut);
+        assert((S.size()==25||S.size()==33||S.size()==41||S.size()==49||S.size()==57||S.size()==72||S.size()==80||S.size()==88)&&R.load(S)&&R.save()==S&&R.target==-1);
+        assert(R.westShut==B.westShut&&R.towerFrom==B.towerFrom&&R.towerTo==B.towerTo);
+        if(std::abs(B.x-911.)>.00006)assert(R.towerLevel==B.towerLevel);
+        Close(R.towerClock,B.towerClock,.00002);Close(R.towerGate,B.towerGate,.00002);Close(R.towerHeight,B.towerHeight,.00002);
         assert(R.moving()==B.moving()&&R.exit==B.exit&&R.onboard()==B.onboard());
         assert(B.tramMoving()==R.tramMoving()&&B.onTram()==R.onTram());
         assert(R.marketRising()==B.marketRising());
@@ -177,7 +192,7 @@ namespace
     void Manual(){
         State B;
         assert(B.save()=="r00000157c186a000000061b9");
-        assert(!B.call()&&!B.depart()&&!B.guide(-1)&&!B.guide(68));
+        assert(!B.call()&&!B.depart()&&!B.guide(-1)&&!B.guide(76));
         B.tick(.3,-1.,0.);
         assert(B.exit&&B.save()=="r001000000186a0000000ca08"&&!B.guide(1));
         B.reset();
@@ -247,7 +262,22 @@ namespace
             "p1100111703807c000000000000000000000000000000000000000000000000000001110a1d02b45",
             "p0000111703807c000000000000000000000000000000110000000000000000000001110a1d07b45",
             "p0000111703807c000000000000000000000000000000000000001000000000000001110a1d0a0a6",
-            "p00086b39930d40000000341d","p0007fb75015f90000000ba83","p0007d94701adb00000006d8a",
+            "p000929a7930d40000000c3c9",
+        "p0009254f0271000000009f93",
+        "p0008fe3f0172500000000000000000000000000000000000000000000000000000000000000002000010c25",
+        "p0008fb6a011170000000d3a2",
+        "p0008b01f01fbd000000059ad",
+        "p0008adae01bc88000000a68a",
+        "p0008b01f01fbd0000000000000000000000000000000000000000000000000000000000000030000000b180",
+        "p0008842d01c138000000000000000000000000000000000000000000000000000000000000000000000d84d",
+        "p00091b8b030d4000000000000000000000000000000000000000000000000000000000000001000000025df",
+        "p0008fe3f0138800000000000000000000000000000000000000000000000000000000000000002d4670762c",
+        "p0008fe3f01388000000000000000000000000000000000000000000000000000000000000000017ef4075e2",
+        "p0008fe3f013880000000000000000000000000000000000000000000000000000000000000022200001975e",
+        "p0008890f02cec00000000000000000000000000000000000000000000000000000000000000200000007585",
+        "p000850e80222e0000000000000000000000000000000000000000000000000000000000000010000000f3d3",
+        "p0008fe3f013880000000000000000000000000000000000000000000000000000000000000021000000aade",
+        "p0007fb75015f90000000ba83","p0007d94701adb00000006d8a",
         "p0007d6d601388000000031c2","p0007a1200094660000003e89","p0007f693035b600000002074",
         "p0006e041030d40000000389a",
             "p000591c801fbd0000000d714",
@@ -610,7 +640,7 @@ namespace
         Checkpoint(r);
         Trip(r,57,60);Close(r.reed,750);
         r.tick(1,-100,0);Close(r.x,746.22,.026);
-        r.tick(1,180,0);Close(r.x,882.78,.026);
+        r.tick(1,280,0);Close(r.x,960.78,.026);
         Trip(r,59,60);r.tick(1,12,0);Close(r.x,786.65,.026);
         r.tick(1,0,10);Close(r.z,-2.1,.026);
         Trip(r,58,60);
@@ -673,7 +703,7 @@ namespace
         assert(b.save()=="p0007f90401174c000000f42d");
         b.tick(1,0,-15-b.z);b.tick(1,28,0);b.tick(1,0,15);
         Close(b.x,864);Close(b.z,0);
-        b.tick(1,50,0);Close(b.x,882.78,.026);
+        b.tick(1,150,0);Close(b.x,960.78,.026);
         assert(b.load("p00086b39830d400000008ebe"));
         Trip(b,65,60);
         b.wet=true;
@@ -702,6 +732,100 @@ namespace
         }
         Trip(b,62,60);Trip(b,49,60);Trip(b,31,60);Trip(b,64,60);Trip(b,6,60);
     }
+    void Court(){
+        State b;
+        assert(b.load("p00086b39930d40000000341d"));
+        b.tick(1.,895.-b.x,0.);
+        b.setWestShut(true);b.tick(1.,0.,-8.);Close(b.z,-1.23,.026);
+        b.setWestShut(false);b.tick(1.,0.,-1.55-b.z);
+        assert(b.save()=="p0008890f02d0b40000009b58");
+        State closed;
+        closed.setWestShut(true);
+        assert(closed.load(b.save())&&closed.westShut);Close(closed.z,-1.23);
+        b.tick(.2,0.,-.3);b.setWestShut(true);Close(b.z,-2.1);
+        b.tick(1.,0.,-7.-b.z);
+        // Start up the stairs from the west. Both side rails and the
+        // upper west end block a step into open space.
+        b.tick(2.,16.,0.);Close(b.x,911.);Close(b.y,2.2);Checkpoint(b);
+        assert(b.towerStair()&&!b.towerInside());
+        b.tick(.6,0.,4.);Close(b.z,-5.77,.026);
+        b.tick(.6,0.,-7.-b.z);
+        assert(b.load("p0008b01f01fbd000000000000000000000000000000000000000000000000000000000000001000000057c2"));
+        Close(b.y,2.2);
+        b.tick(2.,9.,0.);Close(b.x,920.);Close(b.y,4.4);
+        b.tick(1.,0.,3.);b.tick(3.,-20.,0.);b.tick(1.,0.,-3.);
+        b.tick(1.,6.,0.);Close(b.x,903.78,.026);
+        b.tick(1.,0.,-9.65-b.z);b.tick(3.,943.-b.x,0.);
+        assert(b.towerCall()&&!b.towerInside()&&!b.towerFloor(2));
+        b.tick(.4,0.,-5.);Close(b.z,-10.12,.026);
+        assert(b.towerSummon()&&b.towerRising());
+        b.tick(2.6);Close(b.y,4.4);Close(b.towerHeight,2.2);Checkpoint(b);
+        b.tick(2.6);b.tick(1.,0.,-11.-b.z);
+        assert(!b.towerInside()&&!b.towerCall()&&!b.towerFloor(0));
+        b.tick(1.,0.,-12.8-b.z);
+        assert(b.towerInside()&&!b.towerFloor(1)&&!b.towerFloor(-1)&&!b.towerFloor(3));
+        assert(b.towerFloor(0)&&!b.towerFloor(2));
+        b.tick(.425);Close(b.towerGate,.5);
+        b.tick(2.175,0.,5.);Close(b.z,-11.55,.026);Close(b.y,2.2);
+        Checkpoint(b);b.tick(2.6);Close(b.y,0.);
+        b.tick(1.,0.,-12.8-b.z);
+        assert(b.towerFloor(2));
+        b.tick(4.35);Close(b.y,4.4);
+        assert(b.save()=="p0008fe3f01194000000000000000000000000000000000000000000000000000000000000000026a338bfd3");
+        State r;
+        assert(r.load(b.save())&&r.towerInside()&&r.towerRising()&&r.towerGate==0.);
+        r.tick(4.35);Close(r.y,8.8);
+        assert(r.save()=="p0008fe3f011940000000000000000000000000000000000000000000000000000000000000022200000b136");
+        r.tick(1.,0.,15.);Close(r.z,-2.1,.026);
+        r.tick(1.,0.,-7.-r.z);r.tick(3.,-42.,0.);Close(r.x,901.);Close(r.y,8.8);
+        assert(!r.towerStair());
+        Trip(r,73,60);Trip(r,69,60);
+        // Guide 71 must walk the public stair even with the west door
+        // shut. Interrupt a stair climb, reload it and reverse on foot.
+        r.setWestShut(true);
+        assert(r.guide(71));
+        for(int n=0;n<500&&!r.towerStair();++n)r.tick(.04);
+        assert(r.towerStair()&&!r.towerRising());
+        r.tick(1.8);assert(r.y>1.&&r.y<2.);Checkpoint(r);
+        assert(r.load(r.save())&&r.towerStair()&&r.westShut);
+        r.tick(2.,-6.,0.);Close(r.y,0.);
+        Trip(r,71,60);Trip(r,74,60);Trip(r,75,60);
+        assert(r.westShut);
+        // Take over in each doorway, on either stair landing, or in the
+        // cabin. Stay clear of the rails even on a sideways approach.
+        for(int goal:{67,69,70,71,72,73,74,75}){
+            for(double pos:{895.,943.}){
+                State q;
+                q.x=pos;q.z=-1.76;
+                q.setWestShut(goal%2==1);
+                Checkpoint(q);Trip(q,goal,24);
+            }
+            for(double pos:{903.78,904.,910.99999,911.,918.,918.22}){
+                State q;
+                q.x=pos;q.z=-7.;q.towerLevel=pos>=911.?1:0;
+                q.tick(.04);Checkpoint(q);
+                assert(q.load(q.save()));Trip(q,goal,24);
+            }
+            for(int floorIndex:{0,1,2}){
+                State q;
+                q.x=911.;q.z=-4.;q.towerLevel=floorIndex;
+                q.tick(.04);Checkpoint(q);Trip(q,goal,24);
+                State car;
+                car.x=943.;car.z=-12.8;
+                if(floorIndex){assert(car.towerFloor(floorIndex));car.tick(9.);}
+                car.tick(.5,-.94,0.);
+                Checkpoint(car);Trip(car,goal,24);
+            }
+        }
+        // A summoned empty car can continue while the player boards the bus.
+        State mixed;
+        mixed.x=943.;mixed.z=-9.65;mixed.towerLevel=2;
+        assert(mixed.towerSummon());
+        mixed.x=656.;mixed.z=4.95;mixed.towerLevel=0;assert(mixed.reedUse());
+        mixed.tick(4.35);Checkpoint(mixed);
+        assert(mixed.save().size()==88&&mixed.towerRising()&&mixed.reedMoving());
+        Trip(mixed,74,60);Trip(mixed,49,60);Trip(mixed,31,60);Trip(mixed,72,60);Trip(mixed,6,60);
+    }
 }
 
 int main(){
@@ -712,7 +836,7 @@ int main(){
         assert(!Door.onboard());Checkpoint(Door);
         Door.z=1.451;assert(Door.onTram());Checkpoint(Door);
     }
-    Manual();Weather();Malformed();TramRide();Independent();Market();FerryRide();Bridge();Causeway();Lane();
+    Manual();Weather();Malformed();TramRide();Independent();Market();FerryRide();Bridge();Causeway();Lane();Court();
     for(double X:{231.67999,232.32001,243.67999,244.32001}){
         State Edge;Edge.x=X;Edge.z=-10.28;Checkpoint(Edge);
     }
@@ -726,14 +850,14 @@ int main(){
     for(int Hz:{24,60,144}){
         // Reuse the two weather-dependent origins without repeating
         // every inbound walk. Preserve precise vehicle and lift positions.
-        for(int I=0;I<68;++I){
+        for(int I=0;I<76;++I){
             if(I==6)continue;
             State Starts[2];
-            Starts[0].wet=true;
+            Starts[0].wet=true;Starts[0].setWestShut(true);
             for(State& B:Starts)Trip(B,I,Hz);
-            for(int J=0;J<68;++J){
+            for(int J=0;J<76;++J){
                 const State& Origin=Starts[(I+J)%2];
-                State B;B.wet=Origin.wet;
+                State B;B.wet=Origin.wet;B.setWestShut(Origin.westShut);
                 assert(B.load(Origin.save()));
                 Trip(B,J,Hz);
             }
@@ -745,7 +869,7 @@ int main(){
             "r3000c5c101569406ddd07387","r000017e081b83c000000c16b","r200169dd81e4c40000001ed6",
             "r110017e0820ef403f7a019ac","r3100008981e4c411da50166b","r000085bd8156940000005f2f",
             "r2000f4ad815694000000b61f"
-        })for(int I=0;I<68;++I){
+        })for(int I=0;I<76;++I){
             State B;B.wet=true;
             assert(B.load(S));
             Trip(B,I,Hz);
