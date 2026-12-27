@@ -2,7 +2,7 @@
 // Canvas, DOM, storage and GPU draw submissions are simulated. No pixels are compared.
 import {read,bindings,link77} from './makeReturnPreview77.mjs'
 function stage(){
-const hook='window.ctl={s,stats,update,show76,return77,near77,guide,atFilm,atWorks,screening,restore,serialize,resume,visit,transfer,filmStart,loadLens(v){lens=v},lens:()=>lens,menu:()=>menuChoices,route:()=>route};'
+const hook='window.ctl={V:He,Ray:Jd,s,stats,update,show76,return77,near77,guide,atFilm,atWorks,screening,restore,serialize,resume,visit,transfer,filmStart,loadLens(v){lens=v},lens:()=>lens,menu:()=>menuChoices,route:()=>route};'
 const page=link77(read,bindings,hook)
 const script=page.slice(page.indexOf('<script>')+8,page.lastIndexOf('</script>'))
 let N=0,els={},events={},req=[],saves={}
@@ -59,6 +59,52 @@ function check(){
  ok(!c.restore({...post,echo:['carry']}),'skip rejected')
  ok(!c.restore({...post,film:[],echo:['edge']}),'no film')
  ok(!c.restore({...post,echo:null}),'malformed log')
+ // Shoot real mesh rays from the preview camera. The edition embeds the
+ // same pinned Three build as the CPU renderer adapter above.
+ function sight(eyes=false){
+  const {scene,camera}=c.lens(),{V,Ray}=c,up=c.s.contact.focus==='piano72'
+  const name=up?'Salt Terrace / cream ticket':'Low Tide / blue strip'
+  let target
+  scene.traverseVisible(m=>{if(m.name===(eyes?'Eye midpoint':name))target=m})
+  ok(!!target,'visible '+name)
+  const half=target.position.x ? .0775 : .155
+  const samples=eyes?[[0,0]]:[[-half+.006,0],[half-.006,0],[0,.054],[0,-.054]]
+  if(!eyes&&target.userData.punches===3)
+   samples.push([-.09,-.023,true],[0,.023,true],[.09,-.023,true])
+  for(const [x,z,hole] of samples){
+   const focus=target.localToWorld(new V(x,eyes?0:.0011,z))
+   const screen=focus.clone().project(camera)
+   const safe=c.s.clean||(camera.aspect>=1.18?screen.x<.036:screen.y>.16)
+   ok(safe&&Math.abs(screen.x)<.99&&Math.abs(screen.y)<.99&&Math.abs(screen.z)<1,'outside dialogue panel '+name)
+   const delta=focus.sub(camera.position),far=delta.length()+.006
+   const ray=new Ray(camera.position,delta.normalize()),hits=[]
+   scene.traverseVisible(m=>{
+    if(m.isMesh&&m.material?.visible!==false&&!(m.material?.transparent&&m.material.opacity<.15))
+     m.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)
+   })
+   const front=hits.sort((a,b)=>a.distance-b.distance)[0]?.object
+   if(hole)ok(!hits.some(h=>h.object===target),'uncut paper at punch')
+   else ok(eyes?front?.name==='Gabriel Vega / portrait':front===target,'occluded by '+front?.name)
+  }
+ }
+ function viewports(eyes=false){
+  for(const [w,h,clean] of [[2560,1440,false],[1024,768,false],[844,390,false],[390,844,false],[390,844,true]]){
+   els.road.clientWidth=w;els.road.clientHeight=h;c.s.clean=clean
+   c.lens().render(c.s,.06);sight(eyes)
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720;c.s.clean=false
+ }
+ function review(){
+  const up=c.s.contact.focus==='piano72'
+  viewports()
+  key('2');c.stats();c.lens().render(c.s,.06)
+  ok(els.panel.dataset.kind===(up?'review':'film')&&!c.s.contact?.ticket,'previous case at this station')
+  ok(!c.lens().camera.view?.enabled,'reset the ticket camera')
+  let ticket=false
+  c.lens().scene.traverseVisible(m=>{if(m.userData.punches!==undefined)ticket=true})
+  ok(!ticket,'old document uncovered')
+  key('Escape','e');ok(els.panel.dataset.kind==='echo','back to ticket')
+ }
  const proof=()=>{c.stats();c.lens().render(c.s,.08);ok(c.restore(c.serialize()),'ticket proof')}
  for(const end of ['pocket','counter','pair','rows']){
   if(end!=='pocket'){
@@ -68,7 +114,7 @@ function check(){
   key('g');walk(17000)
   ok(c.s.transit.level===3&&c.s.contact?.focus==='piano72','guided lift to S3')
   ok(els.panel.dataset.kind==='echo','talk at the stool')
-  proof()
+  proof();if(end==='rows')viewports(true)
   key(end==='pair'?'2':'1','1',end==='counter'?'1':'2')
   key('Escape');reload();key('e')
   ok(c.s.contact?.focus==='piano72'&&c.serialize().echo.length===3,'resume on third floor')
@@ -84,13 +130,13 @@ function check(){
   ok(c.return77().decision===end,'filed ticket')
   c.visit('piano72');walk(17000)
   ok(c.s.contact?.focus==='piano72'&&els.panel.dataset.kind==='echo','stool trace')
-  proof();key('1')
+  proof();if(end==='rows')review();key('1')
   c.visit('booth76');walk(17000)
   ok(c.s.contact?.focus==='booth76'&&els.panel.dataset.kind==='echo','grille trace')
-  proof();key('1')
+  proof();if(end==='rows')review();key('1')
  }
  return {checks,draws:draws(),last:c.return77().label}
 }
 const results=check()
-if(results.checks<172||results.draws<172)throw Error('Scene coverage incomplete')
+if(results.checks<345||results.draws<240)throw Error('Scene coverage incomplete')
 console.log(results.checks,'controller checks,',results.draws,'simulated draw calls')

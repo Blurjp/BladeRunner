@@ -27,7 +27,7 @@ npm.cmd run check
 npm.cmd test
 ```
 
-The city test constructs Three geometry and drives the preview through the keyboard and controller. DOM, canvas, storage and rendering are simulated. Also smoke-test play/Return_Half.html from the regular build and The_Ebb_Line_Return_Half_V77.html with a real browser. Run node makeReturnPreview77.mjs after editing browser modules to regenerate the downloaded preview. Changes to inherited runtime modules require a refreshed base or the full esbuild build.
+The city test constructs Three geometry and drives the preview through the keyboard and controller. It also casts rays at Gabriel and both ticket surfaces, checks the perforations, and tests the view around the dialogue panel at 2560×1440, 1024×768, 844×390 and 390×844. DOM, canvas, storage and rendering are simulated. Also smoke-test play/Return_Half.html from the regular build and The_Ebb_Line_Return_Half_V77.html with a real browser. Run node makeReturnPreview77.mjs after editing browser modules to regenerate the downloaded preview. Changes to inherited runtime modules require a refreshed base or the full esbuild build.
 
 ## Native geometry and art
 

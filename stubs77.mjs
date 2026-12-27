@@ -1,7 +1,7 @@
 import * as T from 'three'
 
 // Cut paper geometry. Each perforation is an actual opening through the
-// paper, with an exposed edge and a matching scattering of punchings.
+// paper. Each hole has its own exposed cut edge.
 export function strip77(count,blue=false,fold=false){
  if(!Number.isInteger(count)||count<0||count>3)throw Error('Ticket pattern')
  const half=fold||blue&&count===1,extent=half?.0775:.155
@@ -59,7 +59,8 @@ export function strip77(count,blue=false,fold=false){
 export function makeTickets77(){
  const root=new T.Group(),bench=new T.Group(),booth=new T.Group()
  root.add(bench,booth)
- bench.position.set(13.5,18.946,-14.093)
+ // The wage advice is printed at y=18.953. Keep the punched strip just above it.
+ bench.position.set(13.5,18.9542,-14.093)
  booth.position.set(-69.29,1.162,-16.67)
  bench.rotation.y=.07
  booth.rotation.y=-.036

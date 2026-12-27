@@ -290,6 +290,8 @@ export function createLens77(surface,game){
   }
   const {x,z,a}=body
   camera.aspect=w/h
+  // A film shift keeps the whole ticket in the portion outside the dialogue panel.
+  if(camera.view?.enabled)camera.clearViewOffset()
   const zoom=clamp(1.5-camera.aspect,0,.9)
   let angle=a+pan,elev=(truck?1.3:0),height=1.7,fov=57
   const ahead=(h,dx,dz=0)=>[x+Math.cos(angle)*dx-Math.sin(angle)*dz,h,z+Math.sin(angle)*dx+Math.cos(angle)*dz]
@@ -514,8 +516,10 @@ export function createLens77(surface,game){
    }
   }
   const echo=s.story.echo77||{}
+  const readingEarlier=!s.contact?.ticket&&(focus==='piano72'||focus==='booth76')
   tickets.update(echo,tr.level)
-  const upper=!!(walk&&!dock&&tr.level===3&&!tr.riding&&z< -8&&echo.open&&!echo.done&&!echo.carried)
+  tickets.root.visible=!readingEarlier
+  const upper=!!(!readingEarlier&&walk&&!dock&&tr.level===3&&!tr.riding&&z< -8&&echo.open&&!echo.done&&!echo.carried)
   if(upper&&!gabriel){
    gabriel=makeGabriel77()
    gabriel.root.position.set(13.84,18.942,-14.093)
@@ -551,11 +555,13 @@ export function createLens77(surface,game){
   }
   if(trial&&(!echo.row||echo.place!==focus)){
    const up=focus==='piano72',center=up?tickets.bench.position:tickets.booth.position
-   const dir=up?1:-1,compact=w/h<1.12&&!s.clean
-   const offset=dir*(s.clean||compact?0:.104)
-   camera.position.set(center.x-offset,center.y+.39,center.z-dir*.19)
-   camera.lookAt(center.x-offset,center.y-(compact?.07:0),center.z+(compact?.061*dir:0))
-   fov=compact?64:s.clean?37:45
+   const dir=up?1:-1,wide=ww>=1.18*hh,aspect=w/h
+   camera.position.set(center.x,center.y+.39,center.z-dir*.19)
+   camera.lookAt(center)
+   const horizontal=s.clean?.84:wide?.43:.84
+   const vertical=s.clean?.72:wide?.62:.285
+   fov=360/Math.PI*Math.atan(Math.max(.169/(aspect*horizontal),.074/vertical)/.396)-zoom*14
+   if(!s.clean)camera.setViewOffset(w,h,wide?.232*w:0,wide?0:.247*h,w,h)
    softbox.position.set(center.x+.26,center.y+.64,center.z-dir*.19)
    softbox.color.setHex(0xffcb91);softbox.intensity=1.32
    strip.position.set(center.x-.4,center.y+.4,center.z+dir*.29);strip.intensity=.57

@@ -143,7 +143,9 @@ kbd{font:600 12px ui-monospace,monospace;display:inline-block;color:#ffc683;marg
 @media(max-width:700px){#panel[data-kind=film]{max-height:52%;bottom:3%}#panel[data-kind=film] #copy{font-size:17px}#panel[data-kind=film] #headTitle{font-size:21px}}
 #panel[data-kind=echo] #copy{font:20px/1.43 Georgia,serif;color:#ffeed8;text-wrap:pretty}
 #panel[data-kind=echo] #choices button:first-child{border-color:#76bbae}
-@media(max-width:700px){#panel[data-kind=echo]{max-height:55%;bottom:3%}#panel[data-kind=echo] #copy{font-size:17px}}
+@media(max-width:700px){#panel[data-kind=echo] #copy{font-size:17px}}
+#panel[data-kind=echo]{max-height:55%;bottom:3%}
+@media(min-aspect-ratio:59/50){#panel[data-kind=echo]{width:min(45vw,490px);max-height:91%}}
 </style></head>
 <body>
 <canvas id="road" aria-label="Rain Market, Last Lock. P to board the Petrel. Drag to look around."></canvas>

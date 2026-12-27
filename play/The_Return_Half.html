@@ -143,7 +143,9 @@ kbd{font:600 12px ui-monospace,monospace;display:inline-block;color:#ffc683;marg
 @media(max-width:700px){#panel[data-kind=film]{max-height:52%;bottom:3%}#panel[data-kind=film] #copy{font-size:17px}#panel[data-kind=film] #headTitle{font-size:21px}}
 #panel[data-kind=echo] #copy{font:20px/1.43 Georgia,serif;color:#ffeed8;text-wrap:pretty}
 #panel[data-kind=echo] #choices button:first-child{border-color:#76bbae}
-@media(max-width:700px){#panel[data-kind=echo]{max-height:55%;bottom:3%}#panel[data-kind=echo] #copy{font-size:17px}}
+@media(max-width:700px){#panel[data-kind=echo] #copy{font-size:17px}}
+#panel[data-kind=echo]{max-height:55%;bottom:3%}
+@media(min-aspect-ratio:59/50){#panel[data-kind=echo]{width:min(45vw,490px);max-height:91%}}
 </style></head>
 <body>
 <canvas id="road" aria-label="Rain Market, Last Lock. P to board the Petrel. Drag to look around."></canvas>
@@ -10014,7 +10016,7 @@ Object.assign(base, (({T})=>{
 
 
 // Cut paper geometry. Each perforation is an actual opening through the
-// paper, with an exposed edge and a matching scattering of punchings.
+// paper. Each hole has its own exposed cut edge.
 function strip77(count,blue=false,fold=false){
  if(!Number.isInteger(count)||count<0||count>3)throw Error('Ticket pattern')
  const half=fold||blue&&count===1,extent=half?.0775:.155
@@ -10072,7 +10074,8 @@ function strip77(count,blue=false,fold=false){
 function makeTickets77(){
  const root=new T.Group(),bench=new T.Group(),booth=new T.Group()
  root.add(bench,booth)
- bench.position.set(13.5,18.946,-14.093)
+ // The wage advice is printed at y=18.953. Keep the punched strip just above it.
+ bench.position.set(13.5,18.9542,-14.093)
  booth.position.set(-69.29,1.162,-16.67)
  bench.rotation.y=.07
  booth.rotation.y=-.036
@@ -12574,6 +12577,8 @@ function createLens77(surface,game){
   }
   const {x,z,a}=body
   camera.aspect=w/h
+  // A film shift keeps the whole ticket in the portion outside the dialogue panel.
+  if(camera.view?.enabled)camera.clearViewOffset()
   const zoom=clamp(1.5-camera.aspect,0,.9)
   let angle=a+pan,elev=(truck?1.3:0),height=1.7,fov=57
   const ahead=(h,dx,dz=0)=>[x+Math.cos(angle)*dx-Math.sin(angle)*dz,h,z+Math.sin(angle)*dx+Math.cos(angle)*dz]
@@ -12798,8 +12803,10 @@ function createLens77(surface,game){
    }
   }
   const echo=s.story.echo77||{}
+  const readingEarlier=!s.contact?.ticket&&(focus==='piano72'||focus==='booth76')
   tickets.update(echo,tr.level)
-  const upper=!!(walk&&!dock&&tr.level===3&&!tr.riding&&z< -8&&echo.open&&!echo.done&&!echo.carried)
+  tickets.root.visible=!readingEarlier
+  const upper=!!(!readingEarlier&&walk&&!dock&&tr.level===3&&!tr.riding&&z< -8&&echo.open&&!echo.done&&!echo.carried)
   if(upper&&!gabriel){
    gabriel=makeGabriel77()
    gabriel.root.position.set(13.84,18.942,-14.093)
@@ -12835,11 +12842,13 @@ function createLens77(surface,game){
   }
   if(trial&&(!echo.row||echo.place!==focus)){
    const up=focus==='piano72',center=up?tickets.bench.position:tickets.booth.position
-   const dir=up?1:-1,compact=w/h<1.12&&!s.clean
-   const offset=dir*(s.clean||compact?0:.104)
-   camera.position.set(center.x-offset,center.y+.39,center.z-dir*.19)
-   camera.lookAt(center.x-offset,center.y-(compact?.07:0),center.z+(compact?.061*dir:0))
-   fov=compact?64:s.clean?37:45
+   const dir=up?1:-1,wide=ww>=1.18*hh,aspect=w/h
+   camera.position.set(center.x,center.y+.39,center.z-dir*.19)
+   camera.lookAt(center)
+   const horizontal=s.clean?.84:wide?.43:.84
+   const vertical=s.clean?.72:wide?.62:.285
+   fov=360/Math.PI*Math.atan(Math.max(.169/(aspect*horizontal),.074/vertical)/.396)-zoom*14
+   if(!s.clean)camera.setViewOffset(w,h,wide?.232*w:0,wide?0:.247*h,w,h)
    softbox.position.set(center.x+.26,center.y+.64,center.z-dir*.19)
    softbox.color.setHex(0xffcb91);softbox.intensity=1.32
    strip.position.set(center.x-.4,center.y+.4,center.z+dir*.29);strip.intensity=.57
