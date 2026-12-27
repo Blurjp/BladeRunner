@@ -19,7 +19,7 @@ def surface(x, y, tri):
     return -100
 
 
-def check_street(triangles, rooms=None):
+def check_street(triangles, rooms=None, works=False, depot=None):
     # Include all walkable floors, both shafts and lobby canopies. Also
     # preserve the three existing ground-floor entries at Gannet and Steps.
     zones = [
@@ -29,14 +29,19 @@ def check_street(triangles, rooms=None):
         ('bakery and laundry', -4.54,4.54, -5.59,30.55, 2.99),
         ('repair shop', 64,78, -7,.8, 2.99),
     ]
+    if works:
+        zones.append(('West Pier Lift Works', -90,-76, -7,1.9, 6.24))
     edges = [[-999,999],[-999,999]]
     ground = []
+    pavement = []
     count = 0
     for tri in triangles:
         count += 1
         x,y,z = zip(*tri)
         left,right,near,far = min(x),max(x),min(y),max(y)
         if max(z) <= .01:
+            if works and right >= -84.25 and left <= -81.75 and max(z) >= -.16:
+                pavement.append((left,right,-far,-near,[(a,-b,c) for a,b,c in reversed(tri)]))
             if right >= -31.5 and left <= -28.5 and max(z) >= -.16:
                 ground.append((left,right,near,far,tri))
             continue
@@ -75,7 +80,38 @@ def check_street(triangles, rooms=None):
           f'max floor deviation {error*1000:.2f} mm')
     if rooms is not None:
         check_lobbies(ground, rooms)
+    if works:
+        check_works(pavement, depot)
     return count
+
+
+def check_works(pavement, depot):
+    """Probe the sidewalk and optionally continue through to the counter."""
+    if depot is not None:
+        for tri in depot:
+            points = [(x-83,y,z) for x,y,z in reversed(tri)]
+            x,y,z = zip(*points)
+            entry = min(x)<=-81.97 and max(x)>=-84.03 and min(y)<=3.85 and max(y)>=-3.66
+            benches = min(x)<=-78.50 and max(x)>=-87.50 and min(y)<=3.75 and max(y)>=2.75
+            if not (entry or benches):
+                continue
+            assert min(z) > 2.12 or max(z) < .035, ('workshop obstacle',points)
+            if -.16 <= max(z) < .035:
+                pavement.append((min(x),max(x),min(y),max(y),points))
+    probes = 0
+    tracks = [(i*20, -365, 385 if depot is not None else 0) for i in range(-5,6)]
+    if depot is not None:
+        # Inspect the lateral route past the desk to both instruments.
+        tracks.extend((x,275,375) for x in range(-450,451,5) if abs(x)>100 or x%20)
+    for offset,start,stop in tracks:
+        x = -83+offset*.01
+        below = [(a,b,t) for l,r,a,b,t in pavement if l-1e-5 <= x <= r+1e-5]
+        for j in range(start,stop+1,5):
+            y = j*.01
+            h = max((surface(x,y,t) for a,b,t in below if a-1e-5 <= y <= b+1e-5), default=-100)
+            assert -.012 < h < .035, ('workshop seam',x,y,h)
+            probes += 1
+    print(f'West Pier Lift Works: {probes} clear floor probes, depot included: {depot is not None}')
 
 
 def check_lobbies(ground, triangles):
@@ -103,16 +139,21 @@ def check_lobbies(ground, triangles):
 if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent / 'Gannet67'))
     import import_road69_test as reader
-    reader.folder = Path(sys.argv[1]).resolve()
+    reader.folder = Path(sys.argv[1]).absolute()
     street = reader.road.read_manifest(reader.folder)
     assert street['east_steps_open'] is True and street['open_towers'] is True
-    def tower_triangles():
+    def local_triangles(folder, name):
         from unittest.mock import patch
-        with patch.object(reader, 'folder', rooms), patch.object(reader.road, 'MODEL', 'SM_Tower_Rooms'):
+        with patch.object(reader, 'folder', folder), patch.object(reader.road, 'MODEL', name):
             for _,tri in reader.geometry():
                 yield tri
 
-    rooms = reader.folder.parent / 'Rooms'
+    base = reader.folder.parent
+    if base.name == 'WorksRoad':
+        base = base.parent
+    rooms, depot = base / 'Rooms', base / 'Depot'
+    works = street.get('works_ue_cm') == [-8300, 0, 0]
     road = ([(x,-y,z) for x,y,z in pts] for _,pts in reader.geometry())
-    count = check_street(road, tower_triangles() if rooms.is_dir() else None)
+    count = check_street(road, local_triangles(rooms,'SM_Tower_Rooms') if rooms.is_dir() else None,
+                         works,local_triangles(depot,'SM_Lift_Works') if works and depot.is_dir() else None)
     assert count == street['triangles']

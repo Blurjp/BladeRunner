@@ -62,9 +62,13 @@ namespace Wake74
         if(!Sunday73::Restore(R.History,int(R.History.size()),D))return false;
         const auto Dot=S.find('.',Cut+1);
         if(Dot==std::string::npos||Dot>=Mark)return false;
-        const auto Path=S.substr(Cut+1,Dot-Cut-1),After=S.substr(Dot+1,Mark-Dot-1);
+        const auto Extra=S.find('.',Dot+1);
+        const bool New=Extra<Mark;
+        if(New&&Extra+1==Mark)return false;
+        const auto Path=S.substr(Cut+1,Dot-Cut-1),After=S.substr(Dot+1,(New?Extra:Mark)-Dot-1);
         if(Path.empty()||!Towels74::Replay(D,Path,S[Mark+1]-'0',R.Story))return false;
         if((!After.empty()&&!R.Story.Closed())||!Quiet74::Restore(D,After,R.Story.Late))return false;
+        if(!Register75::Restore(R.Story.Late,New?S.substr(Extra+1,Mark-Extra-1):"",R.Story.Register))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -87,7 +91,9 @@ namespace Wake74
             if(R.Lift.Riding||R.Trim<0||R.Trim>2)return {};
             const auto Car=Transit74::Encode(R.Car,R.Driving);
             if(Car.empty())return {};
-            S+=R.Story.Path+"."+R.Story.Late.Log+"/";
+            S+=R.Story.Path+"."+R.Story.Late.Log;
+            if(!R.Story.Register.Log.empty())S+="."+R.Story.Register.Log;
+            S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
             for(double V:{R.Driving?0.:R.Feet.X,R.Driving?0.:R.Feet.Y,std::remainder(R.Heading,360.)})
@@ -96,7 +102,9 @@ namespace Wake74
         }
         S+=Footer(S);
         Record Back;
-        if(!Read(S,Back,R.Lift.NellPresent)||Back.Index!=R.Index||Back.Story.Id!=R.Story.Id||Back.Story.Late.Log!=R.Story.Late.Log)return {};
+        if(!Read(S,Back,R.Lift.NellPresent)||Back.Index!=R.Index||Back.Story.Id!=R.Story.Id||Back.Story.Late.Log!=R.Story.Late.Log||
+           Back.Story.Register.Log!=R.Story.Register.Log||
+           (R.Story.Register.Ready()&&Back.Story.Register.Id!=R.Story.Register.Id))return {};
         return S;
     }
 }

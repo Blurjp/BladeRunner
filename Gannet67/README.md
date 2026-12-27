@@ -1,13 +1,13 @@
-# The Ebb Line | Quiet Hours · V74
+# The Ebb Line | The Third Weight · V75
 
-Unreal Engine 5.4 C++ investigation project. Five connected cases, two optional follow-ups and an after-hours call take place along 210 metres of Bell Road. The bakery, laundry and shoe shop share the street with two working tower lobbies, six furnished upper rooms and the East Span. The remaining facades are scenery. The browser edition is a separate game build.
+Unreal Engine 5.4 C++ investigation project. Five connected cases, two optional follow-ups and an after-hours call take place along 210 metres of Bell Road. The bakery, laundry and shoe shop share the street with two working tower lobbies, six furnished upper rooms and the East Span. West Pier Lift Works opens across the road from the baths. The remaining facades are scenery. The browser edition is a separate game build.
 
 ## Start on Windows
 
-1. Extract the whole V74 source kit to a new directory such as `E:\TheEbbLine\Source74`. Go into Gannet67. Keep the asset folders in place, including Nell in this folder and DevArt71 in the parent directory. The source-only Git branch excludes exported binaries.
+1. Extract the whole V75 source kit to a new directory such as `E:\TheEbbLine\Source75`. Go into Gannet67. Keep the asset folders in place, including WorksRoad/Boulevard, Depot, WorksGate, Alma and Nell in this folder and DevArt71 in the parent directory. The source-only Git branch excludes exported binaries.
 2. Use a Windows installation of UE 5.4 and Visual Studio 2022 with Game development with C++, the Windows SDK and the UE-compatible MSVC toolchain. Close other copies of this project. Run `BuildEditor.bat`. For a custom engine location run `BuildEditor.bat "E:\Epic Games\UE_5.4"`. Give the build and shaders time to finish.
-3. The Entry map starts empty. Choose **Tools → Execute Python Script**, select `import_sunday73.py` and inspect the Output Log. A clean run should report **33 meshes created** along with seven Beacon audio files, eight workshop recordings and two earlier lesson clips. The script validates local input and keeps existing assets. Check any unexpected skips. On a partial import failure the script leaves previous work in place. Try a fresh extraction after resolving the error.
-4. Choose **Play** and click the viewport. The pawn loads the shops, cast, street, signals, car and lights at runtime. Test with a disposable case. **O then Y** starts at the tower entrance. **I then Y** opens the optional lunch hall case. **U then Y** starts Two Towels. These shortcuts replace native progress. For the whole sequence begin at Gannet. At each stop, G can guide or interact. Reply with the number beside a line.
+3. The Entry map starts empty. Choose **Tools → Execute Python Script**, select `import_works75.py` and inspect the Output Log. A clean run should report **37 meshes created** along with seven Beacon audio files, eight workshop recordings and two earlier lesson clips. The script validates local input and keeps existing assets. Check any unexpected skips. On a partial import failure the script leaves previous work in place. Try a fresh extraction after resolving the error.
+4. Choose **Play** and click the viewport. The pawn loads the shops, cast, street, signals, car and lights at runtime. Test with a disposable case. **O then Y** starts at the tower entrance. **I then Y** opens the optional lunch hall case. **U then Y** starts Two Towels. **P then Y** starts outside the Lift Works. These shortcuts replace native progress. For the whole sequence begin at Gannet. At each stop, G can guide or interact. Reply with the number beside a line.
 
 This archive contains source and assets. It requires a local editor build. Live Unreal import, compilation and playback still need testing on Windows.
 
@@ -33,6 +33,7 @@ This archive contains source and assets. It requires a local editor build. Live 
 | E beside a closed lift | Call the cabin to the current level |
 | 0 to 3 inside a cabin | Street, first, second or third floor |
 | Q, Space, left and right arrows at the recorder | Change channel, pause or resume, seek one second |
+| P then Y | Replace progress with the Lift Works sample. N cancels |
 | U then Y | Replace progress with a Two Towels sample. N cancels |
 | Left and right at West Pier | Slide the booking strip |
 | F5 during or after Two Towels | Save a checkpoint. Wait until the doors open when in a lift |
@@ -46,7 +47,13 @@ The shop includes a counter, a wall of shoe cabinets and two inspection stations
 
 The car uses separate spinning wheel assemblies, front steering, brake lights, scripted suspension and a kinematic steering model. The road has fixed limits. Assistance requires a marked berth, aligned within 2 degrees, 32 cm along the road and 24 cm across. T recovers if you miss a berth. Native people and signal geometry are static. Use the browser for moving evidence, live traffic, weather particles and the aircraft.
 
-Each choice saves an ordered list of replies in `Saved/WestPier74.case`. A new write is staged and read back before the preceding save moves to `WestPier74.case.previous`. Recovery reads that copy when the primary file is missing. Keep both files together. During Two Towels and Quiet Hours, F5 also preserves weather, trim, seating, the assisted journey or a valid on-foot location, and the strip setting. The car saves periodically while moving. Earlier in the investigation, returning starts on foot near the last confirmed berth or outside the shop during The Quiet Tenant. The two tower cases resume at the entrance or a safe landing near the active lead. At first launch without a new save the project can read `Saved/Beacon72.case` or its previous copy, `Saved/Tenant70.case`, `Saved/Night69.case` or `Saved/Crossing68.case` from the same directory. It never writes to the older file. An unreadable file is protected until an explicit restart. Browser JSON uses a separate format.
+Each choice saves an ordered list of replies in `Saved/WestPier75.case`. A new write is staged and read back before the preceding save moves to `WestPier75.case.previous`. Recovery reads that copy when the primary file is missing. Keep both files together. During Two Towels, Quiet Hours and The Third Weight, F5 also preserves weather, trim, seating, the assisted journey or a valid on-foot location, and the strip setting. The car saves periodically while moving. Earlier in the investigation, returning starts on foot near the last confirmed berth or outside the shop during The Quiet Tenant. The two tower cases resume at the entrance or a safe landing near the active lead. At first launch without a new save the project can read `Saved/WestPier74.case` or its backup before checking `Saved/Beacon72.case` or its previous copy, `Saved/Tenant70.case`, `Saved/Night69.case` or `Saved/Crossing68.case` from the same directory. It never writes to the older file. An unreadable file is protected until an explicit restart. Browser JSON uses a separate format.
+
+## West Pier Lift Works
+
+After the call in Salt Terrace, Tab releases the phone and G leads to the Works. Step through the two glass leaves. Use E near the central desk or stand in front of the side benches. G follows the requested station. Leave with Tab, return with E and try F5 on the threshold. Verify the door reopens on load. The desk, scale and time clock remember the ruling. G returns to the tower tour when the appeal closes.
+
+The C++ pawn replaces the old visible road only after all four Works75 meshes load. A missing kit blocks Play and shows the import instruction. The two gate leaves move with the player. Web gestures, flipping card and scale travel are represented in Unreal by a static Alma, static equipment and state lights. Blender and GLB include six controls for Alma. This episode has English text without a new recording.
 
 ## Tower playtest
 
@@ -58,7 +65,7 @@ After filing the Sunday case, press Tab to explore. G leads through the three ch
 
 ## Repeatable 1440p test
 
-1. Build and import all 33 meshes. After saving, close the editor. Run `Run1440.bat` or supply the engine directory as above. This launches the editor binary in game mode. The launcher requests a 2560 × 1440 window with 100% render scale, no dynamic resolution, an uncapped frame rate and VSync off. Verify the actual resolution and settings on the machine. Use the same car, lighting, driver, screen mode and quality settings each time. Keep the window focused.
+1. Build and import all 37 meshes. After saving, close the editor. Run `Run1440.bat` or supply the engine directory as above. This launches the editor binary in game mode. The launcher requests a 2560 × 1440 window with 100% render scale, no dynamic resolution, an uncapped frame rate and VSync off. Verify the actual resolution and settings on the machine. Use the same car, lighting, driver, screen mode and quality settings each time. Keep the window focused.
 2. Wait for shader work to settle. With the car at Gannet and the player on foot press **B** once. The HUD clears for three matching 30-second passes from Inez past the counter, through the bakery door, around the parked car and across the street to the laundry rail and the ticket slot. The camera returns to the same walking position without changing any choices. **B** cancels an active run without writing it.
 3. After the completion notice, use Python 3.10+ in this folder. `py -3 report67.py` reads the newest session under `Saved/GannetPass`. For a specific run use `py -3 report67.py "Saved/GannetPass/<id>"`. Add `--json` for every hitch. The three CSV files are written after the last pass, keeping disk writes outside the measured route.
 
@@ -91,6 +98,9 @@ g++ -std=c++17 -O2 Towels74_test.cpp -o towels74
 ./towels74
 g++ -std=c++17 -O2 Quiet74_test.cpp -o quiet74
 ./quiet74
+g++ -std=c++17 -O2 Register75_test.cpp -o register75
+./register75
+python -B import_works75_test.py .
 python -B Counter74_test.py .
 python -B import_sunday73_test.py .
 python -B import_beacon72_test.py .
@@ -104,4 +114,4 @@ python -B import_gannet67_test.py Stage
 python -B report67_test.py
 ```
 
-The V74 checks replay 83,328 Two Towels continuations, all five Quiet Hours outcomes and mid-turn saves. They check sightlines against the original locker and road geometry. The Sunday checks exercise 3,072 histories, 18 room observations, 27 camera sightlines, staged writes and recovery. The V72 suites verify 169 directed room journeys, lift safety, the recorder clock and all 3,855 reachable story nodes. The earlier suites use the frozen V70 graph. The checks restore the shared reply graph at every reachable node, exercise all 368 night-hire response sequences from the preset, replay 456 workshop histories, validate 342 walking routes and evaluate camera clearance at 10 ms intervals. The road tests read actual exported geometry. Python tests use simulated editor calls. The timing tests use synthetic data. These checks run independently of the Unreal Editor.
+The V75 checks cover 518 prefixes, 238 completed routes through four decisions, 72 walking routes, eight checkpoint stages and mocked editor imports. The V74 checks replay 83,328 Two Towels continuations, all five Quiet Hours outcomes and mid-turn saves. They check sightlines against the original locker and road geometry. The Sunday checks exercise 3,072 histories, 18 room observations, 27 camera sightlines, staged writes and recovery. The V72 suites verify 169 directed room journeys, lift safety, the recorder clock and all 3,855 reachable story nodes. The earlier suites use the frozen V70 graph. The checks restore the shared reply graph at every reachable node, exercise all 368 night-hire response sequences from the preset, replay 456 workshop histories, validate 342 walking routes and evaluate camera clearance at 10 ms intervals. The road tests read actual exported geometry. Python tests use simulated editor calls. The timing tests use synthetic data. These checks run independently of the Unreal Editor.

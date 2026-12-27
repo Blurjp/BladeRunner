@@ -7,12 +7,12 @@
   },
   "private": true,
   "scripts": {
-    "build": "node packQuiet74.mjs && node packQuiet74.mjs --wren",
-    "check": "node packQuiet74.mjs --check && node packQuiet74.mjs --wren --check",
+    "build": "node packWorks75.mjs && node packWorks75.mjs --wren",
+    "check": "node packWorks75.mjs --check && node packWorks75.mjs --wren --check",
     "test": "node verify-dev.mjs",
-    "build:native-story": "node makeBeacon72.mjs && node makeTowels74.mjs",
-    "check:native-story": "node makeBeacon72.mjs --check && node makeTowels74.mjs --check",
-    "test:chapter": "node --test window71_test.mjs sunday72_test.mjs sunday73_test.mjs dressing73_test.mjs nell73_test.mjs quiet74_test.mjs dressing74_test.mjs",
+    "build:native-story": "node makeBeacon72.mjs && node makeTowels74.mjs && node makeWorks75.mjs",
+    "check:native-story": "node makeBeacon72.mjs --check && node makeTowels74.mjs --check && node makeWorks75.mjs --check",
+    "test:chapter": "node --test window71_test.mjs sunday72_test.mjs sunday73_test.mjs dressing73_test.mjs nell73_test.mjs quiet74_test.mjs dressing74_test.mjs works75_test.mjs depot75_test.mjs alma75_test.mjs",
     "check:archive": "node packWindow71.mjs --check && node packWindow71.mjs --wren --check",
     "check:v73": "node packSunday73.mjs --check && node packSunday73.mjs --wren --check"
   }

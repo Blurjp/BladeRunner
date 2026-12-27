@@ -2,6 +2,7 @@
 
 blender -b --python-exit-code 1 -P boulevard69_blender.py -- /tmp/Road69 --preview
 blender -b --python-exit-code 1 -P boulevard69_blender.py -- /tmp/Deck72 --steps --towers
+blender -b --python-exit-code 1 -P boulevard69_blender.py -- /tmp/Deck75 --steps --towers --works
 The local coordinates below are metres in Blender. Positive Y runs from
 the Gannet threshold toward Pearl. The Unreal importer flips Y once.
 """
@@ -11,6 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 from random import Random
 import json
+import hashlib
 import math
 import os
 import struct
@@ -23,6 +25,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 base = Path(sys.argv[sys.argv.index('--') + 1]).resolve()
 open_towers = '--towers' in sys.argv
+open_works = '--works' in sys.argv
+if open_works and not open_towers:
+    raise ValueError('Use --steps --towers with --works to preserve the earlier entrances')
 if open_towers and '--steps' not in sys.argv:
     raise ValueError('Use --steps with --towers to keep the repair shop accessible')
 out = base / 'Boulevard'
@@ -42,8 +47,8 @@ materials, parts, stats = {}, {}, Counter()
 fit_lot = None
 
 
-def finish(code, rough, metal=0, power=0, atlas=None):
-    key = 'BR_' + code
+def finish(code, rough, metal=0, power=0, atlas=None, prefix='BR_'):
+    key = prefix + code
     materials[key] = dict(rough=rough, metal=metal, clear=0, power=power, light=power > 0,
                           texture=('T_Bell_%02d.png' % atlas if atlas else None),
                           double_sided=False, alpha=False, opacity=1, vertex_color=True, colors_srgb=set())
@@ -157,13 +162,13 @@ def rgb(value):
 
 
 def quad(key, c, pts, uv=(0, 0, 1, 1)):
-    # Consume the same seeded shop variations as V70, even on the two
+    # Consume the same seeded shop variations as V70, even on the
     # replaced lots. Narrow the neighbours around their fixed outer seams.
-    if fit_lot == -30:
+    if fit_lot in (-30, -80):
         return
     if fit_lot is not None:
-        edge = -45 if fit_lot == -40 else -15
-        pts = [(edge+(x-edge)*.846, y, z) for x, y, z in pts]
+        edge, scale = lot_adjustments[fit_lot]
+        pts = [(edge+(x-edge)*scale, y, z) for x, y, z in pts]
     obj = parts.setdefault((section, key), ([], [], [], []))
     verts, indices, coords, colors = obj
     k = len(verts)
@@ -729,6 +734,47 @@ def tower_crossing():
             box(lamp, coral, x+d*6.673, 12.5+side*9.7, 11.69, .044, 1.471, .087)
 
 
+lot_adjustments = {-40: (-45, .846), -20: (-15, .846),
+                   -90: (-95, .488), -70: (-65, 1.088)}
+
+
+def works_opening():
+    """Replace the sealed bay with an open span supporting the winding floor."""
+    global section
+    section = 'Arcade'
+    x = -83
+    for side in both:
+        u = x+side*7.061
+        box(masonry, dark, u, -4.05, 5.61, .118, 8.18, 11.46)
+        box(metal, steel, u, .154, 5.62, .117, .345, 11.24)
+        box(metal, brass, u, .336, 5.46, .066, .025, 10.91)
+        for i in range(6):
+            box(lamp, amber, u, .36, .43+i*.44, .046, .026, .26)
+    # Ribbed service gallery and two banks of patterned wired glass, above
+    # the depot's own sign and canopy. No backing under the workshop.
+    box(masonry, '354451', x, -4.31, 8.84, 14.025, 8.017, 5.19)
+    for h in (6.405, 8.85, 11.295):
+        box(metal, iron, x, -.02, h, 14.01, .752, .24)
+        box(metal, steel, x, .357, h+.085, 14, .046, .068)
+        box(lamp, amber if h == 6.405 else ice, x, .318, h-.138, 13.78, .061, .04)
+    for i in range(7):
+        u = x + (i-3)*1.915
+        for j in range(2):
+            h = 7.628 + 2.445*j
+            box(metal, dark, u, -.164, h, 1.89, .34, 2.156)
+            panel(windows, 'f2b782' if (i+j)%3 else '74abc2', u, .012, h, 1.8, 2.076,
+                  0, 1, (.05+i*.032, .514+j*.2, .08+i*.032, .568+j*.2))
+            box(metal, steel, u, .058, h, .052, .099, 2.088)
+            for k in (-1,0,1):
+                box(metal, iron, u, .082, h+k*.514, 1.842, .119, .042)
+            if i in (0, 6) or (i==4 and j==0):
+                for k in range(11):
+                    box(metal, steel, u, .181, h-.934+k*.187, 1.85, .115, .122)
+    # The curbside joists carry the existing viaduct. Keep this last in
+    # the seeded sequence so the distant skyline remains identical.
+    tower(x, -5.39, 11.34, 13.26, 9.61, 26.7, 2, True)
+
+
 def assemble():
     global fit_lot
     textures()
@@ -744,6 +790,8 @@ def assemble():
         if '--steps' in sys.argv and d==-1 and x in (60,70,80):
             continue
         fit_lot = x if open_towers and x in (-40,-30,-20) else None
+        if open_works and d == -1 and x in (-90,-80,-70):
+            fit_lot = x
         shop(x,d,i)
         fit_lot = None
     if '--steps' in sys.argv:
@@ -751,6 +799,8 @@ def assemble():
     if open_towers:
         tower_crossing()
     viaduct()
+    if open_works:
+        works_opening()
     for meta in materials.values():
         meta['colors_srgb'] = sorted(meta['colors_srgb'])
 
@@ -849,7 +899,7 @@ def check_geometry(extension):
     assert all(o.data.color_attributes and o.data.uv_layers for o in objects), extension
     assert {m.name for o in objects for m in o.data.materials} == set(materials), extension
     assert all(abs(x - y) < .002 for a, b in zip(bbox, bounds(objects)) for x, y in zip(a, b)), bounds(objects)
-    if open_towers:
+    if open_towers and name == 'SM_Bell_Road':
         from runpy import run_path
         def world_triangles():
             for obj in objects:
@@ -858,8 +908,58 @@ def check_geometry(extension):
                 for face in obj.data.polygons:
                     yield [points[i] for i in face.vertices]
         check = run_path(str(Path(__file__).with_name('road72_test.py')))['check_street']
-        check(world_triangles())
+        check(world_triangles(), works=open_works)
     print(name, 'ROUND TRIP', extension, count, 'triangles', len(materials), 'slots', bounds(objects))
+
+
+def export():
+    """Export the active Blender asset, then audit both formats."""
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.object.select_all(action='DESELECT')
+    bpy.ops.wm.save_as_mainfile(filepath=str(path.with_suffix('.blend')), compress=True)
+
+    # glTF multiplies COLOR_0 by the base map automatically. Strip Blender's
+    # explicit multiply for export and keep the untouched nodes in the blend.
+    for key, m in palette.items():
+        tree = m.node_tree
+        p = tree.nodes.get('Principled BSDF')
+        tex = tree.nodes.get('Bell')
+        if tex:
+            tree.links.new(tex.outputs['Color'], p.inputs['Base Color'])
+            if materials[key]['light']:
+                tree.links.new(tex.outputs['Color'], p.inputs['Emission Color'])
+        elif materials[key]['light']:
+            # glTF does not define a vertex-coloured emissive attribute.
+            # Avoid a constant white emissive wash on painted lamp geometry.
+            p.inputs['Emission Strength'].default_value = 0
+    for o in objects:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objects[0]
+    bpy.ops.export_scene.gltf(filepath=str(path.with_suffix('.glb')), export_format='GLB', use_selection=True,
+                              export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_animations=False)
+    with path.with_suffix('.glb').open('rb') as f:
+        f.seek(12)
+        size, kind = struct.unpack('<I4s', f.read(8))
+        assert kind == b'JSON'
+        doc = json.loads(f.read(size))
+    for entry in doc['materials']:
+        spec = materials[entry['name']]
+        if spec['texture']:
+            assert entry['pbrMetallicRoughness']['baseColorTexture'], entry
+        if spec['alpha'] or spec['opacity'] < 1:
+            assert entry.get('alphaMode') in ('MASK', 'BLEND'), entry
+    assert all('COLOR_0' in p['attributes'] for m in doc['meshes'] for p in m['primitives'])
+    bpy.ops.object.join()
+    merged = bpy.context.active_object
+    merged.name = merged.data.name = name
+    assert merged.data.color_attributes.get('Paint')
+    assert len(merged.data.materials) == len(materials)
+    bpy.ops.export_scene.fbx(filepath=str(path.with_suffix('.fbx')), use_selection=True, object_types={'MESH'},
+                             apply_unit_scale=True, apply_scale_options='FBX_SCALE_NONE', axis_forward='-Y',
+                             axis_up='Z', mesh_smooth_type='FACE', colors_type='SRGB', path_mode='STRIP',
+                             bake_anim=False, add_leaf_bones=False)
+    check_geometry('fbx')
+    check_geometry('glb')
 
 
 scene = reset()
@@ -873,60 +973,58 @@ bbox = bounds(objects)
 dims = [round(b - a, 4) for a, b in zip(*bbox)]
 assert 350 < dims[0] < 390 and 130 < dims[1] < 160 and 95 < dims[2] < 200, bbox
 triangles = sum(len(o.data.polygons) for o in objects)
-bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.object.select_all(action='DESELECT')
-bpy.ops.wm.save_as_mainfile(filepath=str(path.with_suffix('.blend')), compress=True)
-
-# glTF multiplies COLOR_0 by the base map automatically. Strip Blender's
-# explicit multiply for export and keep the untouched nodes in the blend.
-for key, m in palette.items():
-    tree = m.node_tree
-    p = tree.nodes.get('Principled BSDF')
-    tex = tree.nodes.get('Bell')
-    if tex:
-        tree.links.new(tex.outputs['Color'], p.inputs['Base Color'])
-        if materials[key]['light']:
-            tree.links.new(tex.outputs['Color'], p.inputs['Emission Color'])
-    elif materials[key]['light']:
-        # glTF does not define a vertex-coloured emissive attribute.
-        # Avoid a constant white emissive wash on painted lamp geometry.
-        p.inputs['Emission Strength'].default_value = 0
-for o in objects:
-    o.select_set(True)
-bpy.context.view_layer.objects.active = objects[0]
-bpy.ops.export_scene.gltf(filepath=str(path.with_suffix('.glb')), export_format='GLB', use_selection=True,
-                          export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_animations=False)
-with path.with_suffix('.glb').open('rb') as f:
-    f.seek(12)
-    size, kind = struct.unpack('<I4s', f.read(8))
-    assert kind == b'JSON'
-    doc = json.loads(f.read(size))
-for entry in doc['materials']:
-    spec = materials[entry['name']]
-    if spec['texture']:
-        assert entry['pbrMetallicRoughness']['baseColorTexture'], entry
-    if spec['alpha'] or spec['opacity'] < 1:
-        assert entry.get('alphaMode') in ('MASK', 'BLEND'), entry
-assert all('COLOR_0' in p['attributes'] for m in doc['meshes'] for p in m['primitives'])
-bpy.ops.object.join()
-merged = bpy.context.active_object
-merged.name = merged.data.name = name
-assert merged.data.color_attributes.get('Paint')
-assert len(merged.data.materials) == len(materials)
-bpy.ops.export_scene.fbx(filepath=str(path.with_suffix('.fbx')), use_selection=True, object_types={'MESH'},
-                         apply_unit_scale=True, apply_scale_options='FBX_SCALE_NONE', axis_forward='-Y',
-                         axis_up='Z', mesh_smooth_type='FACE', colors_type='SRGB', path_mode='STRIP',
-                         bake_anim=False, add_leaf_bones=False)
-check_geometry('fbx')
-check_geometry('glb')
+export()
 report = {name: dict(dimensions_m=dims, bounds_m=bbox, triangles=triangles, materials=materials,
                      three_origin_xyz=origin, floor_z_m=0, axis='Blender XYZ = game X, -Z, Y relative to origin',
                      sources=dict(stats), east_steps_open='--steps' in sys.argv, open_towers=open_towers,
                      stops={'East Steps':[70,-1.78,0], 'West Pier':[-80,-22.9,0]},
                      versions=dict(blender=bpy.app.version_string))}
+if open_works:
+    report[name]['works_ue_cm'] = [-8300, 0, 0]
+    report[name]['fbx_sha256'] = hashlib.sha256(path.with_suffix('.fbx').read_bytes()).hexdigest()
 (out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
 
 if '--preview' in sys.argv:
     bpy.ops.wm.open_mainfile(filepath=str(path.with_suffix('.blend')))
     scene = bpy.context.scene
     render_preview({key: bpy.data.objects[title] for key, title in names.items()})
+
+
+if open_works:
+    # One independent leaf, duplicated and driven by the proximity sensor
+    # in Works75.h. A thin sheet keeps the view through the glass legible.
+    scene = reset()
+    out = base / 'WorksGate'
+    out.mkdir(exist_ok=True)
+    name = 'SM_Works_Gate'
+    path = out / name
+    materials, parts, stats = {}, {}, Counter()
+    section = 'Gate'
+    glass = finish('Glass', .17, prefix='WG_')
+    materials[glass].update(opacity=.14, double_sided=True)
+    rail = finish('Alloy', .31, .61, prefix='WG_')
+    led = finish('Pilot', .37, .1, 2.6, prefix='WG_')
+    panel(glass, 'b8ecff', 0, 0, 1.55, 1.307, 3.065, 0, 1, (0,0,1,1))
+    for side in both:
+        box(rail, 'b88948', side*.65, 0, 1.55, .049, .058, 3.091)
+        for z in (.228, 1.042, 2.813):
+            for face in both:
+                box(rail, '815237', side*.65, face*.03, z, .022, .004, .021)
+    for z in (.095, 1.042, 3.032):
+        box(rail, '203038', 0, 0, z, 1.34, .069, .17 if z<1 else .097)
+    for j in range(-3,4):
+        box(led, '65ead9', j*.159, 0, 1.171, .112, .021, .024)
+    for params in materials.values():
+        params['colors_srgb'] = sorted(params['colors_srgb'])
+    palette = {key: setup_material(key, params) for key, params in materials.items()}
+    objects = [mesh(section, key, group) for (section,key), group in parts.items()]
+    bpy.context.view_layer.update()
+    bbox = bounds(objects)
+    dims = [round(b - a, 4) for a, b in zip(*bbox)]
+    triangles = sum(len(o.data.polygons) for o in objects)
+    export()
+    report = {name: dict(dimensions_m=dims, bounds_m=bbox, triangles=triangles, materials=materials,
+                         three_origin_xyz=[0,0,0], floor_z_m=0, sources=dict(stats),
+                         axis='Blender XYZ = game X, -Z, Y relative to origin',
+                         slide_cm=135.6, center_cm=67.5, depth_cm=12, versions=dict(blender=bpy.app.version_string))}
+    (out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')

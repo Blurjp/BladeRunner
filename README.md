@@ -2,6 +2,14 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V75 · The Third Weight
+
+[Play and test guide](THIRD_WEIGHT.md) · [OpenCode handoff](OPENCODE_START.md) · [Unreal project](Gannet67/README.md) · [Browser game](play/Third_Weight.html)
+
+Across from the old locker, a night inspector is waiting for the first ferry. Enter West Pier Lift Works on foot, examine the two benches in either order and return to see what your account changed. Continue from Quiet Hours or use a spare case. Export browser progress with N before B then W. In Unreal, back up Saved before P then Y. G follows the investigation.
+
+The full source ZIP includes the model exports and earlier audio. This branch carries the editable sources, build tools and offline browser game. The native project requires compilation and import_works75.py in Unreal Editor. The Windows editor build and graphics performance still need local testing.
+
 ## V74 · Quiet Hours
 
 [Play and test guide](QUIET_HOURS.md) · [OpenCode handoff](OPENCODE_START.md) · [Native project](Gannet67/README.md) · [Offline browser game](play/Quiet_Hours.html)

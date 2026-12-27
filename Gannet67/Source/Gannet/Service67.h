@@ -32,12 +32,24 @@ namespace GannetService
         if(Y<-2039)return -(Y+2083)*(14./44);
         return -14;
     }
+    // Centimetres from the West Pier threshold. Wall, shelving and bench
+    // bounds include the visitor's 22 cm radius. Preserve the old pavement.
+    inline bool LiftWorks(double X,double Y)
+    {
+        const double U=std::abs(X+8300);
+        if(Y< -70||Y>652||U>651)return false;
+        if(Y> -22&&Y<47&&U>113)return false;
+        if(Y>348&&U>595)return false;
+        if(Y>383&&Y<537&&(U<162||std::abs(U-400)<162))return false;
+        if(std::abs(Y-575)<46&&U<46)return false;
+        return true;
+    }
     inline bool Walkable(double X,double Y,const Drive69::State& Car=Drive69::State{})
     {
         const bool Arcade=X>=-454 && X<=454 && Y>=-3055 && Y<=559;
         const bool Steps=X>6400&&X<7800&&Y>=-80&&Y<=700;
         const bool Lobby=X>=-3125&&X<=-2875&&std::abs(Y+1250.)>=1180&&std::abs(Y+1250.)<=1815;
-        if(!Lobby&&!Steps&&!Arcade&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
+        if(!Lobby&&!Steps&&!Arcade&&!LiftWorks(X,Y)&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
         if(Drive69::Blocks(Car,X,Y,30))return false;
         if(X>6928&&X<7072&&Y>-200&&Y<-100)return false;
         if(X>-8079&&X<-7921&&Y>-2408&&Y<-2291)return false;
