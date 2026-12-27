@@ -4,5 +4,12 @@
     "@sparticuz/chromium": "^158.0.1",
     "esbuild": "^0.28.2",
     "three": "^0.188.0"
+  },
+  "private": true,
+  "scripts": {
+    "build": "node packWindow71.mjs && node packWindow71.mjs --wren",
+    "check": "node packWindow71.mjs --check && node packWindow71.mjs --wren --check",
+    "test": "node verify-dev.mjs",
+    "test:chapter": "node --test window71_test.mjs"
   }
 }

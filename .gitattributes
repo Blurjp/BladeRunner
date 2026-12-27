@@ -2,3 +2,17 @@ Unreal/*.bat text eol=crlf
 
 /packs/* binary
 /packs/index.json text eol=lf
+
+*.mjs text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.inl text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.fbx binary
+*.glb binary
+*.blend binary
+*.wav binary
+*.png binary

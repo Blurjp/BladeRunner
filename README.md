@@ -2,6 +2,10 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V71 · The Window Seat
+
+[**Window_Seat.html**](play/Window_Seat.html) carries the East Steps decision into Beacon Radio and a two-channel investigation on the glass bridge. Download the raw file and open it locally. **N** imports an existing case. **B → 0** uses a sample history, replacing current V71 progress. **G** follows the lead. [Developer handoff](AGENTS.md) covers building and testing on Windows, with [chapter notes](WINDOW_SEAT.md) for the recorder and the Blender assets.
+
 ## V70 · The Quiet Tenant
 
 [**Quiet_Tenant.html**](play/Quiet_Tenant.html) opens a new investigation at East Steps Shoe Repair. Import a V69 case with **N** or export first before using **B → 9** for a preset. **M** enables voices and **G** follows the next lead. [Scene and assembly notes](QUIET_TENANT.md) cover the workshop, English performances and the separate Unreal project.
