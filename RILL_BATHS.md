@@ -39,9 +39,15 @@ After the payroll entry, the guide points to Mae in the type loft. You can still
 
 After the street filing, visit Rosa on the ground floor. Follow Nell to the lane gate using the service lift, then return to the counter. You can still visit Mae, inspect both notices and go back to the Kite between conversations. After the last choice, visit the gate and the bath entrance separately to hear both responses. Nell appears beside Rosa and at the lane gate according to the conversation stage. The browser and Unreal source use the same hall route and lift stops for Nell and Eli. She waits inside the car when he pauses. The car holds its doors while she boards or steps clear. You can interrupt the guide, turn back or reopen a save during the ride. Pre-escort saves place her at the destination. Her posture reflects who read the statement and whether Eli stayed.
 
+## Eleven Minutes
+
+After Nell returns upstairs, inspect the pool clock at the lane gate. Follow the ticket to a witness, the shift clock on the west quay and a second witness. Go back to the first person after deciding what to sign. The earlier ferry account and its audience change how people respond. You can leave the investigation at any stage and return later.
+
+Regenerate the native dialogue with `node makeMargin98.mjs`. Check with `node makeMargin98.mjs --check` and `node --test margin98_test.mjs`.
+
 ## Save compatibility
 
-Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. Eight-action saves resume at Kit. Eleven-action saves continue at the loft. Fourteen-action saves continue at the bath entrance. New saves keep up to seventeen actions in marginLog. Keep a separate export when returning to an older edition. Earlier versions reject paths longer than their own limit. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
+Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. Eight-action saves resume at Kit. Eleven-action saves continue at the loft. Fourteen-action saves continue at the bath entrance. Seventeen-action saves resume at the lane clock. New saves keep up to twenty-one actions in marginLog. Keep a separate export when returning to an older edition. Earlier versions reject paths longer than their own limit. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
 
 Regenerate the native response table with node makeMargin98.mjs after editing margin98 in blue98.mjs. Existing action codes must remain stable. Blue98_test.cpp exercises both invitations and round-trips each action prefix. Confirm keyboard focus, wrapping and imported art in the editor and the packaged game.
 

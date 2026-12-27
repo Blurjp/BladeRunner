@@ -1,4 +1,5 @@
 #pragma once
+#include <unordered_map>
 #include "Call97.h"
 
 namespace Blue98
@@ -124,12 +125,21 @@ namespace Margin98
 #include "Margin98.inl"
     };
     inline const State* Find(int Promise,const std::string& Log){
-        for(const auto& Entry:Entries)
-            if(Entry.Promise==Promise&&Log==Entry.Log)return &Entry;
-        return nullptr;
+        if(Promise<0||Promise>2)return nullptr;
+        struct Lookup {
+            std::unordered_map<std::string,const State*> ByPromise[3];
+            Lookup(){
+                for(const auto& Entry:Entries)
+                    ByPromise[Entry.Promise].emplace(Entry.Log,&Entry);
+            }
+        };
+        static const Lookup Index;
+        const auto& Bucket=Index.ByPromise[Promise];
+        const auto It=Bucket.find(Log);
+        return It==Bucket.end()?nullptr:It->second;
     }
     inline const State* Read(const Blue98::Run& Run,bool Wet=false){
-        if(!Run.Done()||Run.Margin.size()>17||Run.Margin.find_first_of("#~@!")!=std::string::npos)return nullptr;
+        if(!Run.Done()||Run.Margin.size()>21||Run.Margin.find_first_of("#~@!%")!=std::string::npos)return nullptr;
         const int Promise=Run.Current().Promise;
         const auto* Base=Find(Promise,Run.Margin.substr(0,8));
         if(!Base||Run.Margin.size()<8)return Base;
@@ -137,13 +147,19 @@ namespace Margin98
         if(!Boat||Run.Margin.size()<11)return Boat;
         const auto* Mill=Find(0,"@"+Run.Margin.substr(8,6));
         if(!Mill||Run.Margin.size()<14)return Mill;
-        return Find(0,"!"+Run.Margin.substr(11));
+        const auto* Hour=Find(0,"!"+Run.Margin.substr(11,6));
+        if(!Hour||Run.Margin.size()<18)return Hour;
+        return Find(Promise,"%"+Run.Margin.substr(6,2)+Run.Margin.substr(17));
     }
     inline const Panel* Inspect(const Blue98::Run& Run,int Site,bool Wet=false){
         const auto* StateNow=Read(Run,Wet);
         if(!StateNow)return nullptr;
         if(const auto* Row=StateNow->At(Site))return Row;
         if(Run.Margin.size()<8)return nullptr;
+        if(Run.Margin.size()>=18){
+            const auto* Hour=Find(0,"!"+Run.Margin.substr(11,6));
+            if(const auto* Row=Hour->At(Site))return Row;
+        }
         if(Run.Margin.size()>=14){
             const auto* Mill=Find(0,"@"+Run.Margin.substr(8,6));
             if(const auto* Row=Mill->At(Site))return Row;

@@ -74,12 +74,28 @@ test('In the Margin allows either search order and preserves privacy and custody
          assert.equal(margin98(p,talk).target,'rosa98')
          assert.equal(margin98(p,[...gate,place]),null)
          const pool=margin98(p,done,'lane98')
-         assert.ok(pool.done&&pool.actions.length===0)
+         assert.ok(!pool.done&&pool.actions[0][0]==='wind')
          assert.ok(pool.note.includes(place==='chair'?(voice==='read'?'write your bit':'catch'):(voice==='read'?'crossed out':'two voices')))
          assert.ok(margin98(p,done,'rosa98').note.includes(focus==='child'?'goggles':'ticket stub'))
          assert.equal(margin98(p,done,'mae98').note,resolved.note)
          assert.equal(margin98(p,done,'case98').note,margin98(p,filed,'case98').note)
          assert.equal(margin98(p,[...done,'chair']),null)
+         const stub=[...done,'wind'],lead=p.promise==='pilot'?'omar98':'june98',other=lead==='omar98'?'june98':'omar98'
+         assert.equal(margin98(p,stub).target,lead)
+         assert.equal(margin98(p,[...stub,'post']),null)
+         for(const prompt of ['tell','blind'])for(const dial of ['arrival','departure']){
+          const testimony=[...stub,prompt],mark=[...testimony,dial]
+          assert.equal(margin98(p,testimony).target,'clock97')
+          assert.equal(margin98(p,mark).target,other)
+          for(const sign of ['post','pocket']){
+           const end=[...mark,sign],again=margin98(p,end,lead)
+           assert.ok(again.done&&again.target===lead&&!again.actions.length)
+           assert.ok(again.note.includes(prompt==='tell'?'badly':'shoes'))
+           assert.ok(again.note.includes(sign==='post'?(end[7]==='share'?'reading room':'public board'):'saucer'))
+           assert.ok(margin98(p,end,'clock97').note.includes(dial==='arrival'?'transfer mark':'staff mark'))
+           assert.equal(margin98(p,[...end,sign]),null)
+          }
+         }
          count++
         }
        }

@@ -137,17 +137,17 @@ export function trace98(p,site){
 // A voluntary investigation after the filing. All progress is reconstructed
 // from a path of actions. Looking or travelling never spends an action.
 export function margin98(p,log=[],site='',wet=false){
- if(!Array.isArray(log)||log.length>17)return null
+ if(!Array.isArray(log)||log.length>21)return null
  if(!p?.done)return log.length?null:{active:false}
  const pilot=p.promise==='pilot',lead=pilot?'omar97':'june97',other=pilot?'june97':'omar97'
  const first=pilot?'light98':'lane98',last=pilot?'lane98':'light98'
  const a=pilot?'negative':'wax',b=pilot?'token':'label'
  const subject=pilot?'Omar':'June'
  const step=log.length
- const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial'],['child','pay'],['read','listen'],['chair','outside']]
+ const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial'],['child','pay'],['read','listen'],['chair','outside'],['wind'],['tell','blind'],['arrival','departure'],['post','pocket']]
  if(log.some((key,i)=>!routes[i].includes(key))||Object.keys(log).length!==step)return null
  const folded=log[3]==='turn',asked=log[4]==='press',lent=log[5]==='lend'
- const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','rosa98','lane98','rosa98','lane98'][step]
+ const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','rosa98','lane98','rosa98','lane98',pilot?'omar98':'june98','clock97',pilot?'june98':'omar98',pilot?'omar98':'june98'][step]
  const actions=[]
  const action=(key,caption)=>actions.push([key,caption])
  let note=''
@@ -288,6 +288,41 @@ export function margin98(p,log=[],site='',wet=false){
    }
   }
  }
- const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Mae has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Visit the lane gate and the bath counter separately.']
- return {active:true,target,note,actions,done:step===17,hint:clues[step],step}
+ if(step===17&&site==='lane98'){
+  note+=' Nell points to the clock. “You hear that? Something’s loose inside.”'
+  action('wind','Open the back of the pool clock')
+ }
+ if(step>=18){
+  const west=pilot?'omar98':'june98',east=pilot?'june98':'omar98'
+  const own=log[6]==='own',shared=log[7]==='share',told=log[18]==='tell',arrive=log[19]==='arrival',posted=log[20]==='post'
+  const witness=pilot?'Omar':'June',second=pilot?'June':'Omar'
+  const detail=pilot?'yellow seat':'blue thread'
+  if(site==='lane98')note='The clock keeps good time without the luggage stub. In the dust on its back someone has written a subtraction sum. Eleven minutes.'
+  if(site===west){
+   if(step===18){
+    note='Inside the clock was half a left-luggage ticket. The hole fits over ELI on the swimming card. '+(pilot?'Omar tries the edge against his thumbnail. “I punched hundreds of these.”':'June holds it up to the seam of your coat. “I kept the half you were meant to keep.”')+' '+(own?'You remember the '+detail+'. Or you remember saying it.':'You have kept the '+detail+' out of your account of what you remember.')
+    action('tell','Tell '+witness+' about the '+detail+' before asking')
+    action('blind','Ask what was on the steps. Give no details')
+   }else if(step<21)note=(told?'“Yes, the '+detail+'. That sounds right.” '+witness+' watches you for approval.':'“A pair of shoes. Still tied together. Somebody had put them out to dry.”')+' The shift clock on the west quay still takes these tickets.'
+   else{
+    note=posted?(shared?'There are three corrections in the reading room already. Somebody has underlined the word “remember” until the paper split.':'Your signed correction is on the public board. '+witness+' has covered the names underneath with a strip of cloth.'):'The envelope is still shut. '+witness+' puts a saucer over it when the tea arrives.'
+    note+=told?' “I could see how badly you needed me to say yes. I’m sorry I did.”':' “I left something out. One of those shoes was mine.”'
+    note+=arrive?' A bell rings eleven minutes early.':' On the landing a woman takes off one shoe to climb the stairs.'
+   }
+  }else if(site==='clock97'&&step>=19){
+   if(step===19){
+    note=(told?witness+' repeated your words about the '+detail+'.':'Without prompting, '+witness+' described two shoes tied together.')+' The luggage stub has two vacant boxes. One press will flatten the old embossing. The tide ledger puts the last arrival eleven minutes before the first departure.'
+    action('arrival','Align the stub with the arrival register')
+    action('departure','Align it with the departure register')
+   }else note=arrive?'The punch has exposed a transfer mark. A child came ashore before the crew signed in.':'The punch has exposed a staff mark. A child was counted in the crew going out.'
+  }else if(site===east&&step>=20){
+   if(step===20){
+    note=(arrive?'“You were already here when I came to meet the boat.”':'“They counted you as crew because there was no fare left.”')+' '+second+' folds the stub along an old crease. '+(shared?'“Children have been copying your account into their schoolbooks.”':'“You asked us to keep this between us.”')+' The amendment has room for your name alone.'
+    action('post','Sign a public correction. Keep both witnesses anonymous')
+    action('pocket','Seal my account for the family. Leave the ledger alone')
+   }else note=posted?'“I’m glad you used your own name.” '+second+' has cut the address off the bottom.':'“Will you still come round on Sunday if we never open it?”'
+  }
+ }
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Mae has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Eleven Minutes   /   Check the clock at the lane gate.','Take the luggage stub to '+(pilot?'Omar at Rill Baths.':'June at the night press.'),'Check the shift clock on the west quay.','Bring the result to '+(pilot?'June at the night press.':'Omar at Rill Baths.'),'Revisit '+(pilot?'Omar at the baths.':'June at the press.')]
+ return {active:true,target,note,actions,done:step===21,hint:clues[step],step}
 }

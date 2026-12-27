@@ -429,7 +429,7 @@ namespace
         const auto& BathCase=Story.Towel;
         if(Story.Rill.Ready()&&!Story.Rill.Done())return RillBase98+Story.Rill.NextSite();
         if(const auto* Trail=Margin98::Read(Story.Rill)){
-            if(Story.Rill.Margin.size()<17||Trail->Target!=Here)return Trail->Target;
+            if(Story.Rill.Margin.size()<21||Trail->Target!=Here)return Trail->Target;
         }
         if(Here==RillBase98+4&&Story.Rill.Done())
             return SoundBase97+(Story.Rill.Current().Promise==2?1:0);
@@ -1419,7 +1419,7 @@ void AGannetVisitor::Aim()
                 At=Target+FVector(0.,98.,3.);
                 Fov=bHide?54.f:68.f;
             }else if(Tower->Reading98==7&&Tower->Towels.Rill.Done()&&
-                    (Tower->Towels.Rill.Margin.size()==15||Tower->Towels.Rill.Margin.size()==17)){
+                    (Tower->Towels.Rill.Margin.size()==15||Tower->Towels.Rill.Margin.size()>=17)){
                 Target=Print98::Origin()+FVector(Print98::Xs[7]-(bHide?101.:36.),-1080.,Print98::Rise+143.);
                 At=Target+FVector(0.,236.,12.);
                 Fov=bHide?62.f:82.f;
@@ -1950,7 +1950,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     Proof98.Done()&&Proof98.Margin.size()>=14?(Proof98.Margin[13]=='T'?3:Proof98.Margin[11]=='E'?1:2):0,
                     Proof98.Done()&&Proof98.Margin.size()>=14?(Proof98.Margin[12]=='M'?1:2):0,
                     Proof98.Done()&&Proof98.Margin.size()>=15?(Proof98.Margin[14]=='B'?1:2):0,
-                    Proof98.Done()&&Proof98.Margin.size()>=14?int(Proof98.Margin.size())-13:0,
+                    Proof98.Done()&&Proof98.Margin.size()>=14?FMath::Min(4,int(Proof98.Margin.size())-13):0,
                     Proof98.Margin.size()>=16&&Proof98.Margin[15]=='R',
                     Proof98.Margin.size()>=17&&Proof98.Margin[16]=='C',Transit87.escortPose98());
             }else Tower->RillScene.Hide();
@@ -2532,7 +2532,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 if(Proof98.Done()){
                     const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
                     if(Pick&&Margin98::Choose(Proof98,RillBase98+Site,Pick)){
-                        if(Proof98.Margin.size()>=15)Transit87.startEscort98(int(Proof98.Margin.size()));
+                        if(Proof98.Margin.size()>=15&&Proof98.Margin.size()<=17)Transit87.startEscort98(int(Proof98.Margin.size()));
                         Tower->Reading98=-1;bOpen=false;
                         if(const auto* Trail=Margin98::Read(Proof98)){Message=Trail->Hint;Hold=4.;}
                         BusScene();WriteCase();Aim();return;
@@ -4303,7 +4303,7 @@ void AGannetOverlay::DrawHUD()
                 TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
             if(Clue&&Clue->Options[0].Code){
-                Put(A+25,B+322,Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
+                Put(A+25,B+322,Proof98.Margin.size()>=17?TEXT("ELEVEN MINUTES"):Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
                 for(int J=0;J<2;++J)if(Clue->Options[J].Code){
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
@@ -4382,7 +4382,7 @@ void AGannetOverlay::DrawHUD()
             }else Put(A+25,B+547,TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
             if(Clue&&Clue->Options[0].Code){
-                Put(A+25,B+322,Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
+                Put(A+25,B+322,Proof98.Margin.size()>=17?TEXT("ELEVEN MINUTES"):Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
                 for(int J=0;J<2;++J)if(Clue->Options[J].Code){
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
