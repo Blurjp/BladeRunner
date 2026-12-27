@@ -23,13 +23,28 @@ test('In the Margin allows either search order and preserves privacy and custody
      assert.equal(margin98({...p,done:false},log),null)
     }
     const end=margin98(p,log,lead)
-    assert.ok(end.done&&end.note.includes(give==='lend'?'lining':'receipt'))
+    assert.ok(!end.done&&end.actions.length===2&&end.note.includes(give==='lend'?'lining':'receipt'))
     assert.ok(end.note.includes(pilot?(voice==='press'?'cord':'good ear'):(voice==='press'?'Mr. Eli':'chairs')))
     assert.equal(margin98(p,[...log,'seal']),null)
     assert.equal(margin98(p,[log[0],log[1],log[1]]),null)
     assert.equal(margin98({...p,promise:pilot?'locker':'pilot'},log),null)
-    count++
+    for(const memory of ['own','borrow'])for(const access of ['share','private']){
+     const written=[...log,memory],path=[...written,access]
+     const hand=margin98(p,written,other)
+     assert.equal(hand.actions.length,2)
+     assert.equal(hand.target,other)
+     assert.equal(margin98(p,written,lead).actions.length,0)
+     assert.equal(margin98(p,[...log,access]),null)
+     assert.equal(margin98(p,[...written,memory]),null)
+     const after=margin98(p,path,lead)
+     assert.ok(after.done&&after.target===lead&&!after.actions.length)
+     assert.ok(after.note.includes(access==='share'?(pilot?'yellow seats':'green'):(pilot?'sleeve':'cup')))
+     assert.equal(margin98(p,path,'proof98').note,margin98(p,log,'proof98').note)
+     assert.ok(margin98(p,path,other).note)
+     assert.equal(margin98(p,[...path,access]),null)
+     count++
+    }
    }
  }
- assert.equal(count,32)
+ assert.equal(count,128)
 })

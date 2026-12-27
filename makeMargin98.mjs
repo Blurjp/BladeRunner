@@ -1,6 +1,6 @@
 import {margin98} from './blue98.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
-const codes={fare:'F',keys:'K',negative:'N',wax:'W',token:'T',label:'L',turn:'R',hold:'H',press:'P',wait:'Q',lend:'G',seal:'S'}
+const codes={fare:'F',keys:'K',negative:'N',wax:'W',token:'T',label:'L',turn:'R',hold:'H',press:'P',wait:'Q',lend:'G',seal:'S',own:'O',borrow:'B',share:'A',private:'V'}
 const stops={june97:76,omar97:77,proof98:86,light98:89,lane98:91}
 const text=s=>'TEXT('+JSON.stringify(s)+')'
 const rows=[]

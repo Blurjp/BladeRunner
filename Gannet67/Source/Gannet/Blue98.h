@@ -124,7 +124,7 @@ namespace Margin98
 #include "Margin98.inl"
     };
     inline const State* Read(const Blue98::Run& Run){
-        if(!Run.Done()||Run.Margin.size()>6)return nullptr;
+        if(!Run.Done()||Run.Margin.size()>8)return nullptr;
         for(const auto& Entry:Entries)
             if(Entry.Promise==Run.Current().Promise&&Run.Margin==Entry.Log)return &Entry;
         return nullptr;

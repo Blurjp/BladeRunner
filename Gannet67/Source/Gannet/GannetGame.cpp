@@ -428,7 +428,7 @@ namespace
         const auto& BathCase=Story.Towel;
         if(Story.Rill.Ready()&&!Story.Rill.Done())return RillBase98+Story.Rill.NextSite();
         if(const auto* Trail=Margin98::Read(Story.Rill)){
-            if(Story.Rill.Margin.size()<6||Trail->Target!=Here)return Trail->Target;
+            if(Story.Rill.Margin.size()<8||Trail->Target!=Here)return Trail->Target;
         }
         if(Here==RillBase98+4&&Story.Rill.Done())
             return SoundBase97+(Story.Rill.Current().Promise==2?1:0);
@@ -1932,7 +1932,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 Tower->RillScene.Update(Elapsed,Site98,Dial98,!bMorning,Transit87.rillLevel,
                     Transit87.rillHeight,Transit87.rillGate,P98?P98->Decision:0,P98?P98->Side:0,
                     CallSheet97.Ready()?CallSheet97.Current().Decision:0,
-                    Proof98.Done()&&Proof98.Margin.size()==6?(Proof98.Margin.back()=='S'?2:1):0);
+                    Proof98.Done()&&Proof98.Margin.size()>=6?(Proof98.Margin[5]=='S'?2:1):0);
             }else Tower->RillScene.Hide();
         }
         if(Tower->SoundBuilt){

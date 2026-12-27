@@ -137,17 +137,17 @@ export function trace98(p,site){
 // A voluntary investigation after the filing. All progress is reconstructed
 // from a path of actions. Looking or travelling never spends an action.
 export function margin98(p,log=[],site=''){
- if(!Array.isArray(log)||log.length>6)return null
+ if(!Array.isArray(log)||log.length>8)return null
  if(!p?.done)return log.length?null:{active:false}
  const pilot=p.promise==='pilot',lead=pilot?'omar97':'june97',other=pilot?'june97':'omar97'
  const first=pilot?'light98':'lane98',last=pilot?'lane98':'light98'
  const a=pilot?'negative':'wax',b=pilot?'token':'label'
  const subject=pilot?'Omar':'June'
  const step=log.length
- const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal']]
+ const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private']]
  if(log.some((key,i)=>!routes[i].includes(key))||Object.keys(log).length!==step)return null
  const folded=log[3]==='turn',asked=log[4]==='press',lent=log[5]==='lend'
- const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead][step]
+ const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,lead][step]
  const actions=[]
  const action=(key,caption)=>actions.push([key,caption])
  let note=''
@@ -170,17 +170,37 @@ export function margin98(p,log=[],site=''){
   note=pilot?(asked?'June plays the tape once. “He says he carried a portrait. Did you ask him what he carried it in?”':'“He sent me the frame to mend,” June says. “There was a little money inside. Exact fare for the crossing.”'):(asked?'Omar listens to June say her pay number. “She gave up her wage to keep a return address. Don’t give that office her voice too.”':'Omar hands you an unposted letter. “She wrote to you on paydays. I used to watch her decide against the stamp.”')
   action('lend','Give the only tracing to the family. Keep no copy')
   action('seal','Seal the tracing at the press. Keep it available to the inquiry')
- }else if(step===6){
+ }else if(step>=6){
+  const own=log[6]==='own',shared=log[7]==='share'
+  const listener=pilot?'June':'Omar'
+  const memory=pilot?'My cheek stuck to the yellow seat. I had to peel it off.':'There was a blue thread caught under the stamp. I pulled it out with my teeth.'
+  const doubt=pilot?'I know the yellow seat from the picture. I can’t put myself in it.':'I know the blue thread from June’s letters. I can’t remember opening one.'
   if(site===lead){
    note=pilot?(asked?'Omar slips the recorder into your hand, holding it by the cord. “Next time you need a witness, send a letter.”':'Omar offers you his good ear. “Tell me what you remember about the boat. Start wherever you can.”'):(asked?'June addresses you as Mr. Eli. She has never done that before.':'June closes the distance between your chairs. “You can read the first one. I remember it by heart.”')
    note+=lent?' Your fingers find the tear in your coat lining where you used to hide the tracing.':' The receipt has a second signature. It is still wet.'
+   if(step===6){
+    note+=' '+(pilot?'He turns the photograph over. “What colour was the seat?”':'She lays an envelope face down. “What did you do with the thread?”')
+    action('own',pilot?'“My cheek stuck to that yellow seat.”':'“I pulled it out with my teeth.”')
+    action('borrow',pilot?'“I only know the seat from the picture.”':'“I know it from the letters.”')
+   }else if(step===7){
+    note=subject+' writes down your exact words. “Read this to '+listener+'. If I go over there, I’ll finish it for you.”'
+   }else{
+    note=pilot?(shared?'Omar has pinned your words low on the cabin wall. A child has drawn six yellow seats underneath. “She wants to know which one.”':'Omar clears the seat beside him with his sleeve. For one crossing he lets somebody else call the stops.'):(shared?'June has put your words on the bottom shelf. A small hand has added a question in green. “Did you ever write back?”':'June sets a second cup beside the first. She has taken the name card off your chair.')
+    note+=own?(asked?' “I still want my voice back,” '+subject+' says.':' “I remember it differently. Will you stay while I try?”'):(asked?' “You left room for doubt in yours. Will you do that for mine?”':' “That was the bit I was afraid to say.”')
+   }
   }else if(site==='proof98'){
    const trace=pilot?(folded?'a rectangle the size of the frame':'a cross where the boy’s ear would be'):(folded?'the last three letters of SENDER, backwards':'the first two digits of June’s pay number')
    note=lent?'The clip swings over a clean sheet. In the dented wood below it you can feel '+trace+'.':'One corner of your sealed envelope has curled up. On the flap someone has pencilled '+trace+'.'
    note+=asked?' On the tape, just before your question, '+subject+' takes a breath. You hear yourself talk over it.':' You remember the sound of the room after you switched off the tape. A spoon going round and round an empty cup.'
   }
-  else if(site===other)note=lent?'“I’ll keep it where the children can get at it. It belongs to them too.”':'“I want a receipt too. I’ve seen things go missing here.”'
+  else if(site===other&&step===7){
+   note='You read aloud. “'+(own?memory:doubt)+'” '+(pilot?'June':'Omar')+' smooths the page. '+(own?'“By next winter every child on this quay will remember that too.”':'“I spent years getting them to believe us. They’ll hear that one sentence and forget the rest.”')+' “Who gets to read it?”'
+   action('share','Put my signed account in the children’s reading room')
+   action('private','Keep this between the three of us')
+  }else if(site===other&&step===8){
+   note=shared?(own?'“They keep asking me if I was there too.” '+listener+' has borrowed a pencil.':'“One of them wrote ‘I don’t know’ on the school form today. I let it stand.”'):(lent?'Your words are gone from the table. The family still has the tracing.':'“I kept our page out of the file. The office still has the tracing.”')
+  }else if(site===other)note=lent?'“I’ll keep it where the children can get at it. It belongs to them too.”':'“I want a receipt too. I’ve seen things go missing here.”'
  }
- const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.']
- return {active:true,target,note,actions,done:step===6,hint:clues[step],step}
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','Return to '+subject+' to see what became of your words.']
+ return {active:true,target,note,actions,done:step===8,hint:clues[step],step}
 }

@@ -91,7 +91,7 @@ namespace
             assert(N.Log==Run.Log&&N.Id==Run.Id);
             ExploreMargin(Next);
         }
-        if(Run.Margin.size()==6){
+        if(Run.Margin.size()==8){
             assert(!Count&&Stage->At(Stage->Target)->Note&&Stage->At(86)->Note);
             ++MarginEnds;
         }else assert(Count>0&&Stage->At(Stage->Target)->Options[0].Code);
@@ -289,7 +289,7 @@ namespace
             assert(Blue98::Restore(R.Story.Spindle,History,Branch.Story.Rill));
             const int LastCount=MarginEnds;
             ExploreMargin(Branch);
-            assert(MarginEnds-LastCount==16);
+            assert(MarginEnds-LastCount==64);
         }
         for(int I:{0,1}){
             Move(R.Bus,76+I);
