@@ -170,7 +170,10 @@ namespace Harbour81
             Tag(Wharf,{13321,-29,74},TEXT("NO. 14"),13.f);
             // Cab 119 opens a two metre gap in the wharf railing.
             Rail({11871,1181,0},{12278,1181,0},3);
-            Rail({12502,1181,0},{13230,1181,0},5);
+            Rail({12502,1181,0},{12704,1181,0},2);
+            // Open the two rails to the hospital bridge. Keep the listening
+            // post on solid rail and give its visitor room beside the bollard.
+            Rail({12966,1181,0},{13230,1181,0},2);
             for(int X:{12100,13070}){
                 Post(Wharf,Black,{double(X),1040,17},59,34);
                 Post(Wharf,Orange,{double(X),1040,40},40,37);
@@ -230,14 +233,14 @@ namespace Harbour81
             }
             // Listening box carried by the handrail. Three contacts are
             // distinct both in silhouette and in the HUD for silent play.
-            Add(Wharf,Teal,{12900,1188,133},{115,29,66});
-            Add(Wharf,Bronze,{12900,1173,133},{108,5,60});
-            Add(Wharf,Black,{12900,1170,133},{103,3,56});
-            Add(Wharf,Slate,{12900,1180,168},{126,52,5});
-            Tag(Wharf,{12900,1167,155},TEXT("SHORE    /    06"),7);
+            Add(Wharf,Teal,{13147,1188,133},{115,29,66});
+            Add(Wharf,Bronze,{13147,1173,133},{108,5,60});
+            Add(Wharf,Black,{13147,1170,133},{103,3,56});
+            Add(Wharf,Slate,{13147,1180,168},{126,52,5});
+            Tag(Wharf,{13147,1167,155},TEXT("SHORE    /    06"),7);
             const TCHAR* Names[]={TEXT("KEEL"),TEXT("BELL"),TEXT("VOICE")};
             for(int I=0;I<3;++I){
-                const double X=12868.+I*32.;
+                const double X=13115.+I*32.;
                 for(int Ring=0;Ring<3;++Ring)Add(Wharf,Ring==1?Black:Brass,{X,1167.-Ring*1.6,134},
                     {22.-Ring*4.,22.-Ring*4.,3.1},FRotator(0,0,90),true);
                 Add(Wharf,I==1?Orange:Teal,{X,1160,134},{4,9,14},FRotator(I*27.-34.,0,0));
@@ -323,7 +326,7 @@ namespace Harbour81
         void Update(double Seconds,double X,double Y,bool OnFootAtStreet,int Decision,int Band,bool Listening,bool Dial)
         {
             if(!ClusterRoot[Wharf])return;
-            const bool Close=OnFootAtStreet&&std::abs(X-12900.)<225.&&std::abs(Y-995.)<210.;
+            const bool Close=OnFootAtStreet&&std::abs(X-13147.)<225.&&std::abs(Y-995.)<210.;
             const int Next=Listening&&Dial&&Close&&Band>=0&&Band<3?Band:-1;
             if(Selected!=Next){
                 Selected=Next;

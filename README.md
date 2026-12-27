@@ -1,3 +1,11 @@
+# The Ebb Line | The Second Cup · V86
+
+The last bus stopped running years ago. At two every morning, the children on Ward Six still wait for it. Follow a telephone line through a three-floor hospital in a case that remembers what you did at the school.
+
+Download the raw [The_Second_Cup.html](play/The_Second_Cup.html) and open it locally. Press B then S then G. In Unreal Editor use Play, then X then S then G. See [controls and build instructions](SECOND_CUP.md) and the [OpenCode handoff](OpenCode_Second_Cup.txt).
+
+## Earlier releases
+
 # The Ebb Line | The Roll Call · V85
 
 The last school boat has charged two fares for the same seat. Travel with Irene Moss, walk around the cabin while underway and visit Ruth Avery’s classroom across the water.

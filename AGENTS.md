@@ -1,3 +1,9 @@
+# The Ebb Line | The Second Cup · V86
+
+Start with [SECOND_CUP.md](SECOND_CUP.md) and [OpenCode_Second_Cup.txt](OpenCode_Second_Cup.txt). Continue the existing Unreal project in Gannet67/Gannet.uproject. Keep the browser implementation in sync. Preserve English text, saved reply indices, both save slots and local changes. Edit relief86.mjs, regenerate via node makeRelief86.mjs and check the table. Run test:relief, check:native-story, test:city, check:preview and the C++ tests. Verify service lift travel, recording selection, access, the landing and the older routes in PIE. Earlier guides cover older assets and builds.
+
+## Earlier releases
+
 # The Ebb Line | The Roll Call · V85
 
 Read [ROLL_CALL.md](ROLL_CALL.md) and [OpenCode_Roll_Call.txt](OpenCode_Roll_Call.txt) first. Use Gannet67/Gannet.uproject as the main project. Preserve local changes, both save slots, previous chapters and English player-facing text. Edit manifest85.mjs and run node makeManifest85.mjs to regenerate the native table. Keep numeric reply positions stable. Run test:manifest, check:native-story, test:city, check:preview and the C++ tests. Verify the physical crossing and the tower route in PIE. Older guides cover earlier versions and assets.

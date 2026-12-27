@@ -21,7 +21,7 @@ namespace Sounding81
     inline constexpr Sunday73::Place Stops[]={
         {{7120.,280.},0,TEXT("East Steps   /   Grace Palmer")},
         {{7315.,280.},0,TEXT("East Steps   /   Anna Palmer")},
-        {{12900.,995.},0,TEXT("East Quay   /   Listening post")}
+        {{13147.,995.},0,TEXT("East Quay   /   Listening post")}
     };
     inline const Sunday73::Place& Stop(int Site){return Stops[Site];}
     inline int Near(Sunday73::Point P,int Floor,bool Riding,bool Driving)

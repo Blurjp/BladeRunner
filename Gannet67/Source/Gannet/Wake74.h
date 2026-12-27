@@ -1,6 +1,7 @@
 #pragma once
 #include "Towels74.h"
 #include "Crossing85.h"
+#include "Ward86.h"
 #include "CaseJournal73.h"
 #include "Transit74.h"
 #include "Lift72.h"
@@ -13,6 +14,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Relief86.case"),TEXT("Relief86.sample")},
         {TEXT("Manifest85.case"),TEXT("Manifest85.sample")},
         {TEXT("Passenger84.case"),TEXT("Passenger84.sample")},
         {TEXT("Visitor83.case"),TEXT("Visitor83.sample")},
@@ -49,6 +51,8 @@ namespace Wake74
         double Heading=90;
         bool Afloat=false;
         Crossing85::State Crossing;
+        bool Indoors=false;
+        Ward86::State Ward;
     };
 
     inline std::string Footer(const std::string& S)
@@ -123,7 +127,10 @@ namespace Wake74
         const bool Tailoring=Cuff<Mark;
         const auto List=Tailoring?S.find('.',Cuff+1):std::string::npos;
         const bool Calling=List<Mark;
-        if(Calling&&List+1>=Mark)return false;
+        const auto Rounds=Calling?S.find('.',List+1):std::string::npos;
+        const bool OnDuty=Rounds<Mark;
+        if(OnDuty&&Rounds+1>=Mark)return false;
+        if(Calling&&List+1>=(OnDuty?Rounds:Mark))return false;
         if(Tailoring&&Cuff+1>=(Calling?List:Mark))return false;
         if(Visiting&&Door+1>=(Tailoring?Cuff:Mark))return false;
         if(Posted&&Address+1>=(Visiting?Door:Mark))return false;
@@ -174,21 +181,30 @@ namespace Wake74
         const auto PassengerLog=Tailoring?S.substr(Cuff+1,(Calling?List:Mark)-Cuff-1):std::string{};
         if(!Passenger84::Restore(R.Story.Visitor,PassengerLog,R.Story.Passenger))return false;
         if(Calling&&!R.Story.Passenger.Done())return false;
-        const auto ManifestLog=Calling?S.substr(List+1,Mark-List-1):std::string{};
+        const auto ManifestLog=Calling?S.substr(List+1,(OnDuty?Rounds:Mark)-List-1):std::string{};
         if(!Manifest85::Restore(R.Story.Passenger,ManifestLog,R.Story.Manifest))return false;
+        if(OnDuty&&!R.Story.Manifest.Done())return false;
+        const auto ReliefLog=OnDuty?S.substr(Rounds+1,Mark-Rounds-1):std::string{};
+        if(!Relief86::Restore(R.Story.Manifest,ReliefLog,R.Story.Relief))return false;
+        R.Ward.access=R.Story.Relief.Ready()&&R.Story.Relief.Current().Access;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
         R.Morning=S[Mark+3]=='1';R.Front=S[Mark+4]=='1';
         const auto Water=S.find('~',Mark+55);
+        const auto Hospital=S.find('+',Mark+55);
         R.Afloat=Water!=std::string::npos;
+        R.Indoors=Hospital!=std::string::npos;
+        if(R.Indoors&&(R.Afloat||Hospital>=Last-1||!R.Ward.load(S.substr(Hospital+1,Last-Hospital-2))))return false;
         if(R.Afloat&&(Water>=Last-1||!R.Crossing.load(S.substr(Water+1,Last-Water-2))))return false;
         const int Floor=S[Mark+5]-'0';
         if(!ReadNumber(S,Mark+6,R.Feet.X)||!ReadNumber(S,Mark+22,R.Feet.Y)||
            !ReadNumber(S,Mark+38,R.Heading)||std::abs(R.Heading)>361||
-           S[Mark+54]!='/'||!Transit74::Decode(S.substr(Mark+55,(R.Afloat?Water:Last-1)-Mark-55),R.Car,R.Driving))return false;
+           S[Mark+54]!='/'||!Transit74::Decode(S.substr(Mark+55,(R.Afloat?Water:R.Indoors?Hospital:Last-1)-Mark-55),R.Car,R.Driving))return false;
         if(R.Afloat&&(R.Driving||Floor||R.Feet.X!=Manifest85::Berth.X||
            R.Feet.Y!=Manifest85::Berth.Y||R.Crossing.exit))return false;
+        if(R.Indoors&&(R.Driving||Floor||R.Feet.X!=Relief86::Berth.X||
+           R.Feet.Y!=Relief86::Berth.Y||R.Ward.exit))return false;
         R.Lift.NellPresent=NellPresent&&!R.Story.Leaving();
         if(R.Driving){
             if(Floor||R.Feet.X!=0||R.Feet.Y!=0)return false;
@@ -260,12 +276,21 @@ namespace Wake74
                 if(!R.Story.Passenger.Done()||!R.Story.Manifest.Ready()||R.Story.Passenger.Log.empty())return {};
                 S+="."+R.Story.Manifest.Log;
             }
+            if(!R.Story.Relief.Log.empty()){
+                if(!R.Story.Manifest.Done()||!R.Story.Relief.Ready()||R.Story.Manifest.Log.empty())return {};
+                S+="."+R.Story.Relief.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
             for(double V:{R.Driving?0.:R.Feet.X,R.Driving?0.:R.Feet.Y,std::remainder(R.Heading,360.)})
                 Transit74::Detail::Append(S,Transit74::Detail::Bits(V),16);
             S+="/"+Car;
+            if(R.Indoors){
+                const auto WardState=R.Ward.save();
+                if(R.Afloat||WardState.empty()||R.Ward.exit)return {};
+                S+="+"+WardState;
+            }
             if(R.Afloat){
                 const auto Crossing=R.Crossing.save();
                 if(Crossing.empty()||R.Crossing.exit)return {};
@@ -298,6 +323,9 @@ namespace Wake74
            (R.Story.Passenger.Ready()&&Back.Story.Passenger.Id!=R.Story.Passenger.Id)||
            Back.Story.Manifest.Log!=R.Story.Manifest.Log||
            (R.Story.Manifest.Ready()&&Back.Story.Manifest.Id!=R.Story.Manifest.Id)||
+           Back.Story.Relief.Log!=R.Story.Relief.Log||
+           (R.Story.Relief.Ready()&&Back.Story.Relief.Id!=R.Story.Relief.Id)||
+           Back.Indoors!=R.Indoors||(R.Indoors&&Back.Ward.save()!=R.Ward.save())||
            Back.Afloat!=R.Afloat||(R.Afloat&&Back.Crossing.save()!=R.Crossing.save()))return {};
         return S;
     }

@@ -10,7 +10,7 @@ namespace
 {
     using namespace Lift72;
     struct Site { Point At; int Level; };
-    constexpr Site Post{{12900.,995.},0};
+    constexpr Site Post{{13147.,995.},0};
     constexpr Site Visits[]={
         {{7120.,280.},0},{{7315.,280.},0},{{-6900.,-2330.},0},
         {{-3335.,-2767.},1},{{-3335.,267.},2}
@@ -115,7 +115,7 @@ namespace
         Point P=Post.At;
         const Car D;
         for(const auto& At:{Point{13200.,1150.},Point{13070.,985.},Point{13070.,1095.},
-                            Point{11900.,1040.},Point{12155.,1040.},Point{12045.,1040.},Post.At})
+                            Point{12835.,1079.},Point{12390.,1079.},Point{11900.,1040.},Point{12155.,1040.},Point{12045.,1040.},Post.At})
             Walk(S,P,{At,0},D,.053,false,0.);
         // A valid pier checkpoint cannot become a driving position or a lift stop.
         Car NearEnd;

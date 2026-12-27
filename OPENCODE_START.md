@@ -1,3 +1,9 @@
+# The Ebb Line | The Second Cup · V86
+
+Use [OpenCode_Second_Cup.txt](OpenCode_Second_Cup.txt) and the [V86 build guide](SECOND_CUP.md). Check the second-cup branch or compatible newer local work. Build and test GannetEditor Win64 Development before extending the case.
+
+## Earlier releases
+
 # The Ebb Line | The Roll Call · V85
 
 Use the [OpenCode prompt](OpenCode_Roll_Call.txt) and [Windows build guide](ROLL_CALL.md). Begin with roll-call or compatible newer code. Preserve local work. Start with the GannetEditor native build.

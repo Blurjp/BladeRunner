@@ -3,7 +3,7 @@
 import {outcomes85,promises85} from './manifest85.mjs'
 export const title86='The Second Cup'
 export const sites86=['ledger86','dispatch86','chart86','radio86','urn86','laundry86']
-export const stops86=Object.fromEntries(['Admissions · Night desk','Admissions · Dispatch','Ward Six · Porter’s chart','Ward Six · Bedside set','Night Service · Tea kitchen','Night Service · Laundry'].map((name,i)=>[sites86[i],[name,207,23.36,0]]))
+export const stops86=Object.fromEntries(['Admissions · Night desk','Admissions · Dispatch','Ward Six · Porter’s chart','Ward Six · Bedside set','Night Service · Tea kitchen','Night Service · Laundry'].map((name,i)=>[sites86[i],[name,205.7,23.36,0]]))
 export const windows86=['CALL','ROOM','LINE']
 export const outcomes86=['bed','relief','claim','share']
 export const promises86=['ring','knock']
