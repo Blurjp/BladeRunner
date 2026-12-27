@@ -10,7 +10,7 @@ if not exist "%APP%" (
  exit /b 2
 )
 if not exist "%~dp0Binaries\Win64\UnrealEditor-Gannet.dll" (
- echo Run BuildEditor.bat and import all 33 meshes and the audio first.
+ echo Run BuildEditor.bat and import the 37 meshes and 17 audio assets from the V75 kit first.
  exit /b 3
 )
 echo Wait for shaders to finish, then press B to record three camera passes.

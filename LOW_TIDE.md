@@ -27,6 +27,7 @@ npm.cmd run build
 npm.cmd run check
 npm.cmd run check:native-story
 npm.cmd run test:cinema
+npm.cmd run test:city
 npm.cmd test
 node makeCinemaPreview76.mjs --check
 ```

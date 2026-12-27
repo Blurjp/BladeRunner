@@ -17,6 +17,7 @@
     "check:v73": "node packSunday73.mjs --check && node packSunday73.mjs --wren --check",
     "build:v75": "node packWorks75.mjs && node packWorks75.mjs --wren",
     "check:v75": "node packWorks75.mjs --check && node packWorks75.mjs --wren --check",
-    "test:cinema": "node --test house76_story_test.mjs low_tide76_test.mjs house76_controls_test.mjs"
+    "test:cinema": "node --test house76_story_test.mjs low_tide76_test.mjs house76_controls_test.mjs",
+    "test:city": "node testCinemaPreview76.mjs"
   }
 }
