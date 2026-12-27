@@ -1,4 +1,8 @@
-# The Ebb Line | The Third Weight · V75
+# The Ebb Line | The House Light · V76
+
+Read [LOW_TIDE.md](../LOW_TIDE.md) for native sample controls and the standalone Stage76_test.cpp check. This version uses the V75 exports and import_works75.py. It adds an outdoor screening, a new case graph, and separate sample and campaign slots. Use X then Y for a sample after the import and Play. An actual Unreal build and playtest are pending.
+
+## V75 setup and earlier controls
 
 Unreal Engine 5.4 C++ investigation project. Five connected cases, two optional follow-ups and an after-hours call take place along 210 metres of Bell Road. The bakery, laundry and shoe shop share the street with two working tower lobbies, six furnished upper rooms and the East Span. West Pier Lift Works opens across the road from the baths. The remaining facades are scenery. The browser edition is a separate game build.
 

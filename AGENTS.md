@@ -1,10 +1,10 @@
+# The Ebb Line | V76
+
+Read LOW_TIDE.md and OpenCode_Low_Tide.txt first. Use Gannet67/Gannet.uproject and the V75 asset kit. The browser scene starts in market76.mjs and lens76.mjs. The native street performance uses Stage76.h. Preserve both versions, the earlier story and the save formats. All player-facing language is English. The notes below document the inherited V75 baseline. The current build commands use V76 by default.
+
 # The Ebb Line | Developer handoff
 
 Open the directory containing this file and package.json in OpenCode. Read OPENCODE_START.md for the local handoff. Gannet67 is the primary Unreal Engine 5.4 C++ project, now V75 with The Third Weight, Two Towels and Quiet Hours. The separate offline browser edition also includes these cases. Read THIRD_WEIGHT.md before playtesting. Keep player-facing text, characters, voices and signage in English. Preserve existing story and save compatibility.
-
-## House Light story branch
-
-Read HOUSE_LIGHT_STORY.md and OpenCode_House_Light_Story.txt first when working on the cinema. The main game and its importer remain V75 here. This branch also has the complete new narrative and a standalone illustrated story. Keep existing local 3D work separate and inspect it before merging. Run the extra story tests before changing dialogue or replay ordering.
 
 ## Start on Windows
 

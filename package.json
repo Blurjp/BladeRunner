@@ -7,13 +7,16 @@
   },
   "private": true,
   "scripts": {
-    "build": "node packWorks75.mjs && node packWorks75.mjs --wren",
-    "check": "node packWorks75.mjs --check && node packWorks75.mjs --wren --check",
+    "build": "node packHouse76.mjs && node packHouse76.mjs --wren",
+    "check": "node packHouse76.mjs --check && node packHouse76.mjs --wren --check",
     "test": "node verify-dev.mjs",
-    "build:native-story": "node makeBeacon72.mjs && node makeTowels74.mjs && node makeWorks75.mjs",
-    "check:native-story": "node makeBeacon72.mjs --check && node makeTowels74.mjs --check && node makeWorks75.mjs --check",
-    "test:chapter": "node --test window71_test.mjs sunday72_test.mjs sunday73_test.mjs dressing73_test.mjs nell73_test.mjs quiet74_test.mjs dressing74_test.mjs works75_test.mjs depot75_test.mjs alma75_test.mjs",
+    "build:native-story": "node makeBeacon72.mjs && node makeTowels74.mjs && node makeWorks75.mjs && node makeHouse76.mjs",
+    "check:native-story": "node makeBeacon72.mjs --check && node makeTowels74.mjs --check && node makeWorks75.mjs --check && node makeHouse76.mjs --check",
+    "test:chapter": "node --test window71_test.mjs sunday72_test.mjs sunday73_test.mjs dressing73_test.mjs nell73_test.mjs quiet74_test.mjs dressing74_test.mjs works75_test.mjs depot75_test.mjs alma75_test.mjs house76_story_test.mjs low_tide76_test.mjs",
     "check:archive": "node packWindow71.mjs --check && node packWindow71.mjs --wren --check",
-    "check:v73": "node packSunday73.mjs --check && node packSunday73.mjs --wren --check"
+    "check:v73": "node packSunday73.mjs --check && node packSunday73.mjs --wren --check",
+    "build:v75": "node packWorks75.mjs && node packWorks75.mjs --wren",
+    "check:v75": "node packWorks75.mjs --check && node packWorks75.mjs --wren --check",
+    "test:cinema": "node --test house76_story_test.mjs low_tide76_test.mjs house76_controls_test.mjs"
   }
 }

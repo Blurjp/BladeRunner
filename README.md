@@ -2,11 +2,17 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V76 · Low Tide Cinema
+
+[3D browser preview](play/Low_Tide_Preview.html) · [Play and build guide](LOW_TIDE.md) · [OpenCode on Windows](OpenCode_Low_Tide.txt)
+
+Walk through the cinema doors, work the projection gate and decide who gets a seat. In the browser export your case with N before trying B then X. In the UE 5.4 source the screening takes place out on the pavement. X then Y starts a separate native sample. See the guide for testing status.
+
 ## The House Light · Story edition
 
 [Play the standalone episode](play/House_Light_Story.html) · [Controls and case transfer](HOUSE_LIGHT_STORY.md)
 
-Save the linked HTML and open it locally. Bring a completed V75 browser case or choose a sample ruling. This branch adds a standalone illustrated case with an interactive projector. The full 3D city remains at V75.
+Save the linked HTML and open it locally. Bring a completed V75 browser case or choose a sample ruling. This branch adds a standalone illustrated case with an interactive projector. Use the preview above to play through the city.
 
 ## V75 · The Third Weight
 
