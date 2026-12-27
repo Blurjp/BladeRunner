@@ -6,7 +6,7 @@
 #include "Undertow79.h"
 #include "Needle80.h"
 #include "Sounding81.h"
-#include "Signature88.h"
+#include "Towel89.h"
 #include <string>
 
 namespace Towels74
@@ -59,6 +59,7 @@ namespace Towels74
         Relief86::Run Relief;
         Window87::Run Window;
         Signature88::Run Signature;
+        Towel89::Run Towel;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -129,7 +130,7 @@ namespace Towels74
     // every choice through the same dialogue transitions as a regular save.
     inline bool SaltSample(Run& Story)
     {
-        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready()||Story.Passenger.Ready()||Story.Manifest.Ready()||Story.Relief.Ready()||Story.Window.Ready()||Story.Signature.Ready())return false;
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready()||Story.Passenger.Ready()||Story.Manifest.Ready()||Story.Relief.Ready()||Story.Window.Ready()||Story.Signature.Ready()||Story.Towel.Ready())return false;
         Run Next=Story;
         for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
         if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
@@ -232,6 +233,16 @@ namespace Towels74
         if(!WindowSample(Next)||
            !Window87::Restore(Next.Relief,"112111412",Next.Window)||!Next.Window.Done()||
            !Signature88::Restore(Next.Window,"",Next.Signature)||!Next.Signature.ActiveAt(0))return false;
+        Story=Next;
+        return true;
+    }
+
+    inline bool TowelSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!SignatureSample(Next)||
+           !Signature88::Restore(Next.Window,"12221411",Next.Signature)||!Next.Signature.Done()||
+           !Towel89::Restore(Next.Signature,"",Next.Towel)||!Next.Towel.ActiveAt(0))return false;
         Story=Next;
         return true;
     }

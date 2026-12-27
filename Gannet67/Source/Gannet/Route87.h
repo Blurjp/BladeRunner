@@ -312,16 +312,16 @@ namespace Route87
             }
             if(z< -1.23&&x>=212){bathStep89(i,budget);return;}
             if(z< -1.23&&x>=164){
-                const bool inside=i==12||i==13;
+                const bool postalRoom=i==12||i==13;
                 if(z<=-9.22){
-                    if(inside){walk(tx,-14.65,budget,true);return;}
+                    if(postalRoom){walk(tx,-14.65,budget,true);return;}
                     const bool eastGate=wet||tx>=190;
-                    const double gate=eastGate?201:178;
-                    if(std::abs(x-gate)>.78)walk(gate,-11,budget);
-                    else walk(gate,0,budget);
+                    const double postalGate=eastGate?201:178;
+                    if(std::abs(x-postalGate)>.78)walk(postalGate,-11,budget);
+                    else walk(postalGate,0,budget);
                 }else{
                     const double bay=x<190?178:201;
-                    walk(bay,inside?-11:0,budget);
+                    walk(bay,postalRoom?-11:0,budget);
                 }
                 return;
             }
@@ -352,9 +352,9 @@ namespace Route87
                 if(std::abs(x-225)>.78)walk(225,0,budget);
                 else walk(225,-6.5,budget);
             }else if(i==12||i==13){
-                const double gate=wet||i==13?201:178;
-                if(std::abs(x-gate)>.78)walk(gate,0,budget);
-                else walk(gate,-11,budget);
+                const double postalGate=wet||i==13?201:178;
+                if(std::abs(x-postalGate)>.78)walk(postalGate,0,budget);
+                else walk(postalGate,-11,budget);
             }else if(building){
                 if(std::abs(x-tx)>.78)walk(tx,0.,budget);
                 else walk(tx,-8.65,budget);
