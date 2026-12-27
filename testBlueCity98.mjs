@@ -2953,10 +2953,53 @@ function checkDirect98(){
   key(i<2?'1':'2');reload();reach87('rosa98')
   ok(els.copy.textContent.includes(i<2?'names is hers':'ten more'),'copy reaches Rosa')
   key(i%2?'1':'2');reload();reach87('case98')
+  ok(!root98().userData.filing&&!root98().userData.reply,'no filing before choice')
   ok(els.copy.textContent.includes(i%2?'own hand':'unsigned'),'hearing choice at street level')
   key(i<2?'1':'2');reload();reach87('mae98')
   ok(els.copy.textContent.includes(['summonses','summonses','shoes','queue'][i]),'hearing or trial aftermath')
   ok(c.serialize().marginLog.length===14,'register saved')
+  key('1');c.go87('case98');reach87('case98',false)
+  const history=JSON.stringify(c.serialize())
+  key('p')
+  for(let page=0;page<2;page++){
+   const paper=root98().getObjectByName(page?(i%2?'Bath bell reply':'Closed room reply'):(i<2?'Shift summons':'Practical test'))
+   ok(paper.visible&&c.s.contact.filing98===page,'correct paper')
+   ok(els.copy.textContent.includes(page?['son','clerk','shoes','bay'][i]:i<2?'Eleven claims':'Bay 2'),'matched transcript')
+   for(const [w,h] of [[1440,810],[390,844]]){
+    els.road.clientWidth=w;els.road.clientHeight=h;frame()
+    const {camera,scene}=c.lens()
+    for(const [x,y] of [[0,0],[-.143,.215],[.143,-.215]]){
+     const pos=paper.localToWorld(new c.V(x,y,0)),proj=pos.clone().project(camera)
+     ok(Math.abs(proj.x)<.99&&Math.abs(proj.y)<.99,'notice framing '+[page,w,proj.x,proj.y])
+     const delta=pos.clone().sub(camera.position),far=delta.length()+.04,ray=new c.Ray(camera.position,delta.normalize()),hits=[]
+     scene.traverseVisible(o=>{if(o.isMesh&&!o.material?.transparent)o.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)})
+     hits.sort((a,b)=>a.distance-b.distance)
+     let hit=hits[0]?.object
+     while(hit&&hit!==paper)hit=hit.parent
+     ok(hit===paper,'notice sightline '+[page,w,hits[0]?.object.parent.name])
+    }
+   }
+   if(!page)key(i%2?'arrowright':'1')
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720
+  key(i%2?'escape':'2');frame()
+  ok(c.s.contact.filing98===undefined&&JSON.stringify(c.serialize())===history,'leave filing unchanged')
+  if(i===0){
+   key('1')
+   for(let variant=0;variant<8;variant++){
+    const state=JSON.parse(history)
+    state.marginLog.splice(11,3,variant&2?'initials':'carbon',variant&1?'quiet':'invite',variant&4?'trial':'hearing')
+    c.resume(c.restore(state));c.stats();c.go87('case98');reach87('case98',false);frame()
+    const papers=['Shift summons','Solo summons','Practical test','Bath bell reply','Closed room reply']
+    const shown=papers.filter(name=>root98().getObjectByName(name).visible)
+    ok(shown.length===2&&shown[0]===papers[variant&4?2:variant&2?1:0]&&shown[1]===papers[variant&1?4:3],'no stale papers after reload '+variant)
+    key('p');key('arrowleft')
+    ok(els.copy.textContent.includes(['clerk together','her son','borrow chairs','collar','second','seams','pairs','size'][variant]),'Nell answer '+variant)
+    key('arrowright');ok(c.s.contact.filing98===0,'reverse comparison')
+    key('p');key('1')
+   }
+   c.resume(c.restore(JSON.parse(history)));c.stats();c.go87('case98');reach87('case98',false)
+  }
   key('1');c.go87('proof98');reach87('proof98',false);frame()
   const exhibit=root98().getObjectByName(i<2?'Released carbon':'Witness envelope')
   ok(exhibit.visible&&root98().userData.custody===(i<2?1:2),'evidence restored')

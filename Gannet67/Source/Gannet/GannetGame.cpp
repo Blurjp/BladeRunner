@@ -93,7 +93,7 @@ struct FBeaconRuntime
     DeckAudio92::Receiver Speaker92;
     Print98::Scene RillScene;
     bool RillBuilt=false;
-    int Reading98=-1,Angle98=1;
+    int Reading98=-1,Angle98=1,NoticePage98=-1;
     Waterline97::Scene SoundScene;
     bool SoundBuilt=false;
     int Reading97=-1,Angle97=1;
@@ -1414,7 +1414,11 @@ void AGannetVisitor::Aim()
         if(bOpen&&Tower->Reading98>=0){
             FVector Target;
             float Fov=76.f;
-            Print98::Frame(Tower->Reading98,bHide,At,Target,Fov);
+            if(Tower->Reading98==6&&Tower->NoticePage98>=0){
+                Target=Print98::Origin()+FVector(Print98::Xs[6]+(Tower->NoticePage98?94.:-94.)+(bHide?0.:24.),-139.,75.);
+                At=Target+FVector(0.,98.,3.);
+                Fov=bHide?54.f:68.f;
+            }else Print98::Frame(Tower->Reading98,bHide,At,Target,Fov);
             Eye->SetFieldOfView(Fov);
             Eye->SetWorldLocationAndRotation(At,(Target-At).Rotation());
         }else if(bOpen&&Tower->Reading97>=0){
@@ -1937,7 +1941,9 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 Tower->RillScene.Update(Elapsed,Site98,Dial98,!bMorning,Transit87.rillLevel,
                     Transit87.rillHeight,Transit87.rillGate,P98?P98->Decision:0,P98?P98->Side:0,
                     CallSheet97.Ready()?CallSheet97.Current().Decision:0,
-                    Proof98.Done()&&Proof98.Margin.size()>=6?(Proof98.Margin[5]=='S'?2:1):0);
+                    Proof98.Done()&&Proof98.Margin.size()>=6?(Proof98.Margin[5]=='S'?2:1):0,
+                    Proof98.Done()&&Proof98.Margin.size()==14?(Proof98.Margin[13]=='T'?3:Proof98.Margin[11]=='E'?1:2):0,
+                    Proof98.Done()&&Proof98.Margin.size()==14?(Proof98.Margin[12]=='M'?1:2):0);
             }else Tower->RillScene.Hide();
         }
         if(Tower->SoundBuilt){
@@ -2315,6 +2321,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         Tower->Guide={};Transit87.cancel();Tower->Review.Leave();Tower->FilmNotes=false;
         Tower->Chase87=false;Tower->Reading87=Tower->Reading88=Tower->Reading89=Tower->Reading90=Tower->Reading91=Tower->Reading92=Tower->Reading93=Tower->Reading98=Tower->Reading97=Tower->Reading96=Tower->Reading95=Tower->Reading94=-1;
         if(RillStop98(Stop87)){
+            Tower->NoticePage98=-1;
             Tower->Reading98=Stop87-RillBase98;
             if(Tower->Reading98==2)Tower->LoadProofPrints98();
             Tower->Angle98=1;
@@ -2492,6 +2499,18 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Tower->Reading98>=0){
             const int Site=Tower->Reading98;
             const auto* Local=Proof98.At(Site);
+            if(Site==6&&!Local&&Proof98.Done()&&Proof98.Margin.size()==14){
+                int& Page=Tower->NoticePage98;
+                if(Press(EKeys::P)||(Page>=0&&Press(EKeys::Tab))){
+                    Page=Page<0?0:-1;bHide=false;Aim();return;
+                }
+                if(Page>=0){
+                    if(Press(EKeys::Left)||Press(EKeys::Right)||Press(EKeys::One)){
+                        Page=1-Page;Aim();
+                    }
+                    return;
+                }
+            }
             if(Press(EKeys::Tab)||(!Local&&Press(EKeys::E))){
                 Tower->Reading98=-1;bOpen=bHide=false;BusScene();Aim();return;
             }
@@ -4221,7 +4240,25 @@ void AGannetOverlay::DrawHUD()
         }
         Put(A+25,B+57,Local?Local->Actor:Blue98::Stop(Site).Name,Ice,1.12f);
         const auto* Clue=Margin98::Inspect(Proof98,RillBase98+Site);
-        float Cursor=Flow(A+25,B+99,642,Local?Local->Text:Clue&&Clue->Note?Clue->Note:Page98?Page98->Trace[Site]:Ambient[Site],Ink)+15;
+        const bool FiledNotice=Site==6&&!Local&&Proof98.Done()&&Proof98.Margin.size()==14;
+        const int NoticeIndex=FiledNotice?V->Tower->NoticePage98:-1;
+        const TCHAR* PaperText=nullptr;
+        if(NoticeIndex>=0){
+            const TCHAR* Official[]={TEXT("Eleven claims for Sunday work. Attendance required. The clerk has rubbed out the date twice."),
+                TEXT("One disputed shift. No other names appear. The date box has worn through to the cork."),
+                TEXT("Pump test, Bay 2, 06:00. Bring work shoes. The bottom stub says the wages claim has been withdrawn.")};
+            const TCHAR* Replies[]={TEXT("Rosa read the names out slowly. By the third one we were correcting the clerk together. I wish you’d heard her say hers."),
+                TEXT("You gave them our names before we could say them. Rosa asked me to find out whether she can bring her son."),
+                TEXT("They called just my name. Ten women stood up. We had to borrow chairs from the baths."),
+                TEXT("Mum ironed a collar for me. I put it on and spent the whole walk rehearsing a sentence you’d already said for me."),
+                TEXT("We drew lots for the first turn on the pump. Rosa won. She made me go second so I could watch where she put her hands."),
+                TEXT("Rosa returned the register wrapped in a towel. We sat on the floor and pulled wet paper out of the seams."),
+                TEXT("I asked them to wait outside the bay. I could hear ten pairs of shoes moving every time I moved."),
+                TEXT("Mae lent me her shoes. They’re a size too big. I put the ticket in the toe of the left one and my application in the right.")};
+            const bool TestSlot=Proof98.Margin[13]=='T',Alone=Proof98.Margin[11]=='J',Closed=Proof98.Margin[12]=='Q';
+            PaperText=NoticeIndex?Replies[4*int(TestSlot)+2*int(Alone)+int(Closed)]:Official[TestSlot?2:int(Alone)];
+        }
+        float Cursor=Flow(A+25,B+99,642,PaperText?PaperText:Local?Local->Text:Clue&&Clue->Note?Clue->Note:Page98?Page98->Trace[Site]:Ambient[Site],Ink)+15;
         if(Local&&Page98){
             for(int K=0;K<Local->Count;++K){
                 const auto* Caption=Page98->Choices[Local->Offset+K].Text;
@@ -4258,11 +4295,12 @@ void AGannetOverlay::DrawHUD()
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
                 }
             }
-            if(Proof98.Done()&&Site==4)
+            if(Proof98.Done()&&Site==4&&!(Clue&&Clue->Note))
                 Flow(A+25,Cursor,642,Page98->Trace[Proof98.NextSite()],Ice);
             Put(A+25,B+460,Proof98.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);
             Put(A+25,B+492,RouteName88(RouteLead89(Errand,RillBase98+Site,Transit87.x)),Ice);
-            Put(A+25,B+546,TEXT("G   Guide      N   Notes      Tab   Leave"),Gold);
+            if(NoticeIndex>=0)Put(A+25,B+364,NoticeIndex?TEXT("NELL SHAW   /   HANDWRITTEN"):TEXT("YARD OFFICE   /   FILED"),Ice);
+            Put(A+25,B+546,NoticeIndex>=0?TEXT("Left / Right   Compare      P or Tab   Return"):FiledNotice?TEXT("P   Compare notices      G   Guide      Tab   Leave"):TEXT("G   Guide      N   Notes      Tab   Leave"),Gold);
         }
     }else if(V->bOpen&&V->Tower->FilmNotes&&ViewSound97){
         const float A=W-653,B=H-580;

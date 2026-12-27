@@ -1664,6 +1664,19 @@ function join87(target=-1,feet=false){
  return true
 }
 function back87(){close();if(s.bus){s.after87=null;s.bus.guide(6)}}
+function docket98(page=0){
+ const c=s.contact
+ if(c?.focus!=='case98'||marginLog.length!==14)return
+ if(page<0){enter87('case98');redraw=true;return}
+ const test=marginLog[13]==='trial',alone=marginLog[11]==='initials',quiet=marginLog[12]==='quiet'
+ const official=["Eleven claims for Sunday work. Attendance required. The clerk has rubbed out the date twice.","One disputed shift. No other names appear. The date box has worn through to the cork.","Pump test, Bay 2, 06:00. Bring work shoes. The bottom stub says the wages claim has been withdrawn."]
+ const reply=["Rosa read the names out slowly. By the third one we were correcting the clerk together. I wish you’d heard her say hers.","You gave them our names before we could say them. Rosa asked me to find out whether she can bring her son.","They called just my name. Ten women stood up. We had to borrow chairs from the baths.","Mum ironed a collar for me. I put it on and spent the whole walk rehearsing a sentence you’d already said for me.","We drew lots for the first turn on the pump. Rosa won. She made me go second so I could watch where she put her hands.","Rosa returned the register wrapped in a towel. We sat on the floor and pulled wet paper out of the seams.","I asked them to wait outside the bay. I could hear ten pairs of shoes moving every time I moved.","Mae lent me her shoes. They’re a size too big. I put the ticket in the toe of the left one and my application in the right."]
+ c.filing98=page
+ open('window','Rill Street   /   Eleven Sundays',page?(quiet?'For Eli':'For the whole shift'):'Yard office   /   Filed',
+  page?'In Nell’s hand.\n\n“'+reply[4*Number(test)+2*Number(alone)+Number(quiet)]+'”':official[test?2:Number(alone)],
+  [[page?'Read the filing':'Read Nell’s reply',()=>docket98(1-page)],['Return to the street notice',()=>docket98(-1)]])
+ redraw=true
+}
 function wageSlip98(){
  const c=s.contact
  if(c?.focus!=='kit97'||marginLog.length<11)return
@@ -2112,6 +2125,7 @@ function enter87(site){
    save();close();note('G   '+next.hint)
   }]))
  }
+ if(follow&&site==='case98'&&evidence.done)choices.push(['P   Compare the notices',()=>docket98()])
  if(follow&&site==='kit97'&&evidence.step>=11)choices.push(['P   Read the slip above the throttle',wageSlip98])
  const echo98=pier?visit98(case98(),site):null
  const echo97=tower?visit97(case97(),site):null
@@ -2246,7 +2260,7 @@ function stats(){
  const signal=sounding81(fitting,signalLog)
  const letter=forward82(signal,postLog)
  const visitor=visitor83(letter,visitorLog),passenger=passenger84(visitor,passengerLog),trip=manifest85(passenger,manifestLog),shift=relief86(trip,reliefLog),hill=window87(shift,windowLog),mail=signature88(hill,signatureLog),wash=towel89(mail,towelLog),cut90=reel90(wash,reelLog),shoes91=sole91(cut90,soleLog),keys92=key92(shoes91,keyLog),night93=bed93(keys92,bedLog),tide94=reed94(night93,reedLog),dawn95=place95(tide94,placeLog),morning96=answer96(dawn95,answerLog),sound97=call97(morning96,callLog),baths98=blue98(sound97,blueLog)
- s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter,visitor83:visitor,passenger84:passenger,manifest85:trip,relief86:shift,window87:hill,signature88:mail,towel89:wash,reel90:cut90,sole91:shoes91,key92:keys92,bed93:night93,reed94:tide94,place95:dawn95,answer96:morning96,call97:sound97,blue98:baths98,wage98:baths98.done&&marginLog.length>=11?(marginLog[10]==='correct'?1:2):0,return98:baths98.done&&marginLog.length>=8?(baths98.promise==='pilot'?2:0)+(marginLog[7]==='share'?1:2):0,custody98:baths98.done&&marginLog.length>=6?marginLog[5]==='seal'?2:1:0}
+ s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter,visitor83:visitor,passenger84:passenger,manifest85:trip,relief86:shift,window87:hill,signature88:mail,towel89:wash,reel90:cut90,sole91:shoes91,key92:keys92,bed93:night93,reed94:tide94,place95:dawn95,answer96:morning96,call97:sound97,blue98:baths98,filing98:marginLog.length===14?(marginLog[13]==='trial'?3:marginLog[11]==='carbon'?1:2):0,reply98:marginLog.length===14?(marginLog[12]==='invite'?1:2):0,wage98:baths98.done&&marginLog.length>=11?(marginLog[10]==='correct'?1:2):0,return98:baths98.done&&marginLog.length>=8?(baths98.promise==='pilot'?2:0)+(marginLog[7]==='share'?1:2):0,custody98:baths98.done&&marginLog.length>=6?marginLog[5]==='seal'?2:1:0}
  $('hud').classList.toggle('pilot',s.pilot)
  put('bearing',s.pilot)
  put('fly',!atPort(s)&&!s.pilot);put('garage',!atPort(s)&&!s.pilot)
@@ -2558,6 +2572,13 @@ window.addEventListener('keydown',e=>{
  if(e.target?.closest?.('#deck71')&&['arrowleft','arrowright','arrowup','arrowdown','home','end','enter',' '].includes(k))return
  if((k==='enter'||k===' ')&&e.target?.dataset?.voice)return
  if(k===' '||k.startsWith('arrow'))e.preventDefault()
+ if(!panel.hidden&&s.contact?.focus==='case98'&&marginLog.length===14){
+  const page=s.contact.filing98
+  if(k==='p'||page>=0&&['escape','arrowleft','arrowright'].includes(k)){
+   if(!e.repeat){put('hud',true);docket98(page===undefined?0:k==='p'||k==='escape'?-1:1-page)}
+   return
+  }
+ }
  if(!panel.hidden&&s.contact?.focus==='kit97'&&marginLog.length>=11&&(k==='p'||k==='escape'&&s.contact.wage98)){
   if(!e.repeat){put('hud',true);wageSlip98()}
   return

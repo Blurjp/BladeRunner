@@ -33,7 +33,7 @@ Use G again to travel to the floating exchange or walk onto the boat through the
 
 ## Eleven Sundays
 
-After the payroll entry, the guide points to Mae in the type loft. You can still visit Kit and Elsie before leaving the harbour. Look for the old register upstairs, then return to Rosa on the ground floor. The last filing takes place outside on Rill Street. Visit both women after filing. Neither the press nor the slip aboard the Kite changes ownership when you file.
+After the payroll entry, the guide points to Mae in the type loft. You can still visit Kit and Elsie before leaving the harbour. Look for the old register upstairs, then return to Rosa on the ground floor. The last filing takes place outside on Rill Street. Visit both women after filing. At the street case press P to read the yard office notice. Use the left and right arrow keys to compare it with Nell’s reply. P returns to the case. You can also use Esc in the browser or Tab in Unreal. The centre panel retains the earlier decision. Neither the press nor the slip aboard the Kite changes ownership when you file.
 
 ## Save compatibility
 

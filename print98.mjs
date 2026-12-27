@@ -19,6 +19,11 @@ export function views98(i){
  const width=[1.024,1.083,1.681,1.162,1.104,1.717,1.526,1.795][i]
  return {target,eye,width,height:[.886,.937,1.081,.993,.94,1.117,1.166,1.133][i]}
 }
+export function filingView98(page){
+ const [x,,z]=anchors98(6),dx=page===1?.486:-.486
+ const target=[x+dx,origin98[1]+1.416,z+.235]
+ return {target,eye:[target[0]+.021,target[1]+.017,target[2]+.753],width:.352,height:.508}
+}
 export function portraits98(i){
  return [0,1,3,4].includes(i)?views98(i):null
 }
@@ -1059,6 +1064,35 @@ export function print98(plates=[]){
   box(plaster,.486*s,1.416,.194,.308,.473,.036,feed)
   bolt(.487*s,1.627,.219)
  }
+ // The original Blue Hour filing stays in the centre. The two side slips are independent.
+ const docket98=['Shift summons','Solo summons','Practical test','Bath bell reply','Closed room reply'].map((name,j)=>{
+  const hand=j>=3,g=group(name,hand?.486:-.486,1.416,.23,marks[6])
+  parent=g
+  box(hand?0xe6d0a6:ivory,0,0,0,.301,.449,.009,canvas)
+  const colour=hand?deep:j===2?teal:rust
+  box(colour,0,.131,.006,.278,.062,.003,canvas)
+  type(['YARD','YARD','TEST','NELL','NELL'][j],cream,0,.131,.01,.038,canvas)
+  if(hand){
+   for(let k=0;k<6;k++){
+    const y=.068-.031*k
+    box(0xb49c7d,0,y,.006,.255,.002,.002,canvas)
+    let x=-.117
+    for(let f=0;f<12-k%3;f++){
+     const u=x+.019
+     line(deep,.003,x,y+.008,.009,u,y+.009+.007*sin(3*f+k),.009,canvas)
+     x=u
+    }
+   }
+   type(j===3?'TO ALL':'TO ELI',deep,0,-.154,.011,.031,canvas)
+  }else{
+   type(j===2?'PUMP':'CLAIM',ink,0,.05,.009,.045,canvas)
+   type(['11','01','0600'][j],colour,0,-.035,.009,.064,canvas)
+   for(let k=0;k<13;k++)box(iron,-.122+k*.02,-.111,.008,.009,.003,.002,canvas)
+   type(j===2?'BAY 2':'NO DATE',ink,0,-.159,.009,.032,canvas)
+  }
+  rod(brass,0,.192,.01,.031,.014,metal,H)
+  return g
+ })
  const bill=group('Notice slip',0,1.375,.201,marks[6])
  parent=bill
  box(ivory,0,0,0,.523,.612,.027,canvas)
@@ -1172,6 +1206,9 @@ export function print98(plates=[]){
   clip98.rotation.z=custody===1?.093*sin(t*6.08+.27*sin(t*1.4)):0
   root.userData.custody=custody
   seal.visible=decision===1
+  const filing=id(p.filing,3),reply=filing?id(p.reply,2):0
+  docket98.forEach((g,j)=>{g.visible=j<3?filing===j+1:reply===j-2})
+  Object.assign(root.userData,{filing,reply})
   bill.visible=decision!==3&&decision!==4
   for(let j=0;j<5;j++){
    priorTags[j].visible=prior===j

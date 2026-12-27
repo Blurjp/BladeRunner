@@ -24,6 +24,10 @@ namespace Print98
 
     class Scene : private Causeway94::Scene
     {
+        // The four recent counter batches and the crew slip have separate
+        // scene roots at Rill. Reuse their slots for five local notices.
+        static constexpr Group DocketFirst=JuneQuestion;
+        static_assert(NellCrew-JuneQuestion==4,"Five adjacent notice batches");
         static constexpr Group Clip=Wander,BlankPaper=Repairs,Envelope=Twin;
         static constexpr Group June=Hull,Omar=Leon,Rosa=Arthur,Mae=Grace;
         static constexpr Group Quay=Pier,Hall=Shed,Pool=Exchange,City=Channel,Gloss=Buoys;
@@ -475,6 +479,16 @@ namespace Print98
             W.Box(Ice,{0.,31.,232.},{263.,9.,5.});
             W.Label(Hall,{0.,-37.,243.},TEXT("PUBLIC NOTICES"),21.f);
             W.Lamp({0.,117.,204.},{.48f,.76f,1.f},391.f,212.f);
+            const TCHAR* Titles[]={TEXT("CLAIM 11"),TEXT("CLAIM 01"),TEXT("BAY 2"),TEXT("TO ALL"),TEXT("TO ELI")};
+            for(int I=0;I<5;++I){
+                const Group Paper=Group(DocketFirst+I);
+                const double X=I<3?-94.:94.;
+                W.Add(Paper,I<3?Cream:Buff,{X,26.,75.},{30.,1.,34.});
+                W.Label(Paper,{X,27.,82.},Titles[I],3.3f,90.,FColor(24,54,62));
+                for(int K=0;K<5;++K)
+                    W.Add(Paper,I<3?Indigo:Jade,{X,27.,77.-K*3.},{23.-(K%3)*3.,.6,.65});
+                W.Coin(Paper,Brass,{X,28.,89.},3.,1.);
+            }
             W.Parts[Slip]->SetRelativeLocation(W.Offset+FVector(88.,26.,128.));
             W.Offset=FVector::ZeroVector;
             W.Add(Slip,Cream,{0.,0.,0.},{49.,3.,71.});
@@ -1000,7 +1014,7 @@ namespace Print98
         }
 
         void Update(double Time,int Site,int Dial,bool Wet,int Level,double Height,
-                    double Gate,int Decision,int Side,int Previous,int Custody=0)
+                    double Gate,int Decision,int Side,int Previous,int Custody=0,int Docket=0,int Letter=0)
         {
             if(!Nodes[Quay]||!std::isfinite(Time)||!std::isfinite(Height)||!std::isfinite(Gate)){
                 Hide();return;
@@ -1020,6 +1034,9 @@ namespace Print98
                 const TCHAR* Status[]={TEXT("PENDING"),TEXT("SIGNED"),TEXT("BLANK"),TEXT("RECALLED"),TEXT("HAND DELIVERY")};
                 Receipt->SetText(FText::FromString(Status[Order]));
                 LastOrder=Order;
+            }
+            if(Docket>=1&&Docket<=3&&Letter>=1&&Letter<=2){
+                Mask|=Bit(Group(DocketFirst+Docket-1))|Bit(Group(DocketFirst+Letter+2));
             }
             if((Custody==1||Custody==2)&&(Floor==0||Site==2)){
                 Mask|=Bit(Clip)|Bit(Custody==1?BlankPaper:Envelope);
