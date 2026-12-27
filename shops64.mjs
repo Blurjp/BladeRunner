@@ -65,7 +65,7 @@ function shade(material,shops,env){
     `)
  }
 }
-export function makeShops64({seed=0}={}){
+export function makeShops64({seed=0,upper=false}={}){
  const variant=Math.abs(Math.trunc(seed))%2||0,shops=rows64[variant]
  let salt=(seed*189031+3971)>>>0
  const rnd=()=>{salt=(Math.imul(salt,1664525)+1013904223)>>>0;return salt/4294967296}
@@ -330,9 +330,20 @@ export function makeShops64({seed=0}={}){
   const lightColor=kind==='clinic'||kind==='wash'?ice:kind==='repair'?soda:warm
   slab(ink,0,.004,-3,9.996,.008,6)
   for(let j=0;j<11;j++)slab(i%2?slate:tobacco,0,.012,-.28-j*.532,9.6,.01,.519)
-  slab(wallpaper,0,1.69,-5.903,9.97,3.38,.194)
+  const lobby=upper&&(word==='NORTH POST'||name==='Salt Market')
+  if(lobby){
+   for(const s of R){
+    slab(wallpaper,s*2.97,1.69,-5.903,4.06,3.38,.194)
+    solid(s*2.97-2.03,s*2.97+2.03,-6,-5.801)
+    neon(tone,s*.84,.026,-2.99,.034,.012,5.55)
+   }
+   slab(wallpaper,0,3.071,-5.903,1.89,.551,.194)
+   sign(0,2.893,-5.77,1.97,.274,'LIFT    /    01   02   03','',0,tone,0)
+  }else{
+   slab(wallpaper,0,1.69,-5.903,9.97,3.38,.194)
+   solid(-5,5,-6,-5.801)
+  }
   slab(ink,0,3.387,-3,9.995,.116,5.99)
-  solid(-5,5,-6,-5.801)
   for(const s of R){
    const x=2.915*s
    slab(finish,4.885*s,1.703,-2.998,.222,3.406,5.995)
@@ -363,7 +374,7 @@ export function makeShops64({seed=0}={}){
    for(const z of [-5.132,-1.19])neon(tone,x,3.241,z,2.687,.034,.071)
   }
   trim(blue,0,2.782,-.114,2.16,.271,.466)
-  sign(0,2.742,.136,1.632,.253,(319+variant+2*i)+'   /   OPEN','',0,tone,0)
+  sign(0,2.742,.136,1.632,.253,(319+variant+2*i)+(lobby?'   /   LIFT':'   /   OPEN'),'',0,tone,0)
   neon(lightColor,0,3.15,-4.009,1.832,.034,.13)
   slab(finish,0,3.745,-2.997,9.977,1.251,5.988)
   slab(color,0,3.789,.056,9.648,1.112,.162)
@@ -395,7 +406,7 @@ export function makeShops64({seed=0}={}){
     trim(brass,x+7.582,3.759,.252,.041,.644,.025)
    }
   }
-  sign(0,1.958,-5.777,2.224,.537,service,'',0,lightColor,3)
+  if(!lobby)sign(0,1.958,-5.777,2.224,.537,service,'',0,lightColor,3)
   blade(i,kind==='wash'&&word==='NORTH POST'?'POST':kind==='repair'?'PARTS':kind==='market'?variant?'BREAD':'FISH':kind==='diner'?'DINER':kind==='bar'?'BAR':kind==='clinic'?'CARE':'WASH',tone,theme)
   overhang(i,kind,tone,color)
   upstairs(i,finish,tone)

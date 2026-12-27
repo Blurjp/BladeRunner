@@ -2,6 +2,10 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V65 · The Second Bell
+
+[**Second_Bell.html**](play/Second_Bell.html) follows seven returned letters through the market towers and the working port. Download the raw HTML and open it locally. **L** opens the directory or the lift. **G** follows the current case. Select **Menu → Choose chapter → The Second Bell** to start upstairs, or import your Rain Market save under **N**. See [the controls, build and tests](SECOND_BELL.md).
+
 ## V64 · Rain Market
 
 [**Rain_Market.html**](play/Rain_Market.html) opens on the kerb outside Pilot Marine. Download the raw HTML and open it locally with WebGL 2. Use **WASD** to drive, **V** for the fleet, **F** to step out and **G** for the first lead in *Waiting Time*. A completed Four ticket carries into the case. See [Rain Market](RAIN_MARKET.md) for controls, transfers, scope and tests.

@@ -132,7 +132,7 @@ function walkMap(){
  m.wrapS=m.wrapT=T.RepeatWrapping;m.repeat.set(39,1)
  return m
 }
-export function district64(scene,makeShops64){
+export function district64(scene,makeShops64,upper=false){
  const street=new T.Group();scene.add(street)
  const rnd=dice64(3937),{box,lit,beam,finish,put,unit}=batched64(street)
  const bill=posters(),poster=new T.PlaneGeometry(),points=[],lamps=[],solids=[],stores=[],anchors=[]
@@ -147,7 +147,7 @@ export function district64(scene,makeShops64){
   lit([gold,ice,red,lemon,0xdd7cb9,ice][i],x,y+h*.5+.14,z,w,.055,.051,a)
  }
  for(const side of [-1,1]){
-  const tile=makeShops64({seed:side<0?0:1}),flip=-side
+  const tile=makeShops64({seed:side<0?0:1,upper}),flip=-side
   tile.root.position.z=side*12.5;tile.root.position.y=.138
   if(side>0)tile.root.rotation.y=pi
   street.add(tile.root);stores.push(tile)
@@ -160,15 +160,17 @@ export function district64(scene,makeShops64){
   }
   for(const a of tile.anchors||[])anchors.push({...a,x:flip*a.x,z:side*12.5+flip*a.z})
   put(unit,foot,0xffffff,0,-.07,side*10.34,340,.45,4.40)
-  for(let x=-138;x<=138;x+=1.15){
+  for(let x=-138;x<=(upper?232:138);x+=1.15){
    const c=Math.abs(x)%4<.54?0xae853c:0x44484a
    box(c,x,.08,side*8.14,1.123,.22,.191)
    if(Math.abs(x%11)<1)lit(side>0?red:ice,x,.12,side*8.041,.42,.038,.03)
   }
   for(let i=-12;i<=12;i++){
-   const x=i*14,far=Math.abs(x)>35,h=27+22*rnd()
+   const x=i*14+(upper&&i===2?2.52:0),far=Math.abs(x)>35,h=27+22*rnd()
    const y=far?.05:8.87,z=side*(21.15+rnd()*2.4)
    const index=Math.floor(rnd()*4)
+   if(upper&&i===1)continue
+   if(upper&&x>109){rnd();continue}
    put(unit,tower[index],0xb4b9c5,x,y+h/2,z,13.5,h,14)
    box(indigo,x,y+.64,z-side*6.85,13.94,1.54,1.4)
    box(iron,x+6.5,y+h*.5,z-side*7,.7,h,1.3)
@@ -192,10 +194,11 @@ export function district64(scene,makeShops64){
   }
   for(let i=-12;i<13;i++){
    const x=14*i+6.5,h=45+134*rnd()
+   if(upper&&x>117){rnd();continue}
    put(unit,tower[i*i%4],0xa7b3bb,x,h*.5,side*(41+8*rnd()),13.72,h,17)
    lit(0xc25532,x,h+.1,side*41.6,.45,.7,.48)
   }
-  for(let k=-8;k<=8;k++){
+  for(let k=-8;k<=(upper?13:8);k++){
    const x=k*17+side*3.6,z=side*8.65
    beam(iron,[x,.18,z],[x,6.58,z],.185,true)
    beam(iron,[x,5.8,z],[x,7.15,side*5.2],.132,true)
@@ -224,7 +227,7 @@ export function district64(scene,makeShops64){
    }
   }
  }
- for(const x of [-162,162])for(let i=0;i<6;i++){
+ for(const x of [-162,upper?305:162])for(let i=0;i<6;i++){
   const h=42+62*rnd()
   put(unit,tower[i%4],0x7897a4,x+rnd()*13,h*.5,-42+i*17,17,h,16)
  }
@@ -268,7 +271,7 @@ export function district64(scene,makeShops64){
   g.finish();loco.position.set(x,12.43,0);trains.push(loco)
  }
  for(const side of [-1,1]){
-  const x=104*side
+  const x=upper&&side===1?232:104*side
   for(let i=-10;i<=10;i++){
    box(0x464648,x,.47,i*.79,.52,.96,.76)
    lit(i%2?red:gold,x,.73,i*.79,.535,.32,.73)
@@ -306,7 +309,7 @@ export function district64(scene,makeShops64){
   g.fillStyle='#ffb561';g.font='700 105px monospace';g.textAlign='center';g.fillText('FLOOD GATE   /   CLOSED',w/2,125,w*.93)
  })
  const notice=new T.MeshBasicMaterial({map:board})
- for(const side of [-1,1])put(poster,notice,0xffffff,side*103.62,4.46,0,11.97,1.73,1,-side*pi/2)
+ for(const side of [-1,1])put(poster,notice,0xffffff,upper&&side===1?231.62:side*103.62,4.46,0,11.97,1.73,1,-side*pi/2)
  finish()
  const haze=bulbs64(scene,points)
  return {solids,lamps,anchors,street,update(t,sky,car){

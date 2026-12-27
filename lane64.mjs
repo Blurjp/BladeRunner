@@ -1,8 +1,8 @@
-import {clear64,foot64,space64} from './drive64.mjs'
+import {clear64,foot64,space64,inMap64} from './drive64.mjs'
 
 // The walk mesh is a 40 cm grid. A straight shortcut must clear the
 // entire swept footprint, including corners between simulation frames.
-const step=.4,cols=259,rows=46,width=cols*2+1,count=width*(rows*2+1)
+const step=.4,cols=259,rows=61,width=cols+581,count=width*(rows*2+1)
 const at=(i,j)=>i+cols+width*(j+rows)
 const world=k=>[step*(k%width-cols),step*(Math.floor(k/width)-rows)]
 const plans=new WeakMap()
@@ -36,7 +36,7 @@ function vehicle(car,m){
 function plan(h,x,z,solids,car,stop,blocking){
  if(!Number.isFinite(h.x+h.z+x+z)||stop<=0)return []
  const walls=solids.map(([l,r,t,b])=>({l:l-.215,r:r+.215,t:t-.215,b:b+.215}))
- for(const [l,r] of [[-110,-31.7],[31.7,110]])for(const [t,b] of [[-20,-11.8],[11.8,20]])walls.push({l,r,t,b})
+ if(!solids.contains65)for(const [l,r] of [[-110,-31.7],[31.7,110]])for(const [t,b] of [[-20,-11.8],[11.8,20]])walls.push({l,r,t,b})
  const here=foot64(h.x,h.z)
  const cars=[vehicle(car,.05),...blocking.map(c=>vehicle(c,space64(here,c,.10)?.10:.025))]
  const obstacles=walls.concat(cars)
@@ -47,7 +47,7 @@ function plan(h,x,z,solids,car,stop,blocking){
  // than the minimum expanded wall thickness. Angled cars need edge tests.
  const seen=new Int32Array(count),queue=new Int32Array(count)
  for(const {l,r,t,b} of walls){
-  const start=Math.max(-cols,Math.floor(l/step)+1),end=Math.min(cols,Math.ceil(r/step)-1)
+  const start=Math.max(-cols,Math.floor(l/step)+1),end=Math.min(width-cols-1,Math.ceil(r/step)-1)
   if(end<start)continue
   for(let j=Math.max(-rows,Math.floor(t/step)+1);j<=Math.min(rows,Math.ceil(b/step)-1);j++)
    seen.fill(-2,at(start,j),at(end,j)+1)
@@ -63,7 +63,7 @@ function plan(h,x,z,solids,car,stop,blocking){
    const k=src+d
    if(k<0||k>=count||seen[k])continue
    const [u,v]=world(k)
-   if(Math.abs(u)>103.1||Math.abs(v)>17.78)continue
+   if(!inMap64(u,v,solids))continue
    if((src===start?obstacles:cars).some(o=>intersects(X,Z,u,v,o)))continue
    queue[n++]=k;seen[k]=src
   }

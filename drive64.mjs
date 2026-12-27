@@ -4,25 +4,31 @@ const half=96,R=5.05,pi=Math.PI
 export const circuit64=4*half+2*pi*R
 const wrap=d=>((d%circuit64)+circuit64)%circuit64
 const clamp=bound64
-export function lane64(travel){
- let s=wrap(travel),flip=1
- if(s>=circuit64*.5){flip=-1;s-=circuit64*.5}
+export const circuit65=circuit64+252
+const loop65=d=>((d%circuit65)+circuit65)%circuit65
+export function lane64(travel,extended=false){
+ const loop=extended?loop65:wrap,span=extended?circuit65:circuit64
+ const half=extended?159:96
+ let s=loop(travel),flip=1
+ if(s>=span*.5){flip=-1;s-=span*.5}
  let x,z,a
  if(s<=2*half){
   x=s-half
-  const u=clamp((Math.abs(x)-69)/27,0,1)
+  const u=clamp((Math.abs(x)-half+27)/27,0,1)
   z=2.05+(R-2.05)*u*u*(3-2*u)
   a=Math.atan(Math.sign(x)*(R-2.05)*6*u*(1-u)/27)
  }else{
   const b=(s-half*2)/R
   x=half+R*Math.sin(b);z=R*Math.cos(b);a=-b
  }
- return {x:x*flip,z:z*flip,a:a+(flip===1?0:pi)}
+ return {x:x*flip+(extended?63:0),z:z*flip,a:a+(flip===1?0:pi)}
 }
-export function traffic64(){
- return [0,1,2,1,2,0,1,2,0,1].map((variant,i)=>{
-  const s=wrap(96+[6,58,90,129,169,213,247,286,344,383][i])
-  return {s,variant,...lane64(s),v:6,target:7.8+(i%3)*.91,brake:0,steer:0,half:i%4===0?2.72:3.19,width:i%4===0?1.09:1.23}
+export function traffic64(extended=false){
+ const ids=[0,1,2,1,2,0,1,2,0,1]
+ if(extended)ids.push(0,1,1,0,2,0)
+ return ids.map((variant,i)=>{
+  const s=extended?loop65(100+circuit65*i/ids.length+(i%4)*2.5):wrap(96+[6,58,90,129,169,213,247,286,344,383][i])
+  return {s,variant,...(extended?{extended:true}:{}),...lane64(s,extended),v:6,target:7.8+(i%3)*.91,brake:0,steer:0,half:i%4===0?2.72:3.19,width:i%4===0?1.09:1.23}
  })
 }
 export function reset64(variant=0){
@@ -41,11 +47,16 @@ export function space64(u,v,m=0){
 }
 export function safeCar64(c,traffic){
  const x=Math.abs(c.x),z=Math.abs(c.z),p=Math.abs(Math.cos(c.a)),q=Math.abs(Math.sin(c.a))
- return x+c.half*p+c.width*q<103.45&&z+c.half*q+c.width*p<7.99&&traffic.every(o=>space64(c,o,.055))
+ return (c.x>=0&&c.quay?231.45:103.45)>x+c.half*p+c.width*q&&z+c.half*q+c.width*p<7.99&&traffic.every(o=>space64(c,o,.055))
 }
 export function foot64(x,z){return {x,z,a:0,half:.24,width:.24}}
+export function inMap64(x,z,boxes){
+ if(!Number.isFinite(x+z))return false
+ if(boxes.contains65)return boxes.contains65(x,z)
+ return Math.abs(x)<=103.1&&Math.abs(z)<=17.78&&(Math.abs(x)<=31.7||Math.abs(z)<=11.8)
+}
 export function clear64(x,z,boxes,cars){
- if(!Number.isFinite(x+z)||Math.abs(x)>103.1||Math.abs(z)>17.78||Math.abs(x)>31.7&&Math.abs(z)>11.8)return false
+ if(!inMap64(x,z,boxes))return false
  const p=foot64(x,z)
  return !boxes.some(([l,r,t,b])=>x>l-.215&&x<r+.215&&z>t-.215&&z<b+.215)&&cars.every(c=>space64(p,c,.05))
 }
@@ -85,15 +96,16 @@ export function drive64(c,dt,f,r,brake,traffic,sky){
  return impact>1
 }
 export function flow64(cars,dt,hero,walker,sky){
+ const extended=!!cars[0]?.extended,loop=extended?loop65:wrap
  const rider=walker&&foot64(walker.x,walker.z)
  for(let i=0;i<cars.length;i++){
-  const c=cars[i],lead=cars[(i+1)%cars.length],room=lead===c?Infinity:wrap(lead.s-c.s)-lead.half-c.half
+  const c=cars[i],lead=cars[(i+1)%cars.length],room=lead===c?Infinity:loop(lead.s-c.s)-lead.half-c.half
   const speed=sky===1?.71:sky===0?.89:1
-  const curve=Math.abs(c.x)>85
+  const curve=extended?Math.abs(c.x-63)>148:Math.abs(c.x)>85
   let target=(curve?3.14:c.target)*speed
   if(room<11)target=Math.min(target,Math.max(0,(room-2)*.91+lead.v*.52))
   const dx=hero.x-c.x,dz=hero.z-c.z
-  const obstruction=(v,pad)=>v&&!space64({...c,...lane64(c.s+pad)},v,.46)
+  const obstruction=(v,pad)=>v&&!space64({...c,...lane64(c.s+pad,extended)},v,.46)
   if(dx*dx+dz*dz<420||rider&&Math.abs(rider.x-c.x)<20){
    for(let j=.45;j<=13;j+=1.3)if(obstruction(hero,j)||obstruction(rider,j)){
     target=Math.min(target,Math.max(0,(j-1.6)*.88));break
@@ -101,7 +113,7 @@ export function flow64(cars,dt,hero,walker,sky){
   }
   c.brake=+(target<c.v-.1||target===0)
   const v=ease(c.v,target,(target>c.v?2:6)*dt)
-  const s=wrap(c.s+v*dt),p=lane64(s),n={...c,...p}
+  const s=loop(c.s+v*dt),p=lane64(s,extended),n={...c,...p}
   if(!space64(n,hero,.045)||rider&&!space64(n,rider,.105)||lead!==c&&!space64(n,lead,.09)){
    c.v=0;c.brake=1;continue
   }

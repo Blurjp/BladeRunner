@@ -62,6 +62,9 @@ function graph(ctx){
    adjust(f.frequency,hz,.046)
   }
  }
+ const liftDrive=line(road,'bandpass',79,4.8)
+ const liftGuide=line(air,'bandpass',331,10)
+ const marine=line(road,'lowpass',690,.89)
  const draft=line(road,'lowpass',298,.57)
  const drive=line(road,'bandpass',67,8.5),inverter=line(air,'bandpass',220,17)
  const tread=line(road,'bandpass',662,.714),spray=line(air,'highpass',2900,.47)
@@ -113,7 +116,27 @@ function graph(ctx){
   const c=g.car,p=g.walk||c
   if(![p.x,p.z,p.a,c.v].every(Number.isFinite))return
   const walk=!!g.walk,wet=g.sky===0,fog=g.sky===1
-  const shelter=walk&&Math.abs(p.z)>12.43&&Math.abs(p.x)<=32
+  const tr=g.transit
+  const shelter=walk&&(!!tr?.riding||!!tr?.level||Math.abs(p.z)>12.43&&Math.abs(p.x)<=32||
+   p.x>172&&p.x<184&&p.z>14)
+  const shaft=tr?.lifts?.[p.z>0?1:0]
+  const range=Math.hypot(p.x-17,Math.abs(p.z)-20)
+  const nearLift=!!shaft&&walk&&range<4.8
+  const height=shaft?.y||0,phase=shaft?.phase
+  const rateLift=nearLift&&last?.nearLift?clip(Math.abs(height-last.height)/dt/3.6):0
+  const door=nearLift&&(phase==='opening'||phase==='closing')
+  const movingLift=nearLift&&phase==='moving'
+  const strengthLift=nearLift?clip(1-range/5)*(tr.riding?1:.48):0
+  liftDrive(movingLift?strengthLift*(.08+.18*rateLift):0,66+103*rateLift)
+  liftGuide(door?.096*strengthLift:movingLift?.114*strengthLift:0,door?526:203+344*rateLift)
+  if(nearLift&&last?.nearLift&&phase!==last.phase){
+   if(phase==='moving'||phase==='open')impulse(road,.283,.79*strengthLift,103,.95,.1)
+   if(phase==='opening'){
+    impulse(air,.396,.66*strengthLift,1377,53,.24)
+    impulse(air,.31,.28*strengthLift,2723,28,.24)
+   }
+  }
+  marine(clip((p.x-113)/46)*clip((Math.abs(p.z)-6)/8)*(shelter?.018:.088),326+Math.sin(ctx.currentTime*.81+p.x*.13)*158)
   const movement=last&&last.walk===walk&&dt<=.31
   const dx=movement?p.x-last.x:0,dz=movement?p.z-last.z:0
   const jump=Math.hypot(dx,dz)
@@ -152,7 +175,7 @@ function graph(ctx){
   for(let i=0;i<(g.cars?.length||0);i++){
    const other=g.cars[i]
    if(!other||other===c||![other.x,other.z,other.v,other.a].every(Number.isFinite))continue
-   const x=other.x-p.x,z=other.z-p.z,d=Math.max(.15,Math.hypot(x,z))
+   const x=other.x-p.x,z=other.z-p.z,d=Math.max(.15,Math.hypot(x,z,tr?.level?4.55*(tr.level+1):0))
    if(d<35)near.push({id:i,x,z,d,other})
   }
   near.sort((a,b)=>a.d-b.d)
@@ -175,7 +198,7 @@ function graph(ctx){
    f.hiss(strength*(wet?.31:.173),(walk?1230:818)*shift)
   }
   for(const f of pass)if(f.id<0){f.hiss(0);f.hum(0)}
-  last={x:p.x,z:p.z,walk};speed=rate
+  last={x:p.x,z:p.z,walk,nearLift,height,phase};speed=rate
  }
  return {master,silence,step,impact}
 }
