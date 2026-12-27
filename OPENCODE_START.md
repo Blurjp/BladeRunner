@@ -1,3 +1,9 @@
+# The Ebb Line | The First Bed · V93
+
+Paste [OpenCode_First_Bed.txt](OpenCode_First_Bed.txt) into OpenCode. Use first-bed or a newer compatible revision. Read the [Windows and Unreal guide](FIRST_BED.md) and build GannetEditor first.
+
+## Earlier releases
+
 # The Ebb Line | The Spare Key · V92
 
 Paste [OpenCode_Spare_Key.txt](OpenCode_Spare_Key.txt) into OpenCode. Use spare-key or newer compatible work. Read the [Windows and Unreal guide](SPARE_KEY.md) and build GannetEditor first.

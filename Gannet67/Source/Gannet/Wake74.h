@@ -15,6 +15,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Bed93.case"),TEXT("Bed93.sample")},
         {TEXT("Key92.case"),TEXT("Key92.sample")},
         {TEXT("Sole91.case"),TEXT("Sole91.sample")},
         {TEXT("Reel90.case"),TEXT("Reel90.sample")},
@@ -150,7 +151,10 @@ namespace Wake74
         const bool Repairing=Shoe<Mark;
         const auto Pier=Repairing?S.find('.',Shoe+1):std::string::npos;
         const bool Listening=Pier<Mark;
-        if(Listening&&Pier+1>=Mark)return false;
+        const auto Kiln=Listening?S.find('.',Pier+1):std::string::npos;
+        const bool Working=Kiln<Mark;
+        if(Working&&Kiln+1>=Mark)return false;
+        if(Listening&&Pier+1>=(Working?Kiln:Mark))return false;
         if(Repairing&&Shoe+1>=(Listening?Pier:Mark))return false;
         if(Watching&&Screen+1>=(Repairing?Shoe:Mark))return false;
         if(Entered&&Wash+1>=(Watching?Screen:Mark))return false;
@@ -230,8 +234,11 @@ namespace Wake74
         const auto SoleLog=Repairing?S.substr(Shoe+1,(Listening?Pier:Mark)-Shoe-1):std::string{};
         if(!Sole91::Restore(R.Story.Reel,SoleLog,R.Story.Sole))return false;
         if(Listening&&!R.Story.Sole.Done())return false;
-        const auto KeyLog=Listening?S.substr(Pier+1,Mark-Pier-1):std::string{};
+        const auto KeyLog=Listening?S.substr(Pier+1,(Working?Kiln:Mark)-Pier-1):std::string{};
         if(!Key92::Restore(R.Story.Sole,KeyLog,R.Story.Spare))return false;
+        if(Working&&!R.Story.Spare.Done())return false;
+        const auto BedLog=Working?S.substr(Kiln+1,Mark-Kiln-1):std::string{};
+        if(!Bed93::Restore(R.Story.Spare,BedLog,R.Story.Cot))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -355,6 +362,10 @@ namespace Wake74
                 if(!R.Story.Sole.Done()||!R.Story.Spare.Ready()||R.Story.Sole.Log.empty())return {};
                 S+="."+R.Story.Spare.Log;
             }
+            if(!R.Story.Cot.Log.empty()){
+                if(!R.Story.Spare.Done()||!R.Story.Cot.Ready()||R.Story.Spare.Log.empty())return {};
+                S+="."+R.Story.Cot.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -405,6 +416,8 @@ namespace Wake74
            (R.Story.Manifest.Ready()&&Back.Story.Manifest.Id!=R.Story.Manifest.Id)||
            Back.Story.Relief.Log!=R.Story.Relief.Log||
            (R.Story.Relief.Ready()&&Back.Story.Relief.Id!=R.Story.Relief.Id)||
+           Back.Story.Cot.Log!=R.Story.Cot.Log||
+           (R.Story.Cot.Ready()&&Back.Story.Cot.Id!=R.Story.Cot.Id)||
            Back.Story.Spare.Log!=R.Story.Spare.Log||
            (R.Story.Spare.Ready()&&Back.Story.Spare.Id!=R.Story.Spare.Id)||
            Back.Story.Sole.Log!=R.Story.Sole.Log||

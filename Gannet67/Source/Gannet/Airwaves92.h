@@ -478,8 +478,6 @@ namespace Airwaves92
             W.Box(Lead,{End,0.,51.},{4.,288.,101.});
             W.Box(Amber,{End,0.,99.},{6.,286.,7.});
             if(East){
-                W.Box(Lead,{54504.,0.,55.},{5.,288.,111.});
-                W.Box(Brass,{54505.,0.,110.},{9.,288.,8.});
             }
             for(int J=0;J<5;++J){
                 const double U=A+Span*(.09+.193*J);

@@ -184,7 +184,7 @@ int main()
     auto Read=[&](bool Sample){
         return Wake74::SourceSlot(Files,Sample,[](const char* Name){return std::string(Name);});
     };
-    assert(Read(false)=="Key92.case"&&Read(true)=="Key92.sample");
+    assert(Read(false)=="Bed93.case"&&Read(true)=="Bed93.sample");
     Files.Names={"Manifest85.case","Manifest85.sample","Relief86.sample.previous"};
     assert(Read(false)=="Manifest85.case"&&Read(true)=="Relief86.sample.previous");
     Files.Names.insert("Relief86.case.previous");

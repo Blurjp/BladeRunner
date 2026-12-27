@@ -1,3 +1,9 @@
+# The Ebb Line | The First Bed · V93
+
+Follow [FIRST_BED.md](FIRST_BED.md) and [OpenCode_First_Bed.txt](OpenCode_First_Bed.txt). Continue the existing English-language Unreal project and offline companion. Protect user assets, saves, stop IDs and reply order. Change bed93.mjs before regenerating Bed93.inl. Check both lifts, the bridge, both witness orders, private evidence, old routes and the pier revisits. Run test:bed93, check:native-story, test:city, check:preview, build, check and the full test suite. Verify native behavior in Unreal. Earlier release notes below are historical.
+
+## Earlier releases
+
 # The Ebb Line | The Spare Key · V92
 
 Read [SPARE_KEY.md](SPARE_KEY.md) and [OpenCode_Spare_Key.txt](OpenCode_Spare_Key.txt). Continue the English-language Gannet67/Gannet.uproject and offline companion. Preserve user Content, saves, stop IDs and reply order. Edit key92.mjs and carrier92.mjs and regenerate the corresponding native tables. Check both approaches, saved deck position and signal, the two lifts, earlier transport and return visits. Run test:key92, check:native-story, test:city, check:preview and standalone C++ tests. Verify in Unreal when available. Earlier sections are historical.

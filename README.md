@@ -1,3 +1,13 @@
+# The Ebb Line | The First Bed · V93
+
+The first bus isn't due for hours. The night clock already knows how long you slept.
+
+Download the raw [The_First_Bed.html](play/The_First_Bed.html) for local WebGL 2 play. To start a new sample press B, G, G in sequence. In Unreal Play In Editor use X, G, G. Back up the shared sample first. The campaign stays in its own slot.
+
+[Play and build instructions](FIRST_BED.md) · [OpenCode brief](OpenCode_First_Bed.txt) · [Unreal project](Gannet67/Gannet.uproject)
+
+## Earlier releases
+
 # The Ebb Line | The Spare Key · V92
 
 The vacancy list goes out at seven. The radio booth is locked. The first launch is waiting.
