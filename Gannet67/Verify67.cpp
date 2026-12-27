@@ -1,3 +1,4 @@
+#define EBB_ARCHIVE70
 // g++ -std=c++17 -O2 Verify67.cpp -o /tmp/check67 && /tmp/check67
 #include <cassert>
 #include <iostream>

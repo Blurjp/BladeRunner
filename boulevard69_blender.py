@@ -1,6 +1,7 @@
 """Build the Bell Road extension with Blender 4.3, NumPy, Pillow and DejaVu fonts.
 
 blender -b --python-exit-code 1 -P boulevard69_blender.py -- /tmp/Road69 --preview
+blender -b --python-exit-code 1 -P boulevard69_blender.py -- /tmp/Deck72 --steps --towers
 The local coordinates below are metres in Blender. Positive Y runs from
 the Gannet threshold toward Pearl. The Unreal importer flips Y once.
 """
@@ -21,6 +22,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 base = Path(sys.argv[sys.argv.index('--') + 1]).resolve()
+open_towers = '--towers' in sys.argv
+if open_towers and '--steps' not in sys.argv:
+    raise ValueError('Use --steps with --towers to keep the repair shop accessible')
 out = base / 'Boulevard'
 out.mkdir(parents=True, exist_ok=True)
 origin = [27, .155, 12.5]
@@ -35,6 +39,7 @@ cream, amber, coral, mint, ice, gold = 'ffe3ba', 'ffaf56', 'ff573d', '34e6c8', '
 pal = [mint, coral, amber, ice, 'fc8159', 'b398eb', '43ced7', 'ffcf77']
 cloth = ['195052', '723326', '244e69', '625137', '792e39', '175359', '704438']
 materials, parts, stats = {}, {}, Counter()
+fit_lot = None
 
 
 def finish(code, rough, metal=0, power=0, atlas=None):
@@ -152,6 +157,13 @@ def rgb(value):
 
 
 def quad(key, c, pts, uv=(0, 0, 1, 1)):
+    # Consume the same seeded shop variations as V70, even on the two
+    # replaced lots. Narrow the neighbours around their fixed outer seams.
+    if fit_lot == -30:
+        return
+    if fit_lot is not None:
+        edge = -45 if fit_lot == -40 else -15
+        pts = [(edge+(x-edge)*.846, y, z) for x, y, z in pts]
     obj = parts.setdefault((section, key), ([], [], [], []))
     verts, indices, coords, colors = obj
     k = len(verts)
@@ -234,10 +246,22 @@ def road(s):
             x = (6 + 2*i)*s
             for t in range(3):
                 p = (width - .202)/3
-                box(ceramic, pick(['454e53','525b5c','49515a','394956']), x,
-                    y+d*(.202+p*(t+.5)), -.05, 1.992, p-.008, .1)
+                tone = pick(['454e53','525b5c','49515a','394956'])
+                u, v, w, depth = x, y+d*(.202+p*(t+.5)), 1.992, p-.008
+                if open_towers and t == 2 and abs(x+30) <= 6:
+                    # Each lobby supplies its own last 20 cm of paving.
+                    # Split only the two tiles straddling the facade edges.
+                    if abs(x+30) == 6:
+                        end = 1 if x > -30 else -1
+                        box(ceramic,tone,x+end*.625,v,-.05,.742,depth,.1)
+                        u, w = x-end*.375, 1.242
+                    v -= d*.1
+                    depth -= .2
+                box(ceramic,tone,u,v,-.05,w,depth,.1)
             box(masonry, '647079', x, y+d*.099, -.086, 1.995, .195, .17)
             strip(mark, 'd0a14b' if i%4 else '483326', x, y+d*.087, .003, 1.831, .089)
+            if open_towers and x == -30:
+                continue  # drop the kerb paint and centre lines beneath the crossing
             strip(mark, 'd89e45', x, y-d*.442, -.136, 1.649, .094)
             for Y in (mid + d*.113, mid + d*4.138):
                 strip(mark, 'b8823e' if abs(Y-mid)<1 else 'b8bbaa', x, Y, -.135, 1.981 if abs(Y-mid)<1 else 1.214, .088)
@@ -571,16 +595,24 @@ def viaduct():
         # trace the long vanishing point against both sides of the road.
         for d in both:
             y = 12.5+9.7*d
-            for k in both:
-                box(metal,iron,55*s,y+k*.611,11.96,100,.251,.284)
-            box(metal,dark,55*s,y,11.49,100,1.522,.692)
-            box(lamp,ice if d>0 else amber,55*s,y-d*.776,11.52,99.952,.062,.056)
+            spans = [(55*s,100)]
+            if open_towers and s < 0:
+                spans = [(-70.875,68.25), (-14.125,18.25)]
+            for cx, length in spans:
+                for k in both:
+                    box(metal,iron,cx,y+k*.611,11.96,length,.251,.284)
+                box(metal,dark,cx,y,11.49,length,1.522,.692)
+                box(lamp,ice if d>0 else amber,cx,y-d*.776,11.52,length-.048,.062,.056)
             for m in range(10):
                 x=(10+m*10)*s
+                if open_towers and x == -30:
+                    continue
                 beam(metal,steel,(x,12.5+d*12.83,8.864),(x,y,11.54),.243)
                 box(metal,steel,x,y+d*1.227,11.3,.311,3.456,.545)
         for j in range(4):
             x = (22.6 + 24.45*j)*s
+            if open_towers and s < 0 and j == 0:
+                x = -21.64
             z = 8.152 + (j%2)*1.08
             # Service catwalk with a zigzag lattice and overhead markers.
             box(metal,iron,x,12.5,z,2.163,25.1,.581)
@@ -601,11 +633,19 @@ def viaduct():
         for j in range(2):
             x = (33.7+j*59.31)*s
             z = 16.611+4.13*j
-            box(metal,dark,x,12.5,z-1.321,3.721,40.84,1.129)
+            # Shift the west shuttle off the lift shafts. End its shortened
+            # train at the verge rails instead of inside the next two shops.
+            short = open_towers and s < 0 and j == 0
+            if short:
+                x = -40.77
+            box(metal,dark,x,12.5,z-1.321,3.721,20.46 if short else 40.84,1.129)
             for side in both:
-                box(metal,steel,x+side*1.497,12.5,z-.695,.18,42.226,.289)
-                box(lamp,amber,x+side*1.873,12.5,z-1.023,.041,39.72,.108)
+                box(metal,steel,x+side*1.497,12.5,z-.695,.18,21.79 if short else 42.226,.289)
+                box(lamp,amber,x+side*1.873,12.5,z-1.023,.041,19.29 if short else 39.72,.108)
+            lights = iter([pick(['e3bc84','b39f84','83bfc6','677891']) for _ in range(64)])
             for i in range(4):
+                if short and i not in (1,2):
+                    continue
                 y = -2.98+i*10.218
                 box(metal,steel,x,y,z+.81,2.769,9.821,2.532)
                 box(metal,ink,x,y,z+2.07,2.482,9.694,.281)
@@ -617,10 +657,10 @@ def viaduct():
                         v = y-4.108+1.17*k
                         if k in (1,6):
                             box(metal,brass,u+.052*d,v,z+.684,.097,.949,2.127)
-                        box(lamp, pick(['e3bc84','b39f84','83bfc6','677891']), u+.106*d,v,z+1.156,.056,.852,.646)
+                        box(lamp,next(lights),u+.106*d,v,z+1.156,.056,.852,.646)
                     box(lamp,coral,u+.115*d,y,z+.27,.063,9.514,.058)
             for d in both:
-                box(metal,iron,x,12.5+d*12.472,z-3.921,1.338,1.362,5.948)
+                box(metal,iron,x,12.5+d*(9.7 if short else 12.472),z-3.921,1.338,1.362,5.948)
 
 
 def arcade_opening():
@@ -644,7 +684,53 @@ def arcade_opening():
     sign(40, 70, .18, 6.84, 5.68, 1.03, 0, 1)
     tower(70,-6.8,11.31,17.4,9.66,38,1,True)
 
+
+def tower_crossing():
+    """Two independent level entrances and a marked crossing on the shared street."""
+    global section
+    section = 'Road'
+    x = -30
+    for side in both:
+        y = 3.68 if side < 0 else 20.83
+        edge = y - side*.44
+        # The walking controller interpolates the 14 cm drop over 44 cm.
+        # Order both ramps upwards for the street's one-sided materials.
+        a, b = x+side*1.59, x-side*1.59
+        quad(masonry, '61686a', [(a,y,0), (b,y,0), (b,edge,-.139), (a,edge,-.139)])
+        for u in (a,b):
+            box(metal, iron, u, y-side*.22, -.074, .056, .44, .148)
+        for n in range(17):
+            strip(mark, gold, x+(n-8)*.182, y+side*.43, .005, .112, .28)
+        for d in both:
+            strip(metal, iron, x+d*1.38, y+side*1.79, .003, .101, 2.03)
+            for n in range(6):
+                strip(lamp, mint if side < 0 else amber, x+d*1.38,
+                      y+side*(.94+n*.34), .005, .043, .154)
+    for i in range(16):
+        y = 4.755+i
+        strip(mark, 'bab395', x, y, -.13, 2.32, .437)
+        for d in both:
+            strip(mark, gold, x+d*1.451, y, -.13, .078, .463)
+
+    # Fluted expansion joints between the narrower shops and the independent
+    # tower meshes. The rail ends carry the same two colours as the kerbs.
+    section = 'Arcade'
+    for side in both:
+        y = 0 if side < 0 else 25
+        tone = mint if side < 0 else amber
+        for d in both:
+            u = x+d*6.5
+            box(masonry, dark, u, y+side*4.72, 5.68, .12, 9.49, 11.51)
+            box(metal, steel, u, y-side*.115, 5.72, .117, .367, 11.44)
+            box(metal, brass, u, y-side*.311, 5.71, .085, .038, 11.33)
+            for n in range(6):
+                box(lamp, tone, u, y-side*.342, .927+n*1.862, .053, .031, 1.416)
+            box(metal, iron, x+d*6.801, 12.5+side*9.7, 11.68, .22, 1.601, 1.094)
+            box(lamp, coral, x+d*6.673, 12.5+side*9.7, 11.69, .044, 1.471, .087)
+
+
 def assemble():
+    global fit_lot
     textures()
     for s in both:
         road(s)
@@ -657,9 +743,13 @@ def assemble():
     for (x,d), i in zip(lots, labels):
         if '--steps' in sys.argv and d==-1 and x in (60,70,80):
             continue
+        fit_lot = x if open_towers and x in (-40,-30,-20) else None
         shop(x,d,i)
+        fit_lot = None
     if '--steps' in sys.argv:
         arcade_opening()
+    if open_towers:
+        tower_crossing()
     viaduct()
     for meta in materials.values():
         meta['colors_srgb'] = sorted(meta['colors_srgb'])
@@ -759,6 +849,16 @@ def check_geometry(extension):
     assert all(o.data.color_attributes and o.data.uv_layers for o in objects), extension
     assert {m.name for o in objects for m in o.data.materials} == set(materials), extension
     assert all(abs(x - y) < .002 for a, b in zip(bbox, bounds(objects)) for x, y in zip(a, b)), bounds(objects)
+    if open_towers:
+        from runpy import run_path
+        def world_triangles():
+            for obj in objects:
+                matrix = obj.matrix_world.copy()
+                points = [tuple(matrix @ v.co) for v in obj.data.vertices]
+                for face in obj.data.polygons:
+                    yield [points[i] for i in face.vertices]
+        check = run_path(str(Path(__file__).with_name('road72_test.py')))['check_street']
+        check(world_triangles())
     print(name, 'ROUND TRIP', extension, count, 'triangles', len(materials), 'slots', bounds(objects))
 
 
@@ -821,7 +921,8 @@ check_geometry('fbx')
 check_geometry('glb')
 report = {name: dict(dimensions_m=dims, bounds_m=bbox, triangles=triangles, materials=materials,
                      three_origin_xyz=origin, floor_z_m=0, axis='Blender XYZ = game X, -Z, Y relative to origin',
-                     sources=dict(stats), east_steps_open='--steps' in sys.argv, stops={'East Steps':[70,-1.78,0], 'West Pier':[-80,-22.9,0]},
+                     sources=dict(stats), east_steps_open='--steps' in sys.argv, open_towers=open_towers,
+                     stops={'East Steps':[70,-1.78,0], 'West Pier':[-80,-22.9,0]},
                      versions=dict(blender=bpy.app.version_string))}
 (out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
 

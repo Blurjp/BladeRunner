@@ -10,6 +10,8 @@
     "build": "node packWindow71.mjs && node packWindow71.mjs --wren",
     "check": "node packWindow71.mjs --check && node packWindow71.mjs --wren --check",
     "test": "node verify-dev.mjs",
+    "build:native-story": "node makeBeacon72.mjs",
+    "check:native-story": "node makeBeacon72.mjs --check",
     "test:chapter": "node --test window71_test.mjs"
   }
 }

@@ -26,10 +26,11 @@ namespace GannetService
         if(Seated&&Goal==9)return {D.X,D.Y};
         return {double(L.X),double(L.Y)};
     }
-    inline bool CanSpeak(int Id,const Drive69::State& D,bool Seated,FStep68 P)
+    inline bool CanSpeak(int Id,const Drive69::State& D,bool Seated,FStep68 P,int Level=0)
     {
         const auto& L=Lines[Id];
         if(!L.Count)return true;
+        if(Level!=Deck(L.Trip))return false;
         if(Seated)
             return L.Trip==9?(D.Target<0&&std::abs(D.Speed)<=20):
                 Aboard(L.Trip)&&Drive69::Parked(D)==L.Trip;

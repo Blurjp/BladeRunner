@@ -47,7 +47,7 @@ def check_png(path, alpha):
     require(not alpha or mode == 6, "Missing cutout alpha channel in " + path.name)
 
 
-def read_manifest(source, model=STAGE):
+def read_manifest(source, model=STAGE, *, max_dimension=20):
     """Validate the whole source set before making any Content Browser changes."""
     _, prefix, family, origin = LAYOUT[model]
     book = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
@@ -64,7 +64,7 @@ def read_manifest(source, model=STAGE):
     size = info["dimensions_m"]
     for row in (low, high, size):
         require(len(row) == 3 and all(number(v) for v in row), "Bad dimensions for " + model)
-    require(all(0 < d < 20 and abs(b - a - d) < .001 for a, b, d in zip(low, high, size)),
+    require(all(0 < d < max_dimension and abs(b - a - d) < .001 for a, b, d in zip(low, high, size)),
             "Inconsistent dimensions for " + model)
     slots = info["materials"]
     require(isinstance(slots, dict) and slots and len({k.casefold() for k in slots}) == len(slots),
@@ -196,13 +196,15 @@ def material(ue, tools, label, spec, textures):
                     "Could not connect " + name + " multiply " + key)
         return op
 
-    tint = node(ue.MaterialExpressionVertexColor, -980, -310)
+    # Some atlases have the vertex paint baked into their base colour.
+    baked = spec.get("vertex_color", True) is False and spec["texture"]
+    tint = None if baked else node(ue.MaterialExpressionVertexColor, -980, -310)
     if spec["texture"]:
         # The texture's RGB sampler converts sRGB to linear. Its alpha
         # channel goes straight to the mask, independent of vertex colour.
         sample = node(ue.MaterialExpressionTextureSample, -990, -60,
                       texture=textures[spec["texture"]], sampler_type=ue.MaterialSamplerType.SAMPLERTYPE_COLOR)
-        tint = multiply(tint, sample, -620, -260)
+        tint = sample if baked else multiply(tint, sample, -620, -260)
         if spec["alpha"]:
             output(sample, prop.MP_OPACITY_MASK, "A")
     output(tint, prop.MP_BASE_COLOR)
@@ -216,7 +218,7 @@ def material(ue, tools, label, spec, textures):
     return mat
 
 
-def install(ue, tools, folder, model, info):
+def install(ue, tools, folder, model, info, *, wrap_textures=()):
     library = ue.EditorAssetLibrary
     slots = info["materials"]
     names = sorted({s["texture"] for s in slots.values() if s["texture"]})
@@ -235,7 +237,8 @@ def install(ue, tools, folder, model, info):
     for name in names:
         image = import_file(ue, tools, folder / name, TEXTURES, ue.Texture2D)
         # Inez uses repeating coordinates on the face, coat and hair.
-        address = ue.TextureAddress.TA_WRAP if model == INEZ else ue.TextureAddress.TA_CLAMP
+        repeat = model == INEZ or name in wrap_textures
+        address = ue.TextureAddress.TA_WRAP if repeat else ue.TextureAddress.TA_CLAMP
         textures[name] = fields(image, compression_settings=ue.TextureCompressionSettings.TC_DEFAULT,
                                 compression_no_alpha=False, srgb=True, address_x=address, address_y=address)
     for i, label in enumerate(order):

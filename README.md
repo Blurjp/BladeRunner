@@ -2,6 +2,10 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V72 · Beacon Radio
+
+Start with [OpenCode](OPENCODE_START.md), the [development map](AGENTS.md) or [native project](Gannet67/README.md). The Unreal 5.4 source now brings The Window Seat to two connected towers on Bell Road and adds an optional case, Half a Sunday. Use the complete V72 ZIP for the exported models and sound. The Git branch contains the source changes. The independent browser release remains V71.
+
 ## V71 · The Window Seat
 
 [**Window_Seat.html**](play/Window_Seat.html) carries the East Steps decision into Beacon Radio and a two-channel investigation on the glass bridge. Download the raw file and open it locally. **N** imports an existing case. **B → 0** uses a sample history, replacing current V71 progress. **G** follows the lead. [Developer handoff](AGENTS.md) covers building and testing on Windows, with [chapter notes](WINDOW_SEAT.md) for the recorder and the Blender assets.

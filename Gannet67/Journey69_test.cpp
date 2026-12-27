@@ -1,3 +1,4 @@
+#define EBB_ARCHIVE70
 // g++ -std=c++17 -O2 Journey69_test.cpp -o /tmp/journey69 && /tmp/journey69
 #include <cassert>
 #include <iostream>

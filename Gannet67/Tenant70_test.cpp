@@ -1,3 +1,4 @@
+#define EBB_ARCHIVE70
 // g++ -std=c++17 -O2 Tenant70_test.cpp -o /tmp/tenant70 && /tmp/tenant70
 #include <cassert>
 #include <iostream>

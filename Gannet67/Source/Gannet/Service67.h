@@ -17,7 +17,13 @@ namespace GannetService
         int Trip,Voice;
     };
     struct FWall { int L,R,A,B; };
+    #ifdef EBB_ARCHIVE70
     #include "Menu70.inl"
+    inline int Deck(int){return 0;}
+    #else
+    #include "Menu72.inl"
+    inline int Deck(int Trip){return Trip>=30&&Trip<=38?Decks[Trip-30]:0;}
+    #endif
 
     inline double Floor(double Y)
     {
@@ -30,7 +36,8 @@ namespace GannetService
     {
         const bool Arcade=X>=-454 && X<=454 && Y>=-3055 && Y<=559;
         const bool Steps=X>6400&&X<7800&&Y>=-80&&Y<=700;
-        if(!Steps&&!Arcade&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
+        const bool Lobby=X>=-3125&&X<=-2875&&std::abs(Y+1250.)>=1180&&std::abs(Y+1250.)<=1815;
+        if(!Lobby&&!Steps&&!Arcade&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
         if(Drive69::Blocks(Car,X,Y,30))return false;
         if(X>6928&&X<7072&&Y>-200&&Y<-100)return false;
         if(X>-8079&&X<-7921&&Y>-2408&&Y<-2291)return false;
@@ -58,7 +65,7 @@ namespace GannetService
     inline bool Restore(const String& Choices,int Count,int& Out)
     {
         int Id=Start;
-        if(Count<0||Count>135) return false;
+        if(Count<0||Count>240) return false;
         for(int I=0;I<Count;I++){
             const int Key=int(Choices[I])-48;
             const int To=Pick(Id,Key);

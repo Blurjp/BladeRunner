@@ -6,6 +6,7 @@
 #include "Drive69.h"
 #include "GannetGame.generated.h"
 
+struct FBeaconRuntime;
 class UAudioComponent;
 class USoundWave;
 class UCameraComponent;
@@ -62,8 +63,13 @@ private:
     void RestoreFooting();
     void Door();
     FVector Feet=FVector(0,-255,0);
-    TArray<FVector2D> Route;
-    int32 Stop=0;
+    UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> TowerParts;
+    UPROPERTY() TArray<TObjectPtr<UPointLightComponent>> CabinLights;
+    TSharedPtr<FBeaconRuntime> Tower;
+    bool BuildTowers();
+    void MoveTowers();
+    void Monitor();
+    bool bBeacon=false,bSunday=false;
     FString History;
     FString Message;
     int32 Index=0,Variant=0;
