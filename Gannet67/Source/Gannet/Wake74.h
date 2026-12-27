@@ -15,6 +15,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Reed94.case"),TEXT("Reed94.sample")},
         {TEXT("Bed93.case"),TEXT("Bed93.sample")},
         {TEXT("Key92.case"),TEXT("Key92.sample")},
         {TEXT("Sole91.case"),TEXT("Sole91.sample")},
@@ -94,7 +95,9 @@ namespace Wake74
     {
         const bool SaltEdition=S.compare(0,5,"EL79/")==0;
         const bool InsideEdition=SaltEdition||S.compare(0,5,"EL77/")==0;
-        if(S.size()>650||S.size()<16||(!InsideEdition&&S.compare(0,5,"EL74/")!=0))return false;
+        // The campaign prefix, later case logs and a moving Route Four
+        // checkpoint can exceed the old 650-byte limit before the footer.
+        if(S.size()>1024||S.size()<16||(!InsideEdition&&S.compare(0,5,"EL74/")!=0))return false;
         const auto Last=S.size()-8;
         if(S[Last-1]!='/'||S.substr(Last)!=Footer(S.substr(0,Last)))return false;
         const auto Cut=S.find('/',5);
@@ -153,7 +156,10 @@ namespace Wake74
         const bool Listening=Pier<Mark;
         const auto Kiln=Listening?S.find('.',Pier+1):std::string::npos;
         const bool Working=Kiln<Mark;
-        if(Working&&Kiln+1>=Mark)return false;
+        const auto Ford=Working?S.find('.',Kiln+1):std::string::npos;
+        const bool Riding=Ford<Mark;
+        if(Riding&&Ford+1>=Mark)return false;
+        if(Working&&Kiln+1>=(Riding?Ford:Mark))return false;
         if(Listening&&Pier+1>=(Working?Kiln:Mark))return false;
         if(Repairing&&Shoe+1>=(Listening?Pier:Mark))return false;
         if(Watching&&Screen+1>=(Repairing?Shoe:Mark))return false;
@@ -237,8 +243,11 @@ namespace Wake74
         const auto KeyLog=Listening?S.substr(Pier+1,(Working?Kiln:Mark)-Pier-1):std::string{};
         if(!Key92::Restore(R.Story.Sole,KeyLog,R.Story.Spare))return false;
         if(Working&&!R.Story.Spare.Done())return false;
-        const auto BedLog=Working?S.substr(Kiln+1,Mark-Kiln-1):std::string{};
+        const auto BedLog=Working?S.substr(Kiln+1,(Riding?Ford:Mark)-Kiln-1):std::string{};
         if(!Bed93::Restore(R.Story.Spare,BedLog,R.Story.Cot))return false;
+        if(Riding&&!R.Story.Cot.Done())return false;
+        const auto ReedLog=Riding?S.substr(Ford+1,Mark-Ford-1):std::string{};
+        if(!Reed94::Restore(R.Story.Cot,ReedLog,R.Story.Reed))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -362,9 +371,11 @@ namespace Wake74
                 if(!R.Story.Sole.Done()||!R.Story.Spare.Ready()||R.Story.Sole.Log.empty())return {};
                 S+="."+R.Story.Spare.Log;
             }
+            if(!R.Story.Reed.Log.empty()&&(!R.Story.Cot.Done()||!R.Story.Reed.Ready()||R.Story.Cot.Log.empty()))return {};
             if(!R.Story.Cot.Log.empty()){
                 if(!R.Story.Spare.Done()||!R.Story.Cot.Ready()||R.Story.Spare.Log.empty())return {};
                 S+="."+R.Story.Cot.Log;
+                if(!R.Story.Reed.Log.empty())S+="."+R.Story.Reed.Log;
             }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
@@ -416,6 +427,8 @@ namespace Wake74
            (R.Story.Manifest.Ready()&&Back.Story.Manifest.Id!=R.Story.Manifest.Id)||
            Back.Story.Relief.Log!=R.Story.Relief.Log||
            (R.Story.Relief.Ready()&&Back.Story.Relief.Id!=R.Story.Relief.Id)||
+           Back.Story.Reed.Log!=R.Story.Reed.Log||
+           (R.Story.Reed.Ready()&&Back.Story.Reed.Id!=R.Story.Reed.Id)||
            Back.Story.Cot.Log!=R.Story.Cot.Log||
            (R.Story.Cot.Ready()&&Back.Story.Cot.Id!=R.Story.Cot.Id)||
            Back.Story.Spare.Log!=R.Story.Spare.Log||

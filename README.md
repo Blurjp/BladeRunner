@@ -1,3 +1,15 @@
+# The Ebb Line | A Rest Between Stops · V94
+
+The road to Reed Island is under water. Route Four is boarding.
+
+For direct boarding open [Open_Route_Four.html](Open_Route_Four.html) from an extracted checkout. The first launch opens at the punch. Future visits resume a separate Route Four slot.
+
+Download the raw [A_Rest_Between_Stops.html](play/A_Rest_Between_Stops.html) for local WebGL 2 play. To start a new sample press B, B, G in order. In Unreal Play In Editor use X, B, G. Back up the shared sample first. The campaign stays in its own slot. F calls the bus and leaves the stop. M listens at the pipe.
+
+[Play and build instructions](REED_ISLAND.md) · [OpenCode brief](OpenCode_Reed_Island.txt) · [Unreal project](Gannet67/Gannet.uproject)
+
+## Earlier releases
+
 # The Ebb Line | The First Bed · V93
 
 The first bus isn't due for hours. The night clock already knows how long you slept.

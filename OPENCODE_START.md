@@ -1,3 +1,9 @@
+# The Ebb Line | A Rest Between Stops · V94
+
+Paste [OpenCode_Reed_Island.txt](OpenCode_Reed_Island.txt) into OpenCode. Use reed-island or a newer compatible revision. Read the [Windows and Unreal guide](REED_ISLAND.md) and build GannetEditor first.
+
+## Earlier releases
+
 # The Ebb Line | The First Bed · V93
 
 Paste [OpenCode_First_Bed.txt](OpenCode_First_Bed.txt) into OpenCode. Use first-bed or a newer compatible revision. Read the [Windows and Unreal guide](FIRST_BED.md) and build GannetEditor first.

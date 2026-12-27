@@ -6,7 +6,7 @@
 #include "Undertow79.h"
 #include "Needle80.h"
 #include "Sounding81.h"
-#include "Bed93.h"
+#include "Reed94.h"
 #include <string>
 
 namespace Towels74
@@ -64,6 +64,7 @@ namespace Towels74
         Sole91::Run Sole;
         Key92::Run Spare;
         Bed93::Run Cot;
+        Reed94::Run Reed;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -287,6 +288,16 @@ namespace Towels74
         if(!KeySample(Next)||
            !Key92::Restore(Next.Sole,"111121111",Next.Spare)||!Next.Spare.Done()||
            !Bed93::Restore(Next.Spare,"",Next.Cot)||!Next.Cot.ActiveAt(0))return false;
+        Story=Next;
+        return true;
+    }
+
+    inline bool ReedSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!BedSample(Next)||
+           !Bed93::Restore(Next.Spare,"1111211111",Next.Cot)||!Next.Cot.Done()||
+           !Reed94::Restore(Next.Cot,"",Next.Reed)||!Next.Reed.ActiveAt(0))return false;
         Story=Next;
         return true;
     }
