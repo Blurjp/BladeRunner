@@ -219,7 +219,33 @@ function graph(ctx){
   for(const f of pass)if(f.id<0){f.hiss(0);f.hum(0)}
   last={x:p.x,z:p.z,walk,pilot,locked:!!f?.docked,nearLift,height,phase};speed=rate
  }
- return {master,silence,step,impact}
+ // Distinguish the stamp linkage from the loose hand-pull on the door.
+ // Both use only filtered mechanical impulses and short ringing partials.
+ function strike(id){
+  function ring(pan,shift,delay){
+   impulse(road,.175,.81,192*shift,1.7,pan,delay)
+   impulse(air,.113,.45,1762*shift,3.7,pan,delay+.009)
+   for(const [hz,dur,gain] of [[1110,.84,.069],[1681,.41,.033],[2830,.27,.017],[4121,.13,.014]]){
+    const v=ctx.createOscillator(),a=ctx.createGain(),side=channel(pan)
+    v.frequency.value=hz*shift
+    const t=ctx.currentTime+delay
+    a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(gain,t+.004)
+    a.gain.exponentialRampToValueAtTime(.00001,t+dur)
+    v.connect(a);a.connect(side);active.add(v)
+    v.onended=()=>{active.delete(v);v.disconnect();a.disconnect();if(side!==master)side.disconnect()}
+    v.start(t);v.stop(t+dur+.01)
+   }
+  }
+  if(id==='stamp'||id==='tape'){
+   impulse(road,.16,.81,87,1.4,-.29)
+   ring(-.47,.72,.14)
+  }
+  if(id==='tape'||id==='stamp'||id==='delivery'){
+   const t=id==='delivery'?.03:.96
+   ring(.66,1.19,t);ring(.66,1.22,t+.061)
+  }else if(id==='lift')impulse(air,.145,.33,2978,3.6,-.31)
+ }
+ return {master,silence,step,impact,strike}
 }
 export function makeStreetSound64(){
  let ctx=null,mix=null,enabled=false,paused=false,live=false,failed=false
@@ -259,6 +285,7 @@ export function makeStreetSound64(){
   enable,
   step(g,dt){if(live)mix.step(g,dt)},
   impact(){if(live)mix.impact()},
+  strike(id){if(live)mix.strike(id)},
   pause(on){paused=!!on;sync()},
   dispose(){
    enabled=false;sync();doc?.removeEventListener?.('visibilitychange',sync)

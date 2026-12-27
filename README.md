@@ -2,6 +2,10 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V67 · The Thirteenth Place
+
+[**Thirteenth_Place.html**](play/Thirteenth_Place.html) opens on the market. At Gannet Bakery a night order is one meal out. Import your last case with **N** or export before **B → 6** to start at the bakery with a sample history. Press **G** for the first lead. See the [chapter and controls](THIRTEENTH_PLACE.md), [Blender assets](ARCADE_STUDIO.md) and [native Unreal scene with a 90-second camera test](Gannet67/README.md).
+
 ## V66 · The Home Line
 
 [**Home_Line.html**](play/Home_Line.html) continues the market investigation in the Petrel. Download the raw file, open it with WebGL 2 and use **B → 5** for a preset start at Rescue 04. Export an existing case first. Press **G** for the lead, **P** to board, **C** to switch cameras and **L** for assisted flight. See [the controls and scope](HOME_LINE.md), [the Blender and UE vehicle kit](VALE_STUDIO.md) and [the frame-time playtest](4090_PLAYTEST.md).

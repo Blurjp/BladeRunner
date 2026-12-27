@@ -65,7 +65,7 @@ function shade(material,shops,env){
     `)
  }
 }
-export function makeShops64({seed=0,upper=false}={}){
+export function makeShops64({seed=0,upper=false,bakery=false}={}){
  const variant=Math.abs(Math.trunc(seed))%2||0,shops=rows64[variant]
  let salt=(seed*189031+3971)>>>0
  const rnd=()=>{salt=(Math.imul(salt,1664525)+1013904223)>>>0;return salt/4294967296}
@@ -636,7 +636,8 @@ export function makeShops64({seed=0,upper=false}={}){
   if(kind==='clinic')clinic(tone)
   if(kind==='diner'||kind==='bar')drinks(kind==='bar',tone)
   if(kind==='repair')workshop(tone)
-  if(kind==='market')pantry(tone)
+  if(bakery&&word==='GANNET')solid(-.88,.88,-5.74,-5.26)
+  if(kind==='market'&&!(bakery&&word==='GANNET'))pantry(tone)
   if(kind==='wash')laundry(tone,word==='NORTH POST')
   // Service counters and shutters, then a second row of shelves. The
   // centre aisle meets the cross aisle in front of each back wall.
