@@ -2,6 +2,12 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V80 · The First Fitting
+
+[Portable city preview](play/The_First_Fitting.html) · [Native setup and controls](FIRST_FITTING.md) · [OpenCode handoff](OpenCode_First_Fitting.txt)
+
+There are two versions of the same six Sundays. Make one impression and carry it between three rooms. B then F in the browser and X then F in Unreal start the separate sample.
+
 ## V79 · The Tooth That Slips
 
 [Play the city](play/The_Tooth_That_Slips.html) · [Unreal setup and controls](SALT_STEPS.md) · [OpenCode handoff](OpenCode_Salt_Steps.txt)

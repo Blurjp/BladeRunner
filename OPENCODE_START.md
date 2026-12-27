@@ -1,3 +1,9 @@
+# The Ebb Line | The First Fitting · V80
+
+Start with [FIRST_FITTING.md](FIRST_FITTING.md) and [OpenCode_First_Fitting.txt](OpenCode_First_Fitting.txt). Use Gannet67/Gannet.uproject for Unreal and import_salt79.py for the native art chain. Preserve the V75 kit, local edits, older saves and reply IDs. Edit needle80.mjs and regenerate with node makeNeedle80.mjs. Keep the game in English. Check npm run test:fitting and npm run test:city alongside the native build. Prior notes describe their own versions.
+
+## Previous builds
+
 # The Ebb Line | The Tooth That Slips · V79
 
 Read [SALT_STEPS.md](SALT_STEPS.md) and [OpenCode_Salt_Steps.txt](OpenCode_Salt_Steps.txt) first. Use Gannet67/Gannet.uproject as the primary game. Preserve the V75 export kit, prior cases, player choices, local art and working builds. The full Unreal importer is Gannet67/import_salt79.py. Use undertow79.mjs and makeUndertow79.mjs for the story. The browser controller is market79.mjs. Keep the game in English. Check npm run test:salt and npm run test:city as well as native builds. Earlier instructions apply to their own releases.

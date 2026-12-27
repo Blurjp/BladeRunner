@@ -1,5 +1,6 @@
 #pragma once
 #include "Towels74.h"
+#include "CaseJournal73.h"
 #include "Transit74.h"
 #include "Lift72.h"
 
@@ -7,6 +8,28 @@
 // can alias an older numbered reply. Position data belongs to the new shift.
 namespace Wake74
 {
+    // Campaigns and samples use separate columns throughout migration.
+    // Only the newest pair is writable. An interrupted save in a newer
+    // edition wins over a complete file from an older one.
+    inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Fitting80.case"),TEXT("Fitting80.sample")},
+        {TEXT("Undertow79.case"),TEXT("Undertow79.sample")},
+        {TEXT("Chime78.case"),TEXT("Chime78.sample")},
+        {TEXT("LowTide77.case"),TEXT("LowTide77.sample")},
+        {TEXT("House76.case"),TEXT("House76.sample")}
+    };
+    inline const TCHAR* CurrentSlot(bool Sample){return Slots[0][int(Sample)];}
+    template<class Store,class Resolve>
+    inline auto SourceSlot(Store& Files,bool Sample,Resolve FullPath)
+    {
+        for(const auto& Pair:Slots){
+            const auto Path=FullPath(Pair[int(Sample)]);
+            const auto Source=CaseJournal73::ReadPath(Files,Path,Path+TEXT(".previous"));
+            if(Files.Exists(Source))return Source;
+        }
+        return FullPath(CurrentSlot(Sample));
+    }
+
     struct Record
     {
         std::string History;
@@ -80,7 +103,10 @@ namespace Wake74
         const bool Packed=Tin<Mark;
         const auto Drum=Packed?S.find('.',Tin+1):std::string::npos;
         const bool Threaded=Drum<Mark;
-        if(Threaded&&Drum+1>=Mark)return false;
+        const auto Pattern=Threaded?S.find('.',Drum+1):std::string::npos;
+        const bool Fitted=Pattern<Mark;
+        if(Fitted&&Pattern+1>=Mark)return false;
+        if(Threaded&&Drum+1>=(Fitted?Pattern:Mark))return false;
         if(Packed&&Tin+1>=(Threaded?Drum:Mark))return false;
         if(Returned&&Slip+1>=(Packed?Tin:Mark))return false;
         if(Projecting&&(Edit+2>=(Returned?Slip:Mark)||S[Edit+1]<'0'||S[Edit+1]>'2'))return false;
@@ -101,8 +127,13 @@ namespace Wake74
         const auto ChimeLog=Packed?S.substr(Tin+1,(Threaded?Drum:Mark)-Tin-1):std::string{};
         if(!Chime78::Restore(R.Story.Echo,ChimeLog,R.Story.Chime))return false;
         if(Threaded&&!R.Story.Chime.Done())return false;
-        const auto UndertowLog=Threaded?S.substr(Drum+1,Mark-Drum-1):std::string{};
+        const auto UndertowLog=Threaded?S.substr(Drum+1,(Fitted?Pattern:Mark)-Drum-1):std::string{};
         if(!Undertow79::Restore(R.Story.Chime,UndertowLog,R.Story.Undertow))return false;
+        // The fitting is unlocked by a complete Salt Steps replay. A V79
+        // case with no suffix lands at the first prompt, never an answer.
+        if(Fitted&&!R.Story.Undertow.Done())return false;
+        const auto NeedleLog=Fitted?S.substr(Pattern+1,Mark-Pattern-1):std::string{};
+        if(!Needle80::Restore(R.Story.Undertow,NeedleLog,R.Story.Needle))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -158,6 +189,10 @@ namespace Wake74
                 if(!R.Story.Chime.Done()||!R.Story.Undertow.Ready()||R.Story.Chime.Log.empty())return {};
                 S+="."+R.Story.Undertow.Log;
             }
+            if(!R.Story.Needle.Log.empty()){
+                if(!R.Story.Undertow.Done()||!R.Story.Needle.Ready()||R.Story.Undertow.Log.empty())return {};
+                S+="."+R.Story.Needle.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -177,7 +212,9 @@ namespace Wake74
            Back.Story.Chime.Log!=R.Story.Chime.Log||
            (R.Story.Chime.Ready()&&Back.Story.Chime.Id!=R.Story.Chime.Id)||
            Back.Story.Undertow.Log!=R.Story.Undertow.Log||
-           (R.Story.Undertow.Ready()&&Back.Story.Undertow.Id!=R.Story.Undertow.Id))return {};
+           (R.Story.Undertow.Ready()&&Back.Story.Undertow.Id!=R.Story.Undertow.Id)||
+           Back.Story.Needle.Log!=R.Story.Needle.Log||
+           (R.Story.Needle.Ready()&&Back.Story.Needle.Id!=R.Story.Needle.Id))return {};
         return S;
     }
 }

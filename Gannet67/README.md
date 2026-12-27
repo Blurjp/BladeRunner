@@ -1,3 +1,9 @@
+# The First Fitting | V80
+
+Follow [the V80 guide](../FIRST_FITTING.md). The V79 asset chain is unchanged. X then F starts the new sample. Test the current campaign and the sample separately and keep both previous files.
+
+## Earlier releases
+
 # Salt Steps | V79
 
 See [the V79 setup](../SALT_STEPS.md) for the optional street, contact print, native sample, prior assets and migration tests. Build GannetEditor and run import_salt79.py in the editor. Use X then C to replace the sample at Salt Steps. The primary campaign is separate.

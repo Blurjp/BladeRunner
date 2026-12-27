@@ -4,6 +4,7 @@
 #include "Echo77.h"
 #include "Chime78.h"
 #include "Undertow79.h"
+#include "Needle80.h"
 #include <string>
 
 namespace Towels74
@@ -47,6 +48,7 @@ namespace Towels74
         Echo77::Run Echo;
         Chime78::Run Chime;
         Undertow79::Run Undertow;
+        Needle80::Run Needle;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -117,13 +119,25 @@ namespace Towels74
     // every choice through the same dialogue transitions as a regular save.
     inline bool SaltSample(Run& Story)
     {
-        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready())return false;
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready())return false;
         Run Next=Story;
         for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
         if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
            !Chime78::Restore(Next.Echo,"1112112",Next.Chime)||!Next.Chime.Done()||
            Next.Chime.Current().Decision!=3||
            !Undertow79::Restore(Next.Chime,"",Next.Undertow)||!Next.Undertow.Ready())return false;
+        Story=Next;
+        return true;
+    }
+
+    // F starts at the same pavement as C. Resolve every prior reply in a
+    // temporary record so a failed rehearsal cannot leave a partial path.
+    inline bool FittingSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!SaltSample(Next)||
+           !Undertow79::Restore(Next.Chime,"1111111",Next.Undertow)||!Next.Undertow.Done()||
+           !Needle80::Restore(Next.Undertow,"",Next.Needle)||!Next.Needle.ActiveAt(1))return false;
         Story=Next;
         return true;
     }
