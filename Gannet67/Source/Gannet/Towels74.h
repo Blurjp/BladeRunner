@@ -1,6 +1,6 @@
 #pragma once
 #include "Pier74.h"
-#include "Register75.h"
+#include "House76.h"
 #include <string>
 
 namespace Towels74
@@ -40,6 +40,7 @@ namespace Towels74
         std::string Path;
         Quiet74::Call Late;
         Register75::Run Register;
+        House76::Run Film;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}

@@ -45,7 +45,7 @@ namespace Wake74
         std::memcpy(&Value,&K,sizeof Value);
         return true;
     }
-    inline bool Read(const std::string& S,Record& Result,bool NellPresent)
+    inline bool Read(const std::string& S,Record& Result,bool NellPresent,bool EarlierStreet=false)
     {
         if(S.size()>650||S.size()<16||S.compare(0,5,"EL74/")!=0)return false;
         const auto Last=S.size()-8;
@@ -64,11 +64,20 @@ namespace Wake74
         if(Dot==std::string::npos||Dot>=Mark)return false;
         const auto Extra=S.find('.',Dot+1);
         const bool New=Extra<Mark;
-        if(New&&Extra+1==Mark)return false;
+        // An optional third dot stores a single reel position followed by
+        // numbered replies. Never accept a position without prior choices.
+        const auto Edit=New?S.find('.',Extra+1):std::string::npos;
+        const bool Projecting=Edit<Mark;
+        if(New&&Extra+1>=(Projecting?Edit:Mark))return false;
+        if(Projecting&&(Edit+2>=Mark||S[Edit+1]<'0'||S[Edit+1]>'2'))return false;
         const auto Path=S.substr(Cut+1,Dot-Cut-1),After=S.substr(Dot+1,(New?Extra:Mark)-Dot-1);
         if(Path.empty()||!Towels74::Replay(D,Path,S[Mark+1]-'0',R.Story))return false;
         if((!After.empty()&&!R.Story.Closed())||!Quiet74::Restore(D,After,R.Story.Late))return false;
-        if(!Register75::Restore(R.Story.Late,New?S.substr(Extra+1,Mark-Extra-1):"",R.Story.Register))return false;
+        const auto RegisterLog=New?S.substr(Extra+1,(Projecting?Edit:Mark)-Extra-1):std::string{};
+        if(!Register75::Restore(R.Story.Late,RegisterLog,R.Story.Register))return false;
+        const auto FilmLog=Projecting?S.substr(Edit+2,Mark-Edit-2):std::string{};
+        const int Wheel=Projecting?S[Edit+1]-'0':0;
+        if(!House76::Restore(R.Story.Register,FilmLog,Wheel,R.Story.Film))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -80,7 +89,12 @@ namespace Wake74
         R.Lift.NellPresent=NellPresent&&!R.Story.Leaving();
         if(R.Driving){
             if(Floor||R.Feet.X!=0||R.Feet.Y!=0)return false;
-        }else if(!Lift72::Restore(R.Lift,Floor,R.Feet,R.Car))return false;
+        }else{
+            // Only legacy pedestrians can have stood under the new carts.
+            if(EarlierStreet&&Floor==0&&GannetService::ScreeningCase(R.Feet.X,R.Feet.Y))
+                R.Feet.Y=-2369.;
+            if(!Lift72::Restore(R.Lift,Floor,R.Feet,R.Car))return false;
+        }
         Result=R;
         return true;
     }
@@ -93,6 +107,10 @@ namespace Wake74
             if(Car.empty())return {};
             S+=R.Story.Path+"."+R.Story.Late.Log;
             if(!R.Story.Register.Log.empty())S+="."+R.Story.Register.Log;
+            if(!R.Story.Film.Log.empty()){
+                if(!R.Story.Register.Done()||R.Story.Film.Wheel<0||R.Story.Film.Wheel>2)return {};
+                S+='.';S+=char('0'+R.Story.Film.Wheel);S+=R.Story.Film.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -104,7 +122,9 @@ namespace Wake74
         Record Back;
         if(!Read(S,Back,R.Lift.NellPresent)||Back.Index!=R.Index||Back.Story.Id!=R.Story.Id||Back.Story.Late.Log!=R.Story.Late.Log||
            Back.Story.Register.Log!=R.Story.Register.Log||
-           (R.Story.Register.Ready()&&Back.Story.Register.Id!=R.Story.Register.Id))return {};
+           (R.Story.Register.Ready()&&Back.Story.Register.Id!=R.Story.Register.Id)||
+           Back.Story.Film.Log!=R.Story.Film.Log||Back.Story.Film.Wheel!=R.Story.Film.Wheel||
+           (R.Story.Film.Ready()&&Back.Story.Film.Id!=R.Story.Film.Id))return {};
         return S;
     }
 }

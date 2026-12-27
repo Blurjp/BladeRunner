@@ -14,11 +14,27 @@ namespace House76
         const TCHAR* Trace[4];
     };
     #include "House76.inl"
+    // The V75 native street hosts an outdoor screening beside the shutter.
+    // Keep the story's indoor coordinates intact for the full cinema build.
+    inline Sunday73::Place Stop(int Site)
+    {
+        auto Visit=Places[Site];
+        if(Site<3){
+            Visit.Feet.Y=-2270.;
+            static const TCHAR* const Labels[]={
+                TEXT("Low Tide   /   Miles on the intercom"),
+                TEXT("Low Tide   /   Projection cart"),
+                TEXT("Low Tide   /   Street screen")
+            };
+            Visit.Name=Labels[Site];
+        }
+        return Visit;
+    }
     inline int Near(const Sunday73::Point& P,int Level,bool Riding,bool Driving)
     {
         if(Level||Riding||Driving)return -1;
         for(int I=0;I<4;I++){
-            const auto& Q=Places[I].Feet;
+            const auto Q=Stop(I).Feet;
             if(std::hypot(P.X-Q.X,P.Y-Q.Y)<81.)return I;
         }
         return -1;

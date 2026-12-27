@@ -44,13 +44,20 @@ namespace GannetService
         if(std::abs(Y-575)<46&&U<46)return false;
         return true;
     }
+    // A shallow mobile screening rig parked against the closed south bays.
+    // Dimensions include 22 cm of visitor clearance. Leave both gaps open.
+    inline bool ScreeningCase(double X,double Y)
+    {
+        return Y>=-2430&&Y<=-2373&&(std::abs(X+10100)<=117||
+               std::abs(X+9700)<=120||std::abs(X+9300)<=135);
+    }
     inline bool Walkable(double X,double Y,const Drive69::State& Car=Drive69::State{})
     {
         const bool Arcade=X>=-454 && X<=454 && Y>=-3055 && Y<=559;
         const bool Steps=X>6400&&X<7800&&Y>=-80&&Y<=700;
         const bool Lobby=X>=-3125&&X<=-2875&&std::abs(Y+1250.)>=1180&&std::abs(Y+1250.)<=1815;
         if(!Lobby&&!Steps&&!Arcade&&!LiftWorks(X,Y)&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
-        if(Drive69::Blocks(Car,X,Y,30))return false;
+        if(ScreeningCase(X,Y)||Drive69::Blocks(Car,X,Y,30))return false;
         if(X>6928&&X<7072&&Y>-200&&Y<-100)return false;
         if(X>-8079&&X<-7921&&Y>-2408&&Y<-2291)return false;
         if(!Steps&&(X<-510||X>510))return true;
