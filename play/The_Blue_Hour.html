@@ -36041,6 +36041,11 @@ function views98(i){
  const width=[1.024,1.083,1.681,1.162,1.104,1.717,1.526,1.795][i]
  return {target,eye,width,height:[.886,.937,1.081,.993,.94,1.117,1.166,1.133][i]}
 }
+function filingView98(page){
+ const [x,,z]=anchors98(6),dx=page===1?.486:-.486
+ const target=[x+dx,origin98[1]+1.416,z+.235]
+ return {target,eye:[target[0]+.021,target[1]+.017,target[2]+.753],width:.352,height:.508}
+}
 function portraits98(i){
  return [0,1,3,4].includes(i)?views98(i):null
 }
@@ -37081,6 +37086,35 @@ function print98(plates=[]){
   box(plaster,.486*s,1.416,.194,.308,.473,.036,feed)
   bolt(.487*s,1.627,.219)
  }
+ // The original Blue Hour filing stays in the centre. The two side slips are independent.
+ const docket98=['Shift summons','Solo summons','Practical test','Bath bell reply','Closed room reply'].map((name,j)=>{
+  const hand=j>=3,g=group(name,hand?.486:-.486,1.416,.23,marks[6])
+  parent=g
+  box(hand?0xe6d0a6:ivory,0,0,0,.301,.449,.009,canvas)
+  const colour=hand?deep:j===2?teal:rust
+  box(colour,0,.131,.006,.278,.062,.003,canvas)
+  type(['YARD','YARD','TEST','NELL','NELL'][j],cream,0,.131,.01,.038,canvas)
+  if(hand){
+   for(let k=0;k<6;k++){
+    const y=.068-.031*k
+    box(0xb49c7d,0,y,.006,.255,.002,.002,canvas)
+    let x=-.117
+    for(let f=0;f<12-k%3;f++){
+     const u=x+.019
+     line(deep,.003,x,y+.008,.009,u,y+.009+.007*sin(3*f+k),.009,canvas)
+     x=u
+    }
+   }
+   type(j===3?'TO ALL':'TO ELI',deep,0,-.154,.011,.031,canvas)
+  }else{
+   type(j===2?'PUMP':'CLAIM',ink,0,.05,.009,.045,canvas)
+   type(['11','01','0600'][j],colour,0,-.035,.009,.064,canvas)
+   for(let k=0;k<13;k++)box(iron,-.122+k*.02,-.111,.008,.009,.003,.002,canvas)
+   type(j===2?'BAY 2':'NO DATE',ink,0,-.159,.009,.032,canvas)
+  }
+  rod(brass,0,.192,.01,.031,.014,metal,H)
+  return g
+ })
  const bill=group('Notice slip',0,1.375,.201,marks[6])
  parent=bill
  box(ivory,0,0,0,.523,.612,.027,canvas)
@@ -37194,6 +37228,9 @@ function print98(plates=[]){
   clip98.rotation.z=custody===1?.093*sin(t*6.08+.27*sin(t*1.4)):0
   root.userData.custody=custody
   seal.visible=decision===1
+  const filing=id(p.filing,3),reply=filing?id(p.reply,2):0
+  docket98.forEach((g,j)=>{g.visible=j<3?filing===j+1:reply===j-2})
+  Object.assign(root.userData,{filing,reply})
   bill.visible=decision!==3&&decision!==4
   for(let j=0;j<5;j++){
    priorTags[j].visible=prior===j
@@ -37727,7 +37764,7 @@ function staff98(marks){
 }
 
 ;
-return {origin98,anchors98,views98,portraits98,proofView98,print98}
+return {origin98,anchors98,views98,filingView98,portraits98,proofView98,print98}
 })(base));
 Object.assign(base, (({})=>{
 // A single folded pattern and a sheet of spent carbon. All coordinates
@@ -42073,7 +42110,7 @@ function frontage70(root){
 ;
 return {frontage70}
 })(base));
-Object.assign(base, (({print98,views98,portraits98,proofView98,sites98,outcomes98,target98,plates98,waterline97,views97,portraits97,wageView98,sites97,outcomes97,target97,stairs96,views96,portraits96,sites96,outcomes96,target96,lane95,views95,portraits95,sites95,outcomes95,target95,causeway94,views94,portraits94,sites94,outcomes94,contact94,glassworks93,views93,portraits93,sites93,outcomes93,turn93,airwaves92,views92,portraits92,sites92,outcomes92,undercroft91,views91,portraits91,outcomes91,sites91,tram90,views90,portraits90,outcomes90,sites90,baths89,views89,portraits89,outcomes89,sites89,mailroom88,views88,portraits88,outcomes88,sites88,lastbus87,views87,viaduct87,sites87,outcomes87,infirmary86,views86,sites86,outcomes86,crew85,ferry85,shots85,spool84,shots84,solids84,home83,shots83,landing86,sorter82,shots82,launch81,shots81,fittings80,shots80,makeSalt79,shots79,makeTins78,pulse78,makeTickets77,makeGabriel77,makeCinema76,shots76,makeMiles76,makeAlma75,makeDepot75,shots75,makeHatch73,makeNell73,makeDressing73,shots73,makeBridge71,makeMariner71,makePalmer70,makeRepair70,frontage70,signals69,rainFinish68,makePearl68,makeSocket68,makeWindow67,makeBakehouse67,cue66,sample66,mountWake66,makeHorizon66,pads66,boom66,makeCockpit66,makeSkyports66,actors66,atPort,roofMaps66,profile65,makeGate65,makeKit65,makeMist65,makeMaps65,elevation,makeLifts65,floors65,makeTowers65,makeQuay65,makeActors65,craft19,makeCrowd64,pavement64,cityEnv64,dice64,district70,glow64,makeFreight64,makeInterceptor64,makeShops64,bound64,T})=>{
+Object.assign(base, (({print98,views98,portraits98,proofView98,filingView98,sites98,outcomes98,target98,plates98,waterline97,views97,portraits97,wageView98,sites97,outcomes97,target97,stairs96,views96,portraits96,sites96,outcomes96,target96,lane95,views95,portraits95,sites95,outcomes95,target95,causeway94,views94,portraits94,sites94,outcomes94,contact94,glassworks93,views93,portraits93,sites93,outcomes93,turn93,airwaves92,views92,portraits92,sites92,outcomes92,undercroft91,views91,portraits91,outcomes91,sites91,tram90,views90,portraits90,outcomes90,sites90,baths89,views89,portraits89,outcomes89,sites89,mailroom88,views88,portraits88,outcomes88,sites88,lastbus87,views87,viaduct87,sites87,outcomes87,infirmary86,views86,sites86,outcomes86,crew85,ferry85,shots85,spool84,shots84,solids84,home83,shots83,landing86,sorter82,shots82,launch81,shots81,fittings80,shots80,makeSalt79,shots79,makeTins78,pulse78,makeTickets77,makeGabriel77,makeCinema76,shots76,makeMiles76,makeAlma75,makeDepot75,shots75,makeHatch73,makeNell73,makeDressing73,shots73,makeBridge71,makeMariner71,makePalmer70,makeRepair70,frontage70,signals69,rainFinish68,makePearl68,makeSocket68,makeWindow67,makeBakehouse67,cue66,sample66,mountWake66,makeHorizon66,pads66,boom66,makeCockpit66,makeSkyports66,actors66,atPort,roofMaps66,profile65,makeGate65,makeKit65,makeMist65,makeMaps65,elevation,makeLifts65,floors65,makeTowers65,makeQuay65,makeActors65,craft19,makeCrowd64,pavement64,cityEnv64,dice64,district70,glow64,makeFreight64,makeInterceptor64,makeShops64,bound64,T})=>{
 
 
 
@@ -42796,7 +42833,7 @@ function createLens98(surface,game){
   if(works98.root.visible){
    const dial=site98>=0&&s.contact.groove87?s.contact.position87:
     site98===7&&target98(bath98)>=0?target98(bath98):site98===5&&bath98.cycle>=0?bath98.cycle:bath98.slot>=0?bath98.slot:1
-   works98.update(t,{custody:s.story.custody98,site:site98,dial,weather:sky,prior:outcomes97.indexOf(shift97.decision)+1,side:bath98.side||0,
+   works98.update(t,{filing:s.story.filing98,reply:s.story.reply98,custody:s.story.custody98,site:site98,dial,weather:sky,prior:outcomes97.indexOf(shift97.decision)+1,side:bath98.side||0,
     decision:outcomes98.indexOf(bath98.decision)+1,x:bus?.x??0,z:bus?.z??0,level:bus?.rillLevel??0,height:bus?.rillHeight??0,gate:bus?.rillGate??1})
   }
   sound97.root.visible=site97>=0||site96<0&&site98<0&&x>1094
@@ -42868,7 +42905,7 @@ function createLens98(surface,game){
    wet:sky===0,site:busSite,sky,decision:outcomes87.indexOf(claim87.decision)+1,
    index:busSite===2?s.contact.position87:claim87.slot>=0?claim87.slot:1
   })
-  const progress=ride?.progress??0,shot85=site98>=0?(s.contact.proof98>=0?proofView98(s.contact.proof98):portraits98(site98)||views98(site98)):site97===3&&s.contact.wage98?wageView98(launch97):site97>=0?(portraits97(site97,launch97)||views97(site97,launch97)):site96>=0?(portraits96(site96)||views96(site96)):site95>=0?(portraits95(site95)||views95(site95)):site94>=0?(portraits94(site94,reed)||views94(site94,reed)):site93>=0?(portraits93(site93)||views93(site93)):site92>=0?(portraits92(site92,boat92)||views92(site92,boat92)):site91>=0?(portraits91(site91)||views91(site91)):site90>=0?(portraits90(site90,rail90)||views90(site90,rail90)):bathSite>=0?(portraits89[bathSite]||views89(bathSite)):mailSite>=0?views88(mailSite):busSite>=0?views87(busSite,bus?.progress??0):hospitalSite>=0?views86[hospitalSite]:address85&&shots85[address85]
+  const progress=ride?.progress??0,shot85=site98===6&&s.contact.filing98>=0?filingView98(s.contact.filing98):site98>=0?(s.contact.proof98>=0?proofView98(s.contact.proof98):portraits98(site98)||views98(site98)):site97===3&&s.contact.wage98?wageView98(launch97):site97>=0?(portraits97(site97,launch97)||views97(site97,launch97)):site96>=0?(portraits96(site96)||views96(site96)):site95>=0?(portraits95(site95)||views95(site95)):site94>=0?(portraits94(site94,reed)||views94(site94,reed)):site93>=0?(portraits93(site93)||views93(site93)):site92>=0?(portraits92(site92,boat92)||views92(site92,boat92)):site91>=0?(portraits91(site91)||views91(site91)):site90>=0?(portraits90(site90,rail90)||views90(site90,rail90)):bathSite>=0?(portraits89[bathSite]||views89(bathSite)):mailSite>=0?views88(mailSite):busSite>=0?views87(busSite,bus?.progress??0):hospitalSite>=0?views86[hospitalSite]:address85&&shots85[address85]
   cab119.root.visible=!!ride||Math.abs(x-188)<146
   if(cab119.root.visible){
    const stage85={
@@ -44987,6 +45024,19 @@ function join87(target=-1,feet=false){
  return true
 }
 function back87(){close();if(s.bus){s.after87=null;s.bus.guide(6)}}
+function docket98(page=0){
+ const c=s.contact
+ if(c?.focus!=='case98'||marginLog.length!==14)return
+ if(page<0){enter87('case98');redraw=true;return}
+ const test=marginLog[13]==='trial',alone=marginLog[11]==='initials',quiet=marginLog[12]==='quiet'
+ const official=["Eleven claims for Sunday work. Attendance required. The clerk has rubbed out the date twice.","One disputed shift. No other names appear. The date box has worn through to the cork.","Pump test, Bay 2, 06:00. Bring work shoes. The bottom stub says the wages claim has been withdrawn."]
+ const reply=["Rosa read the names out slowly. By the third one we were correcting the clerk together. I wish you’d heard her say hers.","You gave them our names before we could say them. Rosa asked me to find out whether she can bring her son.","They called just my name. Ten women stood up. We had to borrow chairs from the baths.","Mum ironed a collar for me. I put it on and spent the whole walk rehearsing a sentence you’d already said for me.","We drew lots for the first turn on the pump. Rosa won. She made me go second so I could watch where she put her hands.","Rosa returned the register wrapped in a towel. We sat on the floor and pulled wet paper out of the seams.","I asked them to wait outside the bay. I could hear ten pairs of shoes moving every time I moved.","Mae lent me her shoes. They’re a size too big. I put the ticket in the toe of the left one and my application in the right."]
+ c.filing98=page
+ open('window','Rill Street   /   Eleven Sundays',page?(quiet?'For Eli':'For the whole shift'):'Yard office   /   Filed',
+  page?'In Nell’s hand.\n\n“'+reply[4*Number(test)+2*Number(alone)+Number(quiet)]+'”':official[test?2:Number(alone)],
+  [[page?'Read the filing':'Read Nell’s reply',()=>docket98(1-page)],['Return to the street notice',()=>docket98(-1)]])
+ redraw=true
+}
 function wageSlip98(){
  const c=s.contact
  if(c?.focus!=='kit97'||marginLog.length<11)return
@@ -45435,6 +45485,7 @@ function enter87(site){
    save();close();note('G   '+next.hint)
   }]))
  }
+ if(follow&&site==='case98'&&evidence.done)choices.push(['P   Compare the notices',()=>docket98()])
  if(follow&&site==='kit97'&&evidence.step>=11)choices.push(['P   Read the slip above the throttle',wageSlip98])
  const echo98=pier?visit98(case98(),site):null
  const echo97=tower?visit97(case97(),site):null
@@ -45569,7 +45620,7 @@ function stats(){
  const signal=sounding81(fitting,signalLog)
  const letter=forward82(signal,postLog)
  const visitor=visitor83(letter,visitorLog),passenger=passenger84(visitor,passengerLog),trip=manifest85(passenger,manifestLog),shift=relief86(trip,reliefLog),hill=window87(shift,windowLog),mail=signature88(hill,signatureLog),wash=towel89(mail,towelLog),cut90=reel90(wash,reelLog),shoes91=sole91(cut90,soleLog),keys92=key92(shoes91,keyLog),night93=bed93(keys92,bedLog),tide94=reed94(night93,reedLog),dawn95=place95(tide94,placeLog),morning96=answer96(dawn95,answerLog),sound97=call97(morning96,callLog),baths98=blue98(sound97,blueLog)
- s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter,visitor83:visitor,passenger84:passenger,manifest85:trip,relief86:shift,window87:hill,signature88:mail,towel89:wash,reel90:cut90,sole91:shoes91,key92:keys92,bed93:night93,reed94:tide94,place95:dawn95,answer96:morning96,call97:sound97,blue98:baths98,wage98:baths98.done&&marginLog.length>=11?(marginLog[10]==='correct'?1:2):0,return98:baths98.done&&marginLog.length>=8?(baths98.promise==='pilot'?2:0)+(marginLog[7]==='share'?1:2):0,custody98:baths98.done&&marginLog.length>=6?marginLog[5]==='seal'?2:1:0}
+ s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter,visitor83:visitor,passenger84:passenger,manifest85:trip,relief86:shift,window87:hill,signature88:mail,towel89:wash,reel90:cut90,sole91:shoes91,key92:keys92,bed93:night93,reed94:tide94,place95:dawn95,answer96:morning96,call97:sound97,blue98:baths98,filing98:marginLog.length===14?(marginLog[13]==='trial'?3:marginLog[11]==='carbon'?1:2):0,reply98:marginLog.length===14?(marginLog[12]==='invite'?1:2):0,wage98:baths98.done&&marginLog.length>=11?(marginLog[10]==='correct'?1:2):0,return98:baths98.done&&marginLog.length>=8?(baths98.promise==='pilot'?2:0)+(marginLog[7]==='share'?1:2):0,custody98:baths98.done&&marginLog.length>=6?marginLog[5]==='seal'?2:1:0}
  $('hud').classList.toggle('pilot',s.pilot)
  put('bearing',s.pilot)
  put('fly',!atPort(s)&&!s.pilot);put('garage',!atPort(s)&&!s.pilot)
@@ -45881,6 +45932,13 @@ window.addEventListener('keydown',e=>{
  if(e.target?.closest?.('#deck71')&&['arrowleft','arrowright','arrowup','arrowdown','home','end','enter',' '].includes(k))return
  if((k==='enter'||k===' ')&&e.target?.dataset?.voice)return
  if(k===' '||k.startsWith('arrow'))e.preventDefault()
+ if(!panel.hidden&&s.contact?.focus==='case98'&&marginLog.length===14){
+  const page=s.contact.filing98
+  if(k==='p'||page>=0&&['escape','arrowleft','arrowright'].includes(k)){
+   if(!e.repeat){put('hud',true);docket98(page===undefined?0:k==='p'||k==='escape'?-1:1-page)}
+   return
+  }
+ }
  if(!panel.hidden&&s.contact?.focus==='kit97'&&marginLog.length>=11&&(k==='p'||k==='escape'&&s.contact.wage98)){
   if(!e.repeat){put('hud',true);wageSlip98()}
   return
