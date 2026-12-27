@@ -6,7 +6,7 @@
 #include "Undertow79.h"
 #include "Needle80.h"
 #include "Sounding81.h"
-#include "Manifest85.h"
+#include "Relief86.h"
 #include <string>
 
 namespace Towels74
@@ -56,6 +56,7 @@ namespace Towels74
         Visitor83::Run Visitor;
         Passenger84::Run Passenger;
         Manifest85::Run Manifest;
+        Relief86::Run Relief;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -126,7 +127,7 @@ namespace Towels74
     // every choice through the same dialogue transitions as a regular save.
     inline bool SaltSample(Run& Story)
     {
-        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready()||Story.Passenger.Ready()||Story.Manifest.Ready())return false;
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready()||Story.Passenger.Ready()||Story.Manifest.Ready()||Story.Relief.Ready())return false;
         Run Next=Story;
         for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
         if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
@@ -199,6 +200,16 @@ namespace Towels74
         if(!PassengerSample(Next)||
            !Passenger84::Restore(Next.Visitor,"13121123",Next.Passenger)||!Next.Passenger.Done()||
            !Manifest85::Restore(Next.Passenger,"",Next.Manifest)||!Next.Manifest.ActiveAt(0))return false;
+        Story=Next;
+        return true;
+    }
+
+    inline bool ReliefSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!ManifestSample(Next)||
+           !Manifest85::Restore(Next.Passenger,"11121121",Next.Manifest)||!Next.Manifest.Done()||
+           !Relief86::Restore(Next.Manifest,"",Next.Relief)||!Next.Relief.ActiveAt(0))return false;
         Story=Next;
         return true;
     }
