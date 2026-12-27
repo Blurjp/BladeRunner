@@ -16807,6 +16807,7 @@ class RouteState87 {
         this.reedDoor=1
         this.reedPhase=this.reedSpeed=this.reedClock=0
         this.reedRider=false
+        this.escort98=null
         this.rillLevel=this.rillFrom=this.rillTo=0
         this.rillHeight=this.rillClock=0;this.rillGate=1
         this.towerLevel=this.towerFrom=this.towerTo=0
@@ -16871,6 +16872,58 @@ class RouteState87 {
         this.westShut=shut;
         if(shut&&!this.towerLevel&&Math.abs(this.x-895)<=.78+1e-10&&this.z< -1.23&&this.z> -2.1)
             this.z=this.z< -1.665?-2.1:-1.23;
+    }
+    // One continuous path between the two counters. Store its distance,
+    // not a second simulation of the lift car or a free-form world position.
+    startEscort98(step,distance=0){
+        if(![15,16,17].includes(step)||!Number.isFinite(distance)||distance<0)return false
+        const upper=step===16,points=[[1203.139,-10.824],[1203.139,-9.48],[1193.24,-5.39],[1186.53,-5.39],
+          [1186.53,-9.64],[1186.53,-12.84],[1186.53,-9.64],[1186.53,-5.39],[1193.24,-5.39],[1215.668,-9.48],[1215.668,-10.707]]
+        if(upper)points.reverse()
+        const arc=[0]
+        for(let j=1;j<points.length;j++)arc.push(arc[j-1]+Math.hypot(points[j][0]-points[j-1][0],points[j][1]-points[j-1][1]))
+        if(distance>=arc[10])return false
+        if(distance<arc[5]&&this.rillLevel!==Number(upper))return false
+        if(distance>arc[5]&&this.rillLevel===Number(upper)&&distance<arc[6])return false
+        this.escort98={step,points,arc,d:distance,from:Number(upper),pace:0}
+        return true
+    }
+    escortPose98(){
+        const e=this.escort98
+        if(!e)return null
+        const {points,arc,d,from,pace}=e
+        let i=0
+        while(i<9&&arc[i+1]<=d)i++
+        const a=points[i],b=points[i+1],u=(d-arc[i])/(arc[i+1]-arc[i])
+        const angle=k=>Math.atan2(points[k+1][0]-points[k][0],points[k+1][1]-points[k][1])
+        let yaw=angle(i)
+        const mix=(to,f)=>yaw+=Math.atan2(Math.sin(to-yaw),Math.cos(to-yaw))*Math.max(0,Math.min(1,f))
+        if(i!==4&&i!==5){
+            if(i>0)mix(angle(i-1),.5-(d-arc[i])/.84)
+            if(i<9)mix(angle(i+1),.5-(arc[i+1]-d)/.84)
+        }
+        if(d<.65)mix(from?.131:.292,1-d/.65)
+        if(Math.abs(d-arc[5])<.85)mix(0,1-Math.abs(d-arc[5])/.85)
+        if(arc[10]-d<.75)mix(from?.292:.131,1-(arc[10]-d)/.75)
+        return {x:a[0]+u*(b[0]-a[0]),z:a[1]+u*(b[1]-a[1]),yaw,d,pace,
+            y:d===arc[5]?this.rillHeight:4.4*(d<arc[5]?from:1-from)}
+    }
+    escortTick98(dt){
+        const e=this.escort98
+        if(!e)return false
+        const {d,arc,from}=e
+        const depart=this.rillFrom===from,closing=this.rillRising()&&this.rillClock===0
+        // Hold the car at the open landing while either threshold is occupied.
+        const wait=closing&&((depart&&d<arc[5])||(!depart&&d>=arc[5]&&d<arc[6]))
+        let end=arc[10]
+        if(d<arc[5])end=depart&&(!this.rillRising()||closing)?arc[5]:arc[4]
+        if(d===arc[5]&&(depart||(this.rillRising()&&!closing)))end=d
+        const current=this.escortPose98()
+        const speed=this.target>=0?3.38:2.24+2.18*Math.min(1,Math.hypot(this.x-current.x,this.z-current.z)/4)
+        e.d=Math.max(d,Math.min(end,d+speed*dt))
+        e.pace=(e.d-d)/dt
+        if(e.d>=arc[10])this.escort98=null
+        return wait
     }
     rillInside(){return this.z<=-11.55&&Math.abs(this.x-1186)<=1.15+1e-10;}
     rillCall(){return this.z>=-10.12&&Math.hypot(this.x-1186,this.z+9.65)<1.46;}
@@ -17482,7 +17535,8 @@ class RouteState87 {
         const h=dt/steps;
         for(let j=0;j<steps&&!this.exit;++j){
             this.liftTick89(h);
-            if(this.rillRising())this.rillTick(h);
+            const holdRill=this.escortTick98(h)
+            if(this.rillRising()&&!holdRill)this.rillTick(h);
             if(this.towerRising())this.towerTick(h);
             if(this.marketRising())this.marketTick(h);
             for(let k=0;k<2;++k)if(this.worksRising(k))this.worksTick(k,h);
@@ -37306,7 +37360,7 @@ function print98(plates=[]){
   warmReturn.visible=side===2
   steam.position.y=.146+.024*sin(t*3.267)
   steam.rotation.z=.159*cos(t*1.11)
-  staff.update(t,{site,decision,side,nell:id(p.nell,4),reading:p.reading===true,stayed:p.stayed===true})
+  staff.update(t,{travelRoot:root,escort:p.escort,site,decision,side,nell:id(p.nell,4),reading:p.reading===true,stayed:p.stayed===true})
   water.position.y=-1.12+(wet?.269:.033)+.122*sin(.849*t)
   glassLight.opacity=wet?.493:weather===1?.304:.14
   flute.opacity=wet?.39:.274
@@ -37717,13 +37771,26 @@ function staff98(marks){
     tube(head,steel,brass,[[-9,-2,117],[0,4,119],[9,-2,117]],2.32)
    }
   }
+  const legs=[]
   const high=attendant?995:porter?1007:953
   for(const s of signs){
    const X=s*95
-   form(root,cloth,attendant?0x292b46:porter?0x262635:0x142536,[[64,54,58,0,X],[172,67,66,0,X],[217,56,66,0,X],[337,72,79,-14,X],[425,74,77,20,X],[452,65,71,8,X],[485,73,76,14,X],[621,86,91,-1,X],[793,90,108,2,X],[high,91,104,3,X*.87]],.04,21)
-   form(root,rubber,black,[[0,72,129,29,X],[22,73,131,29,X],[31,70,129,29,X],[59,73,126,29,X],[73,70,119,25,X],[105,66,76,-1,X],[153,70,73,0,X],[attendant?188:166,79,82,1,X],[attendant?195:171,53,57,0,X]],.01,22)
+   if(!mechanic)form(root,cloth,attendant?0x292b46:porter?0x262635:0x142536,[[64,54,58,0,X],[172,67,66,0,X],[217,56,66,0,X],[337,72,79,-14,X],[425,74,77,20,X],[452,65,71,8,X],[485,73,76,14,X],[621,86,91,-1,X],[793,90,108,2,X],[high,91,104,3,X*.87]],.04,21)
+   let foot=root
+   if(mechanic){
+    const thigh=group(root,name+' / hip '+s,X,872)
+    const shin=group(thigh,name+' / knee '+s,0,-414)
+    const ankle=group(shin,name+' / ankle '+s,0,-366)
+    foot=group(ankle,name+' / boot '+s,-X,-92)
+    legs.push({thigh,shin,ankle,s})
+    form(thigh,cloth,0x162733,[[-458,52,54],[-414,72,74],[-304,81,89],[-130,91,101],[-22,91,111],[67,93,106]],.039,23)
+    form(shin,cloth,0x192d38,[[-364,57,63],[-267,66,69],[-182,69,70],[-67,69,78],[0,72,74],[46,51,49]],.031,23)
+    form(shin,cloth,edge,[[-242,69,74],[-232,70,74]],.009,22)
+    ellipsoid(shin,rubber,0x273739,0,-21,62,52,63,21)
+   }
+   form(foot,rubber,black,[[0,72,129,29,X],[22,73,131,29,X],[31,70,129,29,X],[59,73,126,29,X],[73,70,119,25,X],[105,66,76,-1,X],[153,70,73,0,X],[attendant?188:166,79,82,1,X],[attendant?195:171,53,57,0,X]],.01,22)
    for(const h of [32,attendant?168:142])
-    form(root,rubber,attendant?brown:0x9a5126,[[h,74,h===32?132:82,h===32?29:0,X],[h+9,78,h===32?132:83,h===32?29:0,X]],.01)
+    form(foot,rubber,attendant?brown:0x9a5126,[[h,74,h===32?132:82,h===32?29:0,X],[h+9,78,h===32?132:83,h===32?29:0,X]],.01)
   }
   form(chest,skin,colour,[[402,68,66,-18],[502,56,55,-6],[555,56,54,4],[597,64,63,8]])
   form(chest,coat,jacket,[[-173,1,1],[-169,191,141],[-148,198,143],[-12,190,138],[53,175,134],[149,151,126],[194,158,118],[235,155,127],[303,171,151,9],[330,171,153,9],[388,167,135],[428,178,107],[460,158,94],[489,82,79,-9],[490,55,54,-8]],.023,37)
@@ -37827,14 +37894,20 @@ function staff98(marks){
    if(mechanic){
     root.visible=!!p.nell
     if(!root.visible)return
-    const mark=marks[upstairs?7:3]
+    const walk=p.escort
+    const mark=walk?p.travelRoot:marks[upstairs?7:3]
     if(root.parent!==mark){
      mark.add(root)
-     root.traverse(o=>{if(o.isMesh)o.userData.site=mark.userData.site})
+     root.traverse(o=>{if(o.isMesh)o.userData.site=walk?-1:mark.userData.site})
     }
     root.position.set(upstairs?-1.332:-.861,0,upstairs?-.017:-.134)
     root.rotation.y=upstairs?.131:.292
+    if(walk){
+     root.position.set(walk.x,walk.y,walk.z)
+     root.rotation.y=walk.yaw
+    }
    }
+   const walking=mechanic&&p.escort
    const listening=p.site===(mechanic&&!upstairs?3:site)
    const breath=sin(t*1.52+phase),sway=sin(t*1.11+phase)
    const holding=p.side===1&&mender||p.side===2&&attendant
@@ -37867,6 +37940,22 @@ function staff98(marks){
    }else if(attendant&&alongside&&listening){
     head.rotation.y=-.313+.337*Math.tanh(2.81*sin(.903*t+4.019))
    }
+   const stride=walking?Math.min(1,walking.pace/2.1):0
+   const gait=walking?TAU*walking.d/1.89:0
+   if(mechanic){
+    for(const {thigh,shin,ankle,s} of legs){
+     const phaseLeg=gait+(s<0?PI:0)
+     const bend=stride*(.145+.76*max(0,sin(phaseLeg))**2)
+     thigh.rotation.x=-stride*.51*cos(phaseLeg)-bend*.49
+     shin.rotation.x=bend
+     ankle.rotation.x=-thigh.rotation.x-bend+stride*.17*sin(phaseLeg)
+    }
+    if(walking){
+     head.rotation.set(.053+.031*breath,.046*sway,.027*nod)
+     chest.rotation.set(.056+stride*.118,.083*stride*cos(gait),.045*stride*sin(gait))
+     root.position.y-=.077*stride*cos(gait)**2
+    }
+   }
    if(pendant)pendant.rotation.z=.097*sway+.113*gesture
    for(const {arm,elbow,wrist,s} of arms){
     const point=s<0
@@ -37874,6 +37963,11 @@ function staff98(marks){
     arm.rotation.set(-.26-.174*show,.042*sway,s*(.072+.012*breath))
     elbow.rotation.set((withdrawn?-.627:-1.216)-.64*show+.028*breath,0,-s*(.356+.13*show))
     wrist.rotation.set(.256+.15*nod,s*(.206+.285*show),s*.21*show)
+    if(walking){
+     arm.rotation.x=.13+s*.53*stride*cos(gait)
+     elbow.rotation.x=-.39-.25*stride
+     wrist.rotation.x=.088
+    }
    }
   }
   return {root,pose}
@@ -42963,7 +43057,7 @@ function createLens98(surface,game){
   if(works98.root.visible){
    const dial=site98>=0&&s.contact.groove87?s.contact.position87:
     site98===7&&target98(bath98)>=0?target98(bath98):site98===5&&bath98.cycle>=0?bath98.cycle:bath98.slot>=0?bath98.slot:1
-   works98.update(t,{nell:s.story.nell98,reading:s.story.reading98,stayed:s.story.stayed98,keepsake:s.story.keepsake98,filing:s.story.filing98,reply:s.story.reply98,custody:s.story.custody98,site:site98,dial,weather:sky,prior:outcomes97.indexOf(shift97.decision)+1,side:bath98.side||0,
+   works98.update(t,{escort:bus?.escortPose98?.(),nell:s.story.nell98,reading:s.story.reading98,stayed:s.story.stayed98,keepsake:s.story.keepsake98,filing:s.story.filing98,reply:s.story.reply98,custody:s.story.custody98,site:site98,dial,weather:sky,prior:outcomes97.indexOf(shift97.decision)+1,side:bath98.side||0,
     decision:outcomes98.indexOf(bath98.decision)+1,x:bus?.x??0,z:bus?.z??0,level:bus?.rillLevel??0,height:bus?.rillHeight??0,gate:bus?.rillGate??1})
   }
   sound97.root.visible=site97>=0||site96<0&&site98<0&&x>1094
@@ -43599,7 +43693,7 @@ function open(type,tag,title,copy,items){
 function close(){pipe94.stop();waxDeck97.stop();onDeck92.stop();bellSound78.stop();s.ring78=null;put('practice78',false);put('crank79',false);put('glass79',false);put('paper80',false);put('listen81',false);put('gate82',false);put('alarm83',false);put('cloth84',false);put('groove85',false);put('groove86',false);put('groove87',false);receiver81.stop();desk.clear();lesson.clear();s.contact=null;menuChoices=[];put('panel',false);audio.pause(false);redraw=true;last=0}
 function serialize(){
  const {x,z,a,variant}=s.car,crossing=s.cross?s.cross.save():null,ward=s.ward?s.ward.save():null,bus=s.bus?s.bus.save():null
- return {format:slot,pilot:s.pilot,flight:s.flight,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,bus,hire:stamp69(s.hire),transit:s.transit,bell,data:caseFile,car:{x,z,a,variant},walk:s.walk?{...s.walk}:null,sky:s.sky}
+ return {format:slot,pilot:s.pilot,flight:s.flight,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,escort98:s.bus?.escort98?.d??null,bus,hire:stamp69(s.hire),transit:s.transit,bell,data:caseFile,car:{x,z,a,variant},walk:s.walk?{...s.walk}:null,sky:s.sky}
 }
 // The newest chapter has a separate rehearsal. The data format is identical
 // across slots so exported copies can be used in another browser.
@@ -43686,9 +43780,12 @@ function restore(raw){
  const filed=quay&&blue98(quay,blueLog)
  const marginLog=v98&&raw.marginLog!==undefined?raw.marginLog:[]
  if(!filed||!margin98(filed,marginLog))return null
+ const escort98=v98?raw.escort98??null:null
+ if(escort98!==null&&bus===null)return null
  if(bus!==null){
   const trip=route98();trip.wet=sky===0
   if(crossing!==null||ward!==null||!trip.load(bus)||trip.exit||pilot||flight.docked!=='home'||transit.level||transit.riding||h?.x!==231||h?.z!==10.34)return null
+  if(escort98!==null&&!trip.startEscort98(marginLog.length,escort98))return null
  }
  if(ward!==null){
   const wing=ward86();wing.access=shift.access
@@ -43709,7 +43806,7 @@ function restore(raw){
  const hire=v69&&raw.hire!=null?loadHire69(raw.hire,car):null
  const to=st.sunday73?roadTrip73(st):st.east71?null:driving69[st.place]??curb69[st.place]??(st.green70?1:null)
  if(v69&&raw.hire!=null&&(!hire||!st.coat69||h||pilot||st.done||hire.dest!==to))return null
- return {data,st,car,sky,transit,bell:log,flight,pilot,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,bus,hire,walk:h?{x:h.x,z:h.z,a:h.a}:null}
+ return {data,st,car,sky,transit,bell:log,flight,pilot,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,escort98,bus,hire,walk:h?{x:h.x,z:h.z,a:h.a}:null}
 }
 // Imported cases stay usable after a guide moves the lift or a pilot taxis.
 function snapshot80(value){
@@ -43732,7 +43829,7 @@ function resume(p){
  }
  if(p.bus){
   const trip=route98();trip.wet=p.sky===0
-  if(trip.load(p.bus)){s.bus=trip;trip.setWestShut(closed96(case96()))}
+  if(trip.load(p.bus)){s.bus=trip;if(p.escort98!=null)trip.startEscort98(marginLog.length,p.escort98);trip.setWestShut(closed96(case96()))}
  }
  if(p.ward){
   const wing=ward86();wing.access=case86().access
@@ -45551,6 +45648,9 @@ function radioStatus92(){
  label('copy',contact.row.text+'\n\n'+hint+'   /   '+controls)
 }
 function enter87(site){
+ if(s.bus?.escort98&&site===(s.bus.escort98.from?'rosa98':'lane98')){
+  s.bus.guide(roads88.indexOf(site));return
+ }
  if(site!=='wax97')waxDeck97.stop()
  if(site!=='ear94')pipe94.stop()
  if(site!=='band92')onDeck92.stop()
@@ -45612,6 +45712,7 @@ function enter87(site){
    const next=margin98(case98(),path,site)
    if(!next)return
    marginLog=path
+   if(path.length>=15)s.bus?.startEscort98(path.length)
    save();close();note('G   '+next.hint)
   }]))
  }
