@@ -162,7 +162,9 @@ namespace Harbour81
             // Leave a 250 cm gap between uprights at the sliding entrance.
             Rail({13230,-8,0},{13230,1181,0},7,false,true);
             Rail({13230,-357,0},{13860,-357,0},4,true);
-            Rail({13860,-357,0},{13860,-8,0},2,true);
+            // A continuous three-metre footway now leads to the east depot.
+            Rail({13860,-357,0},{13860,-328,0},1,true);
+            Rail({13860,-38,0},{13860,-8,0},1,true);
             Rail({13230,-8,0},{13455,-8,0},2,true);
             Rail({13705,-8,0},{13860,-8,0},1,false,true);
             Add(Wharf,Pitch,{13321,-22,74},{123,9,43});
