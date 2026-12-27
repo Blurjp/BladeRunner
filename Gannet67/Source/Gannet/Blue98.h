@@ -116,26 +116,35 @@ namespace Margin98
         const TCHAR* Hint;
         Panel Panels[5];
         const Panel* At(int Site)const{
-            for(const auto& Row:Panels)if(Row.Site==Site)return &Row;
+            for(const auto& Row:Panels)if(Site>0&&Row.Site==Site)return &Row;
             return nullptr;
         }
     };
     inline constexpr State Entries[]={
 #include "Margin98.inl"
     };
-    inline const State* Read(const Blue98::Run& Run){
-        if(!Run.Done()||Run.Margin.size()>8)return nullptr;
+    inline const State* Find(int Promise,const std::string& Log){
         for(const auto& Entry:Entries)
-            if(Entry.Promise==Run.Current().Promise&&Run.Margin==Entry.Log)return &Entry;
+            if(Entry.Promise==Promise&&Log==Entry.Log)return &Entry;
         return nullptr;
     }
-    inline const Panel* Inspect(const Blue98::Run& Run,int Site){
-        const auto* StateNow=Read(Run);
-        return StateNow?StateNow->At(Site):nullptr;
+    inline const State* Read(const Blue98::Run& Run,bool Wet=false){
+        if(!Run.Done()||Run.Margin.size()>11||Run.Margin.find_first_of("#~")!=std::string::npos)return nullptr;
+        const int Promise=Run.Current().Promise;
+        const auto* Base=Find(Promise,Run.Margin.substr(0,8));
+        if(!Base||Run.Margin.size()<8)return Base;
+        return Find(Promise,(Wet&&Run.Margin.size()==8?"~":"#")+Run.Margin.substr(7));
     }
-    inline bool Choose(Blue98::Run& Run,int Site,int Key){
+    inline const Panel* Inspect(const Blue98::Run& Run,int Site,bool Wet=false){
+        const auto* StateNow=Read(Run,Wet);
+        if(!StateNow)return nullptr;
+        if(const auto* Row=StateNow->At(Site))return Row;
+        if(Run.Margin.size()<8)return nullptr;
+        return Find(Run.Current().Promise,Run.Margin.substr(0,8))->At(Site);
+    }
+    inline bool Choose(Blue98::Run& Run,int Site,int Key,bool Wet=false){
         if(Key<1||Key>2)return false;
-        const auto* Row=Inspect(Run,Site);
+        const auto* Row=Inspect(Run,Site,Wet);
         if(!Row||!Row->Options[Key-1].Code)return false;
         Run.Margin+=Row->Options[Key-1].Code;
         return true;

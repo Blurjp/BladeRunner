@@ -136,18 +136,18 @@ export function trace98(p,site){
 
 // A voluntary investigation after the filing. All progress is reconstructed
 // from a path of actions. Looking or travelling never spends an action.
-export function margin98(p,log=[],site=''){
- if(!Array.isArray(log)||log.length>8)return null
+export function margin98(p,log=[],site='',wet=false){
+ if(!Array.isArray(log)||log.length>11)return null
  if(!p?.done)return log.length?null:{active:false}
  const pilot=p.promise==='pilot',lead=pilot?'omar97':'june97',other=pilot?'june97':'omar97'
  const first=pilot?'light98':'lane98',last=pilot?'lane98':'light98'
  const a=pilot?'negative':'wax',b=pilot?'token':'label'
  const subject=pilot?'Omar':'June'
  const step=log.length
- const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private']]
+ const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave']]
  if(log.some((key,i)=>!routes[i].includes(key))||Object.keys(log).length!==step)return null
  const folded=log[3]==='turn',asked=log[4]==='press',lent=log[5]==='lend'
- const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,lead][step]
+ const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','kit97'][step]
  const actions=[]
  const action=(key,caption)=>actions.push([key,caption])
  let note=''
@@ -197,10 +197,38 @@ export function margin98(p,log=[],site=''){
    note='You read aloud. “'+(own?memory:doubt)+'” '+(pilot?'June':'Omar')+' smooths the page. '+(own?'“By next winter every child on this quay will remember that too.”':'“I spent years getting them to believe us. They’ll hear that one sentence and forget the rest.”')+' “Who gets to read it?”'
    action('share','Put my signed account in the children’s reading room')
    action('private','Keep this between the three of us')
-  }else if(site===other&&step===8){
+  }else if(site===other&&step>=8){
    note=shared?(own?'“They keep asking me if I was there too.” '+listener+' has borrowed a pencil.':'“One of them wrote ‘I don’t know’ on the school form today. I let it stand.”'):(lent?'Your words are gone from the table. The family still has the tracing.':'“I kept our page out of the file. The office still has the tracing.”')
   }else if(site===other)note=lent?'“I’ll keep it where the children can get at it. It belongs to them too.”':'“I want a receipt too. I’ve seen things go missing here.”'
  }
- const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','Return to '+subject+' to see what became of your words.']
- return {active:true,target,note,actions,done:step===8,hint:clues[step],step}
+ if(step>=8){
+  const publicPage=log[7]==='share',source=log[8],named=log[9]==='name',corrected=log[10]==='correct'
+  const mark=source==='runoff'?'Two surnames bleed through the wet seat label.':source==='raking'?'The brass shows two sets of screw holes, a child’s handspan apart.':'Kit remembers fetching a step so a passenger could reach the bell.'
+  if(site==='kit97'){
+   if(step===8){
+    note=(publicPage?'Kit turns a page from the reading room face down. “They’ve started coming aboard to look for it.”':'Kit pockets a folded bill. “Somebody keeps buying a seat for a child who never boards.”')+' '+(pilot?'A yellow seat has been bolted over the engine hatch.':'A blue thread leads from a seat label into the engine hatch.')+' '+(wet?'Rain finds its way under the paper.':'Sunlight catches scratches in the brass.')
+    action(wet?'runoff':'raking',wet?'Blot the wet label with my cuff':'Tilt the seat plate into the light')
+    action('askKit','Leave the seat alone. Ask Kit about the last passenger')
+   }else if(step<11)note=mark+' Kit points east. “Elsie still has the book. Ask her what a child’s fare bought.”'
+   else{
+    note=corrected?'The hatch is clear. A girl in oilskins is kneeling there, counting bolts. “My first paid hour,” she says. “Could you move your foot?”':'A girl in oilskins is already in the engine room. When the inspector comes aboard she sits on the yellow seat and swings her feet.'
+    note+=named?(corrected?' Elsie’s locker is empty. Kit has taped her shift bids to the door.':' Kit won’t look at you. “They know who to charge for the fares now.”'):(corrected?' Kit turns his own time card over. Half his hours have gone to her.':' “She can work,” Kit says. “She still can’t put it on a form.”')
+   }
+  }else if(site==='elsie97'&&step>=9){
+   if(step===9){
+    note=mark+' Elsie opens a wage book. “My daughter Nell is nineteen. They stopped taking apprentices. A child’s ticket gets her through the gate for half price.” A voice on the line asks who issued the tickets.'
+    action('spare','Read the fare totals. Keep Elsie off the line')
+    action('name','Identify Elsie so the ticket record can be verified')
+   }else if(step===10)note=named?'Elsie takes off her headset. “Let her answer the next one herself.”':'Elsie puts you through. “Don’t promise her back pay. I did that once.”'
+   else note=corrected?(named?'A union rep is taking down Elsie’s statement in pencil. She brings her own pen.':'Elsie shows you a pay slip with a single hour on it. She has bought a frame.'):'Elsie counts out tomorrow’s fare. Nell has drawn a tiny spanner on each coin.'
+  }else if(site==='wire97'&&step>=10){
+   if(step===10){
+    note=(named?'“They’ve suspended Mum’s pass pending review.”':'“They’ll make Kit split his hours if they can’t verify ours.”')+' Nell speaks above the engine. “I want my hours on paper. I also want to be on that boat at six.” Only one entry can go through before payroll locks.'
+    action('correct','File Nell as crew. Risk her place on tomorrow’s boat')
+    action('leave','Renew the passenger ticket. Leave the hours unpaid')
+   }else note=corrected?'The exchange printer ticks over. NELL SHAW   /   ENGINE ROOM   /   01:00.':'Passenger 18. Return valid until six tomorrow morning.'
+  }
+ }
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Return to Kit aboard the Kite. Check back with Elsie too.']
+ return {active:true,target,note,actions,done:step===11,hint:clues[step],step}
 }

@@ -92,7 +92,16 @@ namespace
             ExploreMargin(Next);
         }
         if(Run.Margin.size()==8){
-            assert(!Count&&Stage->At(Stage->Target)->Note&&Stage->At(86)->Note);
+            auto Wet=R;
+            assert(Margin98::Choose(Wet.Story.Rill,79,1,true));
+            assert(Wet.Story.Rill.Margin.back()=='U');
+            ExploreMargin(Wet);
+            auto Fake=R;
+            Fake.Story.Rill.Margin="#A";
+            assert(!Margin98::Read(Fake.Story.Rill));
+        }
+        if(Run.Margin.size()==11){
+            assert(!Count&&Stage->At(Stage->Target)->Note&&Margin98::Inspect(Run,86)->Note);
             ++MarginEnds;
         }else assert(Count>0&&Stage->At(Stage->Target)->Options[0].Code);
     }
@@ -289,7 +298,7 @@ namespace
             assert(Blue98::Restore(R.Story.Spindle,History,Branch.Story.Rill));
             const int LastCount=MarginEnds;
             ExploreMargin(Branch);
-            assert(MarginEnds-LastCount==64);
+            assert(MarginEnds-LastCount==768);
         }
         for(int I:{0,1}){
             Move(R.Bus,76+I);

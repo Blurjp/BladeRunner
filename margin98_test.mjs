@@ -37,14 +37,31 @@ test('In the Margin allows either search order and preserves privacy and custody
      assert.equal(margin98(p,[...log,access]),null)
      assert.equal(margin98(p,[...written,memory]),null)
      const after=margin98(p,path,lead)
-     assert.ok(after.done&&after.target===lead&&!after.actions.length)
+     assert.ok(!after.done&&after.target==='kit97'&&!after.actions.length)
      assert.ok(after.note.includes(access==='share'?(pilot?'yellow seats':'green'):(pilot?'sleeve':'cup')))
      assert.equal(margin98(p,path,'proof98').note,margin98(p,log,'proof98').note)
      assert.ok(margin98(p,path,other).note)
      assert.equal(margin98(p,[...path,access]),null)
-     count++
+     for(const source of ['runoff','raking','askKit']){
+      const kit=margin98(p,path,'kit97',source==='runoff')
+      assert.ok(kit.actions.some(([key])=>key===source))
+      assert.ok(!kit.actions.some(([key])=>key===(source==='runoff'?'raking':'runoff')))
+      const first=[...path,source]
+      assert.equal(margin98(p,first,'elsie97',true).note,margin98(p,first,'elsie97',false).note)
+      for(const who of ['name','spare'])for(const fate of ['correct','leave']){
+       const next=[...first,who]
+       assert.equal(margin98(p,next).target,'wire97')
+       const final=[...next,fate]
+       assert.equal(margin98(p,final,'proof98').note,margin98(p,path,'proof98').note)
+       assert.equal(margin98(p,final,lead).note,after.note)
+       assert.ok(margin98(p,final,'kit97').note.includes(fate==='correct'?'paid hour':'oilskins'))
+       assert.ok(margin98(p,final).done)
+       assert.equal(margin98(p,[...final,'correct']),null)
+       count++
+      }
+     }
     }
    }
  }
- assert.equal(count,128)
+ assert.equal(count,1536)
 })

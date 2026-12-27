@@ -25,7 +25,15 @@ Extract the entire checkout. Open [Open_Rill_Baths.html](Open_Rill_Baths.html) t
 
 The quay edition includes an optional eight-action investigation after the filing. At Mae’s table, press G to follow the appointment back to the quay. Accept the first offer there. Use G between actions or use L to choose your own order upstairs. At the press, P compares the photographs after import. Esc returns to the evidence in a browser, Tab in Unreal. Choose a reading, decide whether to keep the recorder running and choose who takes custody. Return to the first witness to give your own account. Read it to the other witness and decide who can see it. Visit both witnesses and the press again. Look beside the witness at the quay counter. The object there depends on the audience you chose. The tracing at the press follows its own chain of custody.
 
-Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. New saves keep up to eight actions in marginLog. Keep a separate export when returning to an older edition. Older six-action builds reject longer paths. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
+## A Seat Kept Warm
+
+After giving your account, press G to meet Kit at the helm of the Kite. The first inspection depends on whether it is raining. Talking to Kit is always possible. The game records the evidence you actually obtained, so a change of weather after you save cannot change its source.
+
+Use G again to travel to the floating exchange or walk onto the boat through the middle gate and use F to sail. Visit Elsie and the patch panel. When the line closes, return to Kit and Elsie separately. The original quay counters and the press still reflect the earlier case.
+
+## Save compatibility
+
+Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. Eight-action saves resume at Kit. New saves keep up to eleven actions in marginLog. Keep a separate export when returning to an older edition. Earlier versions reject paths longer than their own limit. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
 
 Regenerate the native response table with node makeMargin98.mjs after editing margin98 in blue98.mjs. Existing action codes must remain stable. Blue98_test.cpp exercises both invitations and round-trips each action prefix. Confirm keyboard focus, wrapping and imported art in the editor and the packaged game.
 

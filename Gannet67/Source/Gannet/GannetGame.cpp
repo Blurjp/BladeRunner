@@ -428,7 +428,7 @@ namespace
         const auto& BathCase=Story.Towel;
         if(Story.Rill.Ready()&&!Story.Rill.Done())return RillBase98+Story.Rill.NextSite();
         if(const auto* Trail=Margin98::Read(Story.Rill)){
-            if(Story.Rill.Margin.size()<8||Trail->Target!=Here)return Trail->Target;
+            if(Story.Rill.Margin.size()<11||Trail->Target!=Here)return Trail->Target;
         }
         if(Here==RillBase98+4&&Story.Rill.Done())
             return SoundBase97+(Story.Rill.Current().Promise==2?1:0);
@@ -1946,7 +1946,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 Tower->SoundScene.Update(Elapsed,Site97,Dial97,!bMorning,Transit87.launch,
                     Transit87.launchDoor,Transit87.launchSpeed,P97?P97->Decision:0,P97?P97->Side:0,
                     Morning96.Ready()?Morning96.Current().Decision:0,
-                    Proof98.Done()&&Proof98.Margin.size()==8?
+                    Proof98.Done()&&Proof98.Margin.size()>=8?
                     (Proof98.Current().Promise==2?2:0)+(Proof98.Margin[7]=='A'?1:2):0);
             }else Tower->SoundScene.Hide();
         }
@@ -2539,7 +2539,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             if(!Local){
                 if(Proof98.Done()){
                     const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
-                    if(Pick&&Margin98::Choose(Proof98,SoundBase97+Site,Pick)){
+                    if(Pick&&Margin98::Choose(Proof98,SoundBase97+Site,Pick,!bMorning)){
                         Tower->Reading97=-1;bOpen=false;
                         if(const auto* Trail=Margin98::Read(Proof98)){Message=Trail->Hint;Hold=4.;}
                         BusScene();WriteCase();Aim();return;
@@ -4282,7 +4282,7 @@ void AGannetOverlay::DrawHUD()
         Put(A+25,B+19,CallSheet97.Done()?Page97->Label:TEXT("SPINDLE SOUND    /    THE WAKE-UP CALL"),Gold);
         Put(A+25,B+57,Local?Local->Actor:Call97::Stop(Site).Name,Ice,1.12f);
         const auto* Return98=Proof98.ReturnVisit(Site);
-        const auto* Clue=Margin98::Inspect(Proof98,SoundBase97+Site);
+        const auto* Clue=Margin98::Inspect(Proof98,SoundBase97+Site,!bMorning);
         float Cursor=Flow(A+25,B+99,637,Local?Local->Text:Clue&&Clue->Note?Clue->Note:Return98?Return98:Page97?Page97->Trace[Site]:Ambient[Site],Ink)+15;
         if(Local&&Page97){
             for(int K=0;K<Local->Count;++K){
