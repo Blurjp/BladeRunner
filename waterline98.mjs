@@ -1065,6 +1065,56 @@ export function waterline97(){
  for(let j=0;j<5;j++)box(steel,-.048,.084-.035*j,.014,.388,.006,.007,metal)
  rod(brick,.199,.012,.009,.105,.015,enamel,H)
  box(brass,0,-.102,.088,.831,.061,.091,metal)
+ // The original tracing stays at the press or with the family. These are Eli's words.
+ const returns98=['June / green question','June / tea for two','Omar / six seats','Omar / crossing for two'].map((name,i)=>{
+  const pilot=i>=2
+  const stand=group(name,-.427,pilot?1.143:1.114,.105,marks[pilot?1:0])
+  parent=stand
+  box(walnut,0,-.012,0,.326,.024,.191,wood)
+  for(const s of B)box(brass,s*.148,-.145,-.072,.017,.259,.019,metal)
+  if(!(i%2)){
+   box(oak,0,.172,-.036,.291,.359,.027,wood)
+   box(cream,0,.174,-.019,.267,.328,.009,canvas)
+   for(const s of B)rod(brass,s*.111,.319,-.01,.018,.012,metal,H)
+   type('ELI',ink,0,.293,-.011,.037,canvas)
+   for(let j=0;j<4;j++)box(blue,-.012*(j%3),.256-.017*j,-.011,.206-.024*(j%3),.005,.002,canvas)
+   if(pilot){
+    for(let j=0;j<6;j++){
+     const u=(j%3-1)*.074,h=.127-.076*Math.floor(j/3)
+     box(0xe39b17,u,h+.016,-.008,.048,.044,.009,canvas,0,0,.09*sin(j*7))
+     box(gilt,u,h,-.004,.059,.014,.009,canvas)
+     for(const s of B)box(oak,u+s*.018,h-.014,-.008,.006,.022,.004,wood)
+    }
+   }else{
+    type('DID YOU',green,0,.148,-.009,.033,canvas)
+    type('WRITE BACK',deep,0,.102,-.009,.028,canvas)
+    const path=[[-.018,.055],[-.006,.068],[.014,.066],[.019,.054],[0,.04],[0,.031]]
+    for(let j=1;j<path.length;j++)line(green,.006,...path[j-1],-.009,...path[j],-.009,canvas)
+    ball(green,0,.019,-.009,.009,.009,.005,canvas)
+   }
+  }else if(!pilot){
+   for(const s of B){
+    const u=.072*s
+    rod(cream,u,.011,0,.129,.014,enamel)
+    rod(s<0?teal:ivory,u,.059,0,.088,.083,enamel)
+    loop(brass,u,.101,0,.086,metal,H)
+    rod(walnut,u,.102,0,.079,.003,wood)
+    loop(s<0?teal:ivory,u+s*.051,.063,0,.043,enamel)
+    rod(gold,u,.031,0,.09,.005,metal)
+   }
+  }else{
+   box(deep,0,.084,-.041,.314,.161,.042,enamel)
+   for(const s of B){
+    const u=.073*s
+    box(s<0?linen:cream,u,.107,-.011,.13,.179,.014,canvas)
+    type(s<0?'17':'18',deep,u,.131,.001,.046,canvas)
+    for(let j=0;j<8;j++)box(honey,u-.052+j*.015,.077,.001,.008,.004,.004,wood)
+    rod(red,u,.05,.002,.033,.006,enamel,H)
+   }
+   box(brass,0,.023,.013,.304,.027,.017,metal)
+  }
+  return stand
+ })
  const staff=staff97(marks,true)
  const rain=own(new T.InstancedMesh(cube,shine('Sea rain',.292),264))
  rain.name='Sea rain';rain.frustumCulled=false;root.add(rain)
@@ -1182,6 +1232,9 @@ export function waterline97(){
   record.position.y=decision?1.749:1.633
   lever.rotation.x=decision?1.017:site===7?.193+.067*sin(2*t):.117
   lever.rotation.z=decision?-.287:0
+  const account=id(p.account,4)
+  root.userData.account=account
+  returns98.forEach((g,j)=>{g.visible=account===j+1})
   staff.update(t,{site,decision,side,speed})
   // Keep both boat stations alive across the full crossing. Only the
   // actor batches on distant shores are hidden from the render queue.

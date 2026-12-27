@@ -727,7 +727,7 @@ export function createLens98(surface,game){
   if(sound97.root.visible){
    const dial=site97>=0&&s.contact.groove87?s.contact.position87:
     site97===6&&target97(shift97)>=0?target97(shift97):site97===4&&shift97.cycle>=0?shift97.cycle:shift97.slot>=0?shift97.slot:1
-   sound97.update(t,{site:site97,dial,weather:sky,prior:outcomes96.indexOf(day96.decision)+1,side:shift97.side||0,
+   sound97.update(t,{account:s.story.return98,site:site97,dial,weather:sky,prior:outcomes96.indexOf(day96.decision)+1,side:shift97.side||0,
     decision:outcomes97.indexOf(shift97.decision)+1,launch:launch97,phase:bus?.launchPhase??0,gate:bus?.launchDoor??1,speed:bus?.launchSpeed??0,x:bus?.x??0,z:bus?.z??0})
   }
   court96.root.visible=site97<0&&x>1014&&x<1298||site96>=0

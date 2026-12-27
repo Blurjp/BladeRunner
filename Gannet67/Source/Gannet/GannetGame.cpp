@@ -1945,7 +1945,9 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 else if(P97&&Site97==6&&P97->Target>=0)Dial97=P97->Target;
                 Tower->SoundScene.Update(Elapsed,Site97,Dial97,!bMorning,Transit87.launch,
                     Transit87.launchDoor,Transit87.launchSpeed,P97?P97->Decision:0,P97?P97->Side:0,
-                    Morning96.Ready()?Morning96.Current().Decision:0);
+                    Morning96.Ready()?Morning96.Current().Decision:0,
+                    Proof98.Done()&&Proof98.Margin.size()==8?
+                    (Proof98.Current().Promise==2?2:0)+(Proof98.Margin[7]=='A'?1:2):0);
             }else Tower->SoundScene.Hide();
         }
         if(Tower->CourtBuilt){

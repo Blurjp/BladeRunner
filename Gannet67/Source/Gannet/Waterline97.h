@@ -212,6 +212,48 @@ namespace Waterline97
             }
         }
 
+        void Testimony(Workshop& W)
+        {
+            const Group Before=W.Base;
+            for(int I=0;I<4;++I){
+                const Group Display=Group(JuneQuestion+I);
+                W.Base=Display;
+                W.Offset={Positions[I/2]+55.,-163.,93.5};
+                W.Box(Walnut,{0.,0.,1.},{38.,24.,2.});
+                if(I%2==0){
+                    W.Box(Oak,{0.,-6.,23.},{34.,4.,42.});
+                    W.Box(Cream,{0.,-3.,23.},{31.,2.,39.});
+                    W.Label(Display,{0.,-1.,38.},TEXT("ELI"),4.2f,90.,FColor(17,68,54));
+                    for(int J=0;J<4;++J)
+                        W.Box(Indigo,{0.,-1.6,33.-2.*J},{24.-J,.5,.5});
+                    if(I==0){
+                        W.Label(Display,{0.,-1.,19.},TEXT("DID YOU"),3.7f,90.,FColor(17,68,54));
+                        W.Label(Display,{0.,-1.,12.},TEXT("WRITE BACK?"),3.1f,90.,FColor(17,68,54));
+                    }else for(int J=0;J<6;++J){
+                        const double X=9.*(J%3-1),Z=18.-9.*(J/3);
+                        W.Box(Gold,{X,-1.,Z+2.},{6.,1.,5.});
+                        W.Box(Honey,{X,0.,Z},{7.,1.,1.5});
+                        for(double S:{-1.,1.})W.Box(Oak,{X+S*2.,0.,Z-1.5},{.8,1.,2.});
+                    }
+                }else for(double S:{-1.,1.}){
+                    const double X=8.5*S;
+                    if(I==1){
+                        W.Post(Cream,{X,0.,3.},15.,2.);
+                        W.Post(S<0.?Jade:Cream,{X,0.,9.},10.,10.);
+                        W.Post(Walnut,{X,0.,14.1},9.,.4);
+                        W.Coin(Display,Brass,{X+5.*S,0.,9.},5.,1.6);
+                    }else{
+                        W.Box(Indigo,{X,-4.,11.},{17.,5.,18.});
+                        W.Box(Cream,{X,0.,14.},{15.,3.,21.});
+                        W.Label(Display,{X,2.,17.},S<0.?TEXT("17"):TEXT("18"),5.f,90.,FColor(17,68,54));
+                        W.Coin(Display,Red,{X,2.,8.},4.,1.);
+                    }
+                }
+            }
+            W.Offset=FVector::ZeroVector;
+            W.Base=Before;
+        }
+
         void Counters(Workshop& W)
         {
             W.Base=Fixtures;
@@ -1142,7 +1184,7 @@ namespace Waterline97
             Workshop W{Owner,Nodes,{Cube,Column,Globe}};
             W.ChooseGlass();
             Landing(W,false);Landing(W,true);Sound(W);
-            Counters(W);TimeClock(W);
+            Counters(W);Testimony(W);TimeClock(W);
             LaunchHull(W);Windows(W);Motor(W);Helm(W);Recorder(W);
             SailLoft(W);
             for(int I=5;I<8;++I)Recess(W,I);
@@ -1158,7 +1200,7 @@ namespace Waterline97
         }
 
         void Update(double Time,int Site,int Dial,bool Wet,double Launch,double Gate,
-                    double Speed,int Decision,int Side,int Previous)
+                    double Speed,int Decision,int Side,int Previous,int Account=0)
         {
             if(!Chassis||!std::isfinite(Time)||!std::isfinite(Launch)||
                !std::isfinite(Gate)||!std::isfinite(Speed)){
@@ -1173,6 +1215,7 @@ namespace Waterline97
                         Bit(CylinderRoll)|Bit(Stylus)|Bit(Quay)|Bit(Backdrop)|Bit(Buoys)|
                         Bit(Loft)|Bit(Fixtures)|Bit(Minute)|Bit(Stamp)|Bit(Bell)|
                         Bit(FileLever)|Bit(Jack)|Bit(Group(Awaiting+Order));
+            if(Account>=1&&Account<=4)Mask|=Bit(Group(JuneQuestion+Account-1));
             if(PreviousMark!=Mark){
                 const TCHAR* Labels[]={TEXT("NO LINE"),TEXT("ON AIR"),TEXT("HOUSE ONLY"),
                                        TEXT("LINE DOWN"),TEXT("SECOND LINE")};
