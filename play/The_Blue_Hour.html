@@ -43800,7 +43800,7 @@ function open(type,tag,title,copy,items){
 function close(){pipe94.stop();waxDeck97.stop();onDeck92.stop();bellSound78.stop();s.ring78=null;put('practice78',false);put('crank79',false);put('glass79',false);put('paper80',false);put('listen81',false);put('gate82',false);put('alarm83',false);put('cloth84',false);put('groove85',false);put('groove86',false);put('groove87',false);receiver81.stop();desk.clear();lesson.clear();s.contact=null;menuChoices=[];put('panel',false);audio.pause(false);redraw=true;last=0}
 function serialize(){
  const {x,z,a,variant}=s.car,crossing=s.cross?s.cross.save():null,ward=s.ward?s.ward.save():null,bus=s.bus?s.bus.save():null
- return {format:slot,pilot:s.pilot,flight:s.flight,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,escort98:s.bus?.escort98?.d??null,bus,hire:stamp69(s.hire),transit:s.transit,bell,data:caseFile,car:{x,z,a,variant},walk:s.walk?{...s.walk}:null,sky:s.sky}
+ return {format:slot,pilot:s.pilot,flight:s.flight,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,escort98:s.bus?.escort98?.d??null,guide98:s.bus?.target>=0&&!s.after87?s.bus.target:null,bus,hire:stamp69(s.hire),transit:s.transit,bell,data:caseFile,car:{x,z,a,variant},walk:s.walk?{...s.walk}:null,sky:s.sky}
 }
 // The newest chapter has a separate rehearsal. The data format is identical
 // across slots so exported copies can be used in another browser.
@@ -43887,6 +43887,8 @@ function restore(raw){
  const filed=quay&&blue98(quay,blueLog)
  const marginLog=v98&&raw.marginLog!==undefined?raw.marginLog:[]
  if(!filed||!margin98(filed,marginLog))return null
+ const guide98=v98?raw.guide98??null:null
+ if(guide98!==null&&(bus===null||!Number.isInteger(guide98)||guide98<0||guide98>=roads88.length))return null
  const escort98=v98?raw.escort98??null:null
  if(escort98!==null&&bus===null)return null
  if(bus!==null){
@@ -43913,7 +43915,7 @@ function restore(raw){
  const hire=v69&&raw.hire!=null?loadHire69(raw.hire,car):null
  const to=st.sunday73?roadTrip73(st):st.east71?null:driving69[st.place]??curb69[st.place]??(st.green70?1:null)
  if(v69&&raw.hire!=null&&(!hire||!st.coat69||h||pilot||st.done||hire.dest!==to))return null
- return {data,st,car,sky,transit,bell:log,flight,pilot,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,escort98,bus,hire,walk:h?{x:h.x,z:h.z,a:h.a}:null}
+ return {data,st,car,sky,transit,bell:log,flight,pilot,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,escort98,guide98,bus,hire,walk:h?{x:h.x,z:h.z,a:h.a}:null}
 }
 // Imported cases stay usable after a guide moves the lift or a pilot taxis.
 function snapshot80(value){
@@ -43936,7 +43938,7 @@ function resume(p){
  }
  if(p.bus){
   const trip=route98();trip.wet=p.sky===0
-  if(trip.load(p.bus)){s.bus=trip;if(p.escort98!=null)trip.startEscort98(marginLog.length,p.escort98);trip.setWestShut(closed96(case96()))}
+  if(trip.load(p.bus)){s.bus=trip;if(p.escort98!=null)trip.startEscort98(marginLog.length,p.escort98);trip.setWestShut(closed96(case96()));if(p.guide98!=null)trip.guide(p.guide98)}
  }
  if(p.ward){
   const wing=ward86();wing.access=case86().access
@@ -44447,6 +44449,7 @@ function nearLift(){
  return h&&(s.transit.level||h.x>14)&&Math.abs(h.x-17)<1.56&&Math.abs(h.z)>=16.4&&Math.abs(h.z)<21.15?Math.sign(h.z):0
 }
 function directory(){
+ if(s.bus?.x>792.78)return eastDirectory98()
  if(s.bus)return busMenu87()
  if(s.ward)return wardMenu86()
  if(s.cross)return waterMenu85()
@@ -45399,7 +45402,7 @@ function go87(site){
  if(!s.walk&&!exit())return
  s.after87=null
  if(near87()===site)return enter87(site)
- if(s.bus){s.bus.guide(i);return}
+ if(s.bus){s.bus.guide(i);save();return}
  if(atRoad87())return join87(i)
  direct(231,10.34,.38,'bus87/'+site)
 }
@@ -45537,6 +45540,33 @@ function use87(){
  if(atDock90(s.bus))return drive87()
  busMenu87()
 }
+function eastDirectory98(page){
+ const b=s.bus
+ if(!b)return
+ const local=b.x>1148.78?3:b.x>960.78?2:b.x>882.78?1:0
+ const i=page??local
+ const names=['First Light','Meridian Court','Spindle Sound','Rill Baths']
+ const sections=[
+  ['West shop','West shop','Middle shop','Middle shop','East shop','East shop','Lane','East gate'],
+  ['Street','G','G','1','1','2','2','Street'],
+  ['West','West','West','Kite','Kite','East','East','East'],
+  ['G','G','G','G','1','1','Street','1']
+ ]
+ const advice=['Each shop has a second door onto the service lane. Walk through to reach the next shop.',
+  (b.westShut?'West door locked. Use the east entrance. ':'')+'The west stair ends on 1. Take the east lift for 2.',
+  'The Kite connects both quays. Walk aboard to reach the helm and recorder.',
+  'The print works and pool share a lift. The lane gate is upstairs.']
+ const here=b.station(),floor=local===1?b.towerLevel:local===3?b.rillLevel:null
+ const location=b.towerInside()&&local===1?'East lift':local===1&&b.towerStair()?'West stair':local===3&&b.rillInside()?'Service lift':b.onboard()?'Kite':floor===null||b.z>=-1.23?'Street':'Floor '+floor
+ const items=sections[i].map((area,j)=>{
+  const id=60+i*8+j,site=roads88[id]
+  return [(id===here?'Here   ·   ':id===b.target?'Going to   ·   ':'')+area+'   /   '+addresses[site][0],()=>go87(site)]
+ })
+ open('east98','Waterfront   /   '+names[local]+'   /   '+location,names[i],
+  advice[i]+'\n\n← →   Districts     1–8   Walk to stop     L   Back',
+  [...items,['Next   /   '+names[(i+1)%4],()=>eastDirectory98((i+1)%4)],['All routes and saves',busMenu87]])
+ panel.dataset.district=String(i)
+}
 function busMenu87(){
  const b=s.bus
  if(!b)return
@@ -45575,7 +45605,7 @@ function advance87(dt,f,down){
    else if(start>=7)note('Walk through the centre doors or use F to call the bus')
   }
  }
- if(launchWas!==b.launchMoving()||reedWas!==b.reedMoving()||lifts93!==liftBits93(b)||ferryWas!==b.ferryMoving()||freightMoving!==b.marketRising()||tramWas!==b.tramMoving()||old!==b.moving()||liftMoving!==b.rising())save()
+ if((start>=0&&(f||side)&&b.target<0)||launchWas!==b.launchMoving()||reedWas!==b.reedMoving()||lifts93!==liftBits93(b)||ferryWas!==b.ferryMoving()||freightMoving!==b.marketRising()||tramWas!==b.tramMoving()||old!==b.moving()||liftMoving!==b.rising())save()
 }
 // The clock is live until the operator engages a detent. Taking a print
 // commits one mark. Moving either control is safe with the journal open.
@@ -45872,7 +45902,7 @@ function guide(){
  if(status.place==='air'&&met())return talk()
  if(s.pilot&&s.flight.assist)return cancelCourse()
  if(route.length){clear();note('Walking guide off');return}
- if(s.bus&&s.bus.target>=0){s.bus.cancel();s.after87=null;note('Walking guide off');return}
+ if(s.bus&&s.bus.target>=0){s.bus.cancel();s.after87=null;save();note('Walking guide off');return}
  if(s.ward&&s.ward.target>=0){s.ward.cancel();s.after86=null;note('Walking guide off');return}
  if(s.cross&&s.cross.target>=0){s.cross.cancel();s.after85=null;note('Walking guide off');return}
  const ws=works75(quiet74(status,quiet),work)
@@ -46313,6 +46343,10 @@ window.addEventListener('keydown',e=>{
  if(k==='escape'&&!e.repeat){if(hud.hidden)put('hud',true);else menu();return}
  if(!panel.hidden){
   if(e.repeat)return
+  if(panel.dataset.kind==='east98'){
+   if(k==='l')return close()
+   if(k==='arrowleft'||k==='arrowright')return eastDirectory98((Number(panel.dataset.district)+(k==='arrowleft'?3:1))%4)
+  }
   if(k==='h'&&['talk','review','quiet','works','film','echo','chime','salt','fitting','sounding','forward','visitor','passenger','manifest','relief','window'].includes(panel.dataset.kind)){hud.hidden=!hud.hidden;redraw=true;return}
   if(k==='m'&&panel.dataset.kind==='talk'&&status.supper68){toggleAudio();lesson.bind('talk',status,sound);desk.bind('talk',status,sound);return}
   if(hud.hidden)return
