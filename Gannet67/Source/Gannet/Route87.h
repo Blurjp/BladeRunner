@@ -53,6 +53,78 @@ namespace Route87
             if(shut&&!towerLevel&&std::abs(x-895.)<=.78+1.e-10&&z< -1.23&&z> -2.1)
                 z=z< -1.665?-2.1:-1.23;
         }
+        // One arc-length coordinate for a companion. The middle knot is
+        // carried by the player's actual service lift, including return trips.
+        struct EscortPose98 {
+            double X=0.,Y=0.,Z=0.,Yaw=0.,Distance=0.,Pace=0.;
+            bool Visible=false;
+        };
+        int escortStep98=0;
+        double escortDistance98=0.,escortSpeed98=0.,escortArc98[11]{};
+        static constexpr double escortX98[11]={1203.39,1203.39,1193.24,1186.53,1186.53,1186.53,1186.53,1186.53,1193.24,1215.62,1215.62};
+        static constexpr double escortZ98[11]={-11.04,-9.48,-5.39,-5.39,-9.64,-12.84,-9.64,-5.39,-5.39,-9.48,-10.90};
+        bool startEscort98(int Step,double Distance=0.){
+            if(Step<15||Step>17||!std::isfinite(Distance)||Distance<0.)return false;
+            const int From=Step==16?1:0;
+            double Arc[11]{};
+            for(int J=1;J<=10;++J){
+                const int K=From?11-J:J;
+                const double Span=std::hypot(escortX98[K]-escortX98[K-1],escortZ98[K]-escortZ98[K-1]);
+                Arc[J]=std::round((Arc[J-1]+Span)*100000.)/100000.;
+            }
+            if(Distance>=Arc[10]||(Distance<Arc[5]&&rillLevel!=From)||
+               (Distance>Arc[5]&&Distance<Arc[6]&&rillLevel==From))return false;
+            for(int J=0;J<=10;++J)escortArc98[J]=Arc[J];
+            escortStep98=Step;escortDistance98=Distance;escortSpeed98=0.;
+            return true;
+        }
+        EscortPose98 escortPose98()const{
+            EscortPose98 P;
+            if(!escortStep98)return P;
+            const bool Back=escortStep98==16;
+            const double D=escortDistance98;
+            const double* A=escortArc98;
+            const auto Index=[Back](int J){return Back?10-J:J;};
+            const auto Angle=[&](int J){
+                const int K=Index(J),L=Index(J+1);
+                return std::atan2(escortZ98[L]-escortZ98[K],escortX98[L]-escortX98[K])-1.5707963267948966;
+            };
+            int I=0;
+            while(I<9&&D>=A[I+1])++I;
+            const int K=Index(I),L=Index(I+1);
+            const double U=(D-A[I])/(A[I+1]-A[I]);
+            P.X=escortX98[K]+U*(escortX98[L]-escortX98[K]);
+            P.Y=escortZ98[K]+U*(escortZ98[L]-escortZ98[K]);
+            P.Z=D==A[5]?rillHeight:4.4*(D<A[5]?int(Back):int(!Back));
+            double Yaw=Angle(I);
+            const auto Turn=[&](double To,double Blend){
+                Yaw+=std::atan2(std::sin(To-Yaw),std::cos(To-Yaw))*std::clamp(Blend,0.,1.);
+            };
+            if(I>0&&I!=5)Turn(Angle(I-1),.5-(D-A[I])/.84);
+            if(I<9&&I!=4)Turn(Angle(I+1),.5-(A[I+1]-D)/.84);
+            Turn(Back?-.122:-.262,1.-D/.65);
+            Turn(0.,1.-std::abs(D-A[5])/.85);
+            Turn(Back?-.262:-.122,1.-(A[10]-D)/.75);
+            P.Yaw=Yaw*57.295779513;P.Distance=D;P.Pace=escortSpeed98;P.Visible=true;
+            return P;
+        }
+        bool escortTick98(double Dt){
+            if(!escortStep98||Dt<=0.)return false;
+            const double* A=escortArc98;
+            const double D=escortDistance98;
+            const bool Depart=rillFrom==(escortStep98==16?1:0);
+            const bool Closing=rillRising()&&rillClock==0.;
+            const bool Hold=Closing&&((Depart&&D<A[5])||(!Depart&&D>=A[5]&&D<A[6]));
+            double End=A[10];
+            if(D<A[5])End=Depart&&(!rillRising()||Closing)?A[5]:A[4];
+            if(D==A[5]&&(Depart||(rillRising()&&!Closing)))End=D;
+            const auto P=escortPose98();
+            const double Rate=target>=0?3.38:2.24+2.18*std::min(1.,std::hypot(x-P.X,z-P.Y)/4.);
+            escortDistance98=std::max(D,std::min(End,D+Rate*Dt));
+            escortSpeed98=(escortDistance98-D)/Dt;
+            if(escortDistance98>=A[10]){escortStep98=0;escortSpeed98=escortDistance98=0.;}
+            return Hold;
+        }
         bool rillInside()const{return z<=-11.55&&std::abs(x-1186.)<=1.15+1.e-10;}
         bool rillCall()const{return z>=-10.12&&std::hypot(x-1186.,z+9.65)<1.46;}
         bool rillRising()const{return rillFrom!=rillTo;}
@@ -533,7 +605,8 @@ namespace Route87
             const double h=dt/steps;
             for(int j=0;j<steps&&!exit;++j){
                 liftTick89(h);
-                if(rillRising())rillTick(h);
+                const bool Hold98=escortTick98(h);
+                if(rillRising()&&!Hold98)rillTick(h);
                 if(towerRising())towerTick(h);
                 if(marketRising())marketTick(h);
                 for(int k=0;k<2;++k)if(worksRising(k))worksTick(k,h);
@@ -580,7 +653,7 @@ namespace Route87
             // Match the ramp level to the stored, rounded foot position.
             const int deck=marketRamp()?(depth<=53500?1:0):marketLevel;
             const int storey=towerStair()?(std::floor(x*10000.+.5)>=9110000.?1:0):towerLevel;
-            const bool rill=rillLevel||rillFrom||rillTo;
+            const bool rill=rillLevel||rillFrom||rillTo||escortStep98;
             const bool tower=rill||launchPhase||storey||towerFrom||towerTo;
             const bool works=tower||worksLevel||worksFrom[0]||worksTo[0]||worksFrom[1]||worksTo[1]||reedPhase;
             const bool market=deck||marketFrom||marketTo||ferryPhase||works;
@@ -625,11 +698,17 @@ namespace Route87
                 s+=char('0'+rillLevel);s+=char('0'+rillFrom);s+=char('0'+rillTo);
                 append(s,std::min(519999,int(std::floor(rillClock*100000.+.5))),5);
             }
+            if(escortStep98){
+                if(escortStep98<15||escortStep98>17||!std::isfinite(escortDistance98)||escortDistance98<0.||escortDistance98>=escortArc98[10])return {};
+                s+=char('0'+escortStep98-14);
+                const int Units=int(std::round(escortDistance98*100000.));
+                append(s,std::min(Units,int(std::round(escortArc98[10]*100000.))-1),7);
+            }
             append(s,journalCheck(s),4);
             return s;
         }
         bool load(const std::string& s){
-            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49&&s.size()!=57&&s.size()!=72&&s.size()!=80&&s.size()!=88&&s.size()!=96&&s.size()!=104)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
+            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49&&s.size()!=57&&s.size()!=72&&s.size()!=80&&s.size()!=88&&s.size()!=96&&s.size()!=104&&s.size()!=112)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
                s[3]<'0'||s[3]>'1')return false;
             for(std::size_t i=4;i<s.size();++i){
                 const char c=s[i];
@@ -706,13 +785,15 @@ namespace Route87
                 r.towerClock=parse(s,79,5)/100000.;
                 r.towerPose();
             }
-            if(end==100){
+            if(end>=100){
                 if(s[92]>'1'||s[93]>'1'||s[94]>'1')return false;
                 r.rillLevel=s[92]-'0';r.rillFrom=s[93]-'0';r.rillTo=s[94]-'0';
-                if(!r.rillLevel&&!r.rillFrom&&!r.rillTo)return false;
+                if(end==100&&!r.rillLevel&&!r.rillFrom&&!r.rillTo)return false;
                 r.rillClock=parse(s,95,5)/100000.;
                 r.rillPose();
             }
+            if(end==108&&(s[100]<'1'||s[100]>'3'||
+                !r.startEscort98(14+s[100]-'0',parse(s,101,7)/100000.)))return false;
             if(!r.valid())return false;
             r.setWestShut(westShut);
             r.syncFeet();

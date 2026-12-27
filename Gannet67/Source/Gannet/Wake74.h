@@ -295,6 +295,7 @@ namespace Wake74
         R.OnRoute=Road!=std::string::npos;
         R.Bus.wet=!R.Morning;
         if(R.OnRoute&&(R.Afloat||R.Indoors||Road>=Last-1||!R.Bus.load(S.substr(Road+1,Last-Road-2))))return false;
+        if(R.OnRoute&&R.Bus.escortStep98&&int(R.Story.Rill.Margin.size())!=R.Bus.escortStep98)return false;
         R.Bus.setWestShut(R.Story.Meridian.Closed());
         if(R.Indoors&&(R.Afloat||Hospital>=Last-1||!R.Ward.load(S.substr(Hospital+1,Last-Hospital-2))))return false;
         if(R.Afloat&&(Water>=Last-1||!R.Crossing.load(S.substr(Water+1,Last-Water-2))))return false;

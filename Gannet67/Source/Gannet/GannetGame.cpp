@@ -1952,7 +1952,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     Proof98.Done()&&Proof98.Margin.size()>=15?(Proof98.Margin[14]=='B'?1:2):0,
                     Proof98.Done()&&Proof98.Margin.size()>=14?int(Proof98.Margin.size())-13:0,
                     Proof98.Margin.size()>=16&&Proof98.Margin[15]=='R',
-                    Proof98.Margin.size()>=17&&Proof98.Margin[16]=='C');
+                    Proof98.Margin.size()>=17&&Proof98.Margin[16]=='C',Transit87.escortPose98());
             }else Tower->RillScene.Hide();
         }
         if(Tower->SoundBuilt){
@@ -2326,6 +2326,10 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     const bool Pending91=Shoes91.Ready()&&!Shoes91.Done();
     const bool PendingRide88=Pending87||Pending88||Pending89||Pending90||Pending91||Pending92||Pending93||Pending94||Pending95||Pending96||Pending97||Pending98;
     const auto Inspect87=[&](int Stop87){
+        if(Tower->OnRoute&&Transit87.escortStep98&&Stop87==(Transit87.escortStep98==16?87:91)){
+            Transit87.guide(Stop87);
+            return;
+        }
         if(!Tower->OnRoute||(!FareStop87(Stop87)&&!MailStop88(Stop87)&&!BathStop89(Stop87)&&!TramStop90(Stop87)&&!RillStop98(Stop87)&&!SoundStop97(Stop87)&&!CourtStop96(Stop87)&&!LaneStop95(Stop87)&&!ReedStop94(Stop87)&&!MillStop93(Stop87)&&!RadioStop92(Stop87)&&!MarketStop91(Stop87)))return;
         Tower->Guide={};Transit87.cancel();Tower->Review.Leave();Tower->FilmNotes=false;
         Tower->Chase87=false;Tower->Reading87=Tower->Reading88=Tower->Reading89=Tower->Reading90=Tower->Reading91=Tower->Reading92=Tower->Reading93=Tower->Reading98=Tower->Reading97=Tower->Reading96=Tower->Reading95=Tower->Reading94=-1;
@@ -2528,6 +2532,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 if(Proof98.Done()){
                     const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
                     if(Pick&&Margin98::Choose(Proof98,RillBase98+Site,Pick)){
+                        if(Proof98.Margin.size()>=15)Transit87.startEscort98(int(Proof98.Margin.size()));
                         Tower->Reading98=-1;bOpen=false;
                         if(const auto* Trail=Margin98::Read(Proof98)){Message=Trail->Hint;Hold=4.;}
                         BusScene();WriteCase();Aim();return;

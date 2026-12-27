@@ -37,7 +37,7 @@ After the payroll entry, the guide points to Mae in the type loft. You can still
 
 ## The First Hour
 
-After the street filing, visit Rosa on the ground floor. Follow Nell to the lane gate using the service lift, then return to the counter. You can still visit Mae, inspect both notices and go back to the Kite between conversations. After the last choice, visit the gate and the bath entrance separately to hear both responses. Nell appears beside Rosa and at the lane gate according to the conversation stage. In the browser, Nell walks through the hall and takes the same lift as Eli. She waits inside the car when he pauses. The car holds its doors while she boards or steps clear. You can interrupt the guide, turn back or reopen a save during the ride. Pre-escort saves place her at the destination. Unreal still places her at each conversation stage. Her posture reflects who read the statement and whether Eli stayed.
+After the street filing, visit Rosa on the ground floor. Follow Nell to the lane gate using the service lift, then return to the counter. You can still visit Mae, inspect both notices and go back to the Kite between conversations. After the last choice, visit the gate and the bath entrance separately to hear both responses. Nell appears beside Rosa and at the lane gate according to the conversation stage. The browser and Unreal source use the same hall route and lift stops for Nell and Eli. She waits inside the car when he pauses. The car holds its doors while she boards or steps clear. You can interrupt the guide, turn back or reopen a save during the ride. Pre-escort saves place her at the destination. Her posture reflects who read the statement and whether Eli stayed.
 
 ## Save compatibility
 
@@ -102,5 +102,7 @@ Check the textures in /Game/Ebb/Rill98/Textures in Play In Editor and in a fresh
 - Edit blue98.mjs and regenerate Blue98.inl using `node makeBlue98.mjs`. Preserve IDs and order. The JS test checks the native table directly. Blue98_test.cpp covers native decisions and save migration.
 - Browser logic is in rill98.mjs, route98.mjs, lens98.mjs, print98.mjs and waterline98.mjs. Rebuild the offline entry with `node makeBluePreview98.mjs`. The standard build uses the installed modules. Both packers read verified photographs via readPlates98.mjs.
 - Native gameplay uses GannetGame.cpp, Blue98.h, Print98.h, Route87.h, Towels74.h and Wake74.h. Standalone tests cover story, movement and persistence. Editor rendering, input timing, cooking and Windows packaging need Unreal on the target computer.
+
+For native builds, run `Blue98_test.cpp` from `Gannet67` using its header instructions. `SharedRide98` covers all three journeys, two starting lift positions, three tick intervals, interrupted travel and a save with a mismatched story stage. Active native journeys add eight characters to the route record. Keep a backup before opening new saves in earlier builds. The native changes still need compilation and in-editor checks.
 
 Run `node --test escort98_test.mjs` to check walking distances, lift clearance, mid-journey reloads, summoning from the other landing and an immediate return trip.

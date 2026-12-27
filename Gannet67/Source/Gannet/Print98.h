@@ -1,5 +1,6 @@
 #pragma once
 #include "Stairs96.h"
+#include "Route87.h"
 
 // Rill Baths. Both floors use the quay datum. Route87 supplies the
 // pedestrian envelope and lift travel. This scene only renders them.
@@ -822,13 +823,29 @@ namespace Print98
             const double Hip=Print?88.:85.,Shoulder=Print?137.:133.,Elbow=Print?110.:107.;
             for(double S:{-1.,1.}){
                 const double X=S*9.1,Y=S*(Print?3.71:-2.12);
-                const FVector Knee(X,3.12+Y,47.3);
-                W.Limb(Indigo,{S*8.3,-1.72,Hip},Knee,16.,18.,12.);
-                W.Limb(Navy,Knee,{X,Y,12.4},12.6,15.24,11.);
-                W.Orb(Indigo,Knee,{13.5,14.6,13.5});
-                W.Orb(Carbon,{X,Y,14.6},{14.71,16.77,22.1});
-                W.Orb(Ebony,{X,Y+5.2,7.6},{14.,26.,12.9});
-                W.Orb(Carbon,{X,Y+5.4,2.68},{14.4,27.4,5.36});
+                if(Apprentice){
+                    const int J=S<0.?0:1;
+                    const Group Top=Group(Axle0+J*3);
+                    W.Base=Top;
+                    W.Limb(Indigo,{0.,0.,0.},{0.,1.,-38.},16.,18.,12.);
+                    W.Base=Group(Top+1);
+                    W.Orb(Indigo,{0.,0.,0.},{13.5,14.6,13.5});
+                    W.Limb(Navy,{0.,0.,0.},{0.,-1.,-36.},12.6,15.24,11.);
+                    W.Post(Orange,{0.,-.8,-26.},14.,2.);
+                    W.Base=Group(Top+2);
+                    W.Orb(Carbon,{0.,0.,3.6},{14.71,16.77,22.1});
+                    W.Orb(Ebony,{0.,5.2,-3.4},{14.,26.,12.9});
+                    W.Orb(Carbon,{0.,5.4,-8.32},{14.4,27.4,5.36});
+                    W.Base=Arthur;
+                }else{
+                    const FVector Knee(X,3.12+Y,47.3);
+                    W.Limb(Indigo,{S*8.3,-1.72,Hip},Knee,16.,18.,12.);
+                    W.Limb(Navy,Knee,{X,Y,12.4},12.6,15.24,11.);
+                    W.Orb(Indigo,Knee,{13.5,14.6,13.5});
+                    W.Orb(Carbon,{X,Y,14.6},{14.71,16.77,22.1});
+                    W.Orb(Ebony,{X,Y+5.2,7.6},{14.,26.,12.9});
+                    W.Orb(Carbon,{X,Y+5.4,2.68},{14.4,27.4,5.36});
+                }
                 W.Limb(Cloth,{S*17.4,2.31,Shoulder},{S*22.9,4.,Elbow},15.4,16.7,14.);
                 W.Orb(Cloth,{S*18.,2.61,Shoulder-2.1},{16.8,16.44,19.13});
                 W.Orb(Cloth,{S*22.9,4.,Elbow},{14.,14.3,16.43});
@@ -1007,22 +1024,43 @@ namespace Print98
         }
 
         USceneComponent *NellBody=nullptr,*NellHead=nullptr,*NellEyes=nullptr,*NellLids=nullptr,*NellArms=nullptr;
-        void ApprenticePose(double Time,int Stage,bool ReadAloud,bool Stayed,int Site,int Floor)
+        USceneComponent *NellHip[2]{},*NellKnee[2]{},*NellBoot[2]{};
+        void ApprenticePose(double Time,int Stage,bool ReadAloud,bool Stayed,int Site,int Floor,
+                            const Route87::State::EscortPose98& Walk)
         {
             const bool Upper=Stage==2||Stage==4;
             const int Stop=Upper?7:3;
             const bool Active=Site==Stop;
-            const bool Visible=Stage>=1&&Stage<=4&&(Active||Floor==Floors[Stop]);
+            const bool Visible=Stage>=1&&Stage<=4&&(Walk.Visible||Active||Floor==Floors[Stop]);
             if(NellBody->IsVisible()!=Visible)NellBody->SetVisibility(Visible,true);
             if(!Visible)return;
             const bool Quiet=(Stage==4&&!Stayed)||(Stage==3&&!ReadAloud);
             const double Breath=std::sin(Time*1.52+4.019),Shift=std::sin(Time*.91);
-            NellBody->SetRelativeLocationAndRotation(
-                {Xs[Stop]-(Upper?138.:61.),Upper?-1090.:-1104.,Upper?Rise:0.},
-                FRotator(0.,Upper?-7.:-15.,0.));
-            NellHead->SetRelativeRotation(FRotator(Breath*2.,Active?(Upper?-4.:-12.-18.*Shift):13.,
-                (Quiet?16.:1.)+2.1*Breath));
-            NellArms->SetRelativeRotation(FRotator(1.2*Breath,2.6*Shift,Quiet?14.:-9.+6.*Shift));
+            const double Stride=Walk.Visible?FMath::Clamp(Walk.Pace/2.1,0.,1.):0.;
+            const double Gait=Walk.Distance*6.283185307179586/1.89;
+            const double Swing=Stride*std::cos(Gait);
+            for(int J=0;J<2;++J){
+                const double S=J?1.:-1.;
+                const double Lift=std::max(0.,S*std::sin(Gait));
+                const double Bend=Stride*(8.+42.*Lift*Lift);
+                const double Hip=S*27.*Swing+Bend*.5;
+                NellHip[J]->SetRelativeRotation(FRotator(0.,0.,Hip));
+                NellKnee[J]->SetRelativeRotation(FRotator(0.,0.,-Bend));
+                NellBoot[J]->SetRelativeRotation(FRotator(0.,0.,Bend-Hip));
+            }
+            if(Walk.Visible){
+                NellBody->SetRelativeLocationAndRotation(
+                    {100.*Walk.X,100.*Walk.Y,100.*Walk.Z-7.*Swing*Swing},FRotator(0.,Walk.Yaw,0.));
+                NellHead->SetRelativeRotation(FRotator(1.3*Breath,3.*Shift,2.));
+                NellArms->SetRelativeRotation(FRotator(3.*Swing,13.*Swing,14.+4.*Breath));
+            }else{
+                NellBody->SetRelativeLocationAndRotation(
+                    {Xs[Stop]-(Upper?138.:61.),Upper?-1090.:-1104.,Upper?Rise:0.},
+                    FRotator(0.,Upper?-7.:-15.,0.));
+                NellHead->SetRelativeRotation(FRotator(Breath*2.,Active?(Upper?-4.:-12.-18.*Shift):13.,
+                    (Quiet?16.:1.)+2.1*Breath));
+                NellArms->SetRelativeRotation(FRotator(1.2*Breath,2.6*Shift,Quiet?14.:-9.+6.*Shift));
+            }
             const bool Blink=std::fmod(Time+.74,4.12)<.124;
             if(NellEyes->IsVisible()==Blink)NellEyes->SetVisibility(!Blink,true);
             if(NellLids->IsVisible()!=Blink)NellLids->SetVisibility(Blink,true);
@@ -1060,6 +1098,12 @@ namespace Print98
             NellEyes=Rig[RosaEyes]=NewFrame(NellHead,FVector::ZeroVector);
             NellLids=Rig[ArthurLid]=NewFrame(NellHead,FVector::ZeroVector);
             NellArms=Rig[ArthurHand]=NewFrame(NellBody,{0.,4.,107.});
+            for(int J=0;J<2;++J){
+                const int First=Axle0+J*3;
+                NellHip[J]=Rig[First]=NewFrame(NellBody,{J?9.1:-9.1,0.,85.});
+                NellKnee[J]=Rig[First+1]=NewFrame(NellHip[J],{0.,1.,-38.});
+                NellBoot[J]=Rig[First+2]=NewFrame(NellKnee[J],{0.,-1.,-36.});
+            }
             TUniquePtr<Workshop> CastShop(new Workshop{Owner,Rig,{Cube,Column,Globe}});
             CastShop->Base=Arthur;Clothes(*CastShop,false,true);
             CastShop->Base=ArthurHead;Face(*CastShop,false,true);
@@ -1078,7 +1122,8 @@ namespace Print98
 
         void Update(double Time,int Site,int Dial,bool Wet,int Level,double Height,
                     double Gate,int Decision,int Side,int Previous,int Custody=0,int Docket=0,int Letter=0,int Keepsake=0,
-                    int NellStage=0,bool ReadAloud=false,bool Stayed=false)
+                    int NellStage=0,bool ReadAloud=false,bool Stayed=false,
+                    Route87::State::EscortPose98 Walk={})
         {
             if(!Nodes[Quay]||!std::isfinite(Time)||!std::isfinite(Height)||!std::isfinite(Gate)){
                 Hide();return;
@@ -1118,7 +1163,7 @@ namespace Print98
             MoveCar(Height,Gate,Mask);
             Performers(Time,Cut?1.:1.-std::exp(-Dt*4.83),Site,Floor,Side,Mask);
             Devices(Time,Dt,Cut?1.:1.-std::exp(-Dt*13.7),Site,Dial,Floor,Side,Mask);
-            ApprenticePose(Time,NellStage,ReadAloud,Stayed,Site,Floor);
+            ApprenticePose(Time,NellStage,ReadAloud,Stayed,Site,Floor,Walk);
             Show(Mask);
             Last=Time;
         }

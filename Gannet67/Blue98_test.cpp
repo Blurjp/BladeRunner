@@ -66,6 +66,49 @@ namespace
         assert(B.target<0&&B.station()==Target);
     }
 
+    void SharedRide98(const Wake74::Record& Source){
+        const int Step=int(Source.Story.Rill.Margin.size());
+        const int Origin=Step==16?91:87,Goal=Step==16?87:91;
+        for(bool Away:{false,true})for(double Dt:{.0125,.03,.05}){
+            auto R=Source;
+            auto& B=R.Bus;
+            Move(B,Origin);
+            if(Away){
+                B.rillFrom=B.rillTo=1-B.rillLevel;
+                B.rillPose();
+            }
+            assert(B.startEscort98(Step));
+            assert(B.save().size()==112);
+            R=Check(R);
+            auto Bad=R;
+            Bad.Story.Rill.Margin.pop_back();
+            assert(Wake74::Write(Bad).empty());
+            assert(B.guide(Goal));
+            bool Rode=false,Resumed=false;
+            for(int Frame=1;B.target>=0&&Frame<6000;++Frame){
+                const auto Last=B.escortPose98();
+                B.tick(Dt);
+                const auto P=B.escortPose98();
+                if(!P.Visible)continue;
+                assert(std::isfinite(P.Yaw)&&P.Distance>=Last.Distance);
+                assert(std::hypot(P.X-Last.X,P.Y-Last.Y,P.Z-Last.Z)<Dt*3.5);
+                if(P.Y< -10.12&&P.Y> -11.55&&std::abs(P.X-1186.)<1.)assert(B.rillGate>.99);
+                const bool Riding=P.Z>.02&&P.Z<4.38;
+                if(Riding){Rode=true;assert(std::abs(P.Z-B.rillHeight)<1.e-7);}
+                if(Frame==41||(Riding&&!Resumed)){
+                    B.cancel();
+                    R=Check(R);
+                    const auto Back=B.escortPose98();
+                    assert(Back.Visible&&std::abs(P.Distance-Back.Distance)<.00002);
+                    assert(std::abs(P.Z-Back.Z)<.0002);
+                    if(Riding)Resumed=true;
+                    assert(B.guide(Goal));
+                }
+            }
+            assert(Rode&&Resumed&&!B.escortStep98&&B.station()==Goal);
+            assert(Check(R).Bus.save().size()<=104);
+        }
+    }
     int MarginEnds=0;
     void ExploreMargin(const Wake74::Record& Input){
         const auto R=Check(Input);
@@ -100,6 +143,7 @@ namespace
             Fake.Story.Rill.Margin="#A";
             assert(!Margin98::Read(Fake.Story.Rill));
         }
+        if(!MarginEnds&&Run.Margin.size()>=15)SharedRide98(R);
         if(Run.Margin.size()==17){
             assert(!Count&&Stage->At(Stage->Target)->Note&&Margin98::Inspect(Run,86)->Note);
             ++MarginEnds;
