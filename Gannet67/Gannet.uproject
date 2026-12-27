@@ -2,7 +2,7 @@
  "FileVersion": 3,
  "EngineAssociation": "5.4",
  "Category": "Games",
- "Description": "The Ebb Line | The Forwarding Address",
+ "Description": "The Ebb Line | The Night Visitor",
  "Modules": [
   {"Name":"Gannet","Type":"Runtime","LoadingPhase":"Default"}
  ],

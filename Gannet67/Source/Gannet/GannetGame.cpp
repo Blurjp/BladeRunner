@@ -14,6 +14,7 @@
 #include "Harbour81.h"
 #include "Sorter82.h"
 #include "Home83.h"
+#include "Foley83.h"
 #include "Counter74.h"
 #include "Components/TextRenderComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -59,6 +60,7 @@ struct FBeaconRuntime
     Salt79::Scene Salt;
     FittingProps80::Scene Fitting;
     Home83::Scene Home;
+    Foley83::Bank Effects;
     int Reading83=-1,Detour83=-1,Minute83=1;
     Sorter82::Scene Postal;
     int Reading82=-1,Detour82=-1,Slot82=0;
@@ -463,6 +465,7 @@ void AGannetVisitor::BeginPlay()
                 UE_LOG(LogTemp,Display,TEXT("Salt Terrace | Ticket view available. Use import_gabriel78.py to add Gabriel."));
             }
         }
+        if(bReady)Tower->Effects.Build(this);
         if(bReady&&!Tower->Home.Build(this)){
             UE_LOG(LogTemp,Warning,TEXT("East Quay | No. 12 unavailable. Verify engine meshes before playing."));
         }
@@ -879,6 +882,7 @@ void AGannetVisitor::RestoreFooting()
     bDriving=bFront=bToDoor=false;
     Tower->Guide={};
     Tower->Reading75=Tower->Reading76=Tower->Reading77=Tower->Reading78=-1;
+    Tower->Effects.Stop();
     Tower->Reading83=Tower->Detour83=-1;Tower->Minute83=1;
     Tower->Reading82=Tower->Detour82=-1;Tower->Slot82=0;
     Tower->Reading81=Tower->Detour81=-1;Tower->Band81=0;
@@ -1541,7 +1545,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                         Hold=4.;
                     }
                 }
-                GannetService::Berth(Hire,SoundingStart?1:2);PoseCar();MoveTowers();
+                GannetService::Berth(Hire,(NightStart||SoundingStart)?1:2);PoseCar();MoveTowers();
             }
             UpdateStage();WriteCase();Aim();
         }else if(Press(EKeys::N)||Press(EKeys::R))bConfirm=false;
@@ -1587,12 +1591,19 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 return;
             }
             if(!Local)return;
+            if(Local->Dial&&Press(EKeys::SpaceBar)){
+                Tower->Effects.Play(Tower->Minute83);return;
+            }
             if(Local->Dial&&(Press(EKeys::Left)||Press(EKeys::Right))){
                 Tower->Minute83=Visitor83::Turn(Tower->Minute83,Press(EKeys::Right)?1:-1);
+                Tower->Effects.Play(Tower->Minute83);
                 UpdateStage();return;
             }
             if(!Key&&Local->Dial&&Press(EKeys::E))Key=Tower->Minute83+1;
             if(Night.Choose(Site,Key)){
+                if(Local->Dial)Tower->Effects.Play(Key-1);
+                if(Site==2)Tower->Effects.Play(Key==1?3:4);
+                if(Site==0&&Night.Log.size()==1)Tower->Effects.Play(5);
                 Tower->Minute83=Night.Slot();
                 if(!Night.Done()&&!Night.ActiveAt(Site)){Tower->Reading83=-1;bOpen=false;}
                 UpdateStage();WriteCase();Aim();
@@ -2302,7 +2313,7 @@ void AGannetOverlay::DrawHUD()
             Put(50,H-130,Hint[V->Tower->Minute83],Ice,.92f);
             for(int K=0;K<3;++K)Put(50+150.f*K,H-81,Visitor83::TimeName(K),K==V->Tower->Minute83?Gold:Ink,1.13f);
         }
-        Put(A+25,B+560,Dial?TEXT("Arrows   Wind     E   Ring     H   View     Tab   Leave"):
+        Put(A+25,B+560,Dial?TEXT("Arrows   Wind    Space   Hear    E   Ring    Tab   Leave"):
             !Local?TEXT("G   Next stop     Tab   Leave     H   View     F5   Save"):
             TEXT("Number   Reply     Tab   Leave     H   View     F5   Save"),Gold);
     }else if(V->bOpen&&V->Tower->FilmNotes&&Forward.Ready()){

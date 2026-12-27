@@ -1,3 +1,9 @@
+# The Ebb Line | The Night Visitor · V83
+
+Use [NIGHT_VISITOR.md](NIGHT_VISITOR.md) and [OpenCode_Night_Visitor.txt](OpenCode_Night_Visitor.txt). The main game is Gannet67/Gannet.uproject. Preserve existing art, local work, saves and replies. Keep the game in English. Edit visitor83.mjs and run node makeVisitor83.mjs. Check npm run test:visitor, npm run test:city and the native tests. The optional new import ends with import_visitor83.py. Earlier notes refer to earlier builds.
+
+## Earlier releases
+
 # The Ebb Line | The Forwarding Address · V82
 
 Start with [the current guide](FORWARDING_ADDRESS.md) and [OpenCode handoff](OpenCode_Forwarding_Address.txt). Gannet67/Gannet.uproject is the primary game. Protect both save slots, earlier choices, local edits and native art. Edit forward82.mjs then run node makeForward82.mjs. Use npm run test:forward, npm run test:city and the C++ tests. The previous asset importer remains import_sounding81.py. Keep in-game text in English. Earlier release notes apply to their own versions.
