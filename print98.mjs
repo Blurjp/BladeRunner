@@ -1254,7 +1254,7 @@ export function print98(plates=[]){
   warmReturn.visible=side===2
   steam.position.y=.146+.024*sin(t*3.267)
   steam.rotation.z=.159*cos(t*1.11)
-  staff.update(t,{site,decision,side,nell:id(p.nell,4),reading:p.reading===true,stayed:p.stayed===true})
+  staff.update(t,{travelRoot:root,escort:p.escort,site,decision,side,nell:id(p.nell,4),reading:p.reading===true,stayed:p.stayed===true})
   water.position.y=-1.12+(wet?.269:.033)+.122*sin(.849*t)
   glassLight.opacity=wet?.493:weather===1?.304:.14
   flute.opacity=wet?.39:.274
@@ -1665,13 +1665,26 @@ function staff98(marks){
     tube(head,steel,brass,[[-9,-2,117],[0,4,119],[9,-2,117]],2.32)
    }
   }
+  const legs=[]
   const high=attendant?995:porter?1007:953
   for(const s of signs){
    const X=s*95
-   form(root,cloth,attendant?0x292b46:porter?0x262635:0x142536,[[64,54,58,0,X],[172,67,66,0,X],[217,56,66,0,X],[337,72,79,-14,X],[425,74,77,20,X],[452,65,71,8,X],[485,73,76,14,X],[621,86,91,-1,X],[793,90,108,2,X],[high,91,104,3,X*.87]],.04,21)
-   form(root,rubber,black,[[0,72,129,29,X],[22,73,131,29,X],[31,70,129,29,X],[59,73,126,29,X],[73,70,119,25,X],[105,66,76,-1,X],[153,70,73,0,X],[attendant?188:166,79,82,1,X],[attendant?195:171,53,57,0,X]],.01,22)
+   if(!mechanic)form(root,cloth,attendant?0x292b46:porter?0x262635:0x142536,[[64,54,58,0,X],[172,67,66,0,X],[217,56,66,0,X],[337,72,79,-14,X],[425,74,77,20,X],[452,65,71,8,X],[485,73,76,14,X],[621,86,91,-1,X],[793,90,108,2,X],[high,91,104,3,X*.87]],.04,21)
+   let foot=root
+   if(mechanic){
+    const thigh=group(root,name+' / hip '+s,X,872)
+    const shin=group(thigh,name+' / knee '+s,0,-414)
+    const ankle=group(shin,name+' / ankle '+s,0,-366)
+    foot=group(ankle,name+' / boot '+s,-X,-92)
+    legs.push({thigh,shin,ankle,s})
+    form(thigh,cloth,0x162733,[[-458,52,54],[-414,72,74],[-304,81,89],[-130,91,101],[-22,91,111],[67,93,106]],.039,23)
+    form(shin,cloth,0x192d38,[[-364,57,63],[-267,66,69],[-182,69,70],[-67,69,78],[0,72,74],[46,51,49]],.031,23)
+    form(shin,cloth,edge,[[-242,69,74],[-232,70,74]],.009,22)
+    ellipsoid(shin,rubber,0x273739,0,-21,62,52,63,21)
+   }
+   form(foot,rubber,black,[[0,72,129,29,X],[22,73,131,29,X],[31,70,129,29,X],[59,73,126,29,X],[73,70,119,25,X],[105,66,76,-1,X],[153,70,73,0,X],[attendant?188:166,79,82,1,X],[attendant?195:171,53,57,0,X]],.01,22)
    for(const h of [32,attendant?168:142])
-    form(root,rubber,attendant?brown:0x9a5126,[[h,74,h===32?132:82,h===32?29:0,X],[h+9,78,h===32?132:83,h===32?29:0,X]],.01)
+    form(foot,rubber,attendant?brown:0x9a5126,[[h,74,h===32?132:82,h===32?29:0,X],[h+9,78,h===32?132:83,h===32?29:0,X]],.01)
   }
   form(chest,skin,colour,[[402,68,66,-18],[502,56,55,-6],[555,56,54,4],[597,64,63,8]])
   form(chest,coat,jacket,[[-173,1,1],[-169,191,141],[-148,198,143],[-12,190,138],[53,175,134],[149,151,126],[194,158,118],[235,155,127],[303,171,151,9],[330,171,153,9],[388,167,135],[428,178,107],[460,158,94],[489,82,79,-9],[490,55,54,-8]],.023,37)
@@ -1775,14 +1788,20 @@ function staff98(marks){
    if(mechanic){
     root.visible=!!p.nell
     if(!root.visible)return
-    const mark=marks[upstairs?7:3]
+    const walk=p.escort
+    const mark=walk?p.travelRoot:marks[upstairs?7:3]
     if(root.parent!==mark){
      mark.add(root)
-     root.traverse(o=>{if(o.isMesh)o.userData.site=mark.userData.site})
+     root.traverse(o=>{if(o.isMesh)o.userData.site=walk?-1:mark.userData.site})
     }
     root.position.set(upstairs?-1.332:-.861,0,upstairs?-.017:-.134)
     root.rotation.y=upstairs?.131:.292
+    if(walk){
+     root.position.set(walk.x,walk.y,walk.z)
+     root.rotation.y=walk.yaw
+    }
    }
+   const walking=mechanic&&p.escort
    const listening=p.site===(mechanic&&!upstairs?3:site)
    const breath=sin(t*1.52+phase),sway=sin(t*1.11+phase)
    const holding=p.side===1&&mender||p.side===2&&attendant
@@ -1815,6 +1834,22 @@ function staff98(marks){
    }else if(attendant&&alongside&&listening){
     head.rotation.y=-.313+.337*Math.tanh(2.81*sin(.903*t+4.019))
    }
+   const stride=walking?Math.min(1,walking.pace/2.1):0
+   const gait=walking?TAU*walking.d/1.89:0
+   if(mechanic){
+    for(const {thigh,shin,ankle,s} of legs){
+     const phaseLeg=gait+(s<0?PI:0)
+     const bend=stride*(.145+.76*max(0,sin(phaseLeg))**2)
+     thigh.rotation.x=-stride*.51*cos(phaseLeg)-bend*.49
+     shin.rotation.x=bend
+     ankle.rotation.x=-thigh.rotation.x-bend+stride*.17*sin(phaseLeg)
+    }
+    if(walking){
+     head.rotation.set(.053+.031*breath,.046*sway,.027*nod)
+     chest.rotation.set(.056+stride*.118,.083*stride*cos(gait),.045*stride*sin(gait))
+     root.position.y-=.077*stride*cos(gait)**2
+    }
+   }
    if(pendant)pendant.rotation.z=.097*sway+.113*gesture
    for(const {arm,elbow,wrist,s} of arms){
     const point=s<0
@@ -1822,6 +1857,11 @@ function staff98(marks){
     arm.rotation.set(-.26-.174*show,.042*sway,s*(.072+.012*breath))
     elbow.rotation.set((withdrawn?-.627:-1.216)-.64*show+.028*breath,0,-s*(.356+.13*show))
     wrist.rotation.set(.256+.15*nod,s*(.206+.285*show),s*.21*show)
+    if(walking){
+     arm.rotation.x=.13+s*.53*stride*cos(gait)
+     elbow.rotation.x=-.39-.25*stride
+     wrist.rotation.x=.088
+    }
    }
   }
   return {root,pose}

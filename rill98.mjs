@@ -109,7 +109,7 @@ function open(type,tag,title,copy,items){
 function close(){pipe94.stop();waxDeck97.stop();onDeck92.stop();bellSound78.stop();s.ring78=null;put('practice78',false);put('crank79',false);put('glass79',false);put('paper80',false);put('listen81',false);put('gate82',false);put('alarm83',false);put('cloth84',false);put('groove85',false);put('groove86',false);put('groove87',false);receiver81.stop();desk.clear();lesson.clear();s.contact=null;menuChoices=[];put('panel',false);audio.pause(false);redraw=true;last=0}
 function serialize(){
  const {x,z,a,variant}=s.car,crossing=s.cross?s.cross.save():null,ward=s.ward?s.ward.save():null,bus=s.bus?s.bus.save():null
- return {format:slot,pilot:s.pilot,flight:s.flight,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,bus,hire:stamp69(s.hire),transit:s.transit,bell,data:caseFile,car:{x,z,a,variant},walk:s.walk?{...s.walk}:null,sky:s.sky}
+ return {format:slot,pilot:s.pilot,flight:s.flight,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,escort98:s.bus?.escort98?.d??null,bus,hire:stamp69(s.hire),transit:s.transit,bell,data:caseFile,car:{x,z,a,variant},walk:s.walk?{...s.walk}:null,sky:s.sky}
 }
 // The newest chapter has a separate rehearsal. The data format is identical
 // across slots so exported copies can be used in another browser.
@@ -196,9 +196,12 @@ function restore(raw){
  const filed=quay&&blue98(quay,blueLog)
  const marginLog=v98&&raw.marginLog!==undefined?raw.marginLog:[]
  if(!filed||!margin98(filed,marginLog))return null
+ const escort98=v98?raw.escort98??null:null
+ if(escort98!==null&&bus===null)return null
  if(bus!==null){
   const trip=route98();trip.wet=sky===0
   if(crossing!==null||ward!==null||!trip.load(bus)||trip.exit||pilot||flight.docked!=='home'||transit.level||transit.riding||h?.x!==231||h?.z!==10.34)return null
+  if(escort98!==null&&!trip.startEscort98(marginLog.length,escort98))return null
  }
  if(ward!==null){
   const wing=ward86();wing.access=shift.access
@@ -219,7 +222,7 @@ function restore(raw){
  const hire=v69&&raw.hire!=null?loadHire69(raw.hire,car):null
  const to=st.sunday73?roadTrip73(st):st.east71?null:driving69[st.place]??curb69[st.place]??(st.green70?1:null)
  if(v69&&raw.hire!=null&&(!hire||!st.coat69||h||pilot||st.done||hire.dest!==to))return null
- return {data,st,car,sky,transit,bell:log,flight,pilot,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,bus,hire,walk:h?{x:h.x,z:h.z,a:h.a}:null}
+ return {data,st,car,sky,transit,bell:log,flight,pilot,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,visitorLog,passengerLog,manifestLog,crossing,reliefLog,ward,windowLog,signatureLog,towelLog,reelLog,soleLog,keyLog,bedLog,reedLog,placeLog,answerLog,callLog,blueLog,marginLog,escort98,bus,hire,walk:h?{x:h.x,z:h.z,a:h.a}:null}
 }
 // Imported cases stay usable after a guide moves the lift or a pilot taxis.
 function snapshot80(value){
@@ -242,7 +245,7 @@ function resume(p){
  }
  if(p.bus){
   const trip=route98();trip.wet=p.sky===0
-  if(trip.load(p.bus)){s.bus=trip;trip.setWestShut(closed96(case96()))}
+  if(trip.load(p.bus)){s.bus=trip;if(p.escort98!=null)trip.startEscort98(marginLog.length,p.escort98);trip.setWestShut(closed96(case96()))}
  }
  if(p.ward){
   const wing=ward86();wing.access=case86().access
@@ -2061,6 +2064,9 @@ function radioStatus92(){
  label('copy',contact.row.text+'\n\n'+hint+'   /   '+controls)
 }
 function enter87(site){
+ if(s.bus?.escort98&&site===(s.bus.escort98.from?'rosa98':'lane98')){
+  s.bus.guide(roads88.indexOf(site));return
+ }
  if(site!=='wax97')waxDeck97.stop()
  if(site!=='ear94')pipe94.stop()
  if(site!=='band92')onDeck92.stop()
@@ -2122,6 +2128,7 @@ function enter87(site){
    const next=margin98(case98(),path,site)
    if(!next)return
    marginLog=path
+   if(path.length>=15)s.bus?.startEscort98(path.length)
    save();close();note('G   '+next.hint)
   }]))
  }

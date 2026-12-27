@@ -43,6 +43,7 @@ class RouteState87 {
         this.reedDoor=1
         this.reedPhase=this.reedSpeed=this.reedClock=0
         this.reedRider=false
+        this.escort98=null
         this.rillLevel=this.rillFrom=this.rillTo=0
         this.rillHeight=this.rillClock=0;this.rillGate=1
         this.towerLevel=this.towerFrom=this.towerTo=0
@@ -107,6 +108,58 @@ class RouteState87 {
         this.westShut=shut;
         if(shut&&!this.towerLevel&&Math.abs(this.x-895)<=.78+1e-10&&this.z< -1.23&&this.z> -2.1)
             this.z=this.z< -1.665?-2.1:-1.23;
+    }
+    // One continuous path between the two counters. Store its distance,
+    // not a second simulation of the lift car or a free-form world position.
+    startEscort98(step,distance=0){
+        if(![15,16,17].includes(step)||!Number.isFinite(distance)||distance<0)return false
+        const upper=step===16,points=[[1203.139,-10.824],[1203.139,-9.48],[1193.24,-5.39],[1186.53,-5.39],
+          [1186.53,-9.64],[1186.53,-12.84],[1186.53,-9.64],[1186.53,-5.39],[1193.24,-5.39],[1215.668,-9.48],[1215.668,-10.707]]
+        if(upper)points.reverse()
+        const arc=[0]
+        for(let j=1;j<points.length;j++)arc.push(arc[j-1]+Math.hypot(points[j][0]-points[j-1][0],points[j][1]-points[j-1][1]))
+        if(distance>=arc[10])return false
+        if(distance<arc[5]&&this.rillLevel!==Number(upper))return false
+        if(distance>arc[5]&&this.rillLevel===Number(upper)&&distance<arc[6])return false
+        this.escort98={step,points,arc,d:distance,from:Number(upper),pace:0}
+        return true
+    }
+    escortPose98(){
+        const e=this.escort98
+        if(!e)return null
+        const {points,arc,d,from,pace}=e
+        let i=0
+        while(i<9&&arc[i+1]<=d)i++
+        const a=points[i],b=points[i+1],u=(d-arc[i])/(arc[i+1]-arc[i])
+        const angle=k=>Math.atan2(points[k+1][0]-points[k][0],points[k+1][1]-points[k][1])
+        let yaw=angle(i)
+        const mix=(to,f)=>yaw+=Math.atan2(Math.sin(to-yaw),Math.cos(to-yaw))*Math.max(0,Math.min(1,f))
+        if(i!==4&&i!==5){
+            if(i>0)mix(angle(i-1),.5-(d-arc[i])/.84)
+            if(i<9)mix(angle(i+1),.5-(arc[i+1]-d)/.84)
+        }
+        if(d<.65)mix(from?.131:.292,1-d/.65)
+        if(Math.abs(d-arc[5])<.85)mix(0,1-Math.abs(d-arc[5])/.85)
+        if(arc[10]-d<.75)mix(from?.292:.131,1-(arc[10]-d)/.75)
+        return {x:a[0]+u*(b[0]-a[0]),z:a[1]+u*(b[1]-a[1]),yaw,d,pace,
+            y:d===arc[5]?this.rillHeight:4.4*(d<arc[5]?from:1-from)}
+    }
+    escortTick98(dt){
+        const e=this.escort98
+        if(!e)return false
+        const {d,arc,from}=e
+        const depart=this.rillFrom===from,closing=this.rillRising()&&this.rillClock===0
+        // Hold the car at the open landing while either threshold is occupied.
+        const wait=closing&&((depart&&d<arc[5])||(!depart&&d>=arc[5]&&d<arc[6]))
+        let end=arc[10]
+        if(d<arc[5])end=depart&&(!this.rillRising()||closing)?arc[5]:arc[4]
+        if(d===arc[5]&&(depart||(this.rillRising()&&!closing)))end=d
+        const current=this.escortPose98()
+        const speed=this.target>=0?3.38:2.24+2.18*Math.min(1,Math.hypot(this.x-current.x,this.z-current.z)/4)
+        e.d=Math.max(d,Math.min(end,d+speed*dt))
+        e.pace=(e.d-d)/dt
+        if(e.d>=arc[10])this.escort98=null
+        return wait
     }
     rillInside(){return this.z<=-11.55&&Math.abs(this.x-1186)<=1.15+1e-10;}
     rillCall(){return this.z>=-10.12&&Math.hypot(this.x-1186,this.z+9.65)<1.46;}
@@ -718,7 +771,8 @@ class RouteState87 {
         const h=dt/steps;
         for(let j=0;j<steps&&!this.exit;++j){
             this.liftTick89(h);
-            if(this.rillRising())this.rillTick(h);
+            const holdRill=this.escortTick98(h)
+            if(this.rillRising()&&!holdRill)this.rillTick(h);
             if(this.towerRising())this.towerTick(h);
             if(this.marketRising())this.marketTick(h);
             for(let k=0;k<2;++k)if(this.worksRising(k))this.worksTick(k,h);
