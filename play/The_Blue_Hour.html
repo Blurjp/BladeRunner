@@ -35733,6 +35733,56 @@ function waterline97(){
  for(let j=0;j<5;j++)box(steel,-.048,.084-.035*j,.014,.388,.006,.007,metal)
  rod(brick,.199,.012,.009,.105,.015,enamel,H)
  box(brass,0,-.102,.088,.831,.061,.091,metal)
+ // The original tracing stays at the press or with the family. These are Eli's words.
+ const returns98=['June / green question','June / tea for two','Omar / six seats','Omar / crossing for two'].map((name,i)=>{
+  const pilot=i>=2
+  const stand=group(name,-.427,pilot?1.143:1.114,.105,marks[pilot?1:0])
+  parent=stand
+  box(walnut,0,-.012,0,.326,.024,.191,wood)
+  for(const s of B)box(brass,s*.148,-.145,-.072,.017,.259,.019,metal)
+  if(!(i%2)){
+   box(oak,0,.172,-.036,.291,.359,.027,wood)
+   box(cream,0,.174,-.019,.267,.328,.009,canvas)
+   for(const s of B)rod(brass,s*.111,.319,-.01,.018,.012,metal,H)
+   type('ELI',ink,0,.293,-.011,.037,canvas)
+   for(let j=0;j<4;j++)box(blue,-.012*(j%3),.256-.017*j,-.011,.206-.024*(j%3),.005,.002,canvas)
+   if(pilot){
+    for(let j=0;j<6;j++){
+     const u=(j%3-1)*.074,h=.127-.076*Math.floor(j/3)
+     box(0xe39b17,u,h+.016,-.008,.048,.044,.009,canvas,0,0,.09*sin(j*7))
+     box(gilt,u,h,-.004,.059,.014,.009,canvas)
+     for(const s of B)box(oak,u+s*.018,h-.014,-.008,.006,.022,.004,wood)
+    }
+   }else{
+    type('DID YOU',green,0,.148,-.009,.033,canvas)
+    type('WRITE BACK',deep,0,.102,-.009,.028,canvas)
+    const path=[[-.018,.055],[-.006,.068],[.014,.066],[.019,.054],[0,.04],[0,.031]]
+    for(let j=1;j<path.length;j++)line(green,.006,...path[j-1],-.009,...path[j],-.009,canvas)
+    ball(green,0,.019,-.009,.009,.009,.005,canvas)
+   }
+  }else if(!pilot){
+   for(const s of B){
+    const u=.072*s
+    rod(cream,u,.011,0,.129,.014,enamel)
+    rod(s<0?teal:ivory,u,.059,0,.088,.083,enamel)
+    loop(brass,u,.101,0,.086,metal,H)
+    rod(walnut,u,.102,0,.079,.003,wood)
+    loop(s<0?teal:ivory,u+s*.051,.063,0,.043,enamel)
+    rod(gold,u,.031,0,.09,.005,metal)
+   }
+  }else{
+   box(deep,0,.084,-.041,.314,.161,.042,enamel)
+   for(const s of B){
+    const u=.073*s
+    box(s<0?linen:cream,u,.107,-.011,.13,.179,.014,canvas)
+    type(s<0?'17':'18',deep,u,.131,.001,.046,canvas)
+    for(let j=0;j<8;j++)box(honey,u-.052+j*.015,.077,.001,.008,.004,.004,wood)
+    rod(red,u,.05,.002,.033,.006,enamel,H)
+   }
+   box(brass,0,.023,.013,.304,.027,.017,metal)
+  }
+  return stand
+ })
  const staff=staff97(marks,true)
  const rain=own(new T.InstancedMesh(cube,shine('Sea rain',.292),264))
  rain.name='Sea rain';rain.frustumCulled=false;root.add(rain)
@@ -35850,6 +35900,9 @@ function waterline97(){
   record.position.y=decision?1.749:1.633
   lever.rotation.x=decision?1.017:site===7?.193+.067*sin(2*t):.117
   lever.rotation.z=decision?-.287:0
+  const account=id(p.account,4)
+  root.userData.account=account
+  returns98.forEach((g,j)=>{g.visible=account===j+1})
   staff.update(t,{site,decision,side,speed})
   // Keep both boat stations alive across the full crossing. Only the
   // actor batches on distant shores are hidden from the render queue.
@@ -42668,7 +42721,7 @@ function createLens98(surface,game){
   if(sound97.root.visible){
    const dial=site97>=0&&s.contact.groove87?s.contact.position87:
     site97===6&&target97(shift97)>=0?target97(shift97):site97===4&&shift97.cycle>=0?shift97.cycle:shift97.slot>=0?shift97.slot:1
-   sound97.update(t,{site:site97,dial,weather:sky,prior:outcomes96.indexOf(day96.decision)+1,side:shift97.side||0,
+   sound97.update(t,{account:s.story.return98,site:site97,dial,weather:sky,prior:outcomes96.indexOf(day96.decision)+1,side:shift97.side||0,
     decision:outcomes97.indexOf(shift97.decision)+1,launch:launch97,phase:bus?.launchPhase??0,gate:bus?.launchDoor??1,speed:bus?.launchSpeed??0,x:bus?.x??0,z:bus?.z??0})
   }
   court96.root.visible=site97<0&&x>1014&&x<1298||site96>=0
@@ -45422,7 +45475,7 @@ function stats(){
  const signal=sounding81(fitting,signalLog)
  const letter=forward82(signal,postLog)
  const visitor=visitor83(letter,visitorLog),passenger=passenger84(visitor,passengerLog),trip=manifest85(passenger,manifestLog),shift=relief86(trip,reliefLog),hill=window87(shift,windowLog),mail=signature88(hill,signatureLog),wash=towel89(mail,towelLog),cut90=reel90(wash,reelLog),shoes91=sole91(cut90,soleLog),keys92=key92(shoes91,keyLog),night93=bed93(keys92,bedLog),tide94=reed94(night93,reedLog),dawn95=place95(tide94,placeLog),morning96=answer96(dawn95,answerLog),sound97=call97(morning96,callLog),baths98=blue98(sound97,blueLog)
- s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter,visitor83:visitor,passenger84:passenger,manifest85:trip,relief86:shift,window87:hill,signature88:mail,towel89:wash,reel90:cut90,sole91:shoes91,key92:keys92,bed93:night93,reed94:tide94,place95:dawn95,answer96:morning96,call97:sound97,blue98:baths98,custody98:baths98.done&&marginLog.length>=6?marginLog[5]==='seal'?2:1:0}
+ s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter,visitor83:visitor,passenger84:passenger,manifest85:trip,relief86:shift,window87:hill,signature88:mail,towel89:wash,reel90:cut90,sole91:shoes91,key92:keys92,bed93:night93,reed94:tide94,place95:dawn95,answer96:morning96,call97:sound97,blue98:baths98,return98:baths98.done&&marginLog.length===8?(baths98.promise==='pilot'?2:0)+(marginLog[7]==='share'?1:2):0,custody98:baths98.done&&marginLog.length>=6?marginLog[5]==='seal'?2:1:0}
  $('hud').classList.toggle('pilot',s.pilot)
  put('bearing',s.pilot)
  put('fly',!atPort(s)&&!s.pilot);put('garage',!atPort(s)&&!s.pilot)
