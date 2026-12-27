@@ -2,6 +2,12 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V79 · The Tooth That Slips
+
+[Play the city](play/The_Tooth_That_Slips.html) · [Unreal setup and controls](SALT_STEPS.md) · [OpenCode handoff](OpenCode_Salt_Steps.txt)
+
+Walk into Salt Steps. Turn a brass change drum and ask Lena what she saw. Export your current browser case with N before trying B then Y. Use X then C for the separate Unreal sample.
+
 ## V78 · The Fare in the Lid
 
 [Downloadable city preview](play/The_Fare_in_the_Lid.html) · [Unreal setup and controls](FARE_IN_THE_LID.md) · [OpenCode handoff](OpenCode_Fare_in_the_Lid.txt)

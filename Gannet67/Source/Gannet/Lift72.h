@@ -25,6 +25,7 @@ namespace Lift72
         Cabin Cabs[2];
         bool NellPresent=true;
         bool CinemaOpen=false;
+        bool SaltOpen=false;
     };
     inline bool IsFloor(int F){return F>=0&&F<=3;}
     inline const Cabin& Cab(const State& S,int Side){return S.Cabs[Side>0];}
@@ -174,7 +175,7 @@ namespace Lift72
         if(S.Riding||!IsFloor(S.Level)||!std::isfinite(P.X)||!std::isfinite(P.Y))return false;
         const double X=P.X+3000,Y=P.Y+1250;
         if(S.Level==0){
-            if(!Detail::Terminal(P))return GannetService::Walkable(P.X,P.Y,D,S.CinemaOpen);
+            if(!Detail::Terminal(P))return GannetService::Walkable(P.X,P.Y,D,S.CinemaOpen,S.SaltOpen);
             return Open(S,Bank(P))&&std::abs(Y)<=CabRearLimit&&std::abs(X)<=(std::abs(Y)<1883?66:CabWidthLimit);
         }
         return std::abs(X)<=616&&std::abs(Y)<=CabRearLimit&&!Detail::Obstacles(S,[&](Detail::Wall W){
@@ -188,7 +189,7 @@ namespace Lift72
     {
         if(!Free(S,P,D)||!Free(S,Q,D))return false;
         if(!S.Level){
-            if(!GannetService::ClearsCar68(P,Q,D))return false;
+            if(!GannetService::ClearsCar68(P,Q,D)||(S.SaltOpen&&!GannetService::ClearsSalt68(P,Q)))return false;
             const int Count=1+int(Detail::Distance(P,Q)*.5);
             for(int I=1;I<Count;++I){
                 const double K=double(I)/Count;
@@ -220,7 +221,7 @@ namespace Lift72
         if(!IsFloor(Level))return false;
         State Saved{};
         Saved.Level=Level;
-        Saved.NellPresent=S.NellPresent;Saved.CinemaOpen=S.CinemaOpen;
+        Saved.NellPresent=S.NellPresent;Saved.CinemaOpen=S.CinemaOpen;Saved.SaltOpen=S.SaltOpen;
         Cabin& C=Saved.Cabs[Bank(P)>0];
         C.Floor=C.Target=Level;
         C.Z=Floors[Level];
@@ -242,7 +243,7 @@ namespace Lift72
                 Path.push_back(P);
             }
             const bool EndCab=Terminal(Q);
-            const auto Main=GannetService::Guide68(P,EndCab?Axis(Bank(Q),1704):Q,D,S.CinemaOpen);
+            const auto Main=GannetService::Guide68(P,EndCab?Axis(Bank(Q),1704):Q,D,S.CinemaOpen,S.SaltOpen);
             if(Main.empty())return {};
             Path.insert(Path.end(),Main.begin(),Main.end());
             if(EndCab){
@@ -312,7 +313,7 @@ namespace Lift72
     {
         R=Route{};
         State Arrival;
-        Arrival.NellPresent=S.NellPresent;Arrival.CinemaOpen=S.CinemaOpen;
+        Arrival.NellPresent=S.NellPresent;Arrival.CinemaOpen=S.CinemaOpen;Arrival.SaltOpen=S.SaltOpen;
         if(!Valid(S,Start,D)||!Restore(Arrival,Level,Goal,D))return false;
         int Floor=S.Riding?Cab(S,S.Riding).Target:S.Level;
         const int End=Bank(Goal);

@@ -1,3 +1,9 @@
+# Salt Steps | V79
+
+See [the V79 setup](../SALT_STEPS.md) for the optional street, contact print, native sample, prior assets and migration tests. Build GannetEditor and run import_salt79.py in the editor. Use X then C to replace the sample at Salt Steps. The primary campaign is separate.
+
+## Earlier releases
+
 # The Fare in the Lid | V78
 
 Read [the setup guide](../FARE_IN_THE_LID.md) for the portrait, service bell, asset chain, save migration and the new Chime78_test.cpp. The V75 exports are still required. The current full importer is import_gabriel78.py.

@@ -3,6 +3,7 @@
 #include "House76.h"
 #include "Echo77.h"
 #include "Chime78.h"
+#include "Undertow79.h"
 #include <string>
 
 namespace Towels74
@@ -45,6 +46,7 @@ namespace Towels74
         House76::Run Film;
         Echo77::Run Echo;
         Chime78::Run Chime;
+        Undertow79::Run Undertow;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -108,6 +110,21 @@ namespace Towels74
             if(!Next.Slide(Notch))return false;
         }else if(Next.Tick!=Notch)return false;
         Out=Next;
+        return true;
+    }
+
+    // Extend only a new cinema sample. Commit the rehearsal after replaying
+    // every choice through the same dialogue transitions as a regular save.
+    inline bool SaltSample(Run& Story)
+    {
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready())return false;
+        Run Next=Story;
+        for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
+        if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
+           !Chime78::Restore(Next.Echo,"1112112",Next.Chime)||!Next.Chime.Done()||
+           Next.Chime.Current().Decision!=3||
+           !Undertow79::Restore(Next.Chime,"",Next.Undertow)||!Next.Undertow.Ready())return false;
+        Story=Next;
         return true;
     }
 

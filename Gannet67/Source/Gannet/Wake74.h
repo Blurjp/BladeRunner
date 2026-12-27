@@ -45,16 +45,17 @@ namespace Wake74
         std::memcpy(&Value,&K,sizeof Value);
         return true;
     }
-    inline bool Read(const std::string& S,Record& Result,bool NellPresent,bool EarlierStreet=false,bool CinemaOpen=false)
+    inline bool Read(const std::string& S,Record& Result,bool NellPresent,bool EarlierStreet=false,bool CinemaOpen=false,bool SaltOpen=false)
     {
-        const bool InsideEdition=S.compare(0,5,"EL77/")==0;
+        const bool SaltEdition=S.compare(0,5,"EL79/")==0;
+        const bool InsideEdition=SaltEdition||S.compare(0,5,"EL77/")==0;
         if(S.size()>650||S.size()<16||(!InsideEdition&&S.compare(0,5,"EL74/")!=0))return false;
         const auto Last=S.size()-8;
         if(S[Last-1]!='/'||S.substr(Last)!=Footer(S.substr(0,Last)))return false;
         const auto Cut=S.find('/',5);
         if(Cut==std::string::npos||Cut>=Last)return false;
         Record R;
-        R.Lift.CinemaOpen=CinemaOpen;
+        R.Lift.CinemaOpen=CinemaOpen;R.Lift.SaltOpen=SaltOpen;
         R.History=S.substr(5,Cut-5);
         if(!GannetService::Restore(R.History,int(R.History.size()),R.Index))return false;
         if(Cut+1==Last){Result=R;return true;}
@@ -77,7 +78,10 @@ namespace Wake74
         const bool Returned=Slip<Mark;
         const auto Tin=Returned?S.find('.',Slip+1):std::string::npos;
         const bool Packed=Tin<Mark;
-        if(Packed&&Tin+1>=Mark)return false;
+        const auto Drum=Packed?S.find('.',Tin+1):std::string::npos;
+        const bool Threaded=Drum<Mark;
+        if(Threaded&&Drum+1>=Mark)return false;
+        if(Packed&&Tin+1>=(Threaded?Drum:Mark))return false;
         if(Returned&&Slip+1>=(Packed?Tin:Mark))return false;
         if(Projecting&&(Edit+2>=(Returned?Slip:Mark)||S[Edit+1]<'0'||S[Edit+1]>'2'))return false;
         const auto Path=S.substr(Cut+1,Dot-Cut-1),After=S.substr(Dot+1,(New?Extra:Mark)-Dot-1);
@@ -94,8 +98,11 @@ namespace Wake74
         // Read historical cases without inserting a reply. A fifth suffix
         // can only follow a complete, successfully replayed return ticket.
         if(Packed&&!R.Story.Echo.Done())return false;
-        const auto ChimeLog=Packed?S.substr(Tin+1,Mark-Tin-1):std::string{};
+        const auto ChimeLog=Packed?S.substr(Tin+1,(Threaded?Drum:Mark)-Tin-1):std::string{};
         if(!Chime78::Restore(R.Story.Echo,ChimeLog,R.Story.Chime))return false;
+        if(Threaded&&!R.Story.Chime.Done())return false;
+        const auto UndertowLog=Threaded?S.substr(Drum+1,Mark-Drum-1):std::string{};
+        if(!Undertow79::Restore(R.Story.Chime,UndertowLog,R.Story.Undertow))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -111,6 +118,10 @@ namespace Wake74
             // A valid inside checkpoint can move to a machine without
             // the cinema exports. Only relocate a point that the indoor
             // collision map accepts. Keep choices and projection intact.
+            if(Floor==0&&R.Feet.Y< -2430.&&GannetService::SaltFloor(R.Feet.X,R.Feet.Y)){
+                if(!SaltEdition)return false;
+                if(!SaltOpen)R.Feet=Undertow79::Stop(R.Feet.X> -6900.?1:0,false).Feet;
+            }
             if(!CinemaOpen&&Floor==0){
                 if(InsideEdition&&R.Feet.Y< -2430.&&GannetService::CinemaFloor(R.Feet.X,R.Feet.Y))
                     R.Feet={-9700.,-2270.};
@@ -124,7 +135,7 @@ namespace Wake74
     }
     inline std::string Write(const Record& R)
     {
-        std::string S=(R.Lift.CinemaOpen?"EL77/":"EL74/")+R.History+"/";
+        std::string S=(R.Lift.SaltOpen?"EL79/":R.Lift.CinemaOpen?"EL77/":"EL74/")+R.History+"/";
         if(R.Story.Started()){
             if(R.Lift.Riding||R.Trim<0||R.Trim>2)return {};
             const auto Car=Transit74::Encode(R.Car,R.Driving);
@@ -143,6 +154,10 @@ namespace Wake74
                 if(!R.Story.Echo.Done()||!R.Story.Chime.Ready()||R.Story.Echo.Log.empty())return {};
                 S+="."+R.Story.Chime.Log;
             }
+            if(!R.Story.Undertow.Log.empty()){
+                if(!R.Story.Chime.Done()||!R.Story.Undertow.Ready()||R.Story.Chime.Log.empty())return {};
+                S+="."+R.Story.Undertow.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -152,7 +167,7 @@ namespace Wake74
         }
         S+=Footer(S);
         Record Back;
-        if(!Read(S,Back,R.Lift.NellPresent,false,R.Lift.CinemaOpen)||Back.Index!=R.Index||Back.Story.Id!=R.Story.Id||Back.Story.Late.Log!=R.Story.Late.Log||
+        if(!Read(S,Back,R.Lift.NellPresent,false,R.Lift.CinemaOpen,R.Lift.SaltOpen)||Back.Index!=R.Index||Back.Story.Id!=R.Story.Id||Back.Story.Late.Log!=R.Story.Late.Log||
            Back.Story.Register.Log!=R.Story.Register.Log||
            (R.Story.Register.Ready()&&Back.Story.Register.Id!=R.Story.Register.Id)||
            Back.Story.Film.Log!=R.Story.Film.Log||Back.Story.Film.Wheel!=R.Story.Film.Wheel||
@@ -160,7 +175,9 @@ namespace Wake74
            Back.Story.Echo.Log!=R.Story.Echo.Log||
            (R.Story.Echo.Ready()&&Back.Story.Echo.Id!=R.Story.Echo.Id)||
            Back.Story.Chime.Log!=R.Story.Chime.Log||
-           (R.Story.Chime.Ready()&&Back.Story.Chime.Id!=R.Story.Chime.Id))return {};
+           (R.Story.Chime.Ready()&&Back.Story.Chime.Id!=R.Story.Chime.Id)||
+           Back.Story.Undertow.Log!=R.Story.Undertow.Log||
+           (R.Story.Undertow.Ready()&&Back.Story.Undertow.Id!=R.Story.Undertow.Id))return {};
         return S;
     }
 }

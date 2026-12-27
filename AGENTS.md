@@ -1,3 +1,9 @@
+# The Ebb Line | The Tooth That Slips · V79
+
+Read [SALT_STEPS.md](SALT_STEPS.md) and [OpenCode_Salt_Steps.txt](OpenCode_Salt_Steps.txt) first. Use Gannet67/Gannet.uproject as the primary game. Preserve the V75 export kit, prior cases, player choices, local art and working builds. The full Unreal importer is Gannet67/import_salt79.py. Use undertow79.mjs and makeUndertow79.mjs for the story. The browser controller is market79.mjs. Keep the game in English. Check npm run test:salt and npm run test:city as well as native builds. Earlier instructions apply to their own releases.
+
+## Earlier releases
+
 # The Ebb Line | The Fare in the Lid · V78
 
 Start with [FARE_IN_THE_LID.md](FARE_IN_THE_LID.md) and [OpenCode_Fare_in_the_Lid.txt](OpenCode_Fare_in_the_Lid.txt). Preserve the V75 kit and all existing work. Use the current V78 commands. Earlier documents describe their own builds.

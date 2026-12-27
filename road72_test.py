@@ -19,7 +19,7 @@ def surface(x, y, tri):
     return -100
 
 
-def check_street(triangles, rooms=None, works=False, depot=None, cinema=False):
+def check_street(triangles, rooms=None, works=False, depot=None, cinema=False, salt=False):
     # Include all walkable floors, both shafts and lobby canopies. Also
     # preserve the three existing ground-floor entries at Gannet and Steps.
     zones = [
@@ -33,16 +33,27 @@ def check_street(triangles, rooms=None, works=False, depot=None, cinema=False):
         zones.append(('West Pier Lift Works', -90,-76, -7,1.9, 6.24))
     if cinema:
         zones.append(('Low Tide Cinema',-104.,-90.,23.25,32.,6.24))
+    if salt:
+        # Check the underside of the arch and the two actual interaction
+        # positions with body clearance. The back counters are solid.
+        zones += [
+            ('Salt Steps entrance',-70.38,-67.62,23.32,30.08,2.48),
+            ('Salt Steps gallery',-75.55,-62.45,25.36,30.24,2.48),
+            ('Salt Steps nave',-70.98,-67.02,30.18,31.46,2.48),
+        ]
     edges = [[-999,999],[-999,999]]
     ground = []
     pavement = []
     cinema_ground = []
+    salt_ground = []
     count = 0
     for tri in triangles:
         count += 1
         x,y,z = zip(*tri)
         left,right,near,far = min(x),max(x),min(y),max(y)
         if max(z) <= .01:
+            if salt and right >= -75.65 and left <= -62.35 and max(z) >= -.16:
+                salt_ground.append((left,right,near,far,tri))
             if cinema and right >= -98.25 and left <= -95.75 and max(z) >= -.16:
                 cinema_ground.append((left,right,near,far,tri))
             if works and right >= -84.25 and left <= -81.75 and max(z) >= -.16:
@@ -89,7 +100,22 @@ def check_street(triangles, rooms=None, works=False, depot=None, cinema=False):
         check_works(pavement, depot)
     if cinema:
         check_cinema_floor(cinema_ground)
+    if salt:
+        check_salt_floor(salt_ground)
     return count
+
+
+def check_salt_floor(ground):
+    probes = 0
+    for i in range(-31, 32):
+        x = -69 + .2*i
+        row = [(a, b, t) for l,r,a,b,t in ground if l-1e-5 <= x <= r+1e-5]
+        for j in range(-26 if abs(i) <= 6 else 8, 130 if abs(i) <= 9 else 104):
+            y = 25 + j*.05
+            z = max((surface(x, y, tri) for a,b,tri in row if a-1e-5 <= y <= b+1e-5), default=-100)
+            assert -.013 < z < .014, ('Salt Steps floor', x, y, z)
+            probes += 1
+    print('Salt Steps floor and door seam', probes, 'samples')
 
 
 def check_cinema_floor(ground):
@@ -168,11 +194,13 @@ if __name__ == '__main__':
                 yield tri
 
     base = reader.folder.parent
-    if base.name == 'WorksRoad':
+    if base.name in ('WorksRoad', 'CinemaRoad', 'SaltRoad'):
         base = base.parent
     rooms, depot = base / 'Rooms', base / 'Depot'
     works = street.get('works_ue_cm') == [-8300, 0, 0]
     road = ([(x,-y,z) for x,y,z in pts] for _,pts in reader.geometry())
     count = check_street(road, local_triangles(rooms,'SM_Tower_Rooms') if rooms.is_dir() else None,
-                         works,local_triangles(depot,'SM_Lift_Works') if works and depot.is_dir() else None)
+                         works,local_triangles(depot,'SM_Lift_Works') if works and depot.is_dir() else None,
+                         cinema=street.get('cinema_ue_cm') == [-9700,-2500,0],
+                         salt=street.get('salt_ue_cm') == [-6900,-2500,0])
     assert count == street['triangles']

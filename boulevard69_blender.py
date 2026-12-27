@@ -27,13 +27,16 @@ base = Path(sys.argv[sys.argv.index('--') + 1]).resolve()
 open_towers = '--towers' in sys.argv
 open_works = '--works' in sys.argv
 open_cinema = '--cinema' in sys.argv
+open_salt = '--salt' in sys.argv
+if open_salt and not open_cinema:
+    raise ValueError('Salt Steps requires --steps --towers --works --cinema --salt')
 if open_cinema and not open_works:
     raise ValueError('Low Tide requires --steps --towers --works --cinema')
 if open_works and not open_towers:
     raise ValueError('Use --steps --towers with --works to preserve the earlier entrances')
 if open_towers and '--steps' not in sys.argv:
     raise ValueError('Use --steps with --towers to keep the repair shop accessible')
-out = (base / 'CinemaRoad' if open_cinema else base) / 'Boulevard'
+out = (base / 'SaltRoad' if open_salt else base / 'CinemaRoad' if open_cinema else base) / 'Boulevard'
 out.mkdir(parents=True, exist_ok=True)
 origin = [27, .155, 12.5]
 name = 'SM_Bell_Road'
@@ -748,7 +751,8 @@ def tower_crossing():
             box(lamp, coral, x+d*6.673, 12.5+side*9.7, 11.69, .044, 1.471, .087)
 
 
-lot_adjustments = {-40: (-45, .846), -20: (-15, .846),
+lot_adjustments = {'salt-west': (-85, .835), 'salt-east': (-55, .652),
+                   -40: (-45, .846), -20: (-15, .846),
                    -90: (-95, .488), -70: (-65, 1.088)}
 
 
@@ -827,6 +831,29 @@ def cinema_opening():
     tower(x, 30.22, 11.497, 13.383, 9.82, 35.041, 5, True)
 
 
+def salt_opening():
+    """Bake the hall into the same ten Bell Road material slots."""
+    global section
+    section = 'Arcade'
+    shell = json.loads((base / 'SaltShell.json').read_text(encoding='utf-8'))
+    assert shell['origin'] == [-69, 25, 0] and shell['schema'] == 1
+    assert shell['count'] == len(shell['boxes']) + len(shell['beams']) == 1756
+    keys = {'Stone': masonry, 'Alloy': metal, 'Tiles': ceramic, 'Tar': rubber, 'Practical': lamp}
+
+    def at(point):
+        return point[0]-69, point[1]+25, point[2]
+
+    for kind, tone, x, y, z, w, depth, height in shell['boxes']:
+        box(keys[kind], tone, x-69, y+25, z, w, depth, height)
+    for kind, tone, start, end, thickness in shell['beams']:
+        beam(keys[kind], tone, at(start), at(end), thickness)
+    # Keep the unchanged street on either side and support the upper washroom.
+    for side in both:
+        box(masonry, '3f3835', -69+side*7.22, 28.69, 5.963, .412, 7.36, 12.005)
+        box(metal, brass, -69+side*7.123, 24.946, 5.942, .115, .118, 11.819)
+    tower(-69, 30.18, 12.25, 13.023, 9.12, 31.17, 4, True)
+
+
 def assemble():
     global fit_lot
     textures()
@@ -846,6 +873,9 @@ def assemble():
             fit_lot = x
         if open_cinema and d == 1 and x in (-100,-90):
             fit_lot = -100 if x == -100 else 'cinema'
+        if open_salt and d == 1 and x in (-80, -70, -60):
+            # Shop still consumes its seeded detail draws. Other lots stay put.
+            fit_lot = {-80: 'salt-west', -70: -80, -60: 'salt-east'}[x]
         shop(x,d,i)
         fit_lot = None
     if '--steps' in sys.argv:
@@ -857,6 +887,8 @@ def assemble():
         works_opening()
     if open_cinema:
         cinema_opening()
+    if open_salt:
+        salt_opening()
     for meta in materials.values():
         meta['colors_srgb'] = sorted(meta['colors_srgb'])
 
@@ -964,7 +996,7 @@ def check_geometry(extension):
                 for face in obj.data.polygons:
                     yield [points[i] for i in face.vertices]
         check = run_path(str(Path(__file__).with_name('road72_test.py')))['check_street']
-        check(world_triangles(), works=open_works, cinema=open_cinema)
+        check(world_triangles(), works=open_works, cinema=open_cinema, salt=open_salt)
     print(name, 'ROUND TRIP', extension, count, 'triangles', len(materials), 'slots', bounds(objects))
 
 
@@ -1040,6 +1072,12 @@ if open_works:
     report[name]['fbx_sha256'] = hashlib.sha256(path.with_suffix('.fbx').read_bytes()).hexdigest()
 if open_cinema:
     report[name]['cinema_ue_cm'] = [-9700,-2500,0]
+if open_salt:
+    report[name]['salt_ue_cm'] = [-6900, -2500, 0]
+    report[name]['salt_opening_cm'] = [300, 310]
+    report[name]['salt_shell_sha256'] = hashlib.sha256((base / 'SaltShell.json').read_bytes()).hexdigest()
+    report[name]['map_sha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                                   for p in out.glob('T_Bell_*.png')}
 (out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
 
 if '--preview' in sys.argv:
