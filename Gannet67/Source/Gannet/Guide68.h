@@ -49,6 +49,29 @@ namespace GannetService
         }
         return true;
     }
+    // Test the full swept centre against the same expanded obstacles as
+    // HomeFloor83, including the water beyond the ends of the quay rail.
+    // This catches tiny diagonal corner cuts between two ordinary samples.
+    inline bool ClearsHome83(FStep68 P,FStep68 Q)
+    {
+        if((P.Y<=QuaySeam81&&Q.Y<=QuaySeam81)||(P.X>=QuayTurn81&&Q.X>=QuayTurn81)||
+           (P.X<=EastKerb81&&Q.X<=EastKerb81))return true;
+        for(const auto& W:HomeBlocks83){
+            double Lo=0.,Hi=1.;
+            const auto Slice=[&](double V,double Step,double A,double B){
+                if(Step==0.)return V>A&&V<B;
+                const double Enter=((Step>0.?A:B)-V)/Step,Leave=((Step>0.?B:A)-V)/Step;
+                if(Enter>Lo)Lo=Enter;
+                if(Leave<Hi)Hi=Leave;
+                return Lo<Hi;
+            };
+            // Translate each wall once per ray, not the endpoints. A step
+            // ending exactly on a legal edge then has a clip ratio of one.
+            if(Slice(P.X,Q.X-P.X,W.L+HomeX83,W.R+HomeX83)&&
+               Slice(P.Y,Q.Y-P.Y,W.A+HomeY83,W.B+HomeY83))return false;
+        }
+        return true;
+    }
     // Clip both re-entrant corners of the pier and sweep the complete
     // centre line against each mooring post. A tiny chord through a post
     // can otherwise lie between two samples at one frame rate but not another.
@@ -61,7 +84,7 @@ namespace GannetService
         // At is evaluated only when the endpoints straddle a vertical cut.
         const double Entry=P.X<EastKerb81?At(EastKerb81):P.Y;
         if(Entry<QuayLow81||Q.Y<QuayLow81)return false;
-        if(P.X<QuayTurn81&&(Entry>QuaySeam81||(Q.X>QuayTurn81?At(QuayTurn81):Q.Y)>QuaySeam81))return false;
+        if(!ClearsHome83(P,Q))return false;
         if(Q.X<QuayTurn81)return true;
         const double Length2=X*X+Y*Y;
         for(double B:Bollards81){
@@ -77,11 +100,11 @@ namespace GannetService
         if(!ClearsQuay81(P,Q)||!ClearsCar68(P,Q,D)||(Salt&&!ClearsSalt68(P,Q)))return false;
         const double X=Q.X-P.X,Y=Q.Y-P.Y;
         const int Steps=1+int(std::sqrt(X*X+Y*Y)*.5);
-        for(int I=1;I<=Steps;++I){
+        for(int I=1;I<Steps;++I){
             const double K=double(I)/Steps;
             if(!Walkable(P.X+K*X,P.Y+K*Y,D,Cinema,Salt))return false;
         }
-        return true;
+        return Walkable(Q.X,Q.Y,D,Cinema,Salt);
     }
 
     // Requested only on G. The same padded shop, car, furniture and actor
@@ -93,10 +116,18 @@ namespace GannetService
         // 10 cm sample spacing near furniture, 40 cm along the open road.
         // Keep the previous grid size and indexing for every earlier destination.
         const bool East=P.X>EastKerb81||Goal.X>EastKerb81;
-        const int Width=East?665:595,Height=East?436:391;
-        auto Point=[Width](int Id)->FStep68{
+        const bool Home=HomeFloor83(P.X,P.Y)||HomeFloor83(Goal.X,Goal.Y);
+        // Both side aisles are narrower than the old 40 cm pavement grid.
+        // Home trips enter at a street waypoint so the local search covers
+        // only the eastern slab. Keep the full grid for arbitrary endpoints.
+        const bool Local=Home&&P.X>=10370.&&Goal.X>=10370.&&P.Y>=QuayLow81&&Goal.Y>=QuayLow81;
+        const int Width=Local?284:Home?740:East?665:595,Height=Local?148:East?436:391;
+        auto Point=[Width,Local,Home](int Id)->FStep68{
+            if(Local)return {10370.+10.*(Id%Width),-320.+10.*(Id/Width)};
             const int U=Id%Width-297;
-            return {U<-50?-500.+40*(U+50):U>50?500.+40*(U-50):10.*U,10.*(Id/Width)-3200};
+            const double Y=10.*(Id/Width)-3200.;
+            if(Home&&U>305)return {U<=405?10700.+10.*(U-305):11700.+40.*(U-405),Y};
+            return {U<-50?-500.+40*(U+50):U>50?500.+40*(U-50):10.*U,Y};
         };
         auto Sq=[](FStep68 A,FStep68 B){const double X=A.X-B.X,Y=A.Y-B.Y;return X*X+Y*Y;};
         std::vector<int> Prev(Width*Height,-1),Open;
@@ -168,7 +199,8 @@ namespace GannetService
         }
         const FStep68 Last=Stops.back();
         if(Last.X<7800.)Stops.push_back({10370.,-255.});
-        if(End.Y>QuaySeam81)Stops.push_back({11970.,-255.});
+        if(HomeFloor83(End.X,End.Y))Stops.push_back({HomeX83,-185.});
+        else if(End.Y>QuaySeam81)Stops.push_back({11970.,-255.});
         Stops.push_back(End);
         std::vector<FStep68> Route;
         FStep68 From=P;

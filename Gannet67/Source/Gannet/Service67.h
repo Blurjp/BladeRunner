@@ -78,9 +78,40 @@ namespace GannetService
     inline constexpr double EastKerb81=10380.,QuayTurn81=11900.,QuayLow81=-328.,QuaySeam81=-70.;
     inline constexpr double Bollards81[]={12100.,13070.};
     inline constexpr double BollardY81=1040.,BollardRadius81=55.;
+    // East Quay apartment, centimetres from the centre of the front wall.
+    // Open rectangles exclude the visitor's centre. Physical walls have
+    // an 8 cm half thickness, then 22 cm for the same capsule as the street.
+    // The first three exclusions close off water on either side and behind
+    // the home. The old pavement and the listening platform remain clear.
+    inline constexpr double HomeX83=11200.,HomeY83=-8.;
+    struct HomeBox83 { double L,R,A,B; };
+    inline constexpr HomeBox83 HomeBlocks83[]={
+        {EastKerb81-HomeX83,-470.,QuaySeam81-HomeY83,1160.},
+        {470.,QuayTurn81-HomeX83,QuaySeam81-HomeY83,1160.},
+        {-471.,471.,970.,1160.},
+        // Paved approach and sliding leaves. The 240 cm opening is
+        // always available, with a 196 cm clear span for foot centres.
+        {-471.,-130.,QuaySeam81-HomeY83,30.},{130.,471.,QuaySeam81-HomeY83,30.},
+        {-471.,-98.,-30.,30.},{98.,471.,-30.,30.},
+        {-165.,-105.,-22.,232.},{105.,165.,-22.,232.},
+        {-165.,-105.,413.,622.},{105.,165.,413.,622.},
+        // Daybed, kitchenette, clock, planter, rear chair and bell.
+        {-505.,-360.,10.,272.},{360.,505.,10.,272.},
+        {-448.,-188.,534.,659.},{188.,448.,534.,659.},
+        {-137.,137.,854.,997.},{63.,150.,64.,182.}
+    };
+    inline bool HomeFloor83(double X,double Y)
+    {
+        if(!(X>=HomeX83-470.&&X<=HomeX83+470.&&Y>QuaySeam81&&Y<=HomeY83+970.))return false;
+        const double U=X-HomeX83,D=Y-HomeY83;
+        for(const auto& W:HomeBlocks83)
+            if(U>W.L&&U<W.R&&D>W.A&&D<W.B)return false;
+        return true;
+    }
     inline bool QuayFloor81(double X,double Y)
     {
-        if(!(X>=10360.&&X<=13200.&&Y>=QuayLow81&&Y<=(X<QuayTurn81?QuaySeam81:1150.)))return false;
+        if(!(X>=10360.&&X<=13200.&&Y>=QuayLow81&&Y<=1150.))return false;
+        if(X<QuayTurn81&&Y>QuaySeam81)return HomeFloor83(X,Y);
         for(double B:Bollards81)
             if((X-B)*(X-B)+(Y-BollardY81)*(Y-BollardY81)<BollardRadius81*BollardRadius81)return false;
         return true;

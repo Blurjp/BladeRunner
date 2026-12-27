@@ -137,7 +137,14 @@ namespace Harbour81
                 }
             };
             Rail({10506,-357,0},{13230,-357,0},16);
-            Rail({10506,-8,0},{11871,-8,0},9);
+            // Keep the original end posts. Only the two central uprights
+            // and the rail across the doorway of apartment 12 are removed.
+            Rail({10506,-8,0},{10961,-8,0},3);
+            Rail({11416,-8,0},{11871,-8,0},3);
+            for(double Z:{53.,104.}){
+                Beam(Wharf,Galvanized,{10961,-8,Z},{11064,-8,Z},6.);
+                Beam(Wharf,Galvanized,{11336,-8,Z},{11416,-8,Z},6.);
+            }
             Rail({11871,-8,0},{11871,1181,0},8);
             Rail({13230,-357,0},{13230,1181,0},9);
             Rail({11871,1181,0},{13230,1181,0},8);

@@ -6,7 +6,7 @@
 #include "Undertow79.h"
 #include "Needle80.h"
 #include "Sounding81.h"
-#include "Forward82.h"
+#include "Visitor83.h"
 #include <string>
 
 namespace Towels74
@@ -53,6 +53,7 @@ namespace Towels74
         Needle80::Run Needle;
         Sounding81::Run Sounding;
         Forward82::Run Forward;
+        Visitor83::Run Visitor;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -123,7 +124,7 @@ namespace Towels74
     // every choice through the same dialogue transitions as a regular save.
     inline bool SaltSample(Run& Story)
     {
-        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready())return false;
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready())return false;
         Run Next=Story;
         for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
         if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
@@ -166,6 +167,16 @@ namespace Towels74
         if(!SoundingSample(Next)||
            !Sounding81::Restore(Next.Needle,"111111111",Next.Sounding)||!Next.Sounding.Done()||
            !Forward82::Restore(Next.Sounding,"",Next.Forward)||!Next.Forward.ActiveAt(0))return false;
+        Story=Next;
+        return true;
+    }
+
+    inline bool VisitorSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!ForwardSample(Next)||
+           !Forward82::Restore(Next.Sounding,"1111111",Next.Forward)||!Next.Forward.Done()||
+           !Visitor83::Restore(Next.Forward,"",Next.Visitor)||!Next.Visitor.ActiveAt(0))return false;
         Story=Next;
         return true;
     }

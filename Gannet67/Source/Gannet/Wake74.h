@@ -12,6 +12,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Visitor83.case"),TEXT("Visitor83.sample")},
         {TEXT("Forward82.case"),TEXT("Forward82.sample")},
         {TEXT("Sounding81.case"),TEXT("Sounding81.sample")},
         {TEXT("Fitting80.case"),TEXT("Fitting80.sample")},
@@ -111,7 +112,10 @@ namespace Wake74
         const bool Tuned=Signal<Mark;
         const auto Address=Tuned?S.find('.',Signal+1):std::string::npos;
         const bool Posted=Address<Mark;
-        if(Posted&&Address+1>=Mark)return false;
+        const auto Door=Posted?S.find('.',Address+1):std::string::npos;
+        const bool Visiting=Door<Mark;
+        if(Visiting&&Door+1>=Mark)return false;
+        if(Posted&&Address+1>=(Visiting?Door:Mark))return false;
         if(Tuned&&Signal+1>=(Posted?Address:Mark))return false;
         if(Fitted&&Pattern+1>=(Tuned?Signal:Mark))return false;
         if(Threaded&&Drum+1>=(Fitted?Pattern:Mark))return false;
@@ -150,8 +154,11 @@ namespace Wake74
         // Slot preview is transient. Pocket and witness are reconstructed
         // from the committed replies and the preceding harbour case.
         if(Posted&&!R.Story.Sounding.Done())return false;
-        const auto ForwardLog=Posted?S.substr(Address+1,Mark-Address-1):std::string{};
+        const auto ForwardLog=Posted?S.substr(Address+1,(Visiting?Door:Mark)-Address-1):std::string{};
         if(!Forward82::Restore(R.Story.Sounding,ForwardLog,R.Story.Forward))return false;
+        if(Visiting&&!R.Story.Forward.Done())return false;
+        const auto VisitorLog=Visiting?S.substr(Door+1,Mark-Door-1):std::string{};
+        if(!Visitor83::Restore(R.Story.Forward,VisitorLog,R.Story.Visitor))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -219,6 +226,10 @@ namespace Wake74
                 if(!R.Story.Sounding.Done()||!R.Story.Forward.Ready()||R.Story.Sounding.Log.empty())return {};
                 S+="."+R.Story.Forward.Log;
             }
+            if(!R.Story.Visitor.Log.empty()){
+                if(!R.Story.Forward.Done()||!R.Story.Visitor.Ready()||R.Story.Forward.Log.empty())return {};
+                S+="."+R.Story.Visitor.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -244,7 +255,9 @@ namespace Wake74
            Back.Story.Sounding.Log!=R.Story.Sounding.Log||
            (R.Story.Sounding.Ready()&&Back.Story.Sounding.Id!=R.Story.Sounding.Id)||
            Back.Story.Forward.Log!=R.Story.Forward.Log||
-           (R.Story.Forward.Ready()&&Back.Story.Forward.Id!=R.Story.Forward.Id))return {};
+           (R.Story.Forward.Ready()&&Back.Story.Forward.Id!=R.Story.Forward.Id)||
+           Back.Story.Visitor.Log!=R.Story.Visitor.Log||
+           (R.Story.Visitor.Ready()&&Back.Story.Visitor.Id!=R.Story.Visitor.Id))return {};
         return S;
     }
 }

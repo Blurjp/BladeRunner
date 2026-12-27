@@ -46,7 +46,7 @@ namespace
         auto Read=[&](bool Sample){
             return Wake74::SourceSlot(Files,Sample,[](const char* Name){return std::string(Name);});
         };
-        assert(Read(false)=="Forward82.case"&&Read(true)=="Forward82.sample");
+        assert(Read(false)==Wake74::CurrentSlot(false)&&Read(true)==Wake74::CurrentSlot(true));
         Files.Names={"Sounding81.case","Fitting80.sample.previous"};
         assert(Read(false)=="Sounding81.case"&&Read(true)=="Fitting80.sample.previous");
         Files.Names.insert("Sounding81.sample");
@@ -55,9 +55,9 @@ namespace
         Files.Names.insert("Forward82.sample");
         assert(Read(false)=="Forward82.case.previous"&&Read(true)=="Forward82.sample");
         Files.Names={"Sounding81.case"};
-        assert(Read(true)=="Forward82.sample");
+        assert(Read(true)==Wake74::CurrentSlot(true));
         Files.Names={"Sounding81.sample.previous"};
-        assert(Read(false)=="Forward82.case");
+        assert(Read(false)==Wake74::CurrentSlot(false));
     }
 
     std::set<int> Starts,Pages,Decisions;

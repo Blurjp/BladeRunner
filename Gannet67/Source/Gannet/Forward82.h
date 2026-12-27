@@ -44,6 +44,7 @@ namespace Forward82
     {
         int Id=-1;
         std::string Log;
+        bool PrivateLine=false;
         bool Ready()const{return Id>=0;}
         const Page& Current()const{return Pages[Id];}
         bool Done()const{return Ready()&&Current().Count==0;}
@@ -65,6 +66,7 @@ namespace Forward82
             const int Ending=Before.Current().Decision-1;
             if(Ending<0||Ending>=4||Before.Log.size()<3||
                (Before.Log[2]!='1'&&Before.Log[2]!='2'))return false;
+            R.PrivateLine=Before.Log[2]=='1';
             R.Id=First[Ending][Before.Log[2]=='1'?1:0];
             if(R.Id<0||R.Id>=int(sizeof Pages/sizeof Pages[0]))return false;
         }
