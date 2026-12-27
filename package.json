@@ -7,11 +7,12 @@
   },
   "private": true,
   "scripts": {
-    "build": "node packWindow71.mjs && node packWindow71.mjs --wren",
-    "check": "node packWindow71.mjs --check && node packWindow71.mjs --wren --check",
+    "build": "node packSunday73.mjs && node packSunday73.mjs --wren",
+    "check": "node packSunday73.mjs --check && node packSunday73.mjs --wren --check",
     "test": "node verify-dev.mjs",
     "build:native-story": "node makeBeacon72.mjs",
     "check:native-story": "node makeBeacon72.mjs --check",
-    "test:chapter": "node --test window71_test.mjs"
+    "test:chapter": "node --test window71_test.mjs sunday72_test.mjs sunday73_test.mjs dressing73_test.mjs nell73_test.mjs",
+    "check:archive": "node packWindow71.mjs --check && node packWindow71.mjs --wren --check"
   }
 }

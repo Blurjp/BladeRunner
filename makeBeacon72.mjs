@@ -64,6 +64,10 @@ function store(next,site,row,choices,summary,trip=false){
 }
 const rides=new Map(),results=new Set()
 const rooms=new Map(),letters=new Set()
+// Stable Sunday choice IDs for native staging. Localised labels never
+// determine which consequence will be visible after a reload.
+const outcomes73=['','promise','ask','clock','cot','piano','offer','paper','pair','tap','copy','speak','yes','no','cover','private','share','back','slot','loan','tell','sit']
+const cues73=new Map()
 const nextShifts=new Map()
 function shifts(filing,log=[]){
  const s={filing,notes:[]}
@@ -73,7 +77,15 @@ function shifts(filing,log=[]){
  if(step.done)return store(true,s.place,null,[],s.notes.join('  '),true)
  const row=step.value,site=s.place
  const choices=row.choices.map(([id,label])=>[label,shifts(filing,[...log,id])])
- return store(true,site,row,choices,'',true)
+ const index=store(true,site,row,choices,'',true)
+ const cues=row.choices.map(([id])=>id==='go'?0:outcomes73.indexOf(id))
+ if(cues.includes(-1))throw Error('Unknown rota decision')
+ if(cues.some(Boolean)){
+  const values=cues.join(',')
+  if(cues73.has(index)&&cues73.get(index)!==values)throw Error('Inconsistent choice metadata')
+  cues73.set(index,values)
+ }
+ return index
 }
 const windows=new Map(),hearings=new Set()
 function beacon(old,ride,log){
@@ -222,6 +234,13 @@ const out=[
  'constexpr long long TotalPaths='+counts[start]+';',
  'constexpr const TCHAR* PearlPreset='+text(jump)+';',
  'constexpr FLine Lines[]={',...nodes.map(line),'};',
+ 'inline int SundayChoice(int Index,int Key){',
+ '    if(Index<0||Index>Start||Key<1||Key>Lines[Index].Count)return 0;',
+ '    switch(Index){',
+ ...[...cues73].map(([i,keys])=>'        case '+i+': { constexpr int C[]={'+keys+'};return C[Key-1]; }'),
+ '        default:return 0;',
+ '    }',
+ '}',
  'constexpr FWall Walls[]={',...boxes.map(b=>'    {'+b.join(',')+'},'),'};',''
 ].join('\n')
 const file='Gannet67/Source/Gannet/Menu72.inl'

@@ -2,6 +2,11 @@
 #include "Journey69.h"
 #include "Lift72.h"
 #include "Recorder72.h"
+#include "Sunday73.h"
+#include "CaseJournal73.h"
+#include "Components/TextRenderComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "UObject/ConstructorHelpers.h"
 #include "Track67.h"
 #include "HAL/PlatformTime.h"
 #include "HAL/FileManager.h"
@@ -29,6 +34,13 @@ struct FBeaconRuntime
     Lift72::State Lift;
     Lift72::Route Guide;
     Recorder72::Clock TapeTime;
+    Sunday73::Duty Duty;
+    Sunday73::Tour Review;
+    // Pointer lifetimes are retained by the pawn's TowerParts array.
+    UStaticMeshComponent* Flag[3]{};
+    UStaticMeshComponent* Seal[2]{};
+    UStaticMeshComponent* Place[2]{};
+    bool HasNell=false;
     struct FPanel
     {
         UStaticMeshComponent* Part;
@@ -40,7 +52,32 @@ struct FBeaconRuntime
 
 namespace
 {
+    // Device centres are in UE centimetres at the hatch, cot and upright.
+    const FVector Plates[]={{-3335,121,1541},{-3244,-2672,1003},{-3273,-2593,1928}};
     FString CasePath() { return FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Beacon72.case")); }
+    FString LastCasePath() { return CasePath()+TEXT(".previous"); }
+
+    struct FCaseFiles
+    {
+        bool Exists(const FString& Name) const {return FPaths::FileExists(Name);}
+        bool Read(const FString& Name,FString& Content) const
+        {
+            return FFileHelper::LoadFileToString(Content,*Name);
+        }
+        bool Write(const FString& Name,const FString& Content) const
+        {
+            return FFileHelper::SaveStringToFile(Content,*Name,FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+        }
+        bool Rename(const FString& From,const FString& To,bool Replace) const
+        {
+            return IFileManager::Get().Move(*To,*From,Replace,false,false,true);
+        }
+        void Discard(const FString& Pending) const
+        {
+            IFileManager::Get().Delete(*Pending,false,false,true);
+        }
+    };
+
     UStaticMesh* FindMesh(const TCHAR* Name)
     {
         const FString Ref=FString::Printf(TEXT("/Game/Ebb/Gannet67/%s.%s"),Name,Name);
@@ -63,6 +100,10 @@ AActor* AGannetMode::ChoosePlayerStart_Implementation(AController* Player)
 AGannetVisitor::AGannetVisitor()
 {
     PrimaryActorTick.bCanEverTick=true;
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Plate(TEXT("/Engine/BasicShapes/Cube.Cube"));
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Dish(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+    PlateMesh=Plate.Object;
+    DishMesh=Dish.Object;
     RootComponent=CreateDefaultSubobject<USceneComponent>(TEXT("Threshold"));
     Eye=CreateDefaultSubobject<UCameraComponent>(TEXT("Walk"));
     Eye->SetupAttachment(GetRootComponent());
@@ -195,7 +236,19 @@ void AGannetVisitor::BeginPlay()
     Light(FVector(-3201,422,1971),FLinearColor(.99f,.69f,.46f),460,201,false);
     for(int I=-2;I<=2;++I)
         Light(FVector(-3000,-1250+I*470,1630),I%2?FLinearColor(.28f,.87f,1):FLinearColor(1,.58f,.24f),1640,392,false);
-    if(bReady)SelectCar();
+    if(bReady){
+        SelectCar();
+        BuildRelays();
+        if(Tower->HasNell){
+            Light(FVector(-2728,436,1547),FLinearColor(1,.68f,.38f),525,185,false);
+            Light(FVector(-2588,526,1560),FLinearColor(.27f,.74f,1),340,132,false);
+        }
+        for(int I=0;I<3;++I){
+            const FVector P=Plates[I]+FVector(0,I?-24:24,10);
+            RelayLights.Add(Light(P,FLinearColor(.85f,.56f,.3f),18,93,false));
+        }
+        RefreshRelays();
+    }
     if(bReady){ResumeCase();MoveTowers();}
     ChangeLight();
     Aim();
@@ -225,6 +278,14 @@ bool AGannetVisitor::BuildTowers()
     Make(Rooms,FVector(-3000,-1250,0),0);
     Make(Span,FVector(-3000,-1250,1365),0);
     Make(Marnie,FVector(-3330,513,1820),180);
+    if(auto* Nell=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Ebb/Sunday73/SM_Nell_Archer.SM_Nell_Archer"),
+                                         nullptr,LOAD_NoWarn|LOAD_Quiet)){
+        Make(Nell,FVector(-2665,513,1365),180);
+        Tower->HasNell=true;
+    }else{
+        UE_LOG(LogTemp,Warning,TEXT("Nell Archer missing. Using intercom staging. Run import_sunday73.py and restart Play."));
+    }
+    Tower->Lift.NellPresent=Tower->HasNell;
     for(int Bank:{-1,1}){
         const double Angle=Bank>0?0.:180.;
         Tower->Moving.Add(FBeaconRuntime::FPanel{Make(Cabin,FVector::ZeroVector,Angle),Bank,-1,0});
@@ -239,6 +300,101 @@ bool AGannetVisitor::BuildTowers()
         Voices.Add(LoadObject<USoundWave>(nullptr,*Path,nullptr,LOAD_NoWarn|LOAD_Quiet));
     }
     return true;
+}
+
+void AGannetVisitor::BuildRelays()
+{
+    // Use simple engine shapes for the enamel trim and moving mechanical
+    // flags. The original FBX remains editable and untouched.
+    const FLinearColor Ink(.014f,.036f,.047f),Copper(.36f,.16f,.04f),Gold(.98f,.53f,.11f);
+    auto Part=[this](UStaticMesh* Shape,FVector At,FVector Size,FLinearColor Colour,double Angle=0.){
+        if(!Shape)return static_cast<UStaticMeshComponent*>(nullptr);
+        auto* Item=NewObject<UStaticMeshComponent>(this);
+        Item->SetMobility(EComponentMobility::Movable);
+        Item->SetupAttachment(GetRootComponent());
+        Item->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Item->SetCanEverAffectNavigation(false);
+        Item->SetCastShadow(false);
+        Item->SetStaticMesh(Shape);
+        if(auto* Material=Item->CreateDynamicMaterialInstance(0))
+            Material->SetVectorParameterValue(TEXT("Color"),Colour);
+        Item->SetRelativeTransform(FTransform(FRotator(Angle,0,0),At,Size/100.));
+        TowerParts.Add(Item);
+        Item->RegisterComponent();
+        return Item;
+    };
+    for(int I=0;I<3;++I){
+        const FVector P=Plates[I];
+        const double Front=I?-1.:1.;
+        const double Mount=I==0?10.:I==1?38.:15.;
+        Part(PlateMesh,P-FVector(0,0,Mount/2+3),FVector(6,3,Mount),Copper);
+        Part(PlateMesh,P,FVector(42,4.6,15),Copper);
+        Part(PlateMesh,P+FVector(0,Front*2.3,0),FVector(40,1,13),Ink);
+        Part(PlateMesh,P+FVector(0,Front*2.94,-4),FVector(33,.43,.47),Copper);
+        for(int End:{-1,1})
+            Part(PlateMesh,P+FVector(18*End,Front*2.96,1),FVector(.68,.5,5),Copper);
+        Tower->Flag[I]=Part(PlateMesh,P+FVector(0,Front*3.2,-4),FVector(4,.8,1.4),Gold);
+        auto* Label=NewObject<UTextRenderComponent>(this);
+        Label->SetMobility(EComponentMobility::Movable);
+        Label->SetupAttachment(GetRootComponent());
+        Label->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Label->SetCanEverAffectNavigation(false);
+        Label->SetCastShadow(false);
+        Label->SetRelativeLocationAndRotation(P+FVector(0,Front*3.1,1.3),FRotator(0,Front*90,0));
+        Label->SetHorizontalAlignment(EHorizTextAligment::EHTA_Center);
+        Label->SetVerticalAlignment(EVerticalTextAligment::EVRTA_TextCenter);
+        Label->SetWorldSize(3.6f);
+        RelayLabels.Add(Label);
+        Label->RegisterComponent();
+    }
+    // Cordon on the cot and a third setting on the lunch shelf are
+    // independent changes. Visibility follows the saved choices.
+    for(int I=0;I<2;++I)
+        Tower->Seal[I]=Part(PlateMesh,FVector(-3335,-2673-I,996),FVector(218,.48,5.3),
+            FLinearColor(.83f,.047f,.02f),I?-8.:8.);
+    Tower->Place[0]=Part(DishMesh,FVector(-3430,121,1451.3),FVector(27,27,1.5),FLinearColor(.76f,.65f,.48f));
+    Tower->Place[1]=Part(DishMesh,FVector(-3430,121,1452.1),FVector(22,22,.44),FLinearColor(.37f,.51f,.49f));
+}
+
+void AGannetVisitor::RefreshRelays()
+{
+    auto& D=Tower->Duty;
+    if(!Sunday73::Restore(History,History.Len(),D))D={};
+    for(int I=0;I<3;++I){
+        const bool Off=(I==0&&D.Frozen())||D.Closed()||(I==1&&D.Decision==Sunday73::Pick::Cover);
+        const bool Paid=D.Decision==Sunday73::Pick::Share||(I==0&&D.Decision==Sunday73::Pick::Private);
+        const auto Tint=Off?FColor(255,99,61):Paid?FColor(102,255,168):
+            D.Active?FColor(255,211,116):FColor(95,160,170);
+        RelayLabels[I]->SetText(FText::FromString(Sunday73::Label(D,I)));
+        RelayLabels[I]->SetTextRenderColor(Tint);
+        RelayLights[I]->SetLightColor(FLinearColor::FromSRGBColor(Tint));
+    }
+    for(auto* Item:Tower->Seal)if(Item)Item->SetVisibility(D.Closed());
+    for(auto* Item:Tower->Place)if(Item)Item->SetVisibility(D.ExtraPlace());
+    SignalRelays();
+}
+
+void AGannetVisitor::SignalRelays()
+{
+    const auto& D=Tower->Duty;
+    for(int I=0;I<3;++I){
+        const double Pulse=Sunday73::Signal(D,I,Elapsed);
+        const float Power=D.Active?float(82+168*Pulse):8.f;
+        RelayLights[I]->SetIntensity(Power);
+        if(auto* Flag=Tower->Flag[I]){
+            const double Rest=D.Closed()||(I==0&&D.Frozen())?-14.:D.Filed?5.:-5.;
+            const FVector Here=Plates[I]+FVector((I?1.:-1.)*(Rest+9*Pulse),I?-3.2:3.2,-4);
+            if(!Flag->GetRelativeLocation().Equals(Here,.005))Flag->SetRelativeLocation(Here);
+        }
+    }
+}
+
+void AGannetVisitor::InspectSunday(int32 Room)
+{
+    Tower->Guide={};
+    Tower->Review.Visit(Room);
+    bOpen=true;bHide=false;
+    Aim();
 }
 
 void AGannetVisitor::MoveTowers()
@@ -295,6 +451,9 @@ void AGannetVisitor::RestoreFooting()
     bDriving=bFront=bToDoor=false;
     Tower->Guide={};
     Tower->Lift={};
+    Tower->Lift.NellPresent=Tower->HasNell;
+    Tower->Review={};
+    RefreshRelays();
     Tower->TapeTime={};
     const auto& Line=GannetService::Lines[Index];
     const int Last=Line.Trip>=20?1:GannetService::LastBay(History,History.Len());
@@ -347,7 +506,8 @@ void AGannetVisitor::Door()
 void AGannetVisitor::ResumeCase()
 {
     FString File;
-    FString Path=CasePath(),Prefix=TEXT("EL72/");
+    FCaseFiles Files;
+    FString Path=CaseJournal73::ReadPath(Files,CasePath(),LastCasePath()),Prefix=TEXT("EL72/");
     if(!FPaths::FileExists(Path)){
         Path=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Tenant70.case"));Prefix=TEXT("EL70/");
     }
@@ -374,7 +534,7 @@ void AGannetVisitor::ResumeCase()
     Index=Recovered;
     History=File;
     RestoreFooting();
-    Message=TEXT("Resumed your last decision");
+    Message=Path==LastCasePath()?TEXT("Recovered the previous decision from backup."):TEXT("Resumed your last decision");
     Hold=4;
 }
 
@@ -382,7 +542,9 @@ void AGannetVisitor::WriteCase()
 {
     if(bProtect)return;
     const FString Contents=FString(TEXT("EL72/"))+History;
-    if(!FFileHelper::SaveStringToFile(Contents,*CasePath(),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM)){
+    FCaseFiles Files;
+    const FString Pending=CasePath()+TEXT(".")+FGuid::NewGuid().ToString(EGuidFormats::Digits)+TEXT(".stage");
+    if(!CaseJournal73::Commit(Files,CasePath(),LastCasePath(),Pending,Contents)){
         Message=TEXT("Could not write to Saved. Progress is in memory.");
         Hold=6;
     }
@@ -441,6 +603,15 @@ void AGannetVisitor::Aim()
         Eye->SetWorldLocationAndRotation(At,(AimPoint-At).Rotation());
         return;
     }
+    if(bOpen&&(Tower->Review.Reading>=0||(Line.Count&&Line.Trip>=36&&Line.Trip<=38))){
+        const int Room=Tower->Review.Reading>=0?Tower->Review.Reading:Line.Trip-36;
+        const bool Speaker=Line.Count&&FString(Line.Speaker).StartsWith(TEXT("Nell"));
+        const auto& View=Sunday73::Shots[Sunday73::Shot(Room,Speaker,Tower->HasNell)];
+        At=FVector(View.X,View.Y,View.Z);
+        Eye->SetFieldOfView(float(View.Fov));
+        Eye->SetWorldLocationAndRotation(At,(FVector(View.A,View.B,View.C)-At).Rotation());
+        return;
+    }
     if(bOpen && Line.Count){
         // The local version receives off-site interviews over the shop line.
         if(Line.Trip>=30){
@@ -448,11 +619,7 @@ void AGannetVisitor::Aim()
             const int Sign=Line.Y<-1250?-1:1;
             At=FVector(Line.X,Line.Y,Base+155);
             FVector Subject(Line.X-33*Sign,Line.Y-143*Sign,Base+98);
-            if(Line.Trip>=36){
-                const double Prop=Line.Trip==37?64.:98.;
-                At=FVector(Line.X+12*Sign,Line.Y+19*Sign,Base+138);
-                Subject=FVector(Line.X-24*Sign,Line.Y-132*Sign,Base+Prop);
-            }else if(Line.Trip==30){
+            if(Line.Trip==30){
                 At=FVector(-3343,354,Base+155);
                 Subject=FVector(-3363,510,Base+148);
             }else if(Line.Trip==31){
@@ -574,6 +741,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     auto& Clock=Tower->TapeTime;
     Lift72::Tick(Lift,Dt);
     MoveTowers();
+    if(Tower->Duty.Active)SignalRelays();
     if(Lift.Riding||bConfirm)Aim();
     if(bOpen&&GannetService::Lines[Index].Voice<0&&Clock.Playing){
         Clock.Tick(DeltaSeconds);
@@ -617,7 +785,11 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     }
     const auto& Line=GannetService::Lines[Index];
     if(bOpen){
-        if(Press(EKeys::Tab)){bOpen=false;Tape->Stop();Aim();return;}
+        if(Press(EKeys::Tab)||(Tower->Review.Reading>=0&&Press(EKeys::E))){
+            Tower->Review.Leave();
+            bOpen=false;Tape->Stop();Aim();return;
+        }
+        if(Tower->Review.Reading>=0)return;
         if(Press(EKeys::M)){Speak(true);return;}
         if(bHide)return;
         if(Line.Voice<0){
@@ -636,6 +808,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             History.AppendChar(TCHAR(48+Key));Index=To;
             const auto& Next=GannetService::Lines[To];
             bOpen=Next.Count==0 || (Line.X==Next.X&&Line.Y==Next.Y&&Line.Trip==Next.Trip);
+            if(Next.Trip>=36)RefreshRelays();
             WriteCase();Aim();Speak();
         }
         return;
@@ -664,7 +837,11 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             return;
         }
     }
-    if((Press(EKeys::E)||Guide)&&Ready){
+    const bool Review=Tower->Duty.Filed;
+    const int Local=Review?Sunday73::Near(P,Lift.Level,Lift.Riding!=0,bDriving):-1;
+    if(Local>=0&&Press(EKeys::E)){InspectSunday(Local);return;}
+    if(((Press(EKeys::E)||Guide)&&!Review&&Ready)||
+       (Review&&(Press(EKeys::N)||Press(EKeys::E))&&!Lift.Riding)){
         Tower->Guide={};bOpen=true;bHide=false;Aim();Speak();return;
     }
     if(bDriving){
@@ -688,11 +865,13 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         Aim();return;
     }
     if(Down(EKeys::W)||Down(EKeys::S)||Down(EKeys::A)||Down(EKeys::D))Tower->Guide={};
-    if(Guide&&Line.Count){
+    if(Guide&&(Line.Count||Review)){
         if(Dest>=0){Door();return;}
-        const auto Goal=GannetService::Waypoint(Index,Hire,false,P);
+        const auto& Visit=Sunday73::Stops[Tower->Review.Next];
+        const auto Goal=Review?Visit.Feet:GannetService::Waypoint(Index,Hire,false,P);
+        const int Floor=Review?Visit.Level:GannetService::Deck(Line.Trip);
         bToDoor=false;
-        if(!Lift72::Plan(Route,Lift,P,Goal,GannetService::Deck(Line.Trip),Hire)){
+        if(!Lift72::Plan(Route,Lift,P,Goal,Floor,Hire)){
             Message=TEXT("Step into the aisle and try again.");Hold=3;
         }
     }
@@ -711,7 +890,10 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Result<0){Message=TEXT("Route interrupted. Press G to try again.");Hold=3;}
         else if(Result>0){
             if(bToDoor){bToDoor=false;Door();return;}
-            if(GannetService::CanSpeak(Index,Hire,false,Here,Lift.Level)){
+            if(Review){
+                const int Visit=Sunday73::Near(Here,Lift.Level,Lift.Riding!=0,false);
+                if(Visit==Tower->Review.Next)InspectSunday(Visit);
+            }else if(GannetService::CanSpeak(Index,Hire,false,Here,Lift.Level)){
                 bOpen=true;bHide=false;Speak();
             }
         }
@@ -774,7 +956,7 @@ void AGannetOverlay::DrawHUD()
     Put(50,66,GannetService::Lines[V->Index].Trip>=36?TEXT("Half a Sunday"):GannetService::Lines[V->Index].Trip>=30?TEXT("The Window Seat"):GannetService::Lines[V->Index].Trip>=20?TEXT("The Quiet Tenant"):GannetService::Lines[V->Index].Trip>=0?TEXT("One More Green"):GannetService::Lines[V->Index].bPearl?TEXT("Borrowed Sleeves"):TEXT("The Thirteenth Place"),Ink,1.33f);
     if(!V->bReady){
         Panel(32,137,760,102);
-        Put(48,154,TEXT("Missing assets. Run import_beacon72.py in Unreal Editor."),Gold);
+        Put(48,154,TEXT("Missing assets. Run import_sunday73.py in Unreal Editor."),Gold);
         Put(48,190,TEXT("Check the mesh imports and start Play again."),Ink);
         return;
     }
@@ -784,6 +966,18 @@ void AGannetOverlay::DrawHUD()
         Panel(W/2-310,H/2-60,620,120);
         Put(W/2-283,H/2-34,V->bSunday?TEXT("Replace case with the lunch hall preset?"):V->bBeacon?TEXT("Replace case with the Beacon Radio preset?"):V->bSteps?TEXT("Replace case with the repair shop preset?"):V->bNight?TEXT("Replace case with the night hire preset?"):V->bSkip?TEXT("Replace case with the Pearl preset?"):TEXT("Replace your case and begin again?"),Gold,1.2f);
         Put(W/2-283,H/2+8,TEXT("Y    Confirm           N    Keep my case"),Ink);
+    }else if(V->bOpen&&V->Tower->Review.Reading>=0){
+        const int Room=V->Tower->Review.Reading;
+        const auto& Duty=V->Tower->Duty;
+        const auto& Trace=Sunday73::Observation(Duty,Room);
+        const float X=W-600,Y=H-389;
+        Panel(X,Y,568,361);
+        Put(X+25,Y+21,Sunday73::Stops[Room].Name,Gold);
+        Put(X+25,Y+58,Trace.Readout,Ice,1.25f);
+        const float End=Flow(X+25,Y+108,507,Trace.Detail,Ink);
+        if(Room==0&&Duty.ExtraPlace())Flow(X+25,End+14,507,
+            TEXT("An extra saucer has appeared by the two plates. Nobody has asked you to move it."),Ice);
+        Put(X+25,Y+315,TEXT("E   Step away     /     G   Guide after leaving"),Gold);
     }else if(V->bOpen){
         if(L.Voice<0){
             const auto& Clock=V->Tower->TapeTime;
@@ -820,7 +1014,9 @@ void AGannetOverlay::DrawHUD()
         const TCHAR* Dir=FMath::Abs(Turn)<16?TEXT("Ahead"):Turn>0?TEXT("Right"):TEXT("Left");
         const int Dest=GannetService::Destination(L,D);
         Panel(32,H-134,826,104);
-        Put(52,H-120,L.Mark,Ink,1.12f);
+        const bool Review=V->Tower->Duty.Filed;
+        const int Local=Review?Sunday73::Near(P,Lift.Level,Lift.Riding!=0,V->bDriving):-1;
+        Put(52,H-120,Review?Sunday73::Stops[V->Tower->Review.Next].Name:L.Mark,Ink,1.12f);
         if(!V->bDriving&&(Lift.Level||Lift.Riding||FMath::Abs(P.X+3000)<780)){
             const int Bank=Lift72::Near(P);
             const int Side=Lift.Riding?Lift.Riding:Bank?Bank:Lift72::Bank(P);
@@ -839,6 +1035,8 @@ void AGannetOverlay::DrawHUD()
             Put(W-430,113,Tip,Ice);
         }
         const FString Prompt=V->Tower->Guide.Active?TEXT("Walking   /   G or WASD to stop"):
+            Local>=0?TEXT("E   Inspect here      G   Next room      N   Notes"):
+            Review&&!V->bDriving?TEXT("G   Visit this room      N   Notes"):
             !L.Count?TEXT("E   Read your notes"):
             !Lift.Riding&&GannetService::CanSpeak(V->Index,D,V->bDriving,P,Lift.Level)?TEXT("E   Interact"):
             D.Target>=0?TEXT("Following the lane   /   G to take over"):

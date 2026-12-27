@@ -13,6 +13,7 @@ class UCameraComponent;
 class UPointLightComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
+class UTextRenderComponent;
 
 UCLASS()
 class GANNET_API AGannetMode : public AGameModeBase
@@ -68,6 +69,14 @@ private:
     TSharedPtr<FBeaconRuntime> Tower;
     bool BuildTowers();
     void MoveTowers();
+    UPROPERTY() TObjectPtr<UStaticMesh> PlateMesh;
+    UPROPERTY() TObjectPtr<UStaticMesh> DishMesh;
+    UPROPERTY() TArray<TObjectPtr<UTextRenderComponent>> RelayLabels;
+    UPROPERTY() TArray<TObjectPtr<UPointLightComponent>> RelayLights;
+    void BuildRelays();
+    void RefreshRelays();
+    void SignalRelays();
+    void InspectSunday(int32 Room);
     void Monitor();
     bool bBeacon=false,bSunday=false;
     FString History;

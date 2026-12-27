@@ -1,12 +1,12 @@
-# The Ebb Line | Beacon Radio · V72
+# The Ebb Line | Half a Sunday · V73
 
 Unreal Engine 5.4 C++ investigation project. Five connected cases and an optional sixth take place along 210 metres of Bell Road. The bakery, laundry and shoe shop share the street with two working tower lobbies, six furnished upper rooms and the East Span. The remaining facades are scenery. The browser edition is a separate game build.
 
 ## Start on Windows
 
-1. Extract the whole V72 source kit to a new directory such as `E:\TheEbbLine\Source72`. Go into Gannet67. Keep the asset folders in place, including DevArt71 in the parent directory. The source-only Git branch excludes exported binaries.
+1. Extract the whole V73 source kit to a new directory such as `E:\TheEbbLine\Source73`. Go into Gannet67. Keep the asset folders in place, including Nell in this folder and DevArt71 in the parent directory. The source-only Git branch excludes exported binaries.
 2. Use a Windows installation of UE 5.4 and Visual Studio 2022 with Game development with C++, the Windows SDK and the UE-compatible MSVC toolchain. Close other copies of this project. Run `BuildEditor.bat`. For a custom engine location run `BuildEditor.bat "E:\Epic Games\UE_5.4"`. Give the build and shaders time to finish.
-3. The Entry map starts empty. Choose **Tools → Execute Python Script**, select `import_beacon72.py` and inspect the Output Log. A clean run should report **32 meshes created** along with seven Beacon audio files, eight workshop recordings and two earlier lesson clips. The script validates local input and keeps existing assets. Check any unexpected skips. On a partial import failure the script leaves previous work in place. Try a fresh extraction after resolving the error.
+3. The Entry map starts empty. Choose **Tools → Execute Python Script**, select `import_sunday73.py` and inspect the Output Log. A clean run should report **33 meshes created** along with seven Beacon audio files, eight workshop recordings and two earlier lesson clips. The script validates local input and keeps existing assets. Check any unexpected skips. On a partial import failure the script leaves previous work in place. Try a fresh extraction after resolving the error.
 4. Choose **Play** and click the viewport. The pawn loads the shops, cast, street, signals, car and lights at runtime. Test with a disposable case. **O then Y** starts at the tower entrance. **I then Y** opens the optional lunch hall case. These shortcuts replace native progress. For the whole sequence begin at Gannet. At each stop, G can guide or interact. Reply with the number beside a line.
 
 This archive contains source and assets. It requires a local editor build. Live Unreal import, compilation and playback still need testing on Windows.
@@ -25,7 +25,8 @@ This archive contains source and assets. It requires a local editor build. Live 
 | E | Talk, inspect, advance a single reply or read closing notes |
 | 1 to 5 | Select the numbered reply |
 | M | Replay the current recorded line in the car or the workshop |
-| Tab | Leave a conversation without advancing |
+| Tab | Leave a conversation without advancing or put down the case notes |
+| G, E, N after filing Sunday | Follow a room lead, inspect a nearby station or read the notes |
 | Z | Switch window light and tyre grip between wet night and dry morning |
 | H | Hide or show the display |
 | B | On foot with the car parked at Gannet, start the 90-second camera test. Press again to cancel |
@@ -38,11 +39,11 @@ This archive contains source and assets. It requires a local editor build. Live 
 
 The native story starts with the browser bakery preset. Interviews outside the street arrive by telephone. June meets you in the laundry here, and in the lunch hall in the browser. The two driving-lesson channels, eight workshop lines and seven Beacon clips carry English audio. Other dialogue, including the three intercom roles in Half a Sunday, is text-only.
 
-The shop includes a counter, a wall of shoe cabinets and two inspection stations. The actors, boot and key use fixed poses in this native scene. The browser version drives the web rigs and changes the props during play.
+The shop includes a counter, a wall of shoe cabinets and two inspection stations. The actors, boot and key use fixed poses in this native scene. Nell is a static mesh here. Her expression and offer controls are preserved in the Blender and GLB files. The browser version drives the web rigs and changes the props during play.
 
 The car uses separate spinning wheel assemblies, front steering, brake lights, scripted suspension and a kinematic steering model. The road has fixed limits. Assistance requires a marked berth, aligned within 2 degrees, 32 cm along the road and 24 cm across. T recovers if you miss a berth. Native people and signal geometry are static. Use the browser for moving evidence, live traffic, weather particles and the aircraft.
 
-Each choice saves an ordered list of replies in `Saved/Beacon72.case`. Returning starts on foot near the last confirmed berth or outside the shop during The Quiet Tenant. The two tower cases resume at the entrance or a safe landing near the active lead. At first launch without a new save the project can read `Saved/Tenant70.case`, `Saved/Night69.case` or `Saved/Crossing68.case` from the same directory. It never writes to the older file. An unreadable file is protected until an explicit restart. Browser JSON uses a separate format.
+Each choice saves an ordered list of replies in `Saved/Beacon72.case`. A new write is staged and read back before the preceding save moves to `Beacon72.case.previous`. Recovery reads that copy when the primary file is missing. Keep both files together. Returning starts on foot near the last confirmed berth or outside the shop during The Quiet Tenant. The two tower cases resume at the entrance or a safe landing near the active lead. At first launch without a new save the project can read `Saved/Tenant70.case`, `Saved/Night69.case` or `Saved/Crossing68.case` from the same directory. It never writes to the older file. An unreadable file is protected until an explicit restart. Browser JSON uses a separate format.
 
 ## Tower playtest
 
@@ -50,9 +51,11 @@ From the north lobby at the west end of the central block, walk into the cabin a
 
 At the conclusion of The Window Seat, take the lunch hall call to play Half a Sunday. The earlier inquiry affects the opening and available help. Two investigation orders lead to different conversations at the cot and upright. Test an alternative route on a disposable save, preserving the original.
 
+After filing the Sunday case, press Tab to explore. G leads through the three changed rooms, E examines a station and N recalls the notes. Look for the lamp, switch and label responses. The browser edition continues into Two Towels. That follow-up has yet to be ported to this native build.
+
 ## Repeatable 1440p test
 
-1. Build and import all 32 meshes. After saving, close the editor. Run `Run1440.bat` or supply the engine directory as above. This launches the editor binary in game mode. The launcher requests a 2560 × 1440 window with 100% render scale, no dynamic resolution, an uncapped frame rate and VSync off. Verify the actual resolution and settings on the machine. Use the same car, lighting, driver, screen mode and quality settings each time. Keep the window focused.
+1. Build and import all 33 meshes. After saving, close the editor. Run `Run1440.bat` or supply the engine directory as above. This launches the editor binary in game mode. The launcher requests a 2560 × 1440 window with 100% render scale, no dynamic resolution, an uncapped frame rate and VSync off. Verify the actual resolution and settings on the machine. Use the same car, lighting, driver, screen mode and quality settings each time. Keep the window focused.
 2. Wait for shader work to settle. With the car at Gannet and the player on foot press **B** once. The HUD clears for three matching 30-second passes from Inez past the counter, through the bakery door, around the parked car and across the street to the laundry rail and the ticket slot. The camera returns to the same walking position without changing any choices. **B** cancels an active run without writing it.
 3. After the completion notice, use Python 3.10+ in this folder. `py -3 report67.py` reads the newest session under `Saved/GannetPass`. For a specific run use `py -3 report67.py "Saved/GannetPass/<id>"`. Add `--json` for every hitch. The three CSV files are written after the last pass, keeping disk writes outside the measured route.
 
@@ -75,6 +78,9 @@ g++ -std=c++17 -O2 Beacon72_test.cpp -o cases72
 ./cases72
 g++ -std=c++17 -O2 Recorder72_test.cpp -o deck72
 ./deck72
+g++ -std=c++17 -O2 Sunday73_test.cpp -o sunday73
+./sunday73
+python -B import_sunday73_test.py .
 python -B import_beacon72_test.py .
 python -B import_steps70_test.py .
 python -B import_tenant70_test.py
@@ -86,4 +92,4 @@ python -B import_gannet67_test.py Stage
 python -B report67_test.py
 ```
 
-The V72 suites verify 169 directed room journeys, lift safety, the recorder clock and all 3,855 reachable story nodes. The earlier suites use the frozen V70 graph. The checks restore the shared reply graph at every reachable node, exercise all 368 night-hire response sequences from the preset, replay 456 workshop histories, validate 342 walking routes and evaluate camera clearance at 10 ms intervals. The road tests read actual exported geometry. Python tests use simulated editor calls. The timing tests use synthetic data. These checks run independently of the Unreal Editor.
+The Sunday checks exercise 3,072 histories, 18 room observations, 27 camera sightlines, staged writes and recovery. The V72 suites verify 169 directed room journeys, lift safety, the recorder clock and all 3,855 reachable story nodes. The earlier suites use the frozen V70 graph. The checks restore the shared reply graph at every reachable node, exercise all 368 night-hire response sequences from the preset, replay 456 workshop histories, validate 342 walking routes and evaluate camera clearance at 10 ms intervals. The road tests read actual exported geometry. Python tests use simulated editor calls. The timing tests use synthetic data. These checks run independently of the Unreal Editor.

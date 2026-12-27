@@ -1,0 +1,344 @@
+"""Build the editable Nell Archer portrait, FBX and GLB.
+Blender 4.3, using the geometry from nell73_export.mjs.
+blender -b -P nell73_blender.py -- /tmp/Deck73 --preview
+"""
+from array import array
+from pathlib import Path
+import json
+import struct
+import sys
+
+import bpy
+from mathutils import Vector
+
+
+args = sys.argv[sys.argv.index('--') + 1:]
+base = Path(args[0]).resolve()
+label_name = 'Nell'
+name = 'SM_Nell_Archer'
+out = base / label_name
+
+
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.unit_settings.system = 'METRIC'
+    return bpy.context.scene
+
+
+def setup_material(key, spec):
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    tree = m.node_tree
+    nodes = tree.nodes
+    link = tree.links.new
+    vertex = nodes.new('ShaderNodeVertexColor')
+    vertex.layer_name = 'Paint'
+    vertex.location = (-840, 320)
+    color = vertex.outputs['Color']
+    p = nodes.get('Principled BSDF')
+    p.inputs['Metallic'].default_value = spec['metal']
+    p.inputs['Roughness'].default_value = spec['rough']
+    p.inputs['Coat Weight'].default_value = spec['clear']
+    p.inputs['Alpha'].default_value = spec['opacity']
+    m.use_backface_culling = not spec['double_sided']
+    if spec['opacity'] < 1:
+        m.surface_render_method = 'BLENDED'
+    if spec['texture']:
+        tex = nodes.new('ShaderNodeTexImage')
+        tex.name = 'PaintMap'
+        tex.extension = 'REPEAT' if spec['repeat'] else 'EXTEND'
+        tex.location = (-840, 100)
+        img = bpy.data.images.load(str(out / spec['texture']), check_existing=True)
+        img.colorspace_settings.name = 'sRGB'
+        if not img.packed_file:
+            img.pack()
+        tex.image = img
+        if spec['alpha']:
+            link(tex.outputs['Alpha'], p.inputs['Alpha'])
+        multiply = nodes.new('ShaderNodeMixRGB')
+        multiply.location = (-450, 220)
+        multiply.blend_type = 'MULTIPLY'
+        multiply.inputs[0].default_value = 1
+        link(color, multiply.inputs[1])
+        link(tex.outputs['Color'], multiply.inputs[2])
+        color = multiply.outputs[0]
+        if spec.get('bump'):
+            bump = nodes.new('ShaderNodeBump')
+            bump.location = (-410, -130)
+            bump.inputs['Strength'].default_value = .26
+            bump.inputs['Distance'].default_value = min(abs(spec['bump']), .001)
+            link(tex.outputs['Color'], bump.inputs['Height'])
+            link(bump.outputs['Normal'], p.inputs['Normal'])
+    link(color, p.inputs['Base Color'])
+    if spec['light']:
+        link(color, p.inputs['Emission Color'])
+        p.inputs['Emission Strength'].default_value = spec['power']
+    return m
+
+
+def mesh(r):
+    m = bpy.data.meshes.new(r['name'])
+    ix = r['tri']
+    m.from_pydata(r['xyz'], [], list(zip(ix[::3], ix[1::3], ix[2::3])))
+    m.update()
+    assert not m.validate(verbose=True), 'Invalid geometry in ' + m.name
+    assert len(m.vertices) == len(r['n']) == len(r['uv']) == len(r['clr'])
+    m.materials.append(palette[r['mat']])
+    paint = m.color_attributes.new(name='Paint', type='FLOAT_COLOR', domain='POINT')
+    paint.data.foreach_set('color', array('f', (s for c in r['clr'] for s in (*c, 1.0))))
+    coords = m.uv_layers.new(name='UVMap')
+    coords.data.foreach_set('uv', array('f', (v for i in ix for v in r['uv'][i])))
+    m.polygons.foreach_set('use_smooth', [True] * len(m.polygons))
+    m.normals_split_custom_set_from_vertices(r['n'])
+    o = bpy.data.objects.new(r['name'], m)
+    scene.collection.objects.link(o)
+    if r.get('shapes'):
+        o.shape_key_add(name='Basis', from_mix=False)
+        for key, values in r['shapes'].items():
+            assert len(values) == len(m.vertices)
+            shape = o.shape_key_add(name=key, from_mix=False)
+            shape.data.foreach_set('co', array('f', (c for xyz in values for c in xyz)))
+            driver = shape.driver_add('value').driver
+            driver.type = 'AVERAGE'
+            var = driver.variables.new()
+            var.type = 'SINGLE_PROP'
+            var.targets[0].id = performance
+            var.targets[0].data_path = f'["{key}"]'
+    return o
+
+
+def control():
+    # A single set of sliders drives each part. The GLB retains the
+    # per-piece morph targets only, the FBX is a single static mesh.
+    ob = bpy.data.objects.new("Performance", None)
+    ob.empty_display_size = .07
+    scene.collection.objects.link(ob)
+    for key in src['meta']['shape_keys']:
+        ob[key] = 0.0
+        ob.id_properties_ui(key).update(min=0.0, max=1.0, description=f'Nell Archer / {key}')
+    return ob
+
+
+def bounds(parts):
+    points = [o.matrix_world @ Vector(v) for o in parts for v in o.bound_box]
+    return [[round(op(v[j] for v in points), 5) for j in range(3)] for op in (min, max)]
+
+
+def world(x, y, z):
+    return Vector((x - origin[0], origin[2] - z, y - origin[1]))
+
+
+def direction(o, at, target):
+    o.location = world(*at)
+    o.rotation_euler = (world(*target) - o.location).to_track_quat('-Z', 'Y').to_euler()
+    scene.collection.objects.link(o)
+
+
+def camera(title, at, target, lens):
+    data = bpy.data.cameras.new(title)
+    data.lens = lens
+    data.clip_start = .025
+    obj = bpy.data.objects.new(title, data)
+    direction(obj, at, target)
+    return obj
+
+
+def area(title, at, target, size, power, rgb):
+    data = bpy.data.lights.new(title, 'AREA')
+    data.shape = 'DISK'
+    data.size = size
+    data.energy = power
+    data.color = rgb
+    direction(bpy.data.objects.new(title, data), at, target)
+
+
+def studio():
+    scene.world = bpy.data.worlds.new('Exchange / Last orders')
+    scene.world.use_nodes = True
+    bg = scene.world.node_tree.nodes.get('Background')
+    bg.inputs['Color'].default_value = (.024, .064, .114, 1)
+    bg.inputs['Strength'].default_value = .32
+    scene.render.engine = 'CYCLES'
+    scene.cycles.samples = 96
+    scene.cycles.max_bounces = 5
+    scene.cycles.transparent_max_bounces = 10
+    scene.cycles.use_denoising = False
+    scene.cycles.sample_clamp_indirect = 2.4
+    scene.cycles.sample_clamp_direct = 12.0
+    scene.render.resolution_x, scene.render.resolution_y = 1280, 1600
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = 'PNG'
+    scene.render.filepath = f'//{label_name}_Still.png'
+    scene.view_settings.view_transform = 'AgX'
+    eye = src['meta']['eye_height_m']
+    side = -1
+    target = (0, eye-.11, .04)
+    area('Work lamp', (side*.84, eye+.48, 1.1), target, .84, 53, (1, .69, .44))
+    area('Window', (-side*1.35, eye+.2, .84), target, 1.25, 31, (.29, .68, 1))
+    area('Street rim', (-side*.53, eye+.23, -.66), target, .43, 42, (.34, .82, 1))
+    area('Low bounce', (side*.52, .35, 1.3), (0, .62, 0), .9, 14, (1, .58, .34))
+    area('Catchlight', (.05, eye+.32, 1.28), target, .26, 4, (1, .96, .81))
+    return {
+        'Portrait': camera('01 / ' + label_name, (side*.17, eye+.04, 1.28), target, 75),
+        'Wardrobe': camera('02 / Work clothes', (-side*.71, 1.08, 3.21), (0, .87, 0), 55),
+    }
+def set_view(cam):
+    scene.camera = cam
+    for screen in bpy.data.screens:
+        for editor in screen.areas:
+            if editor.type == 'VIEW_3D':
+                view = editor.spaces.active
+                view.overlay.show_overlays = False
+                view.shading.color_type = 'VERTEX'
+                view.region_3d.view_perspective = 'CAMERA'
+
+
+
+def render_preview(cameras):
+    folder = out
+    folder.mkdir(exist_ok=True)
+    draft = '--draft' in args
+    scene.render.resolution_percentage = 28 if draft else 66
+    scene.cycles.samples = 4 if draft else 20
+    scene.cycles.max_bounces = 3
+    # A small bilateral filter uses the unlit colour pass to preserve
+    # type outlines. This also works on CPU builds without OIDN.
+    scene.use_nodes = True
+    scene.view_layers[0].use_pass_diffuse_color = True
+    tree = scene.node_tree
+    source = tree.nodes.get('Render Layers')
+    output = tree.nodes.get('Composite')
+    output.location = (520, 200)
+    denoise = tree.nodes.new('CompositorNodeBilateralblur')
+    denoise.location = (10, 200)
+    denoise.sigma_color = .016
+    denoise.sigma_space = 1.15
+    tree.links.new(source.outputs['Image'], denoise.inputs['Image'])
+    tree.links.new(source.outputs['DiffCol'], denoise.inputs['Determinator'])
+    tree.links.new(denoise.outputs['Image'], output.inputs['Image'])
+    for label, cam in cameras.items():
+        scene.camera = cam
+        scene.render.filepath = str(folder / f'{label_name}_{label}.png')
+        bpy.ops.render.render(write_still=True)
+
+
+def check_geometry(extension):
+    reset()
+    filename = str(path.with_suffix('.' + extension))
+    if extension == 'glb':
+        bpy.ops.import_scene.gltf(filepath=filename)
+    else:
+        bpy.ops.import_scene.fbx(filepath=filename, use_anim=False, colors_type='SRGB')
+    objects = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    assert objects and (extension == 'glb' or len(objects) == 1)
+    if extension == 'glb':
+        assert {k.name for o in objects if o.data.shape_keys for k in o.data.shape_keys.key_blocks[1:]} == set(src['meta']['shape_keys'])
+    count = sum(len(o.data.polygons) for o in objects)
+    assert count == triangles, (extension, count, triangles)
+    assert all(o.data.color_attributes and o.data.uv_layers for o in objects), extension
+    assert {m.name for o in objects for m in o.data.materials} == set(materials), extension
+    assert all(abs(x - y) < .002 for a, b in zip(bbox, bounds(objects)) for x, y in zip(a, b)), bounds(objects)
+    print(name, 'ROUND TRIP', extension, count, 'triangles', len(materials), 'slots', bounds(objects))
+
+
+src = json.loads((base / (label_name + '.json')).read_text())
+assert src['model'] == name and src['label'] == label_name
+path = out / name
+origin = src['origin']
+materials = src['mats']
+scene = reset()
+palette = {key: setup_material(key, params) for key, params in materials.items()}
+performance = control()
+objects = [mesh(r) for r in src['rows']]
+cameras = studio()
+set_view(next(iter(cameras.values())))
+bpy.context.view_layer.update()
+bbox = bounds(objects)
+dims = [round(b - a, 4) for a, b in zip(*bbox)]
+assert .54 < dims[0] < .69 and .29 < dims[1] < .45 and 1.651 < dims[2] < 1.711, bbox
+assert abs(bbox[0][2]) < .001 and bbox[1][2] > src['meta']['eye_height_m'], bbox
+triangles = sum(len(o.data.polygons) for o in objects)
+bpy.context.preferences.filepaths.save_version = 0
+bpy.ops.object.select_all(action='DESELECT')
+bpy.ops.wm.save_as_mainfile(filepath=str(path.with_suffix('.blend')), compress=True)
+
+# Check each custom property drives the corresponding targets. Drivers
+# stay in the saved project and are detached from the export-only copy.
+checked = []
+for key in src['meta']['shape_keys']:
+    performance[key] = .74
+    performance.update_tag()
+    bpy.context.view_layer.update()
+    driven = [o.data.shape_keys.key_blocks[key] for o in objects if o.data.shape_keys and
+              key in o.data.shape_keys.key_blocks]
+    assert driven and all(abs(d.value-.74)<.00001 for d in driven), (key, [d.value for d in driven])
+    performance[key] = 0.0
+    performance.update_tag()
+    bpy.context.view_layer.update()
+    assert all(abs(d.value)<.00001 for d in driven)
+    checked.extend(driven)
+for d in checked:
+    d.driver_remove('value')
+print('Checked all four performance controls')
+# glTF multiplies COLOR_0 by the base map automatically. Strip Blender's
+# explicit multiply for export and keep the untouched nodes in the blend.
+for key, m in palette.items():
+    tree = m.node_tree
+    p = tree.nodes.get('Principled BSDF')
+    tex = tree.nodes.get('PaintMap')
+    if tex:
+        # A scalar height texture is not a tangent-space normal. Some
+        # exporters silently reinterpret grayscale heights as RGB normals.
+        for item in tuple(p.inputs['Normal'].links):
+            tree.links.remove(item)
+        tree.links.new(tex.outputs['Color'], p.inputs['Base Color'])
+        if materials[key]['light']:
+            tree.links.new(tex.outputs['Color'], p.inputs['Emission Color'])
+    elif materials[key]['light']:
+        # glTF does not define a vertex-coloured emissive attribute.
+        # Avoid a constant white emissive wash on painted lamp geometry.
+        p.inputs['Emission Strength'].default_value = 0
+for o in objects:
+    o.select_set(True)
+bpy.context.view_layer.objects.active = objects[0]
+bpy.ops.export_scene.gltf(filepath=str(path.with_suffix('.glb')), export_format='GLB', use_selection=True,
+                          export_vertex_color='ACTIVE', export_all_vertex_colors=True, export_animations=False, export_morph=True)
+with path.with_suffix('.glb').open('rb') as f:
+    f.seek(12)
+    size, kind = struct.unpack('<I4s', f.read(8))
+    assert kind == b'JSON'
+    doc = json.loads(f.read(size))
+for entry in doc['materials']:
+    spec = materials[entry['name']]
+    assert 'normalTexture' not in entry, entry
+    if spec['texture']:
+        assert entry['pbrMetallicRoughness']['baseColorTexture'], entry
+    if spec['alpha'] or spec['opacity'] < 1:
+        assert entry.get('alphaMode') in ('MASK', 'BLEND'), entry
+assert all('COLOR_0' in p['attributes'] for m in doc['meshes'] for p in m['primitives'])
+assert set(src['meta']['shape_keys']) == {key for m in doc['meshes'] for key in m.get('extras', {}).get('targetNames', [])}
+for o in objects:
+    if o.data.shape_keys:
+        o.shape_key_clear()
+bpy.ops.object.join()
+merged = bpy.context.active_object
+merged.name = merged.data.name = name
+assert merged.data.color_attributes.get('Paint')
+assert len(merged.data.materials) == len(materials)
+bpy.ops.export_scene.fbx(filepath=str(path.with_suffix('.fbx')), use_selection=True, object_types={'MESH'},
+                         apply_unit_scale=True, apply_scale_options='FBX_SCALE_NONE', axis_forward='-Y',
+                         axis_up='Z', mesh_smooth_type='FACE', colors_type='SRGB', path_mode='STRIP',
+                         bake_anim=False, add_leaf_bones=False)
+check_geometry('fbx')
+check_geometry('glb')
+report = {name: dict(dimensions_m=dims, bounds_m=bbox, triangles=triangles, materials=materials,
+                     three_origin_xyz=origin, floor_z_m=0, axis='Blender XYZ = game X, -Z, Y relative to origin',
+                     sources=src['stats'], versions=dict(three=src['three'], node=src['node'],
+                                                        blender=bpy.app.version_string), **src['meta'])}
+(out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
+if '--preview' in args:
+    bpy.ops.wm.open_mainfile(filepath=str(path.with_suffix('.blend')))
+    scene = bpy.context.scene
+    assert all(i.packed_file for i in bpy.data.images if i.source == 'FILE' and i.users)
+    render_preview({key: cam for key, cam in zip(cameras, sorted(
+        (o for o in scene.objects if o.type == 'CAMERA'), key=lambda o: o.name))})

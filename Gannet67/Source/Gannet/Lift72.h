@@ -23,6 +23,7 @@ namespace Lift72
     {
         int Level=0,Riding=0;
         Cabin Cabs[2];
+        bool NellPresent=true;
     };
     inline bool IsFloor(int F){return F>=0&&F<=3;}
     inline const Cabin& Cab(const State& S,int Side){return S.Cabs[Side>0];}
@@ -138,6 +139,9 @@ namespace Lift72
                 return false;
             };
             if(S.Level==1?Deck(Deck1):S.Level==2?Deck(Deck2):Deck(Deck3))return true;
+            // Include the cook's standing pose only in projects with the
+            // optional FBX. The V72 intercom fallback leaves this space free.
+            if(S.Level==2&&S.NellPresent&&Visit(Wall{279,391,1716,1804}))return true;
             if(S.Level!=2){
                 if(Visit(Wall{-700,700,-1251,1251}))return true;
             }else if(Visit(Wall{-700,-128,-1251,1251})||Visit(Wall{128,700,-1251,1251}))return true;
@@ -214,6 +218,7 @@ namespace Lift72
         if(!IsFloor(Level))return false;
         State Saved{};
         Saved.Level=Level;
+        Saved.NellPresent=S.NellPresent;
         Cabin& C=Saved.Cabs[Bank(P)>0];
         C.Floor=C.Target=Level;
         C.Z=Floors[Level];
@@ -305,6 +310,7 @@ namespace Lift72
     {
         R=Route{};
         State Arrival;
+        Arrival.NellPresent=S.NellPresent;
         if(!Valid(S,Start,D)||!Restore(Arrival,Level,Goal,D))return false;
         int Floor=S.Riding?Cab(S,S.Riding).Target:S.Level;
         const int End=Bank(Goal);

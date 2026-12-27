@@ -2,6 +2,12 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V73 · Half a Sunday
+
+Open [the latest browser build](play/Half_a_Sunday.html) locally or use the extended HTML in the source ZIP. [Play and test guide](HALF_A_SUNDAY.md) · [OpenCode prompt](OPENCODE_START.md) · [Developer map](AGENTS.md) · [Unreal project](Gannet67/README.md).
+
+The Exchange stays open until the last order is in. Finish The Window Seat or start with a sample history. Two Towels follows the lunch shift in the browser. The native edition reaches Half a Sunday and lets you revisit the rooms. Use the **complete V73 kit** for exported assets and the editable Blender files. A Windows UE 5.4 build and editor import are still required. Older release notes below describe their own archives.
+
 ## V72 · Beacon Radio
 
 Start with [OpenCode](OPENCODE_START.md), the [development map](AGENTS.md) or [native project](Gannet67/README.md). The Unreal 5.4 source now brings The Window Seat to two connected towers on Bell Road and adds an optional case, Half a Sunday. Use the complete V72 ZIP for the exported models and sound. The Git branch contains the source changes. The independent browser release remains V71.

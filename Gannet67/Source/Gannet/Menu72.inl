@@ -3865,6 +3865,117 @@ constexpr FLine Lines[]={
     {245,265,TEXT("Oven   /   Speak with Inez"),TEXT("Inez"),TEXT("Twelve suppers for the night shift at Haven. And one at the back, under the blue cloth. Would you mind taking the claim check across?"),1,{{TEXT("Continue"),3852}},false,-9,0},
     {245,265,TEXT("Oven   /   Speak with Inez"),TEXT("Inez Ward"),TEXT("Leon brought his own bag for the bread this morning. First time in nine years he's remembered."),1,{{TEXT("Continue"),3853}},false,-9,0},
 };
+inline int SundayChoice(int Index,int Key){
+    if(Index<0||Index>Start||Key<1||Key>Lines[Index].Count)return 0;
+    switch(Index){
+        case 5: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 11: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 13: { constexpr int C[]={15,16};return C[Key-1]; }
+        case 19: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 25: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 27: { constexpr int C[]={15,19};return C[Key-1]; }
+        case 31: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 37: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 39: { constexpr int C[]={15,19};return C[Key-1]; }
+        case 43: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 45: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 53: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 60: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 64: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 66: { constexpr int C[]={15,16};return C[Key-1]; }
+        case 70: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 76: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 78: { constexpr int C[]={15,18};return C[Key-1]; }
+        case 82: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 88: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 90: { constexpr int C[]={15,19};return C[Key-1]; }
+        case 94: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 96: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 102: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 109: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 117: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 121: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 128: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 132: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 134: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 137: { constexpr int C[]={4,5};return C[Key-1]; }
+        case 143: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 145: { constexpr int C[]={14,15,16};return C[Key-1]; }
+        case 151: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 153: { constexpr int C[]={14,15};return C[Key-1]; }
+        case 157: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 161: { constexpr int C[]={14,15};return C[Key-1]; }
+        case 165: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 167: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 176: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 178: { constexpr int C[]={14,15,17};return C[Key-1]; }
+        case 182: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 187: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 194: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 196: { constexpr int C[]={14,15,16};return C[Key-1]; }
+        case 200: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 202: { constexpr int C[]={14,15,18};return C[Key-1]; }
+        case 206: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 210: { constexpr int C[]={14,15};return C[Key-1]; }
+        case 214: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 216: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 222: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 229: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 237: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 241: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 248: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 252: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 254: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 257: { constexpr int C[]={4,5};return C[Key-1]; }
+        case 259: { constexpr int C[]={14,15,17};return C[Key-1]; }
+        case 263: { constexpr int C[]={14,15};return C[Key-1]; }
+        case 267: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 272: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 280: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 282: { constexpr int C[]={14,15,17};return C[Key-1]; }
+        case 286: { constexpr int C[]={14,15,18};return C[Key-1]; }
+        case 290: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 295: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 301: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 308: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 316: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 320: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 325: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 328: { constexpr int C[]={4,5};return C[Key-1]; }
+        case 330: { constexpr int C[]={1,2,3};return C[Key-1]; }
+        case 614: { constexpr int C[]={20,21};return C[Key-1]; }
+        case 616: { constexpr int C[]={15,19};return C[Key-1]; }
+        case 620: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 624: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 626: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 632: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 637: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 641: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 645: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 647: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 650: { constexpr int C[]={4,5};return C[Key-1]; }
+        case 652: { constexpr int C[]={14,15};return C[Key-1]; }
+        case 656: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 660: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 662: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 668: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 673: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 677: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 681: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 683: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 686: { constexpr int C[]={4,5};return C[Key-1]; }
+        case 688: { constexpr int C[]={14,15};return C[Key-1]; }
+        case 692: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 697: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 703: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 708: { constexpr int C[]={6,7,8};return C[Key-1]; }
+        case 712: { constexpr int C[]={12,13};return C[Key-1]; }
+        case 717: { constexpr int C[]={9,10,11};return C[Key-1]; }
+        case 720: { constexpr int C[]={4,5};return C[Key-1]; }
+        case 722: { constexpr int C[]={1,2,3};return C[Key-1]; }
+        default:return 0;
+    }
+}
 constexpr FWall Walls[]={
     {-500,500,-3100,-3080},
     {-500,-477,-3100,-2484},
