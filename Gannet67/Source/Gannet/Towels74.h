@@ -2,6 +2,7 @@
 #include "Pier74.h"
 #include "House76.h"
 #include "Echo77.h"
+#include "Chime78.h"
 #include <string>
 
 namespace Towels74
@@ -43,6 +44,7 @@ namespace Towels74
         Register75::Run Register;
         House76::Run Film;
         Echo77::Run Echo;
+        Chime78::Run Chime;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}

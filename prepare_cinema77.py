@@ -30,15 +30,15 @@ def run(*args, env=None):
     subprocess.run([str(a) for a in args], cwd=ROOT, env=env, check=True)
 
 
-def install(stage):
+def install(stage, folders=FOLDERS):
     # The stage is under the game folder on the same volume. Never overlay
     # a partially built or artist-modified export. Reverse our own moves on error.
-    for name in FOLDERS:
+    for name in folders:
         if not (stage / name).is_dir() or (GAME / name).exists():
             raise FileExistsError(f'Expected a new, unused destination for {name}')
     moved = []
     try:
-        for name in FOLDERS:
+        for name in folders:
             if (GAME / name).exists():
                 raise FileExistsError(GAME / name)
             (stage / name).rename(GAME / name)
