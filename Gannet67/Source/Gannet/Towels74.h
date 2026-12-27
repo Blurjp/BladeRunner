@@ -6,7 +6,7 @@
 #include "Undertow79.h"
 #include "Needle80.h"
 #include "Sounding81.h"
-#include "Window87.h"
+#include "Signature88.h"
 #include <string>
 
 namespace Towels74
@@ -58,6 +58,7 @@ namespace Towels74
         Manifest85::Run Manifest;
         Relief86::Run Relief;
         Window87::Run Window;
+        Signature88::Run Signature;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -128,7 +129,7 @@ namespace Towels74
     // every choice through the same dialogue transitions as a regular save.
     inline bool SaltSample(Run& Story)
     {
-        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready()||Story.Passenger.Ready()||Story.Manifest.Ready()||Story.Relief.Ready()||Story.Window.Ready())return false;
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready()||Story.Visitor.Ready()||Story.Passenger.Ready()||Story.Manifest.Ready()||Story.Relief.Ready()||Story.Window.Ready()||Story.Signature.Ready())return false;
         Run Next=Story;
         for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
         if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
@@ -221,6 +222,16 @@ namespace Towels74
         if(!ReliefSample(Next)||
            !Relief86::Restore(Next.Manifest,"131111121",Next.Relief)||!Next.Relief.Done()||
            !Window87::Restore(Next.Relief,"",Next.Window)||!Next.Window.ActiveAt(0))return false;
+        Story=Next;
+        return true;
+    }
+
+    inline bool SignatureSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!WindowSample(Next)||
+           !Window87::Restore(Next.Relief,"112111412",Next.Window)||!Next.Window.Done()||
+           !Signature88::Restore(Next.Window,"",Next.Signature)||!Next.Signature.ActiveAt(0))return false;
         Story=Next;
         return true;
     }

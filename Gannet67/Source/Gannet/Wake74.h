@@ -15,6 +15,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Signature88.case"),TEXT("Signature88.sample")},
         {TEXT("Window87.case"),TEXT("Window87.sample")},
         {TEXT("Relief86.case"),TEXT("Relief86.sample")},
         {TEXT("Manifest85.case"),TEXT("Manifest85.sample")},
@@ -135,7 +136,10 @@ namespace Wake74
         const bool OnDuty=Rounds<Mark;
         const auto Fare=OnDuty?S.find('.',Rounds+1):std::string::npos;
         const bool RidingBus=Fare<Mark;
-        if(RidingBus&&Fare+1>=Mark)return false;
+        const auto Receipt=RidingBus?S.find('.',Fare+1):std::string::npos;
+        const bool Witnessed=Receipt<Mark;
+        if(Witnessed&&Receipt+1>=Mark)return false;
+        if(RidingBus&&Fare+1>=(Witnessed?Receipt:Mark))return false;
         if(OnDuty&&Rounds+1>=(RidingBus?Fare:Mark))return false;
         if(Calling&&List+1>=(OnDuty?Rounds:Mark))return false;
         if(Tailoring&&Cuff+1>=(Calling?List:Mark))return false;
@@ -195,8 +199,11 @@ namespace Wake74
         if(!Relief86::Restore(R.Story.Manifest,ReliefLog,R.Story.Relief))return false;
         R.Ward.access=R.Story.Relief.Ready()&&R.Story.Relief.Current().Access;
         if(RidingBus&&!R.Story.Relief.Done())return false;
-        const auto WindowLog=RidingBus?S.substr(Fare+1,Mark-Fare-1):std::string{};
+        const auto WindowLog=RidingBus?S.substr(Fare+1,(Witnessed?Receipt:Mark)-Fare-1):std::string{};
         if(!Window87::Restore(R.Story.Relief,WindowLog,R.Story.Window))return false;
+        if(Witnessed&&!R.Story.Window.Done())return false;
+        const auto SignatureLog=Witnessed?S.substr(Receipt+1,Mark-Receipt-1):std::string{};
+        if(!Signature88::Restore(R.Story.Window,SignatureLog,R.Story.Signature))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -300,6 +307,10 @@ namespace Wake74
                 if(!R.Story.Relief.Done()||!R.Story.Window.Ready()||R.Story.Relief.Log.empty())return {};
                 S+="."+R.Story.Window.Log;
             }
+            if(!R.Story.Signature.Log.empty()){
+                if(!R.Story.Window.Done()||!R.Story.Signature.Ready()||R.Story.Window.Log.empty())return {};
+                S+="."+R.Story.Signature.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -350,6 +361,8 @@ namespace Wake74
            (R.Story.Manifest.Ready()&&Back.Story.Manifest.Id!=R.Story.Manifest.Id)||
            Back.Story.Relief.Log!=R.Story.Relief.Log||
            (R.Story.Relief.Ready()&&Back.Story.Relief.Id!=R.Story.Relief.Id)||
+           Back.Story.Signature.Log!=R.Story.Signature.Log||
+           (R.Story.Signature.Ready()&&Back.Story.Signature.Id!=R.Story.Signature.Id)||
            Back.Story.Window.Log!=R.Story.Window.Log||
            (R.Story.Window.Ready()&&Back.Story.Window.Id!=R.Story.Window.Id)||
            Back.OnRoute!=R.OnRoute||(R.OnRoute&&Back.Bus.save()!=R.Bus.save())||
