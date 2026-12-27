@@ -44,13 +44,15 @@ namespace Ferry85
         // All groups are siblings under one of two independent anchors.
         // This keeps visibility flags stable through docking and departure.
         enum Group { Cabin, AftL, AftR, ForeL, ForeR, MeterArm, SeatPair, FoamL,
-                     FoamR, Drops, CabHeat, CabSignal, School, RackPair, Button0,
+                     FoamR, Drops, CabHeat, CabSignal, Moss, MossHead, MossLid, MossGrip,
+                     School, RackPair, Button0,
                      Button1, Button2, MeterVU, Showers, HallHeat, Dispatch,
-                     HallSignal, GroupCount };
+                     HallSignal, Avery, AveryHead, AveryLid, AveryBook, GroupCount };
         enum Tone { Ink, Carbon, Lead, Zinc, Sea, Pine, Jade, Mist, Stone, Cream,
                     White, Oak, Cedar, Walnut, Tan, Copper, Brass, Gold, Rust, Red,
                     Indigo, Blue, Claret, Rose, Ice, Amber, Vermilion, Aqua, Orange,
-                    FinishCount };
+                    Ebony, Umber, Mahogany, Porcelain, Ochre, Coral, Silver,
+                    Plum, Heather, Slicker, Wax, Wool, FinishCount };
         enum Shape { Brick, Cylinder, Ball, ShapeCount };
         USceneComponent* Craft=nullptr;
         USceneComponent* Nodes[GroupCount]{};
@@ -59,6 +61,8 @@ namespace Ferry85
         unsigned Visible=0;
         int PriorEnd=-1,PriorKey=-1;
         double Last=-1.,PriorTravel=0.,Flow=0.,Dial=0.,Direction=1.;
+
+        double HelmTurn=0.,StudyTurn=0.,StudyDip=0.,GripAngle=0.,BookAngle=0.;
 
         static unsigned Bit(Group G){return 1u<<int(G);}
         void Show(unsigned Mask)
@@ -89,7 +93,11 @@ namespace Ferry85
                 {.253f,.041f,.014f},{.64f,.039f,.016f},{.012f,.046f,.107f},{.08f,.218f,.334f},
                 {.121f,.013f,.023f},{.369f,.097f,.061f},
                 {.371f,.818f,1.48f},{1.78f,.864f,.22f},{2.1f,.022f,.009f},
-                {.024f,1.1f,.88f},{.985f,.245f,.041f}
+                {.024f,1.1f,.88f},{.985f,.245f,.041f},
+                {.013f,.008f,.01f},{.245f,.103f,.064f},{.132f,.047f,.033f},
+                {.728f,.447f,.326f},{.492f,.237f,.168f},{.398f,.102f,.084f},
+                {.59f,.608f,.649f},{.131f,.032f,.084f},{.274f,.089f,.144f},
+                {.009f,.074f,.079f},{.026f,.146f,.147f},{.044f,.039f,.059f}
             };
             void Bind(USceneComponent* Part,Group G)
             {
@@ -119,6 +127,13 @@ namespace Ferry85
             {Add(Base,T,P,Size,R);}
             void Orb(Tone T,FVector P,FVector Size,FRotator R=FRotator::ZeroRotator)
             {Add(Base,T,P,Size,R,Ball);}
+            // The long axis of the ellipsoid follows an anatomical segment.
+            // Extra length gives the rounded ends room to overlap at joints.
+            void Limb(Tone T,FVector A,FVector B,double Width,double Depth,double Extra)
+            {
+                const FVector V=B-A;
+                Orb(T,(A+B)*.5,{V.Size()+Extra,Width,Depth},V.Rotation());
+            }
             void Post(Tone T,FVector P,double D,double H)
             {Add(Base,T,P,{D,D,H},FRotator::ZeroRotator,Cylinder);}
             void Coin(Group G,Tone T,FVector P,double D,double Depth,bool Side=false)
@@ -791,6 +806,280 @@ namespace Ferry85
             W.Lamp({47.,887.,139.},{1.f,.654f,.372f},191.f,157.f);
         }
 
+        // Adult portraits use a common centimetre frame, local +Y forward.
+        // Hair, glasses, lips and cap turn around the neck with the head.
+        static void Portrait(Workshop& W,bool Teacher)
+        {
+            const Tone Skin=Teacher?Porcelain:Umber;
+            const Tone Shade=Teacher?Ochre:Mahogany;
+            const Tone Hair=Teacher?Silver:Ebony;
+            const Group Lids=Teacher?AveryLid:MossLid;
+            const double Width=Teacher?15.4:16.1;
+            W.Orb(Skin,{0.,1.42,13.28},{Width,19.17,21.47},FRotator(0.,0.,-6.));
+            W.Orb(Skin,{0.,5.12,7.22},{Width-2.3,10.94,11.74},FRotator(0.,0.,-14.));
+            W.Orb(Skin,{0.,8.3,3.57},{6.08,4.5,4.02});
+            W.Orb(Skin,{0.,8.66,6.23},{8.4,4.55,5.81});
+            // Nasal bridge, the rounded tip and columella.
+            W.Limb(Skin,{0.,10.4,13.36},{0.,12.08,9.25},2.37,2.13,1.13);
+            W.Orb(Skin,{0.,12.15,9.02},{Teacher?2.83:3.34,2.96,2.58});
+            W.Orb(Shade,{0.,11.79,8.31},{1.05,1.79,1.28});
+            for(double S:{-1.,1.}){
+                W.Orb(Skin,{3.51*S,8.16,9.61},{6.35,4.98,6.66},FRotator(S*17.,0.,0.));
+                W.Orb(Skin,{1.58*S,11.32,8.72},{Teacher?1.57:2.18,2.27,1.74});
+                W.Orb(Shade,{1.26*S,12.38,8.38},{1.25,.46,.57},FRotator(16.*S,0.,0.));
+                W.Orb(Skin,{7.39*S,1.7,10.42},{2.25,3.86,5.82},FRotator(0.,0.,-14.));
+                W.Orb(Shade,{8.42*S,1.95,10.78},{.51,2.23,3.74});
+                W.Orb(Cream,{7.83*S,2.96,8.18},{1.27,1.24,1.38});
+                // Sculpted orbital planes and a recessed iris under the brow.
+                const double E=3.22*S;
+                W.Orb(Shade,{E,9.96,12.54},{4.61,1.51,2.38},FRotator(4.*S,0.,0.));
+                W.Orb(Cream,{E,10.6,12.55},{3.19,.83,1.29},FRotator(5.*S,0.,0.));
+                W.Orb(Teacher?Lead:Ebony,{E,10.96,12.59},{1.13,.43,1.11});
+                W.Orb(Ebony,{E,11.14,12.61},{.72,.24,.89});
+                W.Orb(Cream,{E-.21,11.27,12.84},{.21,.11,.19});
+                W.Orb(Skin,{E,10.48,11.54},{4.14,1.24,1.14},FRotator(-6.*S,0.,0.));
+                W.Orb(Skin,{E,10.55,13.48},{4.25,1.35,1.35},FRotator(4.*S,0.,0.));
+                W.Orb(Shade,{E,11.03,13.03},{3.25,.44,.29},FRotator(4.*S,0.,0.));
+                W.Limb(Teacher?Lead:Ebony,{1.24*S,10.69,14.05},{4.18*S,10.31,14.68+S*.16},.76,.74,.66);
+                W.Limb(Teacher?Lead:Ebony,{4.18*S,10.31,14.58},{5.93*S,9.08,13.9},.61,.47,.56);
+                W.Add(Lids,Skin,{E,11.21,12.53},{3.95,.98,1.88},FRotator(4.*S,0.,0.),Ball);
+                W.Add(Lids,Shade,{E,11.68,12.37},{3.1,.27,.29},FRotator(4.*S,0.,0.),Ball);
+                // Lip corners, cupid's bow and the small hollows of the cheeks.
+                const double Corner=Teacher?5.86+S*.09:5.89-S*.135;
+                W.Limb(Teacher?Coral:Mahogany,{.41*S,11.,6.19},{2.91*S,10.04,Corner},.94,.69,.68);
+                W.Limb(Shade,{2.51*S,10.38,8.16},{3.48*S,9.57,6.13},.25,.21,.37);
+                if(Teacher){
+                    W.Orb(Ochre,{5.18*S,9.49,11.7},{1.95,.35,.23},FRotator(-27.*S,0.,0.));
+                    W.Orb(Ochre,{5.24*S,9.43,12.33},{2.07,.33,.19},FRotator(-9.*S,0.,0.));
+                }
+            }
+            W.Orb(Teacher?Coral:Mahogany,{0.,10.79,5.37},{4.67,1.13,.88});
+            W.Orb(Ebony,{0.,11.24,5.83},{4.96,.51,.29});
+            W.Orb(Teacher?Ochre:Umber,{0.,11.36,5.43},{1.78,.17,.24});
+            W.Orb(Hair,{0.,-2.44,14.63},{Width+1.46,15.,20.27});
+            if(Teacher){
+                // Silver knot, low-set reading glasses and a clipped side part.
+                W.Orb(Silver,{0.,-9.28,13.06},{12.37,8.53,11.53});
+                W.Orb(Zinc,{0.,-6.6,13.79},{13.13,2.62,10.91});
+                W.Orb(Silver,{-.28,2.66,21.36},{16.62,15.29,8.97},FRotator(9.,0.,-3.));
+                W.Rod(Brass,{-1.49,12.87,11.51},{1.49,12.87,11.51},.29);
+                for(double S:{-1.,1.}){
+                    W.Limb(Silver,{S*2.38,7.5,20.55},{S*7.45,-2.2,15.27},5.5,5.3,4.41);
+                    W.Limb(Silver,{S*7.15,3.84,17.81},{S*7.33,3.46,12.67},2.36,2.63,1.63);
+                    for(int J=0;J<4;++J)
+                        W.Limb(J%2?Zinc:Silver,{S*(2.23+J*.97),8.36,22.13-J*.72},
+                               {S*(6.82+J*.38),-.62,16.13-J*.51},.84,.68,1.2);
+                    for(int J=0;J<14;++J){
+                        const double A=6.28318530718*J/14.,B=6.28318530718*(J+1)/14.;
+                        W.Rod(Brass,{S*3.9+2.69*std::cos(A),12.97,11.22+1.88*std::sin(A)},
+                              {S*3.9+2.69*std::cos(B),12.97,11.22+1.88*std::sin(B)},.22);
+                    }
+                    W.Rod(Brass,{S*6.48,12.97,11.76},{S*7.94,2.32,12.35},.28);
+                }
+            }else{
+                // Short dark coils and individual grey curls at the temples.
+                for(int J=0;J<17;++J){
+                    const double A=.34+3.59*J/16.;
+                    W.Orb(J==2||J==16?Lead:Ebony,
+                          {7.2*std::cos(A-.56),-6.9*std::sin(A-.56),13.22+.86*std::sin(3.4*J)},
+                          {3.69,3.66,5.86});
+                }
+                W.Orb(Slicker,{0.,1.54,22.56},{21.34,24.39,8.97},FRotator(-5.,0.,1.));
+                W.Orb(Ebony,{0.,2.,19.07},{19.85,22.38,6.33});
+                W.Orb(Slicker,{0.,2.,19.66},{20.39,22.81,5.39});
+                W.Orb(Ebony,{0.,11.78,17.34},{21.35,13.79,1.74},FRotator(0.,0.,11.));
+                W.Orb(Wax,{0.,11.7,17.75},{20.76,13.15,1.53},FRotator(0.,0.,11.));
+                W.Orb(Gold,{0.,13.17,20.48},{4.21,1.09,4.69});
+                W.Orb(Slicker,{0.,13.63,20.58},{2.73,.58,3.24});
+                W.Orb(Gold,{0.,13.92,20.12},{2.12,.37,.59});
+            }
+        }
+
+        static void Garments(Workshop& W,bool Teacher)
+        {
+            // Weight on one heel, the other foot advanced. Both soles rest
+            // on their own deck and the hips sit slightly behind the toes.
+            const Tone Cloth=Teacher?Plum:Slicker;
+            const Tone Edge=Teacher?Heather:Wax;
+            const double Shoulder=Teacher?133.:140.;
+            const double Hip=Teacher?85.:90.;
+            const double Chest=Shoulder-11.;
+            const double Elbow=Teacher?108.:111.;
+            W.Orb(Wool,{0.,-.86,Hip},{37.,26.,26.});
+            for(double S:{-1.,1.}){
+                const double X=Teacher?8.84*S:11.33*S;
+                const double Y=Teacher?-2.12*S:4.65*S;
+                const FVector Knee(X,2.91+Y*.77,Teacher?47.:49.);
+                W.Limb(Wool,{S*8.,-1.67,Hip},Knee,16.,18.,12.);
+                W.Limb(Wool,Knee,{X,Y,12.2},12.14,15.27,10.);
+                W.Orb(Wool,Knee,{13.45,14.39,13.68});
+                W.Orb(Carbon,{X,Y,14.},{14.14,16.51,Teacher?18.:25.});
+                W.Orb(Ebony,{X,Y+5.31,7.67},{13.98,25.69,12.8},FRotator(0.,-4.*S,4.));
+                W.Orb(Ebony,{X,Y+5.21,2.6},{14.32,27.53,5.2},FRotator(0.,-4.*S,0.));
+                W.Orb(Teacher?Plum:Wax,{X,Y,Teacher?21.:23.},{14.64,16.63,5.11});
+                W.Limb(Cloth,{S*17.23,2.33,Shoulder},{S*23.,4.,Elbow},14.71,15.64,13.8);
+                W.Orb(Cloth,{S*18.,2.35,Shoulder-2.29},{15.57,16.47,18.8});
+                W.Orb(Cloth,{S*23.,4.,Elbow},{12.14,13.88,14.68});
+                W.Orb(Edge,{S*22.63,3.88,Elbow+7.},{13.01,14.83,6.83},FRotator(11.*S,0.,6.));
+                if(!Teacher){
+                    W.Orb(Stone,{21.2*S,3.41,128.72},{15.77,16.37,5.5},FRotator(S*10.,0.,0.));
+                    W.Orb(Wax,{X,9.31+Y*.75,48.88},{11.62,5.94,15.84});
+                }
+            }
+            W.Orb(Cloth,{0.,-.7,Hip+3.15},{Teacher?42.:45.,30.6,38.47});
+            W.Orb(Cloth,{0.,.81,Hip+23.},{37.91,27.48,48.22},FRotator(0.,0.,5.));
+            W.Orb(Cloth,{0.,2.27,Chest},{41.2,28.87,35.9},FRotator(0.,0.,4.));
+            W.Orb(Cloth,{0.,2.59,Shoulder-.91},{48.,24.28,17.67});
+            W.Orb(Teacher?Porcelain:Umber,{0.,3.49,Shoulder+8.18},{12.34,13.11,19.61});
+            if(Teacher){
+                // Rib-knit cardigan with gathered hem and a cream blouse.
+                W.Orb(Heather,{0.,-1.,78.63},{41.18,29.48,10.87});
+                W.Orb(Cream,{0.,9.85,125.67},{18.,16.4,31.53});
+                W.Orb(Cream,{0.,3.41,138.43},{21.73,20.17,8.22});
+                for(double S:{-1.,1.}){
+                    W.Limb(Heather,{S*12.41,11.24,136.93},{S*3.,15.71,110.82},4.02,6.54,4.19);
+                    W.Limb(Cream,{S*8.32,10.55,138.76},{S*5.89,16.39,131.24},4.5,5.34,2.07);
+                    W.Limb(Gold,{S*6.19,15.95,135.34},{0.,18.02,121.72},.41,.51,.5);
+                    W.Limb(Heather,{S*2.,-11.,123.},{S*4.,-13.56,86.91},.69,.77,1.33);
+                }
+                W.Orb(Gold,{0.,18.41,120.35},{3.41,1.5,4.58});
+                W.Orb(Plum,{0.,19.15,120.43},{2.53,.68,3.27});
+                for(int I=0;I<4;++I)
+                    W.Orb(Cream,{1.,14.67,84.71+7.22*I},{1.89,1.84,1.92});
+            }else{
+                // Oilskin storm flap, double collar, worn tape and hip keys.
+                W.Orb(Slicker,{0.,-1.25,82.},{46.3,32.83,26.41});
+                W.Orb(Wax,{0.,-1.25,76.82},{44.9,31.1,9.88});
+                W.Orb(Wax,{0.,-5.32,138.69},{44.,22.,23.55});
+                W.Orb(Slicker,{0.,-8.,138.92},{41.,21.,20.51});
+                W.Orb(Stone,{0.,-14.61,130.03},{35.9,5.39,5.94},FRotator(3.,0.,0.));
+                W.Orb(Slicker,{0.,3.,146.},{30.,25.68,13.73},FRotator(0.,0.,13.));
+                W.Orb(Wax,{0.,2.21,148.27},{31.63,26.13,6.17},FRotator(0.,0.,13.));
+                W.Limb(Wax,{.94,16.4,142.},{1.5,14.43,81.},3.85,3.94,2.22);
+                for(int I=0;I<7;++I)
+                    W.Orb(Gold,{1.54,18.24-I*.31,138.-8.91*I},{1.52,1.28,1.49});
+                for(double S:{-1.,1.}){
+                    W.Limb(Wax,{S*7.65,13.47,99.},{S*17.47,8.19,91.},4.67,3.64,3.2);
+                    W.Limb(Wax,{S*14.8,-10.94,115.},{S*17.,-11.73,82.},1.73,2.65,3.5);
+                }
+                W.Orb(Stone,{14.22,13.81,129.48},{9.38,3.57,4.88},FRotator(4.,-28.,0.));
+                W.Orb(Gold,{21.,2.77,92.38},{3.89,4.77,4.39});
+                W.Limb(Gold,{21.16,2.77,91.},{22.54,1.97,85.61},1.49,.96,1.55);
+                W.Limb(Gold,{21.16,2.6,91.},{23.32,4.25,87.26},1.31,.89,1.22);
+            }
+        }
+
+        static void Grip(Workshop& W)
+        {
+            // Elbow pivot is four centimetres forward of the operator.
+            // The two wooden handles are 44 cm apart on the existing yoke.
+            for(double S:{-1.,1.}){
+                const double X=1.+22.*S;
+                W.Limb(Slicker,{S*23.,0.,0.},{X,19.,-6.27},12.31,12.61,10.6);
+                W.Orb(Wax,{X,17.74,-5.92},{12.23,9.65,11.67},FRotator(0.,0.,16.));
+                W.Orb(Stone,{X,19.23,-6.24},{11.86,4.41,11.78},FRotator(0.,0.,16.));
+                W.Orb(Umber,{X+S*2.28,23.98,-7.21},{7.59,11.09,9.7});
+                for(int J=0;J<4;++J){
+                    const double Z=-4.14-2.02*J;
+                    W.Limb(Umber,{X+S*4.84,26.2,Z},{X+S*2.76,29.52,Z-.26},2.24,2.,1.29);
+                    W.Limb(Umber,{X+S*2.84,29.47,Z-.29},{X-S*2.14,29.08,Z-.73},2.1,1.93,1.41);
+                }
+                W.Limb(Umber,{X+S*.56,21.71,-6.21},{X-S*3.68,24.89,-4.17},3.,3.64,1.51);
+            }
+        }
+
+        static void Manuscript(Workshop& W)
+        {
+            // The spine is cloth. Covers face the room, pages face Ruth.
+            // Fingers, sleeves, page edges and pencil turn on one elbow line.
+            const FRotator Tilt(0.,0.,22.);
+            for(double S:{-1.,1.}){
+                W.Box(Pine,{S*9.,25.,11.},{17.91,1.28,24.31},Tilt);
+                W.Box(Cream,{S*9.,23.67,11.55},{17.1,1.88,23.41},Tilt);
+                W.Box(Copper,{S*9.,25.83,10.68},{14.12,.49,20.28},Tilt);
+                W.Box(Pine,{S*9.,26.13,10.55},{13.47,.34,19.48},Tilt);
+                for(int J=0;J<3;++J)
+                    W.Box(Cream,{S*9.,27.44+J*.4,13.25+J},{9.-1.5*J,.35,.41},Tilt);
+                W.Limb(Plum,{S*23.,0.,0.},{S*19.,17.,1.41},12.11,11.5,10.73);
+                W.Orb(Heather,{S*19.61,15.47,1.27},{11.68,9.89,11.48});
+                W.Limb(Porcelain,{S*19.82,17.36,1.27},{S*17.,22.86,4.18},8.16,6.74,4.52);
+                W.Limb(Porcelain,{S*18.34,18.65,2.29},{S*15.22,20.05,8.97},2.74,3.27,1.93);
+                for(int J=0;J<4;++J){
+                    const double Z=6.49-1.64*J;
+                    const double Y=23.17+Z*.4;
+                    W.Limb(Porcelain,{S*18.,Y-.71,Z},{S*(11.64+J*.87),Y+.63,Z+.61},
+                           1.91,1.68,1.55);
+                }
+            }
+            W.Orb(Pine,{0.,24.37,11.26},{3.54,4.5,25.5},Tilt);
+            W.Limb(Orange,{4.42,27.41,22.11},{5.,29.33,26.75},1.18,1.13,.43);
+        }
+
+        static void Adults(Workshop& W)
+        {
+            // Irene Moss faces the wheel, Ruth Avery faces the incoming ferry.
+            W.Parts[Moss]->SetRelativeLocation({-173.,712.,0.});
+            W.Parts[Avery]->SetRelativeLocationAndRotation({127.,1004.,0.},FRotator(0.,180.,0.));
+            W.Parts[MossHead]->SetRelativeLocation({-173.,715.5,149.});
+            W.Parts[MossLid]->SetRelativeLocation({-173.,715.5,149.});
+            W.Parts[MossGrip]->SetRelativeLocation({-173.,716.,111.});
+            W.Parts[AveryHead]->SetRelativeLocation({127.,1000.5,139.5});
+            W.Parts[AveryLid]->SetRelativeLocation({127.,1000.5,139.5});
+            W.Parts[AveryBook]->SetRelativeLocation({127.,1000.,108.});
+            W.Base=Moss;
+            Garments(W,false);
+            W.Base=MossHead;
+            Portrait(W,false);
+            W.Base=MossGrip;
+            Grip(W);
+            W.Base=Avery;
+            Garments(W,true);
+            W.Base=AveryHead;
+            Portrait(W,true);
+            W.Base=AveryBook;
+            Manuscript(W);
+            W.Base=Cabin;
+            W.Lamp({-138.,753.,182.},{.76f,.848f,1.f},57.f,98.f);
+            W.Base=School;
+            W.Lamp({83.,946.,182.},{1.f,.793f,.547f},81.f,132.f);
+        }
+
+        void Watch(double Seconds,double Dt,bool Cut,int Site,int End,bool Gloves,double Power,
+                   double Upstream,double Across,double Steps,unsigned& Mask)
+        {
+            const bool Passenger=Site==0||Site==1||
+                (std::abs(Across)<233.&&Upstream>0.&&Upstream<800.);
+            const bool Visitor=Site>=2||(std::abs(Across)<580.&&Steps>=0.&&Steps<1090.);
+            const double A=std::sin(Seconds*1.21),B=std::sin(Seconds*1.94+.31);
+            const double Meet=Passenger&&Power<.09?(Gloves||End==2?-52.:-30.):-4.;
+            const double Read=Visitor&&End!=3?(End==1||Site==4?-31.:-17.):0.;
+            const double Dip=Visitor&&End!=3?(End==1?3.9:8.6):24.;
+            const double Lift=Visitor&&End!=3?(End==4?10.:6.):-3.;
+            const double Blend=Cut?1.:1.-std::exp(-Dt*3.91);
+            HelmTurn+=(Meet-HelmTurn)*Blend;
+            StudyTurn+=(Read-StudyTurn)*Blend;
+            StudyDip+=(Dip-StudyDip)*Blend;
+            GripAngle+=((End==2?-2.:.92)-GripAngle)*Blend;
+            BookAngle+=(Lift-BookAngle)*Blend;
+            const FRotator Helm(1.4*A,HelmTurn+2.*B,6.+.94*B+Power*3.21);
+            const FRotator Tutor(-1.38*B,180.+StudyTurn+2.28*A,StudyDip+1.45*A);
+            Nodes[MossHead]->SetRelativeRotation(Helm);
+            Nodes[AveryHead]->SetRelativeRotation(Tutor);
+            Nodes[MossGrip]->SetRelativeRotation(FRotator(0.,0.,GripAngle+.52*B));
+            Nodes[AveryBook]->SetRelativeRotation(FRotator(0.,180.,BookAngle+.69*A));
+            Mask|=Bit(Moss)|Bit(MossHead)|Bit(MossGrip)|Bit(Avery)|Bit(AveryHead)|Bit(AveryBook);
+            // Closed eyelids have their own instanced batches. Their base
+            // always matches the gaze, including the exact turn on arrival.
+            if(std::fmod(Seconds+1.91,5.37)<.139){
+                Nodes[MossLid]->SetRelativeRotation(Helm);
+                Mask|=Bit(MossLid);
+            }
+            if(std::fmod(Seconds+3.71,6.24)<.158){
+                Nodes[AveryLid]->SetRelativeRotation(Tutor);
+                Mask|=Bit(AveryLid);
+            }
+        }
+
     public:
         bool Build(APawn* Owner)
         {
@@ -824,6 +1113,7 @@ namespace Ferry85
             RadioLight=W.Lamp({-92.,872.,136.},{1.f,.027f,.016f},0.f,118.f);
             HallStar=W.Lamp({543.,38.,495.},{1.f,.618f,.156f},0.f,248.f);
             Cue=W.Lamp({291.,330.,113.},{1.f,.71f,.341f},17.f,48.f);
+            Adults(W);
             for(auto* Node:Nodes)Node->SetVisibility(false,true);
             return true;
         }
@@ -892,6 +1182,8 @@ namespace Ferry85
             if(End==2)Mask|=Bit(CabHeat);
             if(End==3)Mask|=Bit(Dispatch);
             if(End==4)Mask|=Bit(CabSignal)|Bit(HallSignal);
+            Watch(Seconds,Dt,Cut,Site,End,Gloves,Power,
+                  Y-SternAt(Travel).Y,X-Landing().X,Y-Landing().Y,Mask);
             Show(Mask);
             if(Cut||End!=PriorEnd){
                 StudyLight->SetIntensity(End==1?5570.f:0.f);

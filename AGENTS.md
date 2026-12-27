@@ -1,3 +1,9 @@
+# The Ebb Line | The Roll Call · V85
+
+Read [ROLL_CALL.md](ROLL_CALL.md) and [OpenCode_Roll_Call.txt](OpenCode_Roll_Call.txt) first. Use Gannet67/Gannet.uproject as the main project. Preserve local changes, both save slots, previous chapters and English player-facing text. Edit manifest85.mjs and run node makeManifest85.mjs to regenerate the native table. Keep numeric reply positions stable. Run test:manifest, check:native-story, test:city, check:preview and the C++ tests. Verify the physical crossing and the tower route in PIE. Older guides cover earlier versions and assets.
+
+## Earlier releases
+
 # The Ebb Line | A Passenger in Winter · V84
 
 Start with [PASSENGER_IN_WINTER.md](PASSENGER_IN_WINTER.md) and [OpenCode_Passenger_in_Winter.txt](OpenCode_Passenger_in_Winter.txt). Gannet67/Gannet.uproject is the primary project. Preserve the English game, edited assets, existing replies, local work, campaign and rehearsal. Edit passenger84.mjs and regenerate with node makePassenger84.mjs. Run test:passenger, test:city, check:preview and the native tests. Use earlier guides for earlier assets.

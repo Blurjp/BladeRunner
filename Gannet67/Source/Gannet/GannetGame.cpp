@@ -63,7 +63,7 @@ struct FBeaconRuntime
     FittingProps80::Scene Fitting;
     Ferry85::Scene Ferry;
     Crossing85::State Water;
-    bool Afloat=false,Chase85=false;
+    bool Afloat=false,Chase85=false,FerryBuilt=false;
     double Ramp85=0.;
     int Reading85=-1,Track85=1;
     Spool84::Scene Tailor;
@@ -475,7 +475,8 @@ void AGannetVisitor::BeginPlay()
             }
         }
         if(bReady)Tower->Effects.Build(this);
-        if(bReady&&!Tower->Ferry.Build(this)){
+        if(bReady)Tower->FerryBuilt=Tower->Ferry.Build(this);
+        if(bReady&&!Tower->FerryBuilt){
             UE_LOG(LogTemp,Warning,TEXT("Cab 119 | Verify engine mesh installation."));
         }
         if(bReady&&!Tower->Tailor.Build(this)){
@@ -1035,7 +1036,9 @@ void AGannetVisitor::ResumeCase(bool LoadSample)
     History=File;
     RestoreFooting();
     if(Record.Story.Started()){
-        Tower->Afloat=Record.Afloat;Tower->Water=Record.Crossing;
+        Tower->Afloat=Tower->FerryBuilt&&Record.Afloat;
+        if(Tower->Afloat)Tower->Water=Record.Crossing;
+        else Tower->Water.reset();
         Tower->Lift=Record.Lift;
         Hire=Record.Car;bDriving=Record.Driving;Variant=Record.Trim;
         bMorning=Record.Morning;bFront=Record.Front;Heading=float(Record.Heading);
@@ -1520,6 +1523,10 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         Tower->Cinema.Update(Elapsed,X,Y,!bDriving&&!Lift.Level&&!Lift.Riding,Prior,Film.Preview(),Decision,
                              Speaking&&Elapsed<Tower->VoiceUntil,Film.Stayed(),Film.HasTicket(),Film.Credited());
     };
+    if(bOpen&&!bConfirm&&Tower->Afloat&&Crossing.moving()){
+        Crossing.tick(Dt);
+        if(!Crossing.moving()&&Errand.Started())WriteCase();
+    }
     UpdateStage();
     const auto* Record75=Work.Ready()?&Work.Current():nullptr;
     Tower->Depot.Update(Elapsed,bDriving?Hire.X:Feet.X,bDriving?Hire.Y:Feet.Y,!Lift.Level&&!Lift.Riding,
@@ -1528,7 +1535,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     Lift72::Tick(Lift,Dt);
     MoveTowers();
     if(Tower->Duty.Active)SignalRelays();
-    if(Lift.Riding||bConfirm||(bOpen&&Tower->Reading81==2))Aim();
+    if(Lift.Riding||bConfirm||(bOpen&&(Tower->Reading81==2||Tower->Afloat)))Aim();
     if(bOpen&&GannetService::Lines[Index].Voice<0&&Clock.Playing){
         Clock.Tick(DeltaSeconds);
         if(!Clock.Playing)Tape->Stop();
@@ -1656,6 +1663,10 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     };
     const auto Board85=[&](int Goal85,bool Walking=false){
         if(Goal85==5){Inspect85(5);return;}
+        if(!Tower->FerryBuilt){
+            Message=TEXT("Cab 119 is unavailable. Check the engine basic meshes.");Hold=4.;
+            return;
+        }
         Tower->Guide={};Crossing.reset();Tower->Afloat=true;Tower->Chase85=false;
         if(Walking){
             Crossing.x=FMath::Clamp((double(Feet.X)-12390.)*.01,-.6,.6);
@@ -2159,7 +2170,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         WaterScene();Aim();return;
     }
     const bool Gate85=!bDriving&&!Lift.Riding&&!Lift.Level&&Manifest85::AtGate(Feet.X,Feet.Y);
-    if(Gate85&&(Press(EKeys::E)||Press(EKeys::F)||(Press(EKeys::G)&&!Route.Active&&Pending85))){
+    if(Gate85&&(Press(EKeys::E)||Press(EKeys::F)||(Press(EKeys::G)&&!Route.Active&&Roll.Ready()))){
         if(Press(EKeys::G))Board85(Roll.NextSite());
         else if(Press(EKeys::E)&&Roll.Ready()&&Roll.Current().Decision)Inspect85(5);
         else Board85(-1);
@@ -3139,9 +3150,11 @@ void AGannetOverlay::DrawHUD()
             Water85.onboard()?TEXT("Cab 119   /   Moored"):TEXT("East Tide Night School");
         Put(52,H-151,Name85,Gold,1.1f);
         Put(52,H-111,Water85.target>=0?TEXT("G   Stop guide       WASD   Take over         C   View"):
-            TEXT("WASD   Walk     E   Inspect     G   Follow lead     F   Sail     C   View"),Ice,.96f);
-        Put(52,H-73,FString::Printf(TEXT("%2.0f m    %2.1f km/h      T   Back to quay     F5   Save     N   Notes"),
-            22.*Water85.progress,13.5*Water85.speed),Ink,.93f);
+            Roll.Ready()?TEXT("WASD   Walk     E   Inspect     G   Follow lead     F   Sail     C   View"):
+            TEXT("WASD   Walk     F   Sail     C   View     T   Return to the quay"),Ice,.96f);
+        const auto* Extra85=Roll.Ready()?TEXT("F5   Save     N   Notes"):Errand.Started()?TEXT("F5   Save"):TEXT("Free crossing");
+        Put(52,H-73,FString::Printf(TEXT("%2.0f m    %2.1f km/h      T   Back to quay     %s"),
+            22.*Water85.progress,13.5*Water85.speed,Extra85),Ink,.93f);
     }else{
         const auto& D=V->Hire;
         const GannetService::FStep68 P{V->Feet.X,V->Feet.Y};
@@ -3233,7 +3246,11 @@ void AGannetOverlay::DrawHUD()
             Put(W-430,113,Tip,Ice);
         }
         const FString Prompt=V->Tower->Guide.Active?TEXT("Walking   /   G or WASD to stop"):
-            AtGate85?(Roll.Ready()&&Roll.Current().Decision?TEXT("E   Landing     F   Board     G   Guide"):TEXT("E   Board Cab 119     G   Follow lead")):
+            AtGate85?(!V->Tower->FerryBuilt?TEXT("Cab 119 unavailable   /   Check engine meshes"):
+                      !Roll.Ready()?TEXT("E   Board Cab 119     WASD   Walk"):
+                      Roll.Done()?TEXT("E   Landing     F   Board     G   Fare meter"):
+                      Roll.Current().Decision?TEXT("E   Landing     F   Board     G   Guide"):
+                      TEXT("E   Board Cab 119     G   Follow lead")):
             Pending85&&!V->bDriving?TEXT("G   Follow lead    E   Inspect here    N   Notes"):
             Here84&&PassengerCase.ActiveAt(Site84)?TEXT("E   Continue here     N   Notes"):
             Pending84&&!V->bDriving?(Here84||Here83||Here82||Here81||Here80||Here79||Here78||Here77||Here76||Site75>=0?
