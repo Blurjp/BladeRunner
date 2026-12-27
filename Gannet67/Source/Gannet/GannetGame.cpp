@@ -429,7 +429,7 @@ namespace
         const auto& BathCase=Story.Towel;
         if(Story.Rill.Ready()&&!Story.Rill.Done())return RillBase98+Story.Rill.NextSite();
         if(const auto* Trail=Margin98::Read(Story.Rill)){
-            if(Story.Rill.Margin.size()<11||Trail->Target!=Here)return Trail->Target;
+            if(Story.Rill.Margin.size()<14||Trail->Target!=Here)return Trail->Target;
         }
         if(Here==RillBase98+4&&Story.Rill.Done())
             return SoundBase97+(Story.Rill.Current().Promise==2?1:0);
@@ -1953,7 +1953,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     Morning96.Ready()?Morning96.Current().Decision:0,
                     Proof98.Done()&&Proof98.Margin.size()>=8?
                     (Proof98.Current().Promise==2?2:0)+(Proof98.Margin[7]=='A'?1:2):0,
-                    Proof98.Done()&&Proof98.Margin.size()==11?(Proof98.Margin[10]=='C'?1:2):0);
+                    Proof98.Done()&&Proof98.Margin.size()>=11?(Proof98.Margin[10]=='C'?1:2):0);
             }else Tower->SoundScene.Hide();
         }
         if(Tower->CourtBuilt){
@@ -2534,7 +2534,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Tower->Reading97>=0){
             const int Site=Tower->Reading97;
             const auto* Local=CallSheet97.At(Site);
-            if(Site==3&&!Local&&Proof98.Done()&&Proof98.Margin.size()==11){
+            if(Site==3&&!Local&&Proof98.Done()&&Proof98.Margin.size()>=11){
                 if(Press(EKeys::P)||(Tower->WageSlip98&&Press(EKeys::Tab))){
                     Tower->WageSlip98=!Tower->WageSlip98;bHide=false;Aim();return;
                 }
@@ -4252,7 +4252,7 @@ void AGannetOverlay::DrawHUD()
                 TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
             if(Clue&&Clue->Options[0].Code){
-                Put(A+25,B+322,TEXT("IN THE MARGIN"),Gold,.90f);
+                Put(A+25,B+322,Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
                 for(int J=0;J<2;++J)if(Clue->Options[J].Code){
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
@@ -4296,7 +4296,7 @@ void AGannetOverlay::DrawHUD()
         Put(A+25,B+57,Local?Local->Actor:Call97::Stop(Site).Name,Ice,1.12f);
         const auto* Return98=Proof98.ReturnVisit(Site);
         const auto* Clue=Margin98::Inspect(Proof98,SoundBase97+Site,!bMorning);
-        const bool HasSlip=Site==3&&!Local&&Proof98.Done()&&Proof98.Margin.size()==11;
+        const bool HasSlip=Site==3&&!Local&&Proof98.Done()&&Proof98.Margin.size()>=11;
         const bool OnSlip=HasSlip&&V->Tower->WageSlip98;
         const bool Paid=OnSlip&&Proof98.Margin[10]=='C';
         const bool Named=OnSlip&&Proof98.Margin[9]=='Y';
@@ -4330,7 +4330,7 @@ void AGannetOverlay::DrawHUD()
             }else Put(A+25,B+547,TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
             if(Clue&&Clue->Options[0].Code){
-                Put(A+25,B+322,TEXT("IN THE MARGIN"),Gold,.90f);
+                Put(A+25,B+322,Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
                 for(int J=0;J<2;++J)if(Clue->Options[J].Code){
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);

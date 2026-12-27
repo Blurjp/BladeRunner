@@ -129,17 +129,23 @@ namespace Margin98
         return nullptr;
     }
     inline const State* Read(const Blue98::Run& Run,bool Wet=false){
-        if(!Run.Done()||Run.Margin.size()>11||Run.Margin.find_first_of("#~")!=std::string::npos)return nullptr;
+        if(!Run.Done()||Run.Margin.size()>14||Run.Margin.find_first_of("#~@")!=std::string::npos)return nullptr;
         const int Promise=Run.Current().Promise;
         const auto* Base=Find(Promise,Run.Margin.substr(0,8));
         if(!Base||Run.Margin.size()<8)return Base;
-        return Find(Promise,(Wet&&Run.Margin.size()==8?"~":"#")+Run.Margin.substr(7));
+        const auto* Boat=Find(Promise,(Wet&&Run.Margin.size()==8?"~":"#")+Run.Margin.substr(7,4));
+        if(!Boat||Run.Margin.size()<11)return Boat;
+        return Find(0,"@"+Run.Margin.substr(8));
     }
     inline const Panel* Inspect(const Blue98::Run& Run,int Site,bool Wet=false){
         const auto* StateNow=Read(Run,Wet);
         if(!StateNow)return nullptr;
         if(const auto* Row=StateNow->At(Site))return Row;
         if(Run.Margin.size()<8)return nullptr;
+        if(Run.Margin.size()>=11){
+            const auto* Boat=Find(Run.Current().Promise,"#"+Run.Margin.substr(7,4));
+            if(const auto* Row=Boat->At(Site))return Row;
+        }
         return Find(Run.Current().Promise,Run.Margin.substr(0,8))->At(Site);
     }
     inline bool Choose(Blue98::Run& Run,int Site,int Key,bool Wet=false){

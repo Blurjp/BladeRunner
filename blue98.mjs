@@ -137,17 +137,17 @@ export function trace98(p,site){
 // A voluntary investigation after the filing. All progress is reconstructed
 // from a path of actions. Looking or travelling never spends an action.
 export function margin98(p,log=[],site='',wet=false){
- if(!Array.isArray(log)||log.length>11)return null
+ if(!Array.isArray(log)||log.length>14)return null
  if(!p?.done)return log.length?null:{active:false}
  const pilot=p.promise==='pilot',lead=pilot?'omar97':'june97',other=pilot?'june97':'omar97'
  const first=pilot?'light98':'lane98',last=pilot?'lane98':'light98'
  const a=pilot?'negative':'wax',b=pilot?'token':'label'
  const subject=pilot?'Omar':'June'
  const step=log.length
- const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave']]
+ const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial']]
  if(log.some((key,i)=>!routes[i].includes(key))||Object.keys(log).length!==step)return null
  const folded=log[3]==='turn',asked=log[4]==='press',lent=log[5]==='lend'
- const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','kit97'][step]
+ const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','mae98'][step]
  const actions=[]
  const action=(key,caption)=>actions.push([key,caption])
  let note=''
@@ -229,6 +229,35 @@ export function margin98(p,log=[],site='',wet=false){
    }else note=corrected?'The exchange printer ticks over. NELL SHAW   /   ENGINE ROOM   /   01:00.':'Passenger 18. Return valid until six tomorrow morning.'
   }
  }
- const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Return to Kit aboard the Kite. Check back with Elsie too.']
- return {active:true,target,note,actions,done:step===11,hint:clues[step],step}
+ if(step>=11){
+  const paid=log[10]==='correct',named=log[9]==='name',signed=log[11]==='carbon',room=log[12]==='invite',publicClaim=log[13]==='hearing'
+  const match=log[8]==='runoff'?'Mae slips blotting paper under your cuff. The second surname comes up SHAW.':log[8]==='raking'?'Mae marks out the distance between the screw holes as you describe it. The holes fit a brass apprentice plate.':'Mae remembers the step Kit fetched. “My dad made it. I stood on it too.”'
+  if(site==='mae98'){
+   if(step===11){
+    note=match+' '+(paid?'Nell has been paid for one hour.':'Nell is down for a return fare.')+' On the back of the night register are eleven Sundays of engine work. Mae touches a column of names. “I used to take attendance to prove they were safe. Look what I’ve made.”'
+    action('carbon','Take a certified copy with all eleven crew signatures')
+    action('initials','Trace only Nell’s hours. Leave the other names here')
+   }else if(step===12)note=signed?'Mae wraps the copy in a clean apron. “Give them a chance to see it before anybody else does.”':'Mae puts the register back under the short leg of the press. It stops rocking.'
+   else if(step===13)note=room?'The type is set. There is a space before the first line where Nell will sign.':'Mae leaves you the key to the notice case. “Give it back to Nell. She knows how stiff it gets.”'
+   else{
+    note=publicClaim?(signed?'Eleven summonses lie on the press. The clerk has misspelt ten names.':'The clerk accepts Nell’s claim as a single disputed shift. Mae is already pulling the register out again.'):(room?'A queue runs down the stairs. Nell has chalked “ONE AT A TIME” on the first step.':'Nell is practising on a dead pump. She has borrowed Mae’s good shoes for the interview.')
+    note+=room?(publicClaim?' Nell reads the first question herself. “How old were you when you stopped calling this a favour?”':' She gives her place to a woman twice her age. “I know how long she’s waited.”'):(publicClaim?' “They asked for my story,” Nell says. “You got to tell it first.”':' “Next time I want to be in the room when you say yes.”')
+   }
+  }else if(site==='rosa98'&&step>=12){
+   if(step===12){
+    note=(named?'Rosa has signed Elsie in as a visitor. Her pass is still suspended.':'Rosa has drawn a curtain across the window so nobody can count the coats.')+' '+(signed?'One of the names is hers. “I can lose my place here for that.”':'She reads the hours twice. “There were ten more of us.”')+' Nell wants to speak to the shift before the clerk arrives.'
+    action('invite','Ring the bath bell. Give Nell the floor')
+    action('quiet','Keep the room closed. Spare the shift an inspection')
+   }else if(step===13)note=room?'Nell stands on the tiled lip of the pool. “Hands up if they promised you the next vacancy.” Rosa puts up both hands.':'Nell has written a sentence on her palm. She washes it off without showing you.'
+   else note=publicClaim?(signed?'Rosa unpins her badge. “They want me upstairs. Sit here till I get back?”':'Rosa still has her job. She crosses her name off the next Sunday rota.'):(signed?'Rosa feeds the copy through the towel wringer. Eleven names turn into a blue stripe.':'Rosa lends Nell her brass key. “Don’t let them tell you this is your first day.”')
+  }else if(site==='case98'&&step>=13){
+   if(step===13){
+    note=(room?'Nell has added a line in her own hand. “I want the time I’ve already given you.”':'An unsigned application waits in the slot.')+' The yard will fund a practical test this morning if the claim is withdrawn. '+(signed?'A hearing would bring all eleven names into the record.':'Without the signatures, the clerk will hear only Nell’s claim.')
+    action('hearing','File for back pay. Give up this morning’s test')
+    action('trial','Reserve the practical test. Withdraw the claim')
+   }else note=publicClaim?'A hearing number is pinned to the cork. The date has been rubbed out twice.':'The examiner has left a dry rag and a set of spanners. Nell has brought her own.'
+  }
+ }
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','Revisit Mae and Rosa separately.']
+ return {active:true,target,note,actions,done:step===14,hint:clues[step],step}
 }

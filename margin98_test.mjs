@@ -55,13 +55,25 @@ test('In the Margin allows either search order and preserves privacy and custody
        assert.equal(margin98(p,final,'proof98').note,margin98(p,path,'proof98').note)
        assert.equal(margin98(p,final,lead).note,after.note)
        assert.ok(margin98(p,final,'kit97').note.includes(fate==='correct'?'paid hour':'oilskins'))
-       assert.ok(margin98(p,final).done)
+       assert.equal(margin98(p,final).target,'mae98')
        assert.equal(margin98(p,[...final,'correct']),null)
-       count++
+       for(const copy of ['carbon','initials'])for(const floor of ['invite','quiet'])for(const file of ['trial','hearing']){
+        const record=[...final,copy],bell=[...record,floor],filed=[...bell,file]
+        assert.equal(margin98(p,record).target,'rosa98')
+        assert.equal(margin98(p,bell).target,'case98')
+        assert.equal(margin98(p,[...record,file]),null)
+        const resolved=margin98(p,filed,'mae98')
+        assert.ok(resolved.done&&resolved.note.includes(file==='hearing'?(copy==='carbon'?'summonses':'disputed shift'):(floor==='invite'?'queue':'shoes')))
+        assert.ok(margin98(p,filed,'rosa98').note)
+        assert.equal(margin98(p,filed,'kit97').note,margin98(p,final,'kit97').note)
+        assert.equal(margin98(p,filed,'proof98').note,margin98(p,path,'proof98').note)
+        assert.equal(margin98(p,[...filed,file]),null)
+        count++
+       }
       }
      }
     }
    }
  }
- assert.equal(count,1536)
+ assert.equal(count,12288)
 })
