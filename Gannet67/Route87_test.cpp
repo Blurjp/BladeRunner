@@ -1,4 +1,4 @@
-// g++ -std=c++17 -O2 Route87_test.cpp -o route90 && ./route90
+// g++ -std=c++17 -O2 Route87_test.cpp -o route91 && ./route91
 #ifdef NDEBUG
 #error Enable assertions for the transport audit
 #endif
@@ -16,7 +16,7 @@ namespace
     void Inspect(const State& B){
         ++Frames;
         const double X=B.x,Z=B.z;
-        assert(X>=0.&&X<=357.78+Eps&&B.progress>=0.&&B.progress<=1.);
+        assert(X>=0.&&X<=421.78+Eps&&B.progress>=0.&&B.progress<=1.);
         assert(B.speed>=0.&&B.speed<=1.&&B.door>=0.&&B.door<=1.);
         if(B.speed>Eps)Close(B.door,0.);
         if(B.door>Eps)Close(B.progress,std::round(B.progress));
@@ -27,12 +27,27 @@ namespace
         if(B.tramDoor>Eps)Close(B.rail,B.rail>304.?344.:264.);
         if(!B.tramMoving())Close(B.tramDoor,1.);
         assert(B.onTram()==(X>250.&&B.onboard()));
+        assert(B.marketGate>=-Eps&&B.marketGate<=1.+Eps);
+        assert(B.marketHeight>=-4.4-Eps&&B.marketHeight<=Eps);
+        if(B.marketGate>Eps)Close(B.marketHeight,B.marketHeight< -2.2?-4.4:0.);
+        if(B.marketRamp())Close(B.y,std::max(-4.4,std::min(0.,(Z+1.45)/3.)));
+        else if(B.marketInside())Close(B.y,B.marketHeight);
+        else if(!B.inside())Close(B.y,4.4*(B.level-B.marketLevel));
         if(B.exit)assert(X==0.&&B.station()==-1&&B.target==-1);
         if(Z>1.23+Eps){
             const bool IsTram=X>250.;
             const double U=std::abs(X-(IsTram?B.rail:9.+144.*B.progress));
             if(Z<2.41-Eps)assert(U<=.78+Eps&&!(IsTram?B.tramMoving():B.moving()));
             else assert(B.onboard()&&U<=(IsTram?5.28:4.78)+Eps&&Z<=3.49+Eps);
+        }else if(X>=358.&&Z< -1.23-Eps){
+            assert(!B.level);
+            if(X<=367.25+Eps)assert(X>=364.75-Eps&&Z>=-16.39-Eps);
+            else if(X<372.4-Eps||(X<=372.5+Eps&&Z< -16.35-Eps))assert(B.marketLevel==1&&std::abs(Z+15.55)<=.84+Eps);
+            else if(Z> -2.1+Eps)assert(!B.marketLevel&&std::abs(X-380.)<=.78+Eps);
+            else if(Z< -16.35-Eps){
+                if(Z> -17.87+Eps)assert(std::abs(X-394.)<=.78+Eps&&B.marketGate==1.);
+                else assert(std::abs(X-394.)<=1.15+Eps&&Z>=-20.-Eps);
+            }else assert(X>=372.4-Eps&&X<=415.6+Eps);
         }else if(X>=258.&&Z< -1.23-Eps){
             if(Z> -2.1+Eps)assert(std::abs(X-343.)<=.78+Eps);
             else assert(X>=330.35-Eps&&X<=355.65+Eps&&Z>=-10.12-Eps);
@@ -58,9 +73,12 @@ namespace
         State R;
         const auto S=B.save();
         R.wet=B.wet;
-        assert((S.size()==25||S.size()==33||S.size()==41)&&R.load(S)&&R.save()==S&&R.target==-1);
+        assert((S.size()==25||S.size()==33||S.size()==41||S.size()==49)&&R.load(S)&&R.save()==S&&R.target==-1);
         assert(R.moving()==B.moving()&&R.exit==B.exit&&R.onboard()==B.onboard());
         assert(B.tramMoving()==R.tramMoving()&&B.onTram()==R.onTram());
+        assert(R.marketRising()==B.marketRising());
+        if(std::abs(B.z+14.65)>.00006)assert(R.marketLevel==B.marketLevel);
+        Close(R.marketHeight,B.marketHeight,.00002);Close(R.marketGate,B.marketGate,.00002);
         Close(B.rail,R.rail,.00006);
         Close(B.tramSpeed,R.tramSpeed,.00002);Close(B.tramDoor,R.tramDoor,.00002);
         Close(R.x,B.x,.00014);Close(R.z,B.z,.00006);
@@ -73,9 +91,10 @@ namespace
     void Trip(State& B,int I,int Hz){
         assert(B.guide(I));
         for(int N=0;N<Hz*230&&B.target>=0;++N){
-            const double X=B.x,Z=B.z,P=B.progress,Rail=B.rail;
+            const double X=B.x,Z=B.z,P=B.progress,Rail=B.rail,Y=B.y;
             const bool Aboard=B.onboard(),Tram=B.onTram();
             B.tick(1./Hz);
+            assert(std::abs(B.y-Y)<=2.36/Hz+Eps);
             const double Bus=144.*(B.progress-P);
             assert(std::abs(Bus)<=13.5/Hz+Eps&&std::abs(B.rail-Rail)<=150./14./Hz+Eps);
             assert(std::hypot(B.x-X-(Tram?B.rail-Rail:Aboard?Bus:0.),B.z-Z)<=2.8/Hz+Eps);
@@ -91,7 +110,7 @@ namespace
     void Manual(){
         State B;
         assert(B.save()=="r00000157c186a000000061b9");
-        assert(!B.call()&&!B.depart()&&!B.guide(-1)&&!B.guide(28));
+        assert(!B.call()&&!B.depart()&&!B.guide(-1)&&!B.guide(36));
         B.tick(.3,-1.,0.);
         assert(B.exit&&B.save()=="r001000000186a0000000ca08"&&!B.guide(1));
         B.reset();
@@ -151,6 +170,9 @@ namespace
         const auto Before=B.save();
         // Valid checksums on impossible locations, clocks and modes.
         for(const char* S:{
+            "p0003c1ea00271000000000000000000000000000000086ea","p0003c1ea00271000000000000000000000001013f7a07f2b",
+            "p0003c1ea0027100000000000000000000000001fffffb23f","p0003c1ea002710000000000000000000000021100000f488",
+            "p0003c1ea002710000000000000000000000001001000368a","p0003c1ea0027100000000000000000000000011000019acb",
             "p00000ea603807c00000000000000100c0df038fa","p00000ea603807c0000000000000011ffffff000a",
             "p00000ea603807c000000000000002100000028a9","p00000ea603807c0000000000000020000001ed69",
             "p00000ea603807c000000000000000000000093aa","p11000ea603807c00000000000000110c0df06c5b",
@@ -203,7 +225,7 @@ namespace
         Close(r.rail,264);
         Trip(r,24,60);Trip(r,26,60);Close(r.rail,264);
         Trip(r,27,60);
-        r.tick(1,8,0);Close(r.x,357.78,.026);
+        r.tick(1,80,0);Close(r.x,421.78,.026);
         r.tick(2,344-r.x,0);assert(r.call()&&r.tramMoving()&&!r.onTram());
         r.tick(7.9,0,3);Close(r.z,1.23,.026);
         Checkpoint(r);Trip(r,23,60);Close(r.rail,344);
@@ -236,10 +258,80 @@ namespace
             Close(copy.x,(east?264:344)-3);Close(copy.tramDoor,1);
         }
     }
+    void Market(){
+        // Stairs are never required. Approach the passage from either end.
+        State b;
+        b.x=366;b.wet=true;
+        b.tick(3,0,-8.05);
+        Close(b.y,-2.2);assert(b.marketRamp()&&!b.marketCall());
+        Checkpoint(b);
+        b.tick(1,6,0);Close(b.x,367.25,.026);
+        b.tick(1,366-b.x,0);b.tick(3,0,-7.5);
+        Close(b.y,-4.4);assert(b.marketLevel==1);
+        b.tick(3,14,0);b.tick(.2,0,-.4);
+        assert(b.station()==31&&b.marketHeight==0);
+        b.tick(3,0,18);Close(b.z,-2.1,.026);
+        Close(b.y,-4.4);
+        b.tick(3,0,-15.55-b.z);
+        b.tick(2,-14,0);assert(b.marketRamp());
+        b.tick(5,0,15.55);Close(b.y,0);assert(!b.marketLevel);
+        Trip(b,29,60);
+        b.tick(2,-15,0);Close(b.x,372.4,.026);
+        assert(!b.marketRamp()&&!b.marketLevel);
+        // A parked car below cannot be walked into at street level.
+        Trip(b,31,60);
+        Close(b.marketHeight,-4.4);
+        b.tick(1,0,.4);b.tick(3,-14,0);b.tick(5,0,15.55);
+        Trip(b,29,60);Close(b.marketHeight,-4.4);
+        b.tick(2,14,.05);
+        assert(b.marketCall()&&!b.atLift()&&!b.summon());
+        b.tick(1,0,-3);Close(b.z,-16.35,.026);
+        assert(!b.marketInside()&&b.marketSummon()&&!b.marketSummon());
+        b.tick(2.6,0,-4);Close(b.marketHeight,-2.2);Close(b.y,0);
+        Checkpoint(b);
+        b.tick(2.6);
+        assert(!b.marketRising()&&b.marketHeight==0);
+        b.tick(1,0,-17-b.z);
+        assert(!b.marketInside()&&!b.marketFloor(1));
+        b.tick(1,0,-2);
+        assert(b.marketInside()&&!b.inside()&&!b.marketFloor(0)&&!b.marketFloor(2)&&!b.floor(1));
+        assert(b.marketFloor(1)&&!b.marketFloor(1));
+        b.tick(2.6);Close(b.y,-2.2);Checkpoint(b);
+        assert(b.save()=="p0003c1ea00271000000000000000000000000013f7a0524c");
+        State r;
+        assert(r.load(b.save())&&!r.marketFloor(0));
+        r.tick(.3,-4,5);assert(r.marketInside()&&r.marketGate==0);
+        r.tick(2.3);Close(r.y,-4.4);assert(r.marketFloor(0));
+        r.tick(2.6);Checkpoint(r);Trip(r,28,60);
+        // Guide takeover on both halves of the slope and in the side passage.
+        for(int dest:{28,29,31,33,35})for(double z:{-1.24,-8.05,-14.64999,-14.71,-15.55,-16.39}){
+            State g;
+            g.x=366;g.tick(4,0,z);
+            if(z<=-14.71)g.tick(1,4,0);
+            Checkpoint(g);
+            Trip(g,dest,24);
+            Close(g.marketHeight,0);
+        }
+        // Stage independent calls without advancing time. The bath lift
+        // travels empty while the market visitor travels down.
+        State q;
+        q.x=153;assert(q.call());
+        q.x=344;assert(q.call());
+        q.x=236;q.z=-13.5;assert(q.floor(1));
+        q.x=394;q.z=-19;assert(q.marketFloor(1));
+        q.tick(2.6);Checkpoint(q);
+        assert(r.load(q.save())&&r.moving()&&r.tramMoving()&&r.marketRising()&&r.rising());
+        Close(r.y,-2.2);Close(r.height,2.2);
+        r.tick(2.6);assert(r.marketLevel==1&&!r.level&&r.moving()&&r.tramMoving());
+        Close(r.y,-4.4);Close(r.height,4.4);Checkpoint(r);
+        Trip(r,18,60);Close(r.y,4.4);
+        Trip(r,34,60);Close(r.y,-4.4);
+        Trip(r,6,60);
+    }
 }
 
 int main(){
-    Manual();Weather();Malformed();TramRide();Independent();
+    Manual();Weather();Malformed();TramRide();Independent();Market();
     for(double X:{231.67999,232.32001,243.67999,244.32001}){
         State Edge;Edge.x=X;Edge.z=-10.28;Checkpoint(Edge);
     }
@@ -251,7 +343,7 @@ int main(){
     Town.tick(4.,0.,15.);Close(Town.z,-9.22,.026);
     Trip(Town,9,60);Trip(Town,12,60);Trip(Town,6,60);
     for(int Hz:{24,60,144}){
-        for(int I:{0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27})for(int J=0;J<28;++J){
+        for(int I:{0,1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35})for(int J=0;J<36;++J){
             State B;
             B.wet=(I+J)%2==0;
             Trip(B,I,Hz);Trip(B,J,Hz);
@@ -263,7 +355,7 @@ int main(){
             "r3000c5c101569406ddd07387","r000017e081b83c000000c16b","r200169dd81e4c40000001ed6",
             "r110017e0820ef403f7a019ac","r3100008981e4c411da50166b","r000085bd8156940000005f2f",
             "r2000f4ad815694000000b61f"
-        })for(int I=0;I<28;++I){
+        })for(int I=0;I<36;++I){
             State B;B.wet=true;
             assert(B.load(S));
             Trip(B,I,Hz);

@@ -6,6 +6,7 @@
 // Local metres. x includes the vehicle translation. Guide 6 goes back to
 // the city. 7 and 8 are the platforms, 9 to 14 serve Low Water Post,
 // 15 to 20 cover Argent Baths, 21 to 27 the tram and The Cameo.
+// 28 to 35 run along the fish market. The lower arcade is at y=-4.4.
 namespace Route87
 {
     struct State
@@ -14,6 +15,8 @@ namespace Route87
         double rail=264.,tramDoor=1.,tramSpeed=0.;
         int target=-1,level=0,from89=0,to89=0;
         double y=0.,height=0.,gate=1.,clock89=0.;
+        int marketLevel=0;
+        double marketHeight=0.,marketGate=1.;
         bool exit=false,wet=false;
 
         void reset(){*this=State{};}
@@ -21,6 +24,22 @@ namespace Route87
         bool tramMoving()const{return tramPhase==1||tramPhase==3;}
         bool onTram()const{return onboard()&&x>250.;}
         bool onboard()const{return !exit&&z>1.45;}
+        bool marketInside()const{
+            return x>=392.85-1.e-10&&x<=395.15+1.e-10&&z<=-17.87;
+        }
+        bool marketRamp()const{return x>=364.75&&x<372.4&&z< -1.23;}
+        bool marketRising()const{return marketFrom!=marketTo;}
+        bool marketCall()const{
+            return z>=-16.35&&std::hypot(x-394.,z+15.9)<1.46;
+        }
+        bool marketSummon(){
+            if(!marketCall()||marketRising())return false;
+            cancel();marketTo=marketLevel;return true;
+        }
+        bool marketFloor(int dest){
+            if(!marketInside()||marketRising()||dest<0||dest>1||dest==marketLevel)return false;
+            cancel();marketTo=dest;return true;
+        }
         bool rising()const{return from89!=to89;}
         bool inside()const{return x>=234.85-1e-10&&x<=237.15+1e-10&&z<=-12.42+1e-10;}
         bool atLift()const{return !inside()&&x>212&&z>=-11.1&&std::hypot(x-236,z+10.45)<1.46;}
@@ -120,11 +139,18 @@ namespace Route87
                 if(closeTo(336.,-9.65))return 25;
                 if(closeTo(350.,-9.65))return 26;
                 if(closeTo(356.,0.))return 27;
+                if(closeTo(361.,0.))return 28;
+                if(closeTo(380.,-15.95))return marketLevel?31:29;
+                if(!marketLevel&&closeTo(407.,-15.95))return 30;
+                if(marketLevel&&closeTo(387.,-15.95))return 32;
+                if(marketLevel&&closeTo(402.,-15.95))return 33;
+                if(marketLevel&&closeTo(410.,-15.95))return 34;
+                if(closeTo(419.,0.))return 35;
             }
             return -1;
         }
         bool guide(int i){
-            if(exit||i<0||i>27)return false;
+            if(exit||i<0||i>35)return false;
             target=i;
             return true;
         }
@@ -165,12 +191,14 @@ namespace Route87
             const double h=dt/steps;
             for(int j=0;j<steps&&!exit;++j){
                 liftTick89(h);
+                if(marketRising())marketTick(h);
                 if(target>=0)direct(2.8*h);
                 else if(manual){
                     const double nx=std::max(0.,x+dx/steps);
                     if(clear(nx,z))x=nx;
                     if(clear(x,z+dz/steps))z+=dz/steps;
                 }
+                syncFeet();
                 if(x<=1.e-10){x=0.;exit=true;cancel();}
                 if(tramMoving())tramTick(h);
                 if(moving()){
@@ -188,9 +216,9 @@ namespace Route87
         }
 
         // Weather belongs to the city and is applied before load(). Rider
-        // feet are stored in deck space. Keep the 25/33 byte legacy records
-        // when the tram is at home. Otherwise append an 8 byte tram block
-        // after the lift block, even if the latter is all zeroes.
+        // feet are stored in deck space. Each lift or tram section
+        // adds eight bytes. Omit trailing empty sections, so existing
+        // 25, 33 and 41 byte checkpoints round trip unchanged.
         std::string save()const{
             if(!valid())return {};
             const bool post=x>=164.-.00005;
@@ -198,21 +226,29 @@ namespace Route87
             s+=char('0'+phase);s+=(rider?'1':'0');s+=(exit?'1':'0');
             const double px=tramRider?x-rail+6.:rider?x-centre()+5.:x;
             append(s,std::max(exit?0:1,int(std::floor(px*10000.+.5))),6);
-            append(s,int(std::floor((shelter(x,z)+(post?20.:10.))*10000.+.5)),5);
+            const int depth=int(std::floor((shelter(x,z)+(post?20.:10.))*10000.+.5));
+            append(s,depth,5);
+            // Match the ramp level to the stored, rounded foot position.
+            const int deck=marketRamp()?(depth<=53500?1:0):marketLevel;
+            const bool market=deck||marketFrom||marketTo;
             append(s,std::min(2179999,int(std::floor(elapsed*100000.+.5))),6);
-            if(level||from89||to89||tramPhase){
+            if(level||from89||to89||tramPhase||market){
                 s+=char('0'+level);s+=char('0'+from89);s+=char('0'+to89);
                 append(s,std::min(519999,int(std::floor(clock89*100000.+.5))),5);
             }
-            if(tramPhase){
+            if(tramPhase||market){
                 s+=char('0'+tramPhase);s+=(tramRider?'1':'0');
                 append(s,std::min(1579999,int(std::floor(tramClock*100000.+.5))),6);
+            }
+            if(market){
+                s+=char('0'+deck);s+=char('0'+marketFrom);s+=char('0'+marketTo);
+                append(s,std::min(519999,int(std::floor(marketClock*100000.+.5))),5);
             }
             append(s,journalCheck(s),4);
             return s;
         }
         bool load(const std::string& s){
-            if((s.size()!=25&&s.size()!=33&&s.size()!=41)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
+            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
                s[3]<'0'||s[3]>'1')return false;
             for(std::size_t i=4;i<s.size();++i){
                 const char c=s[i];
@@ -225,8 +261,8 @@ namespace Route87
             r.phase=s[1]-'0';r.rider=s[2]=='1';r.exit=s[3]=='1';
             r.elapsed=parse(s,15,6)/100000.;
             r.pose();
-            if(end==37){
-                if(s[29]<'1'||s[29]>'3'||s[30]>'1')return false;
+            if(end>=37){
+                if((end==37&&s[29]=='0')||s[29]>'3'||s[30]>'1')return false;
                 r.tramPhase=s[29]-'0';
                 r.tramRider=s[30]=='1';
                 r.tramClock=parse(s,31,6)/100000.;
@@ -243,7 +279,15 @@ namespace Route87
                 if(end==29&&!r.level&&!r.from89&&!r.to89)return false;
                 r.liftPose89();
             }
+            if(end==45){
+                if(s[37]>'1'||s[38]>'1'||s[39]>'1')return false;
+                r.marketLevel=s[37]-'0';r.marketFrom=s[38]-'0';r.marketTo=s[39]-'0';
+                r.marketClock=parse(s,40,5)/100000.;
+                if(!r.marketLevel&&!r.marketFrom&&!r.marketTo)return false;
+                r.marketPose();
+            }
             if(!r.valid())return false;
+            r.syncFeet();
             r.z=r.shelter(r.x,r.z);
             *this=r;
             return true;
@@ -256,6 +300,93 @@ namespace Route87
         int tramPhase=0;
         double tramClock=0.;
         bool tramRider=false;
+        int marketFrom=0,marketTo=0;
+        double marketClock=0.;
+
+        // Cars can travel empty at the same time. Only the lift carrying
+        // the visitor changes their level. Elsewhere, use the walking surface.
+        void syncFeet(){
+            if(marketRamp()){
+                marketLevel=z<=-14.65?1:0;
+                y=-4.4*std::max(0.,std::min(1.,(-z-1.45)/13.2));
+            }else if(marketInside())y=marketHeight;
+            else if(marketLevel)y=-4.4;
+            else y=inside()?height:4.4*level;
+        }
+        void marketPose(){
+            if(!marketRising()){
+                marketHeight=-4.4*marketFrom;
+                marketGate=1.;
+                return;
+            }
+            const double u=ease((marketClock-.85)/3.5);
+            marketHeight=-4.4*(marketFrom+(marketTo-marketFrom)*u);
+            marketGate=1.-ease(marketClock/.85)+ease((marketClock-4.35)/.85);
+        }
+        void marketTick(double dt){
+            marketClock+=dt;
+            if(marketClock>=5.2-1.e-10){
+                marketFrom=marketTo;
+                marketClock=0.;
+                if(marketInside())marketLevel=marketFrom;
+            }
+            marketPose();
+        }
+        bool marketClear(double px,double pz)const{
+            if(level)return false;
+            if(pz>=-1.23)return !marketLevel;
+            if(px>=364.75&&px<=367.25)return pz>=-16.39;
+            if(px>367.25&&px<=372.5&&marketLevel&&pz>=-16.39&&pz<=-14.71)return true;
+            if(px<372.4||px>415.6)return false;
+            if(pz> -2.1)return !marketLevel&&std::abs(px-380.)<=.78+1.e-10;
+            if(pz>=-16.35)return true;
+            if(marketFrom!=marketLevel)return false;
+            if(pz> -17.87)return !marketRising()&&std::abs(px-394.)<=.78+1.e-10;
+            return pz>=-20.&&std::abs(px-394.)<=1.15+1.e-10&&(!marketRising()||marketInside());
+        }
+        void marketStep(int i,double budget){
+            const bool visit=i>=29&&i<=34;
+            const int dest=i>=31&&i<=34?1:0;
+            const bool ride=marketLevel!=dest;
+            // A guide taking over on the ramp continues to the useful
+            // end. The ordinary route from the quay uses the market lift.
+            if(marketRamp()){
+                if(!dest){
+                    if(x>367.25)walk(366.,-15.55,budget);
+                    else walk(366.,0.,budget);
+                }else if(z> -14.71||z< -16.35)walk(x,-15.55,budget);
+                else walk(374.,-15.55,budget);
+                return;
+            }
+            if(x<=372.5&&z< -16.35){
+                walk(x,-15.55,budget);
+                return;
+            }
+            if(marketInside()){
+                if(marketRising())return;
+                if(ride){marketTo=dest;return;}
+                if(std::abs(x-394.)>.78)walk(394.,z,budget);
+                else walk(394.,-15.9,budget);
+                return;
+            }
+            if(z< -16.35){
+                walk(394.,ride?-19.:-15.9,budget);
+                return;
+            }
+            if(z> -2.1){
+                walk(380.,visit?-3.:0.,budget);
+                return;
+            }
+            if(ride){
+                if(marketRising()||marketFrom!=marketLevel||std::abs(x-394.)>.78){
+                    if(walk(394.,-15.9,budget)&&!marketRising())marketTo=marketLevel;
+                }else walk(394.,-19.,budget);
+            }else if(visit){
+                const double counter=i==30?407.:i==32?387.:i==33?402.:i==34?410.:380.;
+                walk(counter,-15.95,budget,true);
+            }else if(std::abs(x-380.)>.78)walk(380.,-2.5,budget);
+            else walk(380.,0.,budget);
+        }
 
         // Keep doors and corners inset by the visitor's 22 cm radius.
         double centre()const{return 9.+144.*progress;}
@@ -268,7 +399,7 @@ namespace Route87
         }
         double room(double px)const{return px<72.?9.:px<144.?135.:153.;}
         bool clear(double px,double pz)const{
-            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>357.78)return false;
+            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>421.78)return false;
             if(pz>1.23){
                 if(px>250.){
                     if(tramMoving()&&!tramRider)return false;
@@ -282,6 +413,7 @@ namespace Route87
                 return d<=4.78+1.e-10&&pz<=3.49;
             }
             if(rider||tramRider)return false;
+            if(px>=358.)return marketClear(px,pz);
             if(px>=258.){
                 if(level)return false;
                 if(pz>=-1.23)return true;
@@ -301,6 +433,9 @@ namespace Route87
             return pz>=-9.18&&std::abs(px-room(px))<=(pz>-1.67?.78:5.78)+1.e-10;
         }
         bool valid()const{
+            if(marketLevel&&(x<364.75||z>=-1.23))return false;
+            if(marketRamp()&&marketLevel!=(z<=-14.65?1:0))return false;
+            if(marketRising()?marketClock<0.||marketClock>=5.2:marketClock!=0.)return false;
             if(level&&(x<212||z> -2.1))return false;
             if(rising()?clock89<0||clock89>=5.2:clock89!=0)return false;
             if(phase<0||phase>3||exit!=(x==0.)||!clear(x,shelter(x,z)))return false;
@@ -375,7 +510,8 @@ namespace Route87
             const bool building=i==0||i==3||i==4;
             const bool tram=i==22||i==23;
             const bool cameo=i==25||i==26;
-            const double tx=i==21?261.:tram?264.:i==24?303.:i==25?336.:i==26?350.:i==27?356.:
+            const double tx=i==28?361.:i==35?419.:i>=29?380.:
+                i==21?261.:tram?264.:i==24?303.:i==25?336.:i==26?350.:i==27?356.:
                 i==15?216:i>=16?225:i==9?170:i==10?178:i==11?201:i==12?185:i==13?196:i==14?208:i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
             if(z>1.23&&x>250.){
                 if(tram){
@@ -410,6 +546,7 @@ namespace Route87
                 else walk(dock,.65,budget);
                 return;
             }
+            if(z< -1.23&&x>=358.){marketStep(i,budget);return;}
             if(z< -1.23&&x>=258.){
                 if(cameo){
                     if(z> -2.1)walk(343.,-3.,budget);
@@ -463,6 +600,9 @@ namespace Route87
                     if(walk(platform,.65,budget)&&!tramMoving())tramStart(false);
                 }else if(std::abs(x-platform)>.78)walk(platform,.65,budget);
                 else walk(platform,2.95,budget);
+            }else if(i>=29&&i<=34){
+                if(std::abs(x-380.)>.78)walk(380.,0.,budget);
+                else walk(380.,-3.,budget);
             }else if(cameo){
                 if(std::abs(x-343.)>.78)walk(343.,0.,budget);
                 else walk(343.,-3.,budget);
