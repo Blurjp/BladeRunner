@@ -50,7 +50,7 @@ namespace Waterline97
         double Rotation=0.,Filed=0.,Drift=0.;
         int PreviousMark=-1;
         static bool MovingPart(int I)
-        {return (I>=Kite&&I<=Carried)||(I>=Kit&&I<=ArthurHand)||I==Flag;}
+        {return (I>=Kite&&I<=Carried)||(I>=Kit&&I<=ArthurHand)||I==Flag||I==NellCrew||I==NellFare;}
 
         static void Rail(Workshop& W,double A,double B,double Y)
         {
@@ -569,6 +569,18 @@ namespace Waterline97
             W.Orb(Lead,{-87.,-28.,136.},{11.,11.,11.});
             W.Label(Kite,{0.,20.,196.},TEXT("KITE    /    WEST TRANSOM"),14.8f);
             W.Lamp({-31.,-119.,177.},{1.f,.66f,.37f},376.f,208.f);
+            for(int J=0;J<2;++J){
+                const Group ClipGroup=J?NellFare:NellCrew;
+                W.Base=ClipGroup;
+                W.Box(Brass,{-53.,-21.,116.},{3.,3.,49.});
+                W.Box(Walnut,{-53.,-24.,149.},{28.,4.,36.});
+                W.Box(J?Cream:White,{-53.,-27.,149.},{25.,2.,33.});
+                W.Box(Brass,{-53.,-29.,165.},{11.,3.,3.});
+                W.Label(ClipGroup,{-53.,-28.6,158.},J?TEXT("KITE"):TEXT("N SHAW"),4.2f,-90.,FColor(24,57,62));
+                W.Label(ClipGroup,{-53.,-28.6,149.},J?TEXT("18"):TEXT("1 HR"),6.f,-90.,FColor(24,57,62));
+                W.Label(ClipGroup,{-53.,-28.6,139.},J?TEXT("0600"):TEXT("PAID"),4.4f,-90.,FColor(118,43,19));
+            }
+            W.Base=Kite;
             // The winding key travels on a lanyard beside the pilot.
             W.Add(Carried,Copper,{77.,-51.,83.},{2.,2.,21.});
             W.Coin(Carried,Gold,{77.,-51.,69.},15.,4.);
@@ -1200,7 +1212,7 @@ namespace Waterline97
         }
 
         void Update(double Time,int Site,int Dial,bool Wet,double Launch,double Gate,
-                    double Speed,int Decision,int Side,int Previous,int Account=0)
+                    double Speed,int Decision,int Side,int Previous,int Account=0,int Wage=0)
         {
             if(!Chassis||!std::isfinite(Time)||!std::isfinite(Launch)||
                !std::isfinite(Gate)||!std::isfinite(Speed)){
@@ -1215,6 +1227,7 @@ namespace Waterline97
                         Bit(CylinderRoll)|Bit(Stylus)|Bit(Quay)|Bit(Backdrop)|Bit(Buoys)|
                         Bit(Loft)|Bit(Fixtures)|Bit(Minute)|Bit(Stamp)|Bit(Bell)|
                         Bit(FileLever)|Bit(Jack)|Bit(Group(Awaiting+Order));
+            if(Wage==1||Wage==2)Mask|=Bit(Wage==1?NellCrew:NellFare);
             if(Account>=1&&Account<=4)Mask|=Bit(Group(JuneQuestion+Account-1));
             if(PreviousMark!=Mark){
                 const TCHAR* Labels[]={TEXT("NO LINE"),TEXT("ON AIR"),TEXT("HOUSE ONLY"),

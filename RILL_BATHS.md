@@ -29,7 +29,7 @@ The quay edition includes an optional eight-action investigation after the filin
 
 After giving your account, press G to meet Kit at the helm of the Kite. The first inspection depends on whether it is raining. Talking to Kit is always possible. The game records the evidence you actually obtained, so a change of weather after you save cannot change its source.
 
-Use G again to travel to the floating exchange or walk onto the boat through the middle gate and use F to sail. Visit Elsie and the patch panel. When the line closes, return to Kit and Elsie separately. The original quay counters and the press still reflect the earlier case.
+Use G again to travel to the floating exchange or walk onto the boat through the middle gate and use F to sail. Visit Elsie and the patch panel. When the line closes, return to Kit and Elsie separately. At the helm, press P to inspect the slip above the throttle. Press P again to return to Kit. Esc also returns in the browser, and Tab returns in Unreal. Reading the slip does not commit another choice. The original quay counters and the press still reflect the earlier case.
 
 ## Save compatibility
 

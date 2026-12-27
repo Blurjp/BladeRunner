@@ -22,6 +22,12 @@ export function views97(i,launch){
  const width=[1.066,1.107,1.593,1.166,1.761,1.243,1.763,1.583][i]
  return {target,eye,width,height:[.931,.962,1.088,.962,1.124,.941,1.131,1.214][i]}
 }
+export function wageView98(launch){
+ const [x,,z]=anchors97(3,launch)
+ // The helm is turned 180 degrees on the travelling deck.
+ const target=[x+.364,origin97[1]+1.446,z-.165]
+ return {target,eye:[target[0]-.009,target[1]+.019,target[2]-.59],width:.302,height:.374}
+}
 export function portraits97(i,launch){
  return [0,1,3,5].includes(i)?views97(i,launch):null
 }
@@ -939,6 +945,22 @@ export function waterline97(){
  ball(brick,-.467,1.183,.231,.092,.083,.088,enamel)
  plaque('KITE',.571,1.972,-.299,.947,.311,lagoon,gold)
 
+ // Kit keeps one slip above the throttle, on the same local frame as the helm.
+ const wages98=['Nell / crew sheet','Nell / return fare'].map((name,i)=>{
+  const g=group(name,-.364,1.446,.165,marks[3]);parent=g
+  box(brass,0,-.327,-.051,.022,.392,.024,metal)
+  box(walnut,0,0,-.026,.251,.321,.034,wood)
+  box(i?linen:pearl,0,0,-.004,.224,.289,.009,canvas)
+  box(i?rust:teal,0,.092,.001,.222,.048,.002,enamel)
+  type(i?'KITE':'ENGINE',cream,0,.092,.005,.028,canvas)
+  type(i?'RETURN':'N SHAW',ink,0,.036,.005,.028,canvas)
+  type(i?'18':'1 HR',deep,0,-.024,.005,.054,canvas)
+  for(let j=0;j<12;j++)box(oak,-.094+j*.017,-.078,.004,.008,.003,.003,wood)
+  type(i?'0600':'PAID',i?rust:teal,0,-.109,.006,.029,canvas)
+  box(brass,0,.142,.009,.086,.027,.018,metal)
+  for(const j of B)rod(ink,.031*j,.142,.02,.009,.008,metal,H)
+  return g
+ })
  parent=marks[4]
  box(oak,0,.498,.045,1.951,.996,.552,wood)
  box(ink,0,.99,.04,1.986,.058,.59,salt)
@@ -1232,6 +1254,9 @@ export function waterline97(){
   record.position.y=decision?1.749:1.633
   lever.rotation.x=decision?1.017:site===7?.193+.067*sin(2*t):.117
   lever.rotation.z=decision?-.287:0
+  const wage=id(p.wage,2)
+  wages98.forEach((g,j)=>{g.visible=wage===j+1})
+  root.userData.wage=wage
   const account=id(p.account,4)
   root.userData.account=account
   returns98.forEach((g,j)=>{g.visible=account===j+1})

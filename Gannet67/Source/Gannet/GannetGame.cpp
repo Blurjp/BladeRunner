@@ -97,6 +97,7 @@ struct FBeaconRuntime
     Waterline97::Scene SoundScene;
     bool SoundBuilt=false;
     int Reading97=-1,Angle97=1;
+    bool WageSlip98=false;
     Stairs96::Scene CourtScene;
     bool CourtBuilt=false;
     int Reading96=-1,Angle96=1;
@@ -1419,7 +1420,11 @@ void AGannetVisitor::Aim()
         }else if(bOpen&&Tower->Reading97>=0){
             FVector Target;
             float Fov=76.f;
-            Waterline97::Frame(Tower->Reading97,bHide,Transit87.launch,At,Target,Fov);
+            if(Tower->Reading97==3&&Tower->WageSlip98){
+                Target=Waterline97::Origin()+FVector(Waterline97::Boat(Transit87.launch)-453.-(bHide?0.:23.),576.,149.);
+                At=Target+FVector(0.,-87.,3.);
+                Fov=bHide?58.f:69.f;
+            }else Waterline97::Frame(Tower->Reading97,bHide,Transit87.launch,At,Target,Fov);
             Eye->SetFieldOfView(Fov);
             Eye->SetWorldLocationAndRotation(At,(Target-At).Rotation());
         }else if(bOpen&&Tower->Reading96>=0){
@@ -1947,7 +1952,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     Transit87.launchDoor,Transit87.launchSpeed,P97?P97->Decision:0,P97?P97->Side:0,
                     Morning96.Ready()?Morning96.Current().Decision:0,
                     Proof98.Done()&&Proof98.Margin.size()>=8?
-                    (Proof98.Current().Promise==2?2:0)+(Proof98.Margin[7]=='A'?1:2):0);
+                    (Proof98.Current().Promise==2?2:0)+(Proof98.Margin[7]=='A'?1:2):0,
+                    Proof98.Done()&&Proof98.Margin.size()==11?(Proof98.Margin[10]=='C'?1:2):0);
             }else Tower->SoundScene.Hide();
         }
         if(Tower->CourtBuilt){
@@ -2314,6 +2320,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             Tower->Angle98=1;
             Heading=-90.f;
         }else if(SoundStop97(Stop87)){
+            Tower->WageSlip98=false;
             Tower->Reading97=Stop87-SoundBase97;
             Tower->Angle97=1;
             Heading=Tower->Reading97==3||Tower->Reading97==4?90.f:-90.f;
@@ -2527,6 +2534,12 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Tower->Reading97>=0){
             const int Site=Tower->Reading97;
             const auto* Local=CallSheet97.At(Site);
+            if(Site==3&&!Local&&Proof98.Done()&&Proof98.Margin.size()==11){
+                if(Press(EKeys::P)||(Tower->WageSlip98&&Press(EKeys::Tab))){
+                    Tower->WageSlip98=!Tower->WageSlip98;bHide=false;Aim();return;
+                }
+                if(Tower->WageSlip98)return;
+            }
             if(!bHide&&Heard97>=0&&Press(EKeys::M)){
                 Tower->Player97.Audible=!Tower->Player97.Audible;
                 Tower->Player97.Listen(Heard97,Call97::InRange(Transit87.launch,Transit87.wet),!Cutting97);
@@ -4283,7 +4296,12 @@ void AGannetOverlay::DrawHUD()
         Put(A+25,B+57,Local?Local->Actor:Call97::Stop(Site).Name,Ice,1.12f);
         const auto* Return98=Proof98.ReturnVisit(Site);
         const auto* Clue=Margin98::Inspect(Proof98,SoundBase97+Site,!bMorning);
-        float Cursor=Flow(A+25,B+99,637,Local?Local->Text:Clue&&Clue->Note?Clue->Note:Return98?Return98:Page97?Page97->Trace[Site]:Ambient[Site],Ink)+15;
+        const bool HasSlip=Site==3&&!Local&&Proof98.Done()&&Proof98.Margin.size()==11;
+        const bool OnSlip=HasSlip&&V->Tower->WageSlip98;
+        const bool Paid=OnSlip&&Proof98.Margin[10]=='C';
+        const bool Named=OnSlip&&Proof98.Margin[9]=='Y';
+        const TCHAR* Pencil=Paid?(Named?TEXT("Mum says I owe her a new pass. I thought she was joking until she gave me the photograph."):TEXT("Kit, I put your half in the tea tin. You can tell me it was a gift when you can afford one.")):(Named?TEXT("I’ve saved Mum a seat. She can see the whole crossing from the steps, but she waves until we turn."):TEXT("When the inspector asks what I’ve learnt today I say the names of the islands. Today I learnt to bleed a fuel line."));
+        float Cursor=Flow(A+25,B+99,637,OnSlip?Pencil:Local?Local->Text:Clue&&Clue->Note?Clue->Note:Return98?Return98:Page97?Page97->Trace[Site]:Ambient[Site],Ink)+15;
         if(Local&&Page97){
             for(int K=0;K<Local->Count;++K){
                 const auto* Caption=Page97->Choices[Local->Offset+K].Text;
@@ -4318,10 +4336,11 @@ void AGannetOverlay::DrawHUD()
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
                 }
             }
+            if(HasSlip)Put(A+25,B+418,OnSlip?TEXT("NELL SHAW    /    PENCIL ON REVERSE"):TEXT("P   Read the slip above the throttle"),Ice);
             if(Site==4&&Page97&&Page97->Cycle>=0)Put(A+25,B+418,V->Tower->Player97.Audible?TEXT("M   Mute"):TEXT("M   Replay"),Ice);
             Put(A+25,B+477,Pending98?TEXT("THE BLUE HOUR"):CallSheet97.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);
             Put(A+25,B+509,RouteName88(RouteLead89(Errand,SoundBase97+Site,Transit87.x)),Ice);
-            Put(A+25,B+552,TEXT("G   Guide      Tab   Leave"),Gold);
+            Put(A+25,B+552,OnSlip?TEXT("P   Return to Kit      Tab   Return"):TEXT("G   Guide      Tab   Leave"),Gold);
         }
     }else if(V->bOpen&&V->Tower->FilmNotes&&ViewCourt96){
         const float A=W-653,B=H-580;

@@ -2901,6 +2901,7 @@ function checkDirect98(){
   ok(counter.userData.account===(i%2?3:2),'quay account after reload')
   ok(counter.getObjectByName(i%2?'Omar / six seats':'June / tea for two').visible,'correct quay prop')
   key('1');reach87('kit97')
+  ok(counter.userData.wage===0&&!counter.getObjectByName('Nell / crew sheet').visible&&!counter.getObjectByName('Nell / return fare').visible,'no slip before payroll')
   const wet=c.s.sky===0
   ok(els.copy.textContent.includes(wet?'Rain finds':'Sunlight catches'),'weather clue on board')
   key(i<2?'1':'2');reload()
@@ -2913,6 +2914,40 @@ function checkDirect98(){
   reach87('kit97')
   ok(els.copy.textContent.includes(i<2?'first paid hour':'swings her feet'),'crew return')
   ok(c.serialize().marginLog.length===11,'complete crossing')
+  const slip=counter.getObjectByName(i<2?'Nell / crew sheet':'Nell / return fare')
+  ok(slip.visible&&counter.userData.wage===(i<2?1:2),'onboard slip matches decision')
+  ok(!counter.getObjectByName(i<2?'Nell / return fare':'Nell / crew sheet').visible,'only one slip')
+  const beforeCard=JSON.stringify(c.serialize())
+  key('p')
+  ok(c.s.contact.wage98&&els.copy.textContent.includes(['photograph','tea tin','waves','islands'][i]),'Nell pencil note')
+  for(const [w,h] of [[1440,810],[390,844]]){
+   els.road.clientWidth=w;els.road.clientHeight=h;frame()
+   const {camera,scene}=c.lens()
+   for(const [x,y] of [[0,0],[-.105,-.131],[.105,.131]]){
+    const mark=slip.localToWorld(new c.V(x,y,0)),proj=mark.clone().project(camera)
+    ok(Math.abs(proj.x)<.99&&Math.abs(proj.y)<.99,'slip framing '+[w,proj.x,proj.y])
+    const delta=mark.clone().sub(camera.position),far=delta.length()+.05,ray=new c.Ray(camera.position,delta.normalize()),hits=[]
+    scene.traverseVisible(o=>{if(o.isMesh&&o.material?.visible!==false&&!o.material?.transparent)
+     o.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)})
+    hits.sort((a,b)=>a.distance-b.distance)
+    let p=hits[0]?.object
+    while(p&&p!==slip)p=p.parent
+    ok(p===slip,'helm card occlusion '+[w,x,y,hits[0]?.object.parent.name])
+   }
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720
+  const launch=c.s.bus.launch
+  for(const x of [1006,1051,1096]){
+   c.s.bus.launch=x;frame()
+   const p=slip.getWorldPosition(new c.V()),a=c.anchors97(3,x)
+   ok(Math.abs(p.x-a[0]-.364)<.001&&Math.abs(p.z-a[2]+.165)<.001,'slip follows boat')
+   const proj=p.project(c.lens().camera)
+   ok(Math.abs(proj.x)<.95&&Math.abs(proj.y)<.95,'inspection follows crossing')
+  }
+  c.s.bus.launch=launch
+  key(i%2?'escape':'p');frame()
+  ok(!c.s.contact.wage98&&els.copy.textContent.includes(i<2?'first paid hour':'swings her feet'),'back to Kit')
+  ok(JSON.stringify(c.serialize())===beforeCard,'slip does not alter history')
   key('1');c.go87('proof98');reach87('proof98',false);frame()
   const exhibit=root98().getObjectByName(i<2?'Released carbon':'Witness envelope')
   ok(exhibit.visible&&root98().userData.custody===(i<2?1:2),'evidence restored')

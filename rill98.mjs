@@ -1664,6 +1664,16 @@ function join87(target=-1,feet=false){
  return true
 }
 function back87(){close();if(s.bus){s.after87=null;s.bus.guide(6)}}
+function wageSlip98(){
+ const c=s.contact
+ if(c?.focus!=='kit97'||marginLog.length!==11)return
+ if(c.wage98){enter87('kit97');redraw=true;return}
+ c.wage98=true
+ const crew=marginLog[10]==='correct',named=marginLog[9]==='name'
+ const words=crew?(named?'Mum says I owe her a new pass. I thought she was joking until she gave me the photograph.':'Kit, I put your half in the tea tin. You can tell me it was a gift when you can afford one.'):(named?'I’ve saved Mum a seat. She can see the whole crossing from the steps, but she waves until we turn.':'When the inspector asks what I’ve learnt today I say the names of the islands. Today I learnt to bleed a fuel line.')
+ open('window','Kite   /   Under the brass clip',crew?'N. Shaw   /   Engine room   /   1 hr':'Passenger 18   /   Return   /   06:00','In pencil on the back, in Nell’s hand.\n\n“'+words+'”',[['Return to Kit',wageSlip98]])
+ redraw=true
+}
 function go87(site){
  close()
  const i=site?roads88.indexOf(site):-1
@@ -2102,6 +2112,7 @@ function enter87(site){
    save();close();note('G   '+next.hint)
   }]))
  }
+ if(follow&&site==='kit97'&&evidence.done)choices.push(['P   Read the slip above the throttle',wageSlip98])
  const echo98=pier?visit98(case98(),site):null
  const echo97=tower?visit97(case97(),site):null
  const later96=lane?case96():null,echo96=visit96(later96,site)
@@ -2235,7 +2246,7 @@ function stats(){
  const signal=sounding81(fitting,signalLog)
  const letter=forward82(signal,postLog)
  const visitor=visitor83(letter,visitorLog),passenger=passenger84(visitor,passengerLog),trip=manifest85(passenger,manifestLog),shift=relief86(trip,reliefLog),hill=window87(shift,windowLog),mail=signature88(hill,signatureLog),wash=towel89(mail,towelLog),cut90=reel90(wash,reelLog),shoes91=sole91(cut90,soleLog),keys92=key92(shoes91,keyLog),night93=bed93(keys92,bedLog),tide94=reed94(night93,reedLog),dawn95=place95(tide94,placeLog),morning96=answer96(dawn95,answerLog),sound97=call97(morning96,callLog),baths98=blue98(sound97,blueLog)
- s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter,visitor83:visitor,passenger84:passenger,manifest85:trip,relief86:shift,window87:hill,signature88:mail,towel89:wash,reel90:cut90,sole91:shoes91,key92:keys92,bed93:night93,reed94:tide94,place95:dawn95,answer96:morning96,call97:sound97,blue98:baths98,return98:baths98.done&&marginLog.length>=8?(baths98.promise==='pilot'?2:0)+(marginLog[7]==='share'?1:2):0,custody98:baths98.done&&marginLog.length>=6?marginLog[5]==='seal'?2:1:0}
+ s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter,visitor83:visitor,passenger84:passenger,manifest85:trip,relief86:shift,window87:hill,signature88:mail,towel89:wash,reel90:cut90,sole91:shoes91,key92:keys92,bed93:night93,reed94:tide94,place95:dawn95,answer96:morning96,call97:sound97,blue98:baths98,wage98:baths98.done&&marginLog.length===11?(marginLog[10]==='correct'?1:2):0,return98:baths98.done&&marginLog.length>=8?(baths98.promise==='pilot'?2:0)+(marginLog[7]==='share'?1:2):0,custody98:baths98.done&&marginLog.length>=6?marginLog[5]==='seal'?2:1:0}
  $('hud').classList.toggle('pilot',s.pilot)
  put('bearing',s.pilot)
  put('fly',!atPort(s)&&!s.pilot);put('garage',!atPort(s)&&!s.pilot)
@@ -2547,6 +2558,10 @@ window.addEventListener('keydown',e=>{
  if(e.target?.closest?.('#deck71')&&['arrowleft','arrowright','arrowup','arrowdown','home','end','enter',' '].includes(k))return
  if((k==='enter'||k===' ')&&e.target?.dataset?.voice)return
  if(k===' '||k.startsWith('arrow'))e.preventDefault()
+ if(!panel.hidden&&s.contact?.focus==='kit97'&&marginLog.length===11&&(k==='p'||k==='escape'&&s.contact.wage98)){
+  if(!e.repeat){put('hud',true);wageSlip98()}
+  return
+ }
  if(!panel.hidden&&s.contact?.focus==='proof98'){
   const c=s.contact
   if(c.proof98>=0){
