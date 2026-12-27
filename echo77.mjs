@@ -20,7 +20,7 @@ function* conversation(s){
  const upstairs=(text,...choices)=>({place:'piano72',actor:'Gabriel Vega',text,choices})
  const atTill=(text,...choices)=>({place:'booth76',actor:'Miles Vega',text,choices})
  const first=yield upstairs(
-  "Gabriel Vega. Miles is my boy. Ruth lent me this stool. Mind the tin of punchings. I've bought a seat for the two o'clock western. Will you check what they've put on the other half?",
+  "Gabriel Vega. Miles is my boy. Ruth lent me this stool. Mind the tin of punchings. I've put a deposit on the two o'clock western. Read me what they've put on the other half?",
   ['edge','Feel along the perforation with him'],['print','Read the fare out loud'])
  s.touch=first==='edge'
  const slip=s.touch?
@@ -33,9 +33,9 @@ function* conversation(s){
   ['ticket','Ask who used to buy the tickets'])
  s.hands=question==='hands'
  const memory=s.hands?
-  "I ask what he's done with his hands. Yesterday he put them under the table. I was a fitter too. I thought I was asking how his day went.":
-  "He bought me my first one. Eleven years old. Counted the money out in fives. He wouldn't let me treat him to an ice either."
- const half=yield upstairs(memory+" Try my cut. One hole pays. Two get asked. I'm paying. Which end goes to Miles?",
+  "I ask what he's done with his hands. Yesterday he put them under the table. I used to fit lifts. I thought I was asking how his day went.":
+  "He bought my ticket once. Eleven years old. Counted the money out in fives. He wouldn't let me treat him to an ice either."
+ const half=yield upstairs(memory+" Try my cut. One hole pays. Two get asked. I'm paying. Which end is his?",
   ['one','Slide the single hole towards Miles'],['two','Give him the end with two holes'])
  s.tested=half==='two'
  const cut=s.tested?
@@ -74,7 +74,7 @@ function* conversation(s){
    "At the till I can do it myself. People will have to ask in front of the queue. Or I can issue the single and return the spare.":
    "I'll take the first ten at the door. They'll have to close the sweet counter while I'm out there. Or I can leave the spare intact and just book the aisle.")
  const own=s.private?(s.credit?
-  "It took me all night to put my name on a film. I could give him this answer myself, too.":
+  "That credit took all night. I could tell him this myself.":
   "If I call him myself, we'll sort the other seat between us."):''
  s.decision=yield atTill(answer+(own?' '+own:''),
   ['counter',s.private?'Book his aisle seat. Let Miles call him himself':'Book one adult. Return the uncut spare'],
@@ -107,16 +107,17 @@ export function echo77(house,log=[]){
 }
 
 export function imprint77(page,site){
- if(!page?.open||!echoSites77.includes(site))return ''
+ if(!page?.open||!echoSites77.includes(site)||!Object.hasOwn(light,page.screening))return ''
  const p=page,bench=site==='piano72'
  const corner=p.tested===false?' The guest corner is clipped.':''
+ const mark=p.touch?' A thumb has burnished the edge.':' The fare has been crossed out in pencil.'
  if(!p.done){
   if(bench){
    if(p.carried)return "A row of cream punchings on the piano stool. The blue half has gone downstairs."+corner
    if(p.private!==undefined)return (p.private?
     "A horse drawn in pencil across a cream ticket and a blue one. Its back legs are much too short.":
     "Gabriel has rubbed his name off a trial ticket. Two holes catch the strip of window light.")+corner
-   return "A man on the piano stool is feeding cream card into an old punch. "+light[p.screening]
+   return "Gabriel feeds cream card into an old punch. “"+light[p.screening]+"”"
   }
   if(!p.carried)return "A blue strip under the grille. The printer has left a space the width of a seat number."
   if(p.method==='open'||p.method==='date')return "Miles has drawn the other half of a horse. Its tail reaches all the way to the price box."
@@ -124,18 +125,18 @@ export function imprint77(page,site){
  }
  switch(p.decision){
   case 'pocket':return bench?
-   "One folded cream card on the bench. Gabriel has tucked "+(p.private?'the invitation':'the pattern')+" inside his coat."+corner:
+   "One folded cream card on the bench. Gabriel has tucked "+(p.private?'the invitation':'the pattern')+" inside his coat."+corner+mark:
    "The blue strip runs unbroken beneath the grille. The two o'clock booking is still in pencil."
   case 'counter':return bench?
-   "A strip of cream card lies flat on the stool. A single circle of daylight falls through it onto the wood."+corner:
+   "A cream strip lies flat on the stool. One circle of daylight falls through it onto the wood."+corner+mark:
    p.private?"ONE ADULT. A single blue stub by the receiver. Miles has wound the cord around his hand, waiting for an answer.":
-    "ONE ADULT. A single blue stub in the tray. The spare half has gone back upstairs, still good for a seat."
+    "ONE ADULT. A single blue stub in the tray. The spare half has gone back upstairs, uncut."
   case 'pair':return bench?
-   "Two holes in the cream card. Gabriel has pencilled a different name for the horse under each one."+corner:
+   "Two holes in the cream card. "+(p.hands?"Gabriel has tried out a question on the back. How was your day?":"Two stacks of five pennies pin it to the stool. One ice each.")+corner:
    p.method==='date'?"Two holes in a blue hold slip. SATURDAY 2 PM. Beside it, a request to swap shifts, waiting for a signature.":
     "Two holes in a blue ticket. No date. In the space for the price, a drawing of two ices."
   case 'rows':return bench?
-   "Three staggered holes in the cream pattern on the bench. The third is where the cashier's punch missed. Gabriel has circled it."+corner:
+   "Three staggered holes on the bench copy. The third is a misfire. Gabriel has circled it."+corner+mark:
    p.method==='till'?"Three staggered holes under the grille. ONE SHOW ONLY. The first customer has pushed the sample across without saying a word.":
     "Three staggered holes on the blue test strip. Ten tickets gone. The shutter on the sweet counter is halfway up again."
   default:return ''

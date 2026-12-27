@@ -2,6 +2,14 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V77 · The Return Half
+
+[Downloadable browser preview](play/The_Return_Half.html) · [Windows and Unreal setup](RETURN_HALF.md) · [OpenCode prompt](OpenCode_Return_Half.txt)
+
+A father and son, a piano stool and a pair of tickets for the afternoon western. The people you spoke to at Low Tide will remember how you handled the last screening. Export your current browser case from N, then press B followed by J to try the new scene with a sample history.
+
+The Unreal integration includes editable C++ and an asset pipeline. Existing V75 exports and a local UE build are required. See the setup guide for the differences between editions.
+
 ## V76 · Low Tide Cinema
 
 [3D browser preview](play/Low_Tide_Preview.html) · [Play and build guide](LOW_TIDE.md) · [OpenCode on Windows](OpenCode_Low_Tide.txt)

@@ -1,3 +1,9 @@
+# The Ebb Line | The Return Half · V77
+
+Use [the V77 setup](../RETURN_HALF.md) for Windows native tests, the Blender build and Unreal import. Keep the original V75 exported assets. The new script import_cinema77.py includes import_works75.py. Try the cinema in Play In Editor and confirm the log records which performance loaded. The street setup remains accessible with only the original exports.
+
+## Previous release notes
+
 # The Ebb Line | The House Light · V76
 
 Read [LOW_TIDE.md](../LOW_TIDE.md) for native sample controls and the standalone Stage76_test.cpp check. This version uses the V75 exports and import_works75.py. It adds an outdoor screening, a new case graph, and separate sample and campaign slots. Use X then Y for a sample after the import and Play. An actual Unreal build and playtest are pending.

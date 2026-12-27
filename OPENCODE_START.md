@@ -1,4 +1,8 @@
-# Windows development | V76
+# The Ebb Line | The Return Half · V77
+
+Start with [RETURN_HALF.md](RETURN_HALF.md) and [OpenCode_Return_Half.txt](OpenCode_Return_Half.txt). This branch targets Windows UE 5.4. Keep the earlier content, story IDs, saved cases and source kit. The older handoffs below describe their respective releases.
+
+## V76 history
 
 Start with [OpenCode_Low_Tide.txt](OpenCode_Low_Tide.txt) and [LOW_TIDE.md](LOW_TIDE.md). Keep the V75 archive for its exported assets.
 

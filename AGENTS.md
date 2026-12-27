@@ -1,6 +1,14 @@
+# The Ebb Line | The Return Half · V77
+
+Start with [RETURN_HALF.md](RETURN_HALF.md) and [OpenCode_Return_Half.txt](OpenCode_Return_Half.txt). This branch targets Windows UE 5.4. Keep the earlier content, story IDs, saved cases and source kit. The older handoffs below describe their respective releases.
+
+Use the Gannet67 Unreal project. The import chain ends in import_cinema77.py. Keep the street fallback available. Build the browser version from market77.mjs and lens77.mjs. Update echo77.mjs and regenerate Echo77.inl using makeEcho77.mjs. Run the checks listed in RETURN_HALF.md, including the standalone native tests, and report any untested paths. Keep all player-facing text in English. Do not put exported assets, builds, captures or saves in Git.
+
+## Historical handoffs
+
 # The Ebb Line | V76
 
-Read LOW_TIDE.md and OpenCode_Low_Tide.txt first. Use Gannet67/Gannet.uproject and the V75 asset kit. The browser scene starts in market76.mjs and lens76.mjs. The native street performance uses Stage76.h. Preserve both versions, the earlier story and the save formats. All player-facing language is English. The notes below document the inherited V75 baseline. The current build commands use V76 by default.
+Read LOW_TIDE.md and OpenCode_Low_Tide.txt first. Use Gannet67/Gannet.uproject and the V75 asset kit. The browser scene starts in market76.mjs and lens76.mjs. The native street performance uses Stage76.h. Preserve both versions, the earlier story and the save formats. All player-facing language is English. The notes below document the inherited V75 baseline. V76 build commands are now available through build:v76 and check:v76.
 
 # The Ebb Line | Developer handoff
 

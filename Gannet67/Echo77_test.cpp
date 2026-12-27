@@ -1,6 +1,9 @@
 // From Gannet67, compile with g++ -std=c++17 -O2 Echo77_test.cpp -o echo77
 // Exercises real records, the guided route, both geometry editions and the
 // shared piano/booth without engine or editor dependencies.
+#ifdef NDEBUG
+#error Build this standalone test with assertions enabled
+#endif
 #include <cassert>
 #include <cmath>
 #include <iostream>
@@ -157,7 +160,7 @@ int main()
 {
     for(auto* Replies:{"11111111","11111112","11111113","11111214"})
         FilmPaths(Campaign(Replies).Story.Film);
-    assert(Films==352&&Decisions.size()==4);
+    assert(Films==352&&Ends==28160&&Decisions.size()==4);
     for(bool Indoor:{false,true})for(double Hz:{24.,60.,144.})Walk(Indoor,1./Hz);
     std::cout<<Films<<" screenings, "<<Ends<<" ticket paths, six guided routes\n";
 }
