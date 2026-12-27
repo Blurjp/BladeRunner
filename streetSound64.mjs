@@ -62,6 +62,9 @@ function graph(ctx){
    adjust(f.frequency,hz,.046)
   }
  }
+ const turbineLeft=line(road,'bandpass',72,5.8,channel(-.55))
+ const turbineRight=line(road,'bandpass',74,5.8,channel(.55))
+ const wake=line(road,'lowpass',580,.91),compressor=line(air,'bandpass',530,16)
  const liftDrive=line(road,'bandpass',79,4.8)
  const liftGuide=line(air,'bandpass',331,10)
  const marine=line(road,'lowpass',690,.89)
@@ -113,11 +116,27 @@ function graph(ctx){
  }
  function step(g,dt){
   if(!g?.car||!Number.isFinite(dt)||dt<=0)return
-  const c=g.car,p=g.walk||c
+  // Filter the same turbine bed through the sealed canopy. A camera
+  // change never restarts the loop or changes the timing of a transient.
+  const f=g.flight,pilot=!!(g.pilot&&f),seated=pilot&&g.view===1
+  const c=g.car,p=pilot?{x:f.x,z:f.z,a:f.a-Math.PI/2}:g.walk||c
+  const velocity=pilot?clip(Math.hypot(f.vx,f.vz)/32):0
+  const thrust=pilot?(f.docked?.15:.47+.25*velocity+clip(Math.abs(f.vy)/13)*.28):0
+  const spool=54+thrust*90,shell=seated?.61:1
+  const pulse=1+.097*Math.sin(ctx.currentTime*31.78)
+  turbineLeft(thrust*.36*shell*pulse,spool)
+  turbineRight(thrust*.38*shell*(2-pulse),spool*1.046)
+  wake(velocity*(seated?.083:.19),seated?310:740+615*velocity)
+  compressor(thrust*(seated?.085:.18),spool*5.1)
+  if(pilot&&last?.pilot&&!!f.docked!==last.locked){
+   impulse(road,.26,.73,96,.68,-.3)
+   impulse(road,.29,.6,144,.73,.3,.08)
+   impulse(air,.32,.126,1160,.86,0,.12)
+  }
   if(![p.x,p.z,p.a,c.v].every(Number.isFinite))return
   const walk=!!g.walk,wet=g.sky===0,fog=g.sky===1
   const tr=g.transit
-  const shelter=walk&&(!!tr?.riding||!!tr?.level||Math.abs(p.z)>12.43&&Math.abs(p.x)<=32||
+  const shelter=walk&&(f&&f.docked!=='home'&&p.x>f.x+10||!!tr?.riding||!!tr?.level||Math.abs(p.z)>12.43&&Math.abs(p.x)<=32||
    p.x>172&&p.x<184&&p.z>14)
   const shaft=tr?.lifts?.[p.z>0?1:0]
   const range=Math.hypot(p.x-17,Math.abs(p.z)-20)
@@ -169,13 +188,13 @@ function graph(ctx){
   for(const f of drops)f(wet?(shelter?.13:walk?.518:.412):0,shelter?877:walk?5760:1350+roll*496)
   // Keep each emitter attached to its vehicle when closer cars exchange
   // places. Doppler is the signed relative speed along the line of sight.
-  const xv=walk?(pace<7?dx/dt:0):c.v*Math.cos(p.a)
-  const zv=walk?(pace<7?dz/dt:0):c.v*Math.sin(p.a)
+  const xv=pilot?f.vx:walk?(pace<7?dx/dt:0):c.v*Math.cos(p.a)
+  const zv=pilot?f.vz:walk?(pace<7?dz/dt:0):c.v*Math.sin(p.a)
   const near=[]
   for(let i=0;i<(g.cars?.length||0);i++){
    const other=g.cars[i]
    if(!other||other===c||![other.x,other.z,other.v,other.a].every(Number.isFinite))continue
-   const x=other.x-p.x,z=other.z-p.z,d=Math.max(.15,Math.hypot(x,z,tr?.level?4.55*(tr.level+1):0))
+   const x=other.x-p.x,z=other.z-p.z,d=Math.max(.15,Math.hypot(x,z,pilot?f.y:tr?.level?4.55*(tr.level+1):0))
    if(d<35)near.push({id:i,x,z,d,other})
   }
   near.sort((a,b)=>a.d-b.d)
@@ -198,7 +217,7 @@ function graph(ctx){
    f.hiss(strength*(wet?.31:.173),(walk?1230:818)*shift)
   }
   for(const f of pass)if(f.id<0){f.hiss(0);f.hum(0)}
-  last={x:p.x,z:p.z,walk,nearLift,height,phase};speed=rate
+  last={x:p.x,z:p.z,walk,pilot,locked:!!f?.docked,nearLift,height,phase};speed=rate
  }
  return {master,silence,step,impact}
 }

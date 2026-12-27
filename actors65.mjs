@@ -447,18 +447,18 @@ function rig(index){
   stroke(head,mahogany,trail(13,t=>[-52+4*t,-8-18*t]),.61,.27)
   bulb(head,metal,0xbdc9ca,76,-21,16,3.39,3.39,3.4)
  }
- return (t,talk,gesture)=>{
+ return (t,talk,gesture,act)=>{
   // Two overlapping phoneme envelopes leave gaps between phrases.
   const beat=t*(perry?3.41:frances?3.11:4.09)+.69*index
   const u=modOne(beat),voice=talk*(.14+.86*ramp(sin(beat*1.09)+.37*cos(beat*.63),-.81,-.07))
   const open=voice*pow(sin(PI*u),1.31)*(.58+.29*sin(2.19*beat))
   const round=voice*ramp(cos(1.52*beat),.02,.82)
   const wide=voice*ramp(sin(1.31*beat),-.15,.73)
-  const smile=(nora?.21:tess?.16:frances?.137:perry?-.069:.042)+.119*gesture
+  const smile=(nora?.21:tess?.16:frances?.137:perry?-.069:.042)+.119*gesture+(act?.smile||0)
   const clock=modOne((t+.473*index)/(3.86+.19*index))
   const close=bell(clock,.68,.014)+.84*bell(clock,.729,.011)*ramp(sin(.74*t),.23,.97)
   const dart=.23*sin(1.76*t)+.28*Math.tanh(8*cos(t*1.77+index))+.23*gesture
-  for(const eye of eyesRig)eye(dart,.16*gesture-.085,sat((perry?.78:frances?.89:.981)-close),gesture*.52+.19*voice)
+  for(const eye of eyesRig)eye(dart+(act?.side||0),.16*gesture-.085-(act?.eyes||0),sat((perry?.78:frances?.89:.981)-close-(act?.squint||0)),gesture*.52+.19*voice+(act?.brow||0))
   say(open,round,wide,smile,.29*voice)
   jaw.position.y=-6.9*open
  }
@@ -645,20 +645,25 @@ function rig(index){
  }
  for(const a of parts.values())finish(a)
  parts.clear()
- function perform(t,active){
-  const talk=active?1:0,u=t+index*.763,breath=sin(u*(perry?1.87:2.42))
+ function perform(t,active,act){
+  const talk=active?(act?.voice??1):0,u=t+index*.763,breath=sin(u*(perry?1.87:2.42))
   const gesture=.53*sin(1.36*u)+.32*cos(2.33*u)+talk*.15*sin(6.51*u)
   const emphasis=talk*ramp(sin(2.18*u),.16,.84)
   front.position.y=rise+3.23*breath+gesture
   front.rotation.set(.018+.008*breath+.009*emphasis,.056*sin(u*.68)+.038*(index%2?1:-1),.012*sin(u*.76))
   head.rotation.set(.037+(perry?.07:0)+.04*gesture+.036*emphasis*cos(5.4*u),-.79*front.rotation.y+.062*sin(u*.813),-.046*gesture)
   head.position.y=eyeY-rise+1.21*breath
+  if(act){
+   head.rotation.x+=act.down;head.rotation.y+=act.turn;head.rotation.z+=act.lean
+   front.rotation.x+=act.bend;front.rotation.y+=act.turn*.28
+   front.position.y-=act.bend*34
+  }
   for(const {upper,lower,s} of sleeves){
-   const hand=emphasis*(s===(index%2?1:-1)?1:.23)
+   const hand=act?act.reach*(s===act.hand?1:.12):emphasis*(s===(index%2?1:-1)?1:.23)
    upper.rotation.set(.066+.016*breath-.332*hand,-s*(.06+.056*gesture),s*(.075+.019*breath+.056*hand))
    lower.rotation.set(-.238-.044*gesture-.783*hand,-s*(.075+.412*hand),-.082*s)
   }
-  drive(u,talk,gesture)
+  drive(u,talk,gesture,act)
  }
  return {root,perform,dispose(){for(const x of pool)x.dispose();root.clear()}}
 }
@@ -669,7 +674,7 @@ export function makeActors65(){
  const root=new T.Group(),models=[]
  root.name='Last Lock / speaking cast'
  let current=-1,released=false
- function update(t=0,profile=0,active=false){
+ function update(t=0,profile=0,active=false,act=null){
   if(released)return
   if(!Number.isInteger(profile)||!cast[profile])profile=0
   if(profile!==current){
@@ -677,7 +682,7 @@ export function makeActors65(){
    root.clear();root.add(models[profile].root)
    current=profile
   }
-  models[current].perform(Number.isFinite(t)?t:0,active)
+  models[current].perform(Number.isFinite(t)?t:0,active,act)
  }
  function dispose(){
   if(released)return

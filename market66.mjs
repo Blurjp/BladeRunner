@@ -1,0 +1,534 @@
+import {createLens66} from './lens66.mjs'
+import {makeStreetSound64} from './streetSound64.mjs'
+import {traffic64,flow64,reset64,safeCar64,drive64,walk64,exit64,bound64,clear64} from './drive64.mjs'
+import {begin64,sites64,fleet64} from './meter64.mjs'
+import {profile65,rooms65,directStart65} from './bell65.mjs'
+import {read66,meet66,choose66,available66,places66 as addresses,directStart66,actors66} from './aircase66.mjs'
+import {freshFlight66,validFlight66,fly66,setCourse66,pads66,clearance66} from './flight66.mjs'
+import {stepAt66,atPort} from './roofs66.mjs'
+import {floors65} from './lifts65.mjs'
+import {elevation,freshTransit,cab,here,inCab,validTransit,stepTransit,travelPlan,advance} from './passage65.mjs'
+const spawn=(v=0,x=4)=>({...reset64(v),x,quay:true})
+import coach from 'four:page'
+const $=id=>document.getElementById(id)
+const bind=(id,fn)=>$(id).onclick=fn
+const label=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s}
+const put=(id,s)=>$(id).hidden=!s
+const panel=$('panel'),canvas=$('road'),hud=$('hud')
+const held=new Set(),s={flight:freshFlight66(),pilot:false,car:spawn(2,13),transit:freshTransit(),cars:traffic64(true),walk:null,pan:0,tilt:0,view:0,sky:0,ultra:false}
+const audio=makeStreetSound64()
+let sound=false,slot='ebb.market.66',memory=false,caseFile=begin64(),bell=[],air=[],status=read66(caseFile,bell,air)
+let lens,noticeTimer,port,last=0,redraw=true,menuChoices=[],drag,route=[],heading,saveAt=0,parked=false
+const weather=['Rain','Fog','Daybreak']
+const names=['Rear quarter','Chase','Bonnet','Front quarter']
+const resetView=(view=0)=>{s.pan=s.tilt=0;s.view=view;redraw=true}
+const clear=()=>{held.clear();route=[];drag=null}
+const dist=(x,z,l=0)=>{
+ const h=s.walk||s.car
+ return Math.hypot(h.x-x,h.z-z,elevation(s.transit)-floors65[l])
+}
+function note(message){
+ label('banner',message);put('banner',true)
+ clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>put('banner',false),3200)
+}
+function open(type,tag,title,copy,items){
+ clear();parked=false
+ panel.dataset.kind=type;menuChoices=items
+ label('tag',tag);label('headTitle',title);label('copy',copy)
+ const div=$('choices');div.replaceChildren()
+ items.forEach(([txt,run],i)=>{
+  const b=document.createElement('button'),k=document.createElement('kbd')
+  k.textContent=i<9?i+1:'·';b.append(k,document.createTextNode(txt));b.onclick=()=>{b.blur();run()};div.append(b)
+ })
+ put('panel',true);panel.scrollTop=0
+ audio.pause(true)
+}
+function close(){s.contact=null;menuChoices=[];put('panel',false);audio.pause(false);redraw=true;last=0}
+function serialize(){
+ const {x,z,a,variant}=s.car
+ return {format:slot,pilot:s.pilot,flight:s.flight,air,transit:s.transit,bell,data:caseFile,car:{x,z,a,variant},walk:s.walk?{...s.walk}:null,sky:s.sky}
+}
+function save(){
+ if(!lens)return
+ try{localStorage.setItem(slot,JSON.stringify(serialize()));memory=false}
+ catch{memory=true}
+}
+function restore(raw){
+ if(![slot,'ebb.market.65','ebb.market.64'].includes(raw?.format))return null
+ const older=raw.format==='ebb.market.64'
+ const transit=older?freshTransit():raw.transit,log=older?[]:raw.bell
+ const v66=raw.format===slot
+ const flight=v66?raw.flight:freshFlight66(),pilot=v66?raw.pilot:false,air=v66?raw.air:[]
+ if(typeof pilot!=='boolean'||!validFlight66(flight)||(!pilot&&!flight.docked))return null
+ const {car:c,sky,walk:h,data}=raw
+ const st=read66(data,log,air)
+ const coords=b=>b&&Number.isFinite(b.x)&&Number.isFinite(b.z)&&Number.isFinite(b.a)&&Math.abs(b.a)<5000
+ if(!st||st.place==='reader'&&st.vehicle!=null&&c?.variant!==st.vehicle||!coords(c)||!Number.isInteger(c.variant)||!fleet64[c.variant]||!Number.isInteger(sky)||!weather[sky]||h!==null&&!coords(h))return null
+ const car={...spawn(c.variant),x:c.x,z:c.z,a:c.a}
+ if(!safeCar64(car,[]))return null
+ if(pilot||flight.docked!=='home'){
+  if(!validTransit(transit,null,lens.maps,car)||transit.level||transit.riding)return null
+  if(pilot?h!==null:!h||!lens.roofs[flight.docked].clear(h))return null
+ }else if(!validTransit(transit,h,lens.maps,car))return null
+ return {data,st,car,sky,transit,bell:log,flight,pilot,air,walk:h?{x:h.x,z:h.z,a:h.a}:null}
+}
+function resume(p){
+ clear();s.transfer=null;s.radioHold=false;air=p.air||[];s.pilot=p.pilot||false;s.flight=p.flight||freshFlight66()
+ bell=p.bell||[];s.transit=p.transit||freshTransit();caseFile=p.data;status=p.st;s.sky=p.sky;s.cars=traffic64(true)
+ s.car=p.car;s.walk=p.walk
+ const streetWalker=s.walk&&!atPort(s)&&!s.transit.level&&!s.transit.riding
+ const safe=()=>safeCar64(s.car,s.cars)&&(!streetWalker||clear64(s.walk.x,s.walk.z,lens.maps(s.transit),[s.car,...s.cars]))
+ if(!safe()){
+  // Shift the entire regular flow along its loop, preserving the parked car and person.
+  for(let i=0;i<3600;i++){
+   flow64(s.cars,1/75,reset64(),null,s.sky)
+   if(safe())break
+  }
+ }
+ resetView();close()
+}
+function transfer(data){
+ const market=[slot,'ebb.market.65','ebb.market.64'].includes(data?.format),record=market?restore(data):null
+ const fresh=!market&&data?.format==='ebb.four.63'&&data.ticket?begin64(data.ticket):null
+ if(!record&&!fresh){note('Choose a market save or a completed Route Four ticket.');return}
+ const st=record?.st||read66(fresh,[],[]),r=st.ride
+ const source=r?(r.repair?'Jo':'Eli')+' arrived at '+(r.sonAboard?'Hatch Steps':'Northlight')+' with '+(r.visitor==='vivian'?'Vivian':'Graham')+'.':'Independent visit.'
+ open('confirm','Rain Market · Transfer',market?'Resume the case':'Bring the crossing',source+' This replaces your local market save. The original ticket and the coach saves stay intact.',[
+  [market?'Resume market save':'Begin with this passenger',()=>{
+   resume(record||{data:fresh,st,car:spawn(0,-24),sky:data.ticket.sky,walk:null});save()
+  }],['Back up my market save',backup],['Keep current visit',close]
+ ])
+}
+function backup(){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(serialize())],{type:'application/json'}))
+ a.download='The-Home-Line-66.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+$('load').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{if(file.size>1500000)throw Error();transfer(JSON.parse(await file.text()))}catch{note('Unreadable save. Your current visit is safe.')}
+}
+function journal(){
+ const now=status.done?'Follow the street or return to the coach.':status.place==='reader'?'Stop inside the blue lane at the east scale. The vehicle you scan matters.':'G follows a lead on foot or by air. P boards the Petrel. L selects a flight plan while aboard.'
+ const intro=status.ride?(status.ride.repair?'Jo':'Eli')+' · Arrived by the Four':'Eli · Independent visit'
+ open('case',intro,status.chapter+(status.done?' · Filed':''),[
+  now,...status.notes.map(a=>'— '+a),memory?'Memory only. Export before closing.':'Progress saved on this device.'
+ ].join('\n\n'),[[status.done?'Back to the market':'Follow the lead',()=>{close();if(!status.done)guide()}],['Export case',backup],['Import case or completed Four ticket',()=>$('load').click()],['Choose chapter',restart]])
+}
+function launch(){
+ const {data,bell}=directStart66()
+ resume({data,bell,st:read66(data,bell,[]),car:spawn(2,172),sky:s.sky,walk:{x:178,z:-18.18,a:-.06}})
+ save()
+}
+function restart(){
+ function start(skip){
+  const data=skip?directStart65():begin64()
+  resume({data,st:read66(data,[],[]),car:spawn(skip?2:3,skip?13:-24),sky:s.sky,walk:null});save()
+ }
+ open('confirm','The Ebb Line   /   Rain Market','Choose chapter','Starting replaces the local case. Export first to keep your choices. Later chapters use a sample history. The Home Line starts on foot beside Rescue 04.',[
+  ['Keep my progress',close],['Export case',backup],['Waiting Time · Begin at Pilot Marine',()=>start(false)],['The Second Bell · Begin at the towers',()=>start(true)],['The Home Line · Fly the Petrel',launch]
+ ])
+}
+function flightMenu(){
+ if(s.transit.riding||s.transfer)return
+ if(!s.pilot)return boardFlight()
+ const f=s.flight
+ const items=Object.keys(pads66).filter(k=>k!==f.docked).map(k=>[pads66[k].name+'   /   '+Math.round(Math.hypot(f.x-pads66[k].x,f.z-pads66[k].z))+' m',()=>{close();course(k)}])
+ open('flight','Rescue 04    /    Petrel','Flight plan','Choose a pad for an assisted flight. Take over with WASD. Arrow up and down change altitude. Hold Space to brake. A slow descent over a marked pad engages the landing gear.',[
+  ...items,[f.docked?'Step out':'Cancel route and hover',()=>{close();if(f.docked)exitFlight();else cancelCourse()}],['Resume',close]
+ ])
+}
+function cancelCourse(){
+ const f=s.flight
+ if(f.assist){f.assist=null;f.leg=0}
+ held.clear();note('Manual control · Space to brake')
+}
+function course(k){
+ if(!s.pilot||s.transfer)return
+ if(setCourse66(s.flight,k)){
+  clear();resetView(s.view===1?1:0)
+  save();note('Flying to '+pads66[k].name+' · Steer to take over')
+ }
+}
+function boardFlight(k=null){
+ if(s.transit.riding||s.transfer)return
+ if(s.pilot)return k?course(k):flightMenu()
+ if(!s.walk&&!exit())return
+ const dest=stepAt66(s.flight.docked)
+ if(Math.hypot(s.walk.x-dest.x,s.walk.z-dest.z)>.66||s.transit.level){
+  direct(dest.x,dest.z,.46,'aircraft',0)
+  heading.pad=k
+  return
+ }
+ startTransfer(true,k)
+}
+function startTransfer(enter,k=null){
+ clear();resetView();parked=false
+ s.transfer={enter,t:0,pad:k,from:s.walk?{...s.walk}:stepAt66(s.flight.docked)}
+ save()
+}
+function exitFlight(lead=false){
+ if(s.transfer)return
+ if(!s.flight.docked)return note('Descend over a landing pad or select Flight plan.')
+ startTransfer(false,lead?'lead':null)
+}
+function transferStep(dt){
+ const tr=s.transfer
+ tr.t+=dt/1.37
+ if(tr.t<1)return
+ s.transfer=null;s.pilot=tr.enter;s.walk=tr.enter?null:stepAt66(s.flight.docked)
+ resetView();save()
+ if(tr.enter){
+  if(tr.pad)course(tr.pad)
+  else note('W to launch · C for cockpit · L for flight plan')
+ }else{
+  s.walk.a+=Math.PI;save()
+  if(tr.pad==='lead')guide()
+  else note(pads66[s.flight.docked].name+' · P to board')
+ }
+}
+function roof(){return lens.roofs[s.flight.docked]}
+function flightStats(){
+ const f=s.flight,info=clearance66(f),target=f.assist||info.key,port=pads66[target]
+ const speed=Math.round(3.6*Math.hypot(f.vx,f.vz))
+ const bearing=Math.atan2(port.x-f.x,f.z-port.z)-f.a
+ const angle=Math.atan2(Math.sin(bearing),Math.cos(bearing))
+ const dir=Math.abs(angle)<.12?'↑':angle>0?'→':'←'
+ const left=Math.round(Math.hypot(f.x-port.x,f.z-port.z))
+ const arrival=f.docked||left<3
+ label('speed',f.docked?'Docked':speed+' km/h')
+ label('vehicle','Petrel   /   '+(f.assist?'Auto':'Manual')+'   /   '+Math.round(f.y)+' m')
+ label('stat','W S  Thrust   /   A D  Turn   /   ↑ ↓  Altitude   /   Space  Brake')
+ label('act',f.docked?'F   Step out':'L   Flight plan')
+ label('camera',['Cockpit','Starboard','Chase'][s.view])
+ label('floors','Flight plan')
+ label('garage','Petrel')
+ label('where',f.docked?port.name:dir+' '+port.name+'  ·  '+left+' m')
+ label('how',s.transfer?'Boarding':met()?'G   Answer radio':f.assist?'G   Manual control':status.done?'L   Flight plan':'G   Follow the case')
+ label('bearing',f.docked?'RESCUE   /   04':(f.assist?'AUTO   /   ':'HDG   '+String((Math.round(f.a*180/Math.PI)+360)%360).padStart(3,'0')+'°   /   ')+
+  (arrival?'DECK   '+Math.round(info.height)+' M':'V/S   '+f.vy.toFixed(1)+' M/S'))
+ $('dash').style.width=(12+speed*1.1)+'px'
+}
+function updateFlight(dt,down){
+ const f=s.flight
+ const input={forward:down('w')-down('s'),turn:down('d','arrowright')-down('a','arrowleft'),
+  strafe:down('e')-down('q'),rise:down('arrowup','i')-down('arrowdown','k'),brake:down(' ')}
+ const evt=fly66(f,dt,input,s.sky)
+ if(evt==='landed'){note('Locked · '+pads66[f.docked].name+' · F to step out');save()}
+ if(evt==='impact'){audio.impact();note('Clearance warning · L for a guided approach')}
+ if(evt==='boundary')note('End of the flight zone')
+ if(status.place==='air'&&met()&&!s.radioHold){s.radioHold=true;talk()}
+}
+function met(){return meet66(status,s)}
+function contact(){
+ const site=status.place,[,x,z,l=0]=addresses[site],side=Math.sign(z),prop=site.endsWith('Prop')
+ let profile=actors66[site]??profile65[site]
+ if(site==='court'&&status.row.actor==='Leon')profile=1
+ if(prop||profile!=null){
+  s.contact={profile,x,side,l,prop,pad:site==='pad'||site==='dispatch',roof:atPort(s)?s.flight.docked:null,talking:!!status.row.actor&&!prop&&!/telephone|Dispatch|door|Relay|^Eli$|^Jo$/.test(status.row.actor)}
+ }else s.contact=null
+ redraw=true
+}
+function talk(){
+ if(status.done)return journal()
+ if(!met())return
+ const row=status.row
+ contact()
+ open('talk',status.chapter+'   /   '+addresses[status.place][0],row.actor||'Rain Market',row.text,available66(status,s.car.variant).map(([id,text])=>[text,()=>{
+  const last=status.place
+  if(!choose66(caseFile,bell,air,id,s))return close()
+  status=read66(caseFile,bell,air);if(last!==status.place)s.radioHold=false;save()
+  if(status.done){close();note('Filed · Your notes have been updated');return}
+  if(last===status.place)return talk()
+  close();note('Next · '+addresses[status.place][0])
+ }]))
+}
+function changeSky(){s.sky=(s.sky+1)%3;redraw=true;save();stats()}
+function cycle(){
+ if(s.pilot){resetView((s.view+1)%3);note(['Chase','Cockpit','Starboard'][s.view]);return}
+ if(s.walk){s.walk.a+=Math.PI;resetView();return}
+ resetView((s.view+1)%4);note(names[s.view])
+}
+function garage(){
+ if(s.pilot||atPort(s))return flightMenu()
+ if(!panel.hidden)return
+ if(s.walk)return note('Get back in the car to change vehicles.')
+ if(Math.abs(s.car.v)>.5)return note('Stop to change vehicles.')
+ if(status.place==='reader'&&status.vehicle!=null)return note('Finish this scan before changing vehicles.')
+ open('fleet','Public fleet · Last Lock','Choose a vehicle','Vale coupes turn more tightly than the long-wheelbase service fleet. The scale reads each vehicle’s class.',fleet64.map((name,variant)=>[name+(variant===s.car.variant?'   /   Current':''),()=>{
+  const replace={...spawn(variant),x:s.car.x,z:s.car.z,a:s.car.a}
+  if(!safeCar64(replace,s.cars))return note('Move away from the kerb or traffic first.')
+  s.car=replace;resetView();close();save();stats()
+ }]))
+}
+function recover(){
+ const c=spawn(s.car.variant,-24);s.transit=freshTransit();s.flight=freshFlight66();s.pilot=false;s.transfer=null;s.radioHold=false
+ clear();s.car=c;s.walk=null;s.cars=traffic64(true);resetView();close();save();note('Returned to Pilot Marine')
+}
+function toggleAudio(){
+ sound=!sound
+ try{sound=audio.enable(sound)}catch{sound=false}
+ note(sound?'Street sound on':'Street sound off')
+}
+function menu(){
+ if(!panel.hidden)return close()
+ open('menu','Last Lock   /   04','Rain Market','WASD moves or drives. Drag to look. Use the arrows to steer or turn. Space brakes. F enters or leaves your vehicle. G follows the lead. L opens the directory or lift. C changes view. V opens the fleet. H hides the display.',[
+ ['Case notes and saves',journal],['Open Route Four',board],[s.pilot?'Flight plan':atPort(s)?'Board the Petrel':'Tower directory and East Quay',directory],['Choose chapter',restart],['Street sound · '+(sound?'On':'Off'),()=>{close();toggleAudio()}],
+ ['Quality · '+(s.ultra?'Ultra':'Standard'),()=>{close();quality()}],
+ ['Return vehicle to Pilot Marine',recover],['Hide display · Press H or double-tap',()=>{close();put('hud',false)}],['Resume',close],[s.pilot?'Flight plan · P':'Board the Petrel · P',()=>{close();flightMenu()}]
+ ])
+}
+function quality(){s.ultra=!s.ultra;redraw=true;note(s.ultra?'Ultra · Shadows and supersampling':'Standard')}
+function board(){
+ if(port)return
+ close();clear();save();audio.pause(true)
+ put('hud',false);put('port',true)
+ port=document.createElement('iframe');port.title='The Four · Night Service';port.id='routeFrame'
+ port.onload=()=>port?.focus()
+ port.srcdoc=coach
+ $('port').append(port)
+}
+bind('leavePort',()=>{
+ const ticket=port?.contentWindow?.marketTicket64?.()
+ port?.remove();port=null;put('port',false);put('hud',true)
+ last=0;redraw=true;audio.pause(false)
+ if(ticket)transfer({format:'ebb.four.63',ticket})
+})
+function reachCar(){
+ if(s.transit.riding)return
+ if(!s.transit.level&&dist(s.car.x,s.car.z)<=4.14){s.walk=null;clear();resetView(1);save();return}
+ direct(s.car.x,s.car.z,2.96,'car',0)
+}
+function exit(){
+ if(s.pilot)return exitFlight()
+ if(atPort(s))return boardFlight()
+ if(s.walk){if(!s.transit.riding)reachCar();return}
+ const spot=exit64(s.car,lens.maps(s.transit),s.cars)
+ if(!spot){note(Math.abs(s.car.v)>.6?'Brake before getting out':'Move to a clear stretch of kerb.');return false}
+ s.walk=spot;s.car.v=0;s.car.brake=1;clear();resetView();save();return true
+}
+function direct(x,z,r,goal,l=0){
+ if(s.transit.riding)return
+ clear();heading={x,z,goal};resetView()
+ if(atPort(s)){
+  route=roof().direct(s.walk,x,z,r)
+  if(!route.length)note('Path blocked. Try the centre aisle.')
+ }else route=travelPlan(s.transit,s.walk,x,z,l,r)
+}
+function visit(key){
+ close()
+ if(!s.walk&&!exit())return
+ const [,x,z,l=0]=addresses[key]
+ direct(x,z,.54,key,l)
+}
+function nearLift(){
+ const h=s.walk
+ return h&&(s.transit.level||h.x>14)&&Math.abs(h.x-17)<1.56&&Math.abs(h.z)>=16.4&&Math.abs(h.z)<21.15?Math.sign(h.z):0
+}
+function directory(){
+ if(s.pilot||atPort(s)){close();return flightMenu()}
+ if(s.transit.riding){close();return note('Wait until the doors open.')}
+ const side=nearLift(),tr=s.transit
+ const items=[...rooms65.map(([key])=>key),'office','pad']
+ function all(){
+  open('directory','Rain Market   /   Last Lock','Directory','N · North Post       S · Salt Market\nCross on level 2. Select a destination to walk there. Use movement keys to leave the guide.',[
+   ...items.map(key=>[addresses[key][0],()=>visit(key)]),
+   ['Choose chapter',restart],['Board the Petrel',()=>{close();boardFlight()}],['Return to vehicle',()=>{close();if(s.walk)reachCar()}]
+  ])
+ }
+ if(!side)return all()
+ const room=l=>l===0?(side>0?'post':'counter'):rooms65.find(a=>a[3]===side&&a[4]===l)[0]
+ const board=(l)=>{
+  close()
+  if(l===tr.level){
+   if(here(tr,side))return direct(17,side*16.0,.5,'exit',l)
+   clear();route=[{call:side}];heading={goal:'call',x:17,z:20*side};return
+  }
+  direct(17,side*15.6,.51,'floor',l)
+ }
+ const inside=inCab(s.walk,side),ready=here(tr,side)
+ open('directory',addresses[room(0)][0]+'   /   '+(tr.level||'G'),inside?'Lift controls':ready?'Lift waiting':'Call lift','Choose a floor to board. Level 2 connects the two towers.',[
+  ...[0,1,2,3].map(l=>[(l||'G')+'   /   '+addresses[room(l)][0]+(l===tr.level?(ready?'   ·   Exit':'   ·   Call here'):''),()=>board(l)]),
+  ['Full directory',all]
+ ])
+}
+function use(){if(nearLift()&&!met())directory();else guide()}
+function guide(){
+ if(!lens||!panel.hidden||s.transit.riding||s.transfer)return
+ if(status.place==='air'&&met())return talk()
+ if(s.pilot&&s.flight.assist)return cancelCourse()
+ if(route.length){clear();note('Walking guide off');return}
+ if(status.done)return journal()
+ if(met())return talk()
+ const [,x,z,l=0,pad='home']=addresses[status.place]
+ const dest=pad==='air'?(!status.first?'wind':'home'):pad
+ if(s.pilot){
+  if(s.flight.docked===dest&&pad!=='air')return exitFlight(true)
+  return course(s.flight.docked===dest?(dest==='home'?'wind':'home'):dest)
+ }
+ if(s.flight.docked!==dest||pad==='air')return boardFlight(s.flight.docked===dest?(dest==='home'?'wind':'home'):dest)
+ if(status.place==='reader'){
+  if(s.walk)return reachCar()
+  if(Math.abs(s.car.v)>.6)return note('Follow the blue strip east. Stop on the scale.')
+  const remaining=x-s.car.x
+  if(remaining>4&&Math.abs(s.car.z-z)<1.0&&Math.abs(s.car.a)<.1){
+   parked=true;resetView(1);note('East scale assist · Steer or brake to cancel');return
+  }
+  return note('Use the eastbound kerb lane. Stop on the blue scale.')
+ }
+ if(!s.walk&&!exit())return
+ if(met())return talk()
+ direct(x,z,.64,'lead',l)
+}
+function stats(){
+ const c=s.car,tr=s.transit,side=nearLift()
+ s.story=status
+ $('hud').classList.toggle('pilot',s.pilot)
+ put('bearing',s.pilot)
+ put('fly',!atPort(s)&&!s.pilot);put('garage',!atPort(s)&&!s.pilot)
+ label('garage',atPort(s)?'Board':'Fleet')
+ label('chapter',status.chapter)
+ label('floors',tr.riding?'Riding':side?'Lift':'Directory')
+ label('sky',weather[s.sky])
+ if(s.pilot){flightStats();return}
+ if(atPort(s))label('floors','Board')
+ label('speed',tr.riding?'Lift → '+(cab(tr,tr.riding).target||'G'):tr.level?'Level '+tr.level:s.walk?'On foot':Math.round(Math.abs(c.v)*3.6)+' km/h')
+ $('dash').style.width=s.walk?'0px':15+Math.abs(c.v)*5+'px'
+ label('vehicle',s.walk?(Math.round(dist(c.x,c.z))+' m   /   '+fleet64[c.variant]):fleet64[c.variant])
+ label('stat',s.walk?'WASD  Walk    /    Drag  Look    /    Shift  Run    /    N  Notes':'WASD  Drive    /    Space  Brake    /    C  View    /    U  Ultra')
+ label('act',s.walk?tr.level||dist(c.x,c.z)>4.14?'F   Walk to car':'F   Get in':'F   Step out')
+ label('camera',s.walk?'Turn':'Camera')
+ if(atPort(s)){
+  label('vehicle',pads66[s.flight.docked].name+'   /   '+Math.round(Math.hypot(s.flight.x-s.walk.x,s.flight.z-s.walk.z))+' m to aircraft')
+  label('act','F   Board Petrel')
+ }
+ if(route.length&&heading.goal!=='lead'){
+  label('where',addresses[heading.goal]?.[0]||'Following route');label('how','G   Stop walking');return
+ }
+ if(status.done){label('where','Case filed');label('how','N   View notes');return}
+ const [name,x,z,l=0,pad='home']=addresses[status.place]
+ const remote=pad!==s.flight.docked,range=remote?Math.hypot((s.walk?.x??c.x)-x,(s.walk?.z??c.z)-z,(pads66[pad]?.y??25)-s.flight.y):atPort(s)?Math.hypot(s.walk.x-x,s.walk.z-z):dist(x,z,l)
+ label('where',name+(pad==='air'?'':('  ·  '+Math.round(range)+' m')))
+ label('how',route.length?'G   Stop walking':met()?'E   Investigate':remote?'G   Fly to lead':status.place==='reader'?s.walk?'F   Return to car':parked?'Brake to cancel':'G   East scale':'G   Walk to lead')
+}
+const actions={fly:()=>flightMenu(),floors:directory,garage,camera:cycle,sky:changeSky,ride:board,menu,act:exit,mission:guide,close}
+for(const [id,fn] of Object.entries(actions))bind(id,()=>{
+ if(s.transfer)return
+ if(!lens&&id!=='ride'&&id!=='menu'&&id!=='close')return
+ if(!panel.hidden&&id!=='close'&&id!=='menu')return
+ parked=false;fn();$(id).blur();stats()
+})
+const keyMap={p:()=>flightMenu(),b:restart,f:exit,v:garage,c:cycle,z:changeSky,n:journal,g:guide,r:recover,m:toggleAudio,u:quality,e:use,l:directory,x:()=>resetView(1)}
+window.addEventListener('keydown',e=>{
+ if(s.transfer||!lens||port||e.ctrlKey||e.metaKey||e.altKey)return
+ const k=e.key.toLowerCase()
+ if(k===' '||k.startsWith('arrow'))e.preventDefault()
+ if(k==='escape'&&!e.repeat){if(hud.hidden)put('hud',true);else menu();return}
+ if(!panel.hidden){
+  if(e.repeat)return
+  if(+k>0)menuChoices[+k-1]?.[1]()
+  if((k==='e'||k==='enter')&&menuChoices.length===1){e.preventDefault();menuChoices[0][1]()}
+  return
+ }
+ if(!e.repeat&&k==='h'){hud.hidden=!hud.hidden;return}
+ if(s.pilot&&(k==='q'||k==='e')){held.add(k);return}
+ if(!e.repeat&&keyMap[k]){if(parked&&(k==='g'||k==='e')){parked=false;return}parked=false;keyMap[k]();stats();return}
+ held.add(k)
+})
+window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()))
+window.addEventListener('blur',()=>{clear();parked=false;save()})
+window.addEventListener('pagehide',save)
+document.addEventListener('visibilitychange',()=>{clear();last=0;audio.pause(document.hidden||!!port||!panel.hidden)})
+for(const b of document.querySelectorAll('[data-hold]')){
+ const k=b.dataset.hold
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held.add(k)}
+ b.onpointercancel=b.onpointerup=b.onlostpointercapture=()=>held.delete(k)
+}
+canvas.onpointerdown=e=>{
+ if(!panel.hidden||s.transfer)return
+ canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]
+}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+ if(s.walk)s.walk.a+=dx*.006
+ else s.pan+=dx*.006
+ s.tilt=bound64(s.tilt-dy*.004,-.72,.75);redraw=true;drag=[e.clientX,e.clientY]
+}
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=null}
+canvas.ondblclick=()=>{if(hud.hidden)put('hud',true);else resetView()}
+function update(dt){
+ const down=(...keys)=>Number(keys.some(k=>held.has(k)))
+ const c=s.car
+ if(s.transfer||s.pilot){
+  stepTransit(s.transit,dt)
+  if(s.transfer)transferStep(dt)
+  else updateFlight(dt,down)
+  flow64(s.cars,dt,c,null,s.sky)
+  return
+ }
+ let f=down('w','arrowup')-down('s','arrowdown'),r=down('d','arrowright')-down('a','arrowleft'),brake=down(' ')
+ if(f||r||brake){route=[];parked=false}
+ const tr=s.transit,was=tr.riding
+ stepTransit(tr,dt)
+ if(was&&!tr.riding)save()
+ if(s.walk){
+  if(!tr.riding&&route.length){
+   const err=atPort(s)?(roof().follow(s.walk,route,dt)?'':'Try the centre aisle.'):advance(tr,s.walk,route,dt,lens.maps,[c,...s.cars])
+   if(err){clear();note(err)}
+   else if(!route.length){
+    const goal=heading.goal
+    if(goal==='aircraft')startTransfer(true,heading.pad)
+    else if(goal==='car'&&dist(c.x,c.z)<4.14&&!tr.level){s.walk=null;resetView(1)}
+    else if(goal==='lead'&&met())talk()
+    else{
+     const dir=goal==='exit'||goal==='floor'||goal.endsWith('Prop')?-1:1
+     s.walk.a=goal==='pad'?-.055:Math.sign(heading.z)*dir*Math.PI/2
+     if(goal==='call')note('Lift ready · L to choose a floor')
+     else if(addresses[goal])note(addresses[goal][0]+(met()?' · E to investigate':''))
+    }
+    save()
+   }
+  }else if(!tr.riding){
+   s.walk.a+=dt*2.45*(down('arrowright')-down('arrowleft'))
+   if(atPort(s))roof().walk(s.walk,dt,f,down('d')-down('a'),down('shift'))
+   else walk64(s.walk,dt,f,down('d')-down('a'),down('shift'),lens.maps(tr),tr.level?[]:[c,...s.cars])
+  }
+ }else{
+  if(parked){
+   const left=sites64.reader[1]-c.x
+   if(left<.86&&c.v<.3||left<-.35){c.v=0;c.brake=1;parked=false;talk();return}
+   const target=Math.min(12,Math.sqrt(Math.max(.01,16*(left-.23))))
+   f=c.v<target-.04?1:0;brake=c.v>target+.12
+   r=bound64((sites64.reader[2]-c.z)*.34-c.a*2.38,-.55,.55)
+  }
+  if((f||r||parked)&&s.view===0&&!drag)resetView(1)
+  if(drive64(c,dt,f,r,brake,s.cars,s.sky)){audio.impact();parked=false;note('Impact · Reposition or press R to recover')}
+ }
+ flow64(s.cars,dt,c,tr.level||tr.riding||atPort(s)?null:s.walk,s.sky)
+}
+function loop(now){
+ if(port||document.hidden||!panel.hidden&&!redraw&&!s.contact){last=now;requestAnimationFrame(loop);return}
+ if(!redraw&&now-last<(s.contact?50:s.ultra?15:29)){requestAnimationFrame(loop);return}
+ const dt=last?bound64((now-last)/1000,0,.16):0;last=now
+ if(panel.hidden){
+  const n=Math.ceil(dt*80)
+  for(let i=0;i<n&&panel.hidden;i++)update(dt/n)
+  audio.step(s,dt)
+ }
+ if(now-saveAt>3500){save();saveAt=now}
+ stats();redraw=false;lens.render(s,dt)
+ requestAnimationFrame(loop)
+}
+window.addEventListener('resize',()=>redraw=true)
+function boot(){
+ try{
+  lens=createLens66(canvas,s)
+  try{const saved=restore(JSON.parse(localStorage.getItem(slot)));if(saved)resume(saved)}catch{memory=true}
+  stats();lens.render(s,0)
+  $('loadscreen').classList.add('ok');requestAnimationFrame(loop)
+ }catch(e){
+  console.error(e);label('loader','Rain Market needs WebGL 2. Try a browser with graphics acceleration, or open Route Four.');$('loadscreen').style.zIndex=0;put('road',false)
+ }
+}
+requestAnimationFrame(boot)

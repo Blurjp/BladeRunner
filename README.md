@@ -2,6 +2,10 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V66 · The Home Line
+
+[**Home_Line.html**](play/Home_Line.html) continues the market investigation in the Petrel. Download the raw file, open it with WebGL 2 and use **B → 5** for a preset start at Rescue 04. Export an existing case first. Press **G** for the lead, **P** to board, **C** to switch cameras and **L** for assisted flight. See [the controls and scope](HOME_LINE.md), [the Blender and UE vehicle kit](VALE_STUDIO.md) and [the frame-time playtest](4090_PLAYTEST.md).
+
 ## V65 · The Second Bell
 
 [**Second_Bell.html**](play/Second_Bell.html) follows seven returned letters through the market towers and the working port. Download the raw HTML and open it locally. **L** opens the directory or the lift. **G** follows the current case. Select **Menu → Choose chapter → The Second Bell** to start upstairs, or import your Rain Market save under **N**. See [the controls, build and tests](SECOND_BELL.md).
