@@ -1,3 +1,13 @@
+# The Ebb Line | The Morning Answer · V96
+
+A voice upstairs is taking calls before dawn. Two people are waiting for you at the door.
+
+Extract the full checkout and open [Open_Meridian_Court.html](Open_Meridian_Court.html) for a dedicated browser save. Use G to follow a lead, E to inspect and WASD to take over. Walk into the east lift and choose 0, 1 or 2. The west stair reaches floor 1.
+
+For Unreal Engine 5.4, open [Gannet.uproject](Gannet67/Gannet.uproject). In Play In Editor, X then K starts a new shared sample. G follows the lead. Back up the existing sample first. See [MERIDIAN_COURT.md](MERIDIAN_COURT.md) for controls, source, saves and build instructions. Copy [OpenCode_Meridian_Court.txt](OpenCode_Meridian_Court.txt) to continue development on Windows.
+
+## Earlier releases
+
 # The Ebb Line | A Place Laid Twice · V95
 
 Grace sets a second place at an empty chair. The last bus has brought you to breakfast.

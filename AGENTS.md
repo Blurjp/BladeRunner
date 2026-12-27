@@ -1,3 +1,9 @@
+# The Ebb Line | The Morning Answer · V96
+
+Current baseline is meridian-court. Read [MERIDIAN_COURT.md](MERIDIAN_COURT.md) and [OpenCode_Meridian_Court.txt](OpenCode_Meridian_Court.txt) first. Earlier entries below describe their own releases. Protect user assets, saves, English content, route indices and reply order. Edit answer96.mjs and regenerate Answer96.inl with node makeAnswer96.mjs. Test the lift, stair, all appointments, return visits, previous saves and the portable launcher. Run the documented JavaScript and standalone C++ checks. Verify the native build in UE 5.4 and a packaged session separately.
+
+## Earlier releases
+
 # The Ebb Line | A Place Laid Twice · V95
 
 Read [FIRST_LIGHT.md](FIRST_LIGHT.md) and [OpenCode_First_Light.txt](OpenCode_First_Light.txt). Maintain the English Unreal project and offline game. Preserve user assets, slots, reply order and route indices. Update place95.mjs and regenerate Place95.inl. Keep both shop entrances usable and verify older lift and vehicle saves. Run test:place95, test:reed94, check:native-story, test:city, check:preview, build, check, the full test suite and the standalone C++ checks.

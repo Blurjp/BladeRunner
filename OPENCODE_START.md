@@ -1,3 +1,9 @@
+# The Ebb Line | The Morning Answer · V96
+
+Paste [OpenCode_Meridian_Court.txt](OpenCode_Meridian_Court.txt) into OpenCode. Start from meridian-court or a newer compatible checkout. See [MERIDIAN_COURT.md](MERIDIAN_COURT.md) for tests, controls and Windows build steps.
+
+## Earlier releases
+
 # The Ebb Line | A Place Laid Twice · V95
 
 Paste [OpenCode_First_Light.txt](OpenCode_First_Light.txt) into OpenCode. Use first-light or a compatible newer revision. Read [FIRST_LIGHT.md](FIRST_LIGHT.md) for the Windows tests and build steps.

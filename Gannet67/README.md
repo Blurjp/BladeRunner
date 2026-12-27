@@ -1,3 +1,9 @@
+# The Ebb Line | The Morning Answer · V96
+
+Use Unreal Engine 5.4 for [Gannet.uproject](Gannet.uproject). Read [MERIDIAN_COURT.md](../MERIDIAN_COURT.md) for build and test steps. X then K starts a new shared sample. G follows the appointment. X then E resumes the sample. X then Tab returns to the campaign. Back up Saved before trying new samples. Recheck moving lifts and stairs, thread progress, return visits and previous saves in the editor and Win64 package.
+
+## Earlier releases
+
 # The Ebb Line | A Place Laid Twice · V95
 
 Build [Gannet.uproject](Gannet.uproject) with Unreal Engine 5.4. Read [FIRST_LIGHT.md](../FIRST_LIGHT.md) before testing. X then J starts the shared sample, replacing its prior progress. G follows the appointment. Use X then E to resume and X then Tab to return to the main case. Keep both slots backed up. Validate the three shop thresholds, the rear passage, both witness orders, the courier and the new replies back on Route Four.
