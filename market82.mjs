@@ -1,0 +1,1425 @@
+import {forward82,title82,sites82,stops82,slots82,receipt82,window82} from './forward82.mjs'
+import {sounding81,wake81,cue81,bands81,soundingTitle81,soundingSites81,soundingStops81} from './sounding81.mjs'
+import {hydrophone81} from './pickups81.mjs'
+import {needle80,trace80,fittingTitle80,fittingSites80} from './needle80.mjs'
+import {drawSwatch80} from './swatch80.mjs'
+import {drawGlass79} from './saltglass79.mjs'
+import {undertow79,trace79,sites79,title79} from './undertow79.mjs'
+import {chime78,imprint78,chimeSites78,chimeTitle78} from './chime78.mjs'
+import {strikes78,serviceBell78} from './tin78.mjs'
+import {echo77,imprint77,echoSites77} from './echo77.mjs'
+import {house76,stops76,sites76,cuts76,imprint76} from './house76.mjs'
+import {works75,stops75,sites75,imprint75} from './works75.mjs'
+import {quiet74} from './quiet74.mjs'
+import {revisit73} from './after73.mjs'
+import {deck71} from './deck71.mjs'
+import {directStart71,stops71} from './window71.mjs'
+import {read73,meet73,choose73,available73,addresses73,destination73,directStart73,stops73} from './sunday73.mjs'
+import {ticket73} from './ticket73.mjs'
+import {mountLesson71} from './speech71.mjs'
+import {createLens82} from './lens82.mjs'
+import {makeStreetSound64} from './streetSound64.mjs'
+import {traffic64,flow64,reset64,safeCar64,drive64,walk64,exit64,bound64,clear64} from './drive64.mjs'
+import {begin64,sites64,fleet64} from './meter64.mjs'
+import {profile65,rooms65,directStart65} from './bell65.mjs'
+import {directStart67} from './table67.mjs'
+import {directStart68} from './coat68.mjs'
+import {directStart69,driving69,curb69,bay69,bays69} from './green69.mjs'
+import {directStart70,stops70} from './tenant70.mjs'
+import {hire69,stamp69,loadHire69,taxi69,reservation69} from './hire69.mjs'
+import {directStart66,actors66} from './aircase66.mjs'
+import {freshFlight66,validFlight66,fly66,setCourse66,pads66,clearance66} from './flight66.mjs'
+import {stepAt66,atPort} from './roofs66.mjs'
+import {floors65} from './lifts65.mjs'
+import {migrateWalk73,elevation,freshTransit,cab,here,inCab,validTransit,stepTransit,travelPlan,advance} from './passage79.mjs'
+const saltAddresses={gallery79:['Salt Steps · Change drum',-46,-17.05,0],chute79:['Salt Steps · Laundry chute',-38,-17.05,0]}
+const addresses={...addresses73,...stops75,...stops76,...saltAddresses,...soundingStops81,...stops82}
+const spawn=(v=0,x=4)=>({...reset64(v),x,quay:true})
+import coach from 'four:page'
+const $=id=>document.getElementById(id)
+const bind=(id,fn)=>$(id).onclick=fn
+const label=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s}
+const put=(id,s)=>$(id).hidden=!s
+const panel=$('panel'),canvas=$('road'),hud=$('hud')
+const held=new Set(),s={flight:freshFlight66(),pilot:false,car:spawn(2,13),transit:freshTransit(),cars:traffic64(true),walk:null,pan:0,tilt:0,view:0,sky:0,ultra:false}
+const receiver81=hydrophone81(),audio=makeStreetSound64(),bellSound78=serviceBell78()
+let sound=false,slot='ebb.market.82',memory=false,caseFile=begin64(),bell=[],air=[],meal=[],coat=[],run=[],room=[],seat=[],sunday=[],quiet=[],work=[],film=[],wheel=0,echo=[],fareLog=[],toothLog=[],needleLog=[],signalLog=[],postLog=[],status=read73(caseFile,bell,air,meal,coat,run,room,seat,sunday)
+let lens,noticeTimer,port,last=0,redraw=true,menuChoices=[],drag,route=[],heading,saveAt=0,parked=false
+const weather=['Rain','Fog','Daybreak']
+const names=['Rear quarter','Chase','Bonnet','Front quarter']
+const resetView=(view=0)=>{s.pan=s.tilt=0;s.view=view;redraw=true}
+const clear=()=>{held.clear();route=[];drag=null}
+const dist=(x,z,l=0)=>{
+ const h=s.walk||s.car
+ return Math.hypot(h.x-x,h.z-z,elevation(s.transit)-floors65[l])
+}
+function note(message){
+ label('banner',message);put('banner',true)
+ clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>put('banner',false),3200)
+}
+const ticket=ticket73($('ticket73'))
+const desk=deck71($('deck71'),note)
+const lesson=mountLesson71($('lesson'),note)
+function open(type,tag,title,copy,items){
+ clear();parked=false
+ put('practice78',false);put('crank79',false);put('glass79',false);put('paper80',false);put('listen81',false);put('gate82',false);receiver81.stop();s.ring78=null;bellSound78.stop()
+ put('gate76',false);panel.dataset.kind=type;menuChoices=items
+ label('tag',tag);label('headTitle',title);label('copy',copy)
+ const div=$('choices');div.replaceChildren()
+ items.forEach(([txt,run],i)=>{
+  const b=document.createElement('button'),k=document.createElement('kbd')
+  k.textContent=i<9?i+1:i===9?'0':run===halfSunday?'I':run===quietStart?'Q':run===worksStart?'W':run===filmStart?'X':run===returnStart?'J':run===fareStart?'K':run===forwardStart?'A':run===soundingStart?'D':run===fittingStart?'F':run===toothStart?'Y':'·';b.append(k,document.createTextNode(txt));b.onclick=()=>{b.blur();run()};div.append(b)
+ })
+ put('panel',true);panel.scrollTop=0
+ if(type==='talk'&&status.row?.clock73)div.lastElementChild.dataset.holdTicket='true'
+ ticket.bind(type,status)
+ lesson.bind(type,status,sound);desk.bind(type,status,sound)
+ audio.pause(type!=='talk'||!status.home67)
+}
+function close(){bellSound78.stop();s.ring78=null;put('practice78',false);put('crank79',false);put('glass79',false);put('paper80',false);put('listen81',false);put('gate82',false);receiver81.stop();desk.clear();lesson.clear();s.contact=null;menuChoices=[];put('panel',false);audio.pause(false);redraw=true;last=0}
+function serialize(){
+ const {x,z,a,variant}=s.car
+ return {format:slot,pilot:s.pilot,flight:s.flight,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,hire:stamp69(s.hire),transit:s.transit,bell,data:caseFile,car:{x,z,a,variant},walk:s.walk?{...s.walk}:null,sky:s.sky}
+}
+// The newest chapter has a separate rehearsal. The data format is identical
+// across slots so exported copies can be used in another browser.
+let rehearsal80=false,mainCopy80=null,sampleCopy80=null
+const sampleKey80=slot+'.sample'
+function save(){
+ if(!lens)return
+ try{
+  const file=JSON.stringify(serialize())
+  if(rehearsal80)sampleCopy80=file
+  localStorage.setItem(rehearsal80?sampleKey80:slot,file);memory=false
+ }
+ catch{memory=true}
+}
+function restore(raw){
+ if(![slot,'ebb.market.81','ebb.market.80','ebb.market.79','ebb.market.78','ebb.market.77','ebb.market.76','ebb.market.75','ebb.market.74','ebb.market.73','ebb.market.71','ebb.market.70','ebb.market.69','ebb.market.68','ebb.market.67','ebb.market.66','ebb.market.65','ebb.market.64'].includes(raw?.format))return null
+ const v82=raw.format===slot,v81=v82||raw.format==='ebb.market.81',v80=v81||raw.format==='ebb.market.80',v79=v80||raw.format==='ebb.market.79',v78=v79||raw.format==='ebb.market.78',v77=v78||raw.format==='ebb.market.77',v76=v77||raw.format==='ebb.market.76',v75=v76||raw.format==='ebb.market.75'
+ if(v82&&!Array.isArray(raw.postLog))return null
+ if(v81&&!Array.isArray(raw.signalLog))return null
+ if(v80&&!Array.isArray(raw.needleLog))return null
+ if(v79&&!Array.isArray(raw.toothLog))return null
+ if(v78&&!Array.isArray(raw.fareLog))return null
+ if(v77&&!Array.isArray(raw.echo))return null
+ if(v76&&(!Array.isArray(raw.film)||!Number.isInteger(raw.wheel)))return null
+ const v74=v75||raw.format==='ebb.market.74'
+ const v73=v74||raw.format==='ebb.market.73'
+ const v71=v73||raw.format==='ebb.market.71'
+ if(v71&&!Array.isArray(raw.seat))return null
+ if(v73&&!Array.isArray(raw.sunday))return null
+ if(v75&&!Array.isArray(raw.work))return null
+ if(v74&&!Array.isArray(raw.quiet))return null
+ if(!v73)raw=migrateWalk73(raw)
+ const older=raw.format==='ebb.market.64'
+ const transit=older?freshTransit():raw.transit,log=older?[]:raw.bell
+ const v70=v71||raw.format==='ebb.market.70',v69=v70||raw.format==='ebb.market.69'
+ const v68=v69||raw.format==='ebb.market.68',v67=v68||raw.format==='ebb.market.67'
+ const v66=v67||raw.format==='ebb.market.66',meal=v67?raw.meal:[],coat=v68?raw.coat:[],run=v69?raw.run:[],room=v70?raw.room:[],seat=v71?raw.seat:[],sunday=v73?raw.sunday:[],quiet=v74?raw.quiet:[],work=v75?raw.work:[],film=v76?raw.film:[],wheel=v76?raw.wheel:0,echo=v77?raw.echo:[],fareLog=v78?raw.fareLog:[],toothLog=v79?raw.toothLog:[],needleLog=v80?raw.needleLog:[],signalLog=v81?raw.signalLog:[],postLog=v82?raw.postLog:[]
+ const flight=v66?raw.flight:freshFlight66(),pilot=v66?raw.pilot:false,air=v66?raw.air:[]
+ if(typeof pilot!=='boolean'||!validFlight66(flight)||(!pilot&&!flight.docked))return null
+ const {car:c,sky,walk:h,data}=raw
+ const st=read73(data,log,air,meal,coat,run,room,seat,sunday)
+ const late=st&&quiet74(st,quiet),registry=late&&works75(late,work),print=registry&&house76(registry,film,wheel)
+ const ticketCase=print&&echo77(print,echo)
+ const priorTrip=ticketCase&&chime78(ticketCase,fareLog)
+ const stops=priorTrip&&undertow79(priorTrip,toothLog)
+ const cloth=stops&&needle80(stops,needleLog)
+ const signal=cloth&&sounding81(cloth,signalLog)
+ if(!signal||!forward82(signal,postLog))return null
+ const coords=b=>b&&Number.isFinite(b.x)&&Number.isFinite(b.z)&&Number.isFinite(b.a)&&Math.abs(b.a)<5000
+ if(!st||st.place==='reader'&&st.vehicle!=null&&c?.variant!==st.vehicle||!coords(c)||!Number.isInteger(c.variant)||!fleet64[c.variant]||!Number.isInteger(sky)||!weather[sky]||h!==null&&!coords(h))return null
+ const car={...spawn(c.variant),x:c.x,z:c.z,a:c.a}
+ if(!safeCar64(car,[]))return null
+ if(pilot||flight.docked!=='home'){
+  if(!validTransit(transit,null,lens.maps,car)||transit.level||transit.riding)return null
+  if(pilot?h!==null:!h||!lens.roofs[flight.docked].clear(h))return null
+ }else if(!validTransit(transit,h,lens.maps,car))return null
+ const hire=v69&&raw.hire!=null?loadHire69(raw.hire,car):null
+ const to=st.sunday73?roadTrip73(st):st.east71?null:driving69[st.place]??curb69[st.place]??(st.green70?1:null)
+ if(v69&&raw.hire!=null&&(!hire||!st.coat69||h||pilot||st.done||hire.dest!==to))return null
+ return {data,st,car,sky,transit,bell:log,flight,pilot,air,meal,coat,run,room,seat,sunday,quiet,work,film,wheel,echo,fareLog,toothLog,needleLog,signalLog,postLog,hire,walk:h?{x:h.x,z:h.z,a:h.a}:null}
+}
+// Imported cases stay usable after a guide moves the lift or a pilot taxis.
+function snapshot80(value){
+ return typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value))
+}
+function resume(p){
+ clear();s.transfer=null;s.radioHold=false;air=p.air||[];meal=p.meal||[];coat=p.coat||[];run=p.run||[];room=p.room||[];seat=p.seat||[];sunday=p.sunday||[];quiet=p.quiet||[];work=p.work||[];film=p.film||[];wheel=p.wheel??0;echo=p.echo||[];fareLog=p.fareLog||[];toothLog=p.toothLog||[];needleLog=p.needleLog||[];signalLog=p.signalLog||[];postLog=p.postLog||[];s.hire=p.hire||null;s.pilot=p.pilot||false;s.flight=p.flight?snapshot80(p.flight):freshFlight66()
+ bell=p.bell||[];s.transit=p.transit?snapshot80(p.transit):freshTransit();caseFile=p.data;status=p.st;s.sky=p.sky;s.cars=traffic64(true)
+ s.car={...p.car};s.walk=p.walk?{...p.walk}:null
+ const streetWalker=s.walk&&!atPort(s)&&!s.transit.level&&!s.transit.riding
+ const hold=s.hire?.travel?reservation69(s.hire):null
+ const safe=()=>(!hold||s.cars.every(o=>Math.abs(o.x-hold.mid)>=hold.half+o.half))&&safeCar64(s.car,s.cars)&&(!streetWalker||clear64(s.walk.x,s.walk.z,lens.maps(s.transit),[s.car,...s.cars]))
+ if(!safe()){
+  // Shift the entire regular flow along its loop, preserving the parked car and person.
+  for(let i=0;i<3600;i++){
+   flow64(s.cars,1/75,reset64(),null,s.sky)
+   if(safe())break
+  }
+ }
+ resetView();close()
+}
+function transfer(data){
+ const record=restore(data),market=!!record
+ const fresh=!market&&data?.format==='ebb.four.63'&&data.ticket?begin64(data.ticket):null
+ if(!record&&!fresh){note('Choose a market save or a completed Route Four ticket.');return}
+ const st=record?.st||read73(fresh,[],[],[],[],[],[]),r=st.ride
+ const source=r?(r.repair?'Jo':'Eli')+' arrived at '+(r.sonAboard?'Hatch Steps':'Northlight')+' with '+(r.visitor==='vivian'?'Vivian':'Graham')+'.':'Independent visit.'
+ open('confirm','Rain Market · Transfer',market?'Resume the case':'Bring the crossing',source+(rehearsal80?' This replaces only your sample.':' This replaces your local market save. The original ticket and the coach saves stay intact.'),[
+  [market?'Resume market save':'Begin with this passenger',()=>{
+   resume(record||{data:fresh,st,car:spawn(0,-24),sky:data.ticket.sky,walk:null});save()
+  }],['Back up my market save',backup],['Keep current visit',close]
+ ])
+}
+function backup(){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(serialize())],{type:'application/json'}))
+ a.download=rehearsal80?'Forwarding-Address-82-sample.json':'Forwarding-Address-82.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+$('load').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{if(file.size>1500000)throw Error();transfer(JSON.parse(await file.text()))}catch{note('Unreadable save. Your current visit is safe.')}
+}
+function journal(){
+ const late=quiet74(status,quiet)
+ const next=works75(late,work)
+ const show=house76(next,film,wheel)
+ const tickets=echo77(show,echo)
+ const tin=chime78(tickets,fareLog)
+ const salt=undertow79(tin,toothLog)
+ const fitting=needle80(salt,needleLog)
+ const signal=sounding81(fitting,signalLog)
+ const letter=forward82(signal,postLog)
+ const ongoing=letter.open&&!letter.done||signal.open&&!signal.done||fitting.open&&!fitting.done||salt.open&&!salt.done||tin.open&&!tin.done||show.open&&!show.done||tickets.open&&!tickets.done
+ const now=letter.open?title82+'   /   '+letter.label+'\n'+(letter.done?receipt82(letter,'mail82'):'Follow with G or use the lift. Slide the postal gate with the arrows. E punches one file. The bridge crosses on level 2.')+'\n\n'+soundingTitle81+'   /   '+signal.label:signal.open?soundingTitle81+'   /   '+signal.label+'\n'+(signal.done?wake81(signal,'listen81'):'G leads to East Steps and the quay. The pickup can be previewed with Left and Right, then confirmed with E. M toggles sound. Each cue also has a written description.')+'\n\n'+fittingTitle80+'   /   '+fitting.label:fitting.open?fittingTitle80+'   /   '+fitting.label+'\n'+(fitting.done?trace80(fitting,'cot72'):'G follows the case through the lifts. E opens a record. Turn the light with the arrows. N reads the older record.')+'\n\n'+title79+'   /   '+salt.label:salt.open?title79+'   /   '+salt.label+'\n'+(salt.done?trace79(salt,salt.place):'Salt Steps is on the south pavement east of Low Tide. Use G to walk, E to inspect. A crank preview is reversible until you answer.')+'\n\n'+chimeTitle78+'   /   '+tin.label:tin.open?chimeTitle78+'   /   '+tin.label+'\n'+(tin.done?imprint78(tin,tin.place):'G follows the service bell. E opens the tin. You can leave the line and come back.')+'\n\nThe Return Half   /   '+tickets.label:tickets.open?'The Return Half   /   '+tickets.label+'\n'+(tickets.done?imprint77(tickets,tickets.place):'A new pair of tickets. Follow the lead with G or make your own way there. E reads the evidence again.')+'\n\nThe House Light   /   '+show.label:show.open?'The House Light   /   '+show.label+'\n'+(show.done?imprint76(show,'booth76'):'G follows the print between Low Tide and West Pier. Use the arrows at the projection gate. E inspects an object. Escape lets you leave and come back.')+'\n\nWest Pier   /   '+next.label:next.open?'The Third Weight   /   '+next.label+'\n'+(next.done?imprint75(next,'desk75'):'G leads to the next stop. West Pier Lift Works is opposite the attendant locker.')+'\n\nQuiet Hours   /   '+late.label+'\n'+late.trace:status.sunday73?(status.done?'Quiet Hours · A call is waiting by the upright at Salt Terrace. Press G to go there, or revisit a different room.':'G follows the lead. Walk or take the car to West Pier. Use L for the lift directory.'):status.east71&&!status.done?'G follows the lead. L opens the tower directory. On the bridge, use Play or drag the time slider. Mark a channel to keep the transcript.':status.green70&&!status.done?'G follows the lead to East Steps. M turns on the voices. Use the play buttons for individual lines.':status.coat69&&!status.done?'G follows the case. Drive to the marked bay and stop. F steps out. R restores the car at Gannet for assistance.':status.done?'Follow the street or return to the coach.':status.place==='reader'?'Stop inside the blue lane at the east scale. The vehicle you scan matters.':'G follows a lead on foot or by air. P boards the Petrel. L selects a flight plan while aboard.'
+ const intro=status.ride?(status.ride.repair?'Jo':'Eli')+' · Arrived by the Four':'Eli · Independent visit'
+ open('case',intro,letter.open?title82+(letter.done?' · Filed':''):signal.open?soundingTitle81+(signal.done?' · Filed':''):fitting.open?fittingTitle80+(fitting.done?' · Filed':''):salt.open?title79+(salt.done?' · Filed':''):tin.open?chimeTitle78+(tin.done?' · Filed':''):tickets.open?'The Return Half'+(tickets.done?' · Filed':''):show.open?'The House Light'+(show.done?' · Filed':''):next.open?'The Third Weight'+(next.done?' · Filed':''):status.chapter+(status.done?' · Filed':''),[
+  now,...status.notes.slice().reverse().map(a=>'— '+a),memory?'Memory only. Export before closing.':'Progress saved on this device.'
+ ].join('\n\n'),[[status.done&&!ongoing&&(!next.open||next.done)?'Back to the market':'Follow the lead',()=>{close();if(ongoing||!status.done||next.open&&!next.done)guide()}],['Export case',backup],['Import case or completed Four ticket',()=>$('load').click()],['Choose chapter',restart],
+  ...(letter.open?sites82.map(site=>[addresses[site][0],()=>go82(site)]):[]),
+  ...(signal.open?soundingSites81.map(site=>[addresses[site][0],()=>go81(site)]):[]),
+  ...(fitting.open?fittingSites80.map(site=>['Fitting · '+addresses[site][0],()=>go80(site)]):[]),
+  ...(salt.open?[['Salt Steps · Change drum',()=>visit('gallery79')],['Salt Steps · Laundry chute',()=>visit('chute79')]]:[]),
+  ...(tin.open?[['The Exchange · Service bell',()=>visit('tray72')]]:[]),
+  ...(tickets.open?[['Salt Terrace · Trial ticket',()=>visit('piano72')]]:[]),
+  ...(show.open?[[show.done?'Back to Miles':'Visit Low Tide Cinema',()=>visit('booth76')]]:[]),
+  ...(next.open?[[next.done?'Revisit Alma':'West Pier Lift Works',()=>visit(next.place)]]:[]),
+  ...(status.result?.later?[['Return the call from the lunch hall',()=>{
+   // Only the explicit deferral may be reopened. Never discard a decision in an active case.
+   if(sunday.length!==1||sunday[0]!=='later')return
+   sunday=[];status=read73(caseFile,bell,air,meal,coat,run,room,seat,sunday)
+   close();save();guide()
+  }]]:[]),
+  ...(status.done&&status.sunday73?['tray72','cot72','piano72'].map(site=>[(site==='piano72'&&!late.done?'Quiet Hours · ':'Revisit · ')+addresses[site][0],()=>revisit(site)]):[])
+ ])
+}
+function launch(){
+ const {data,bell}=directStart66()
+ resume({data,bell,st:read73(data,bell,[],[],[],[],[]),car:spawn(2,172),sky:s.sky,walk:{x:178,z:-18.18,a:-.06}})
+ save()
+}
+function supper(){
+ const {data,bell,air}=directStart67()
+ resume({data,bell,air,st:read73(data,bell,air,[],[],[],[]),car:spawn(2,34),sky:s.sky,walk:{x:27,z:9.87,a:Math.PI*.5}})
+ save()
+}
+function sleeves(){
+ const {data,bell,air,meal}=directStart68()
+ resume({data,bell,air,meal,st:read73(data,bell,air,meal,[],[],[]),car:spawn(2,28.3),sky:s.sky,walk:{x:27,z:-10.02,a:-Math.PI*.5}})
+ save()
+}
+function green(){
+ const {data,bell,air,meal,coat}=directStart69()
+ resume({data,bell,air,meal,coat,st:read73(data,bell,air,meal,coat,[],[]),car:spawn(2,28.3),sky:s.sky,walk:{x:28.28,z:8.74,a:-1.61}})
+ save()
+}
+function tenant(){
+ const {data,bell,air,meal,coat,run}=directStart70()
+ resume({data,bell,air,meal,coat,run,st:read73(data,bell,air,meal,coat,run,[]),car:spawn(2,97),sky:s.sky,walk:{x:94.4,z:10,a:Math.PI*.5}})
+ save()
+}
+function halfSunday(){
+ const {data,bell,air,meal,coat,run,room,seat,sunday}=directStart73()
+ resume({data,bell,air,meal,coat,run,room,seat,sunday,st:read73(data,bell,air,meal,coat,run,room,seat,sunday),car:spawn(2,28.3),sky:s.sky,walk:{x:17,z:10.02,a:Math.PI*.5}})
+ save()
+}
+// Disposable sample history. Never append choices to the player's own case.
+function filmStart(){quietStart('film')}
+function enterSample80(){
+ if(rehearsal80)return true
+ const checkpoint=JSON.stringify(serialize())
+ if(!restore(JSON.parse(checkpoint))){close();note('Wait for a safe place before opening the sample.');return false}
+ save();mainCopy80=checkpoint;rehearsal80=true
+ return true
+}
+function continueSample80(){
+ let restored
+ try{restored=restore(JSON.parse(sampleCopy80??localStorage.getItem(sampleKey80)??localStorage.getItem('ebb.market.81.sample')??localStorage.getItem('ebb.market.80.sample')))}catch{}
+ if(!restored){close();note('No saved sample. B then A starts a new one.');return}
+ if(!enterSample80())return
+ resume(restored);save();note('Sample   ·   B then M for your main case')
+}
+function mainCase80(){
+ if(!rehearsal80)return
+ const restored=mainCopy80&&restore(JSON.parse(mainCopy80))
+ if(!restored){close();note('Could not restore the main case. Export your sample before reloading.');return}
+ save();rehearsal80=false;mainCopy80=null
+ resume(restored);save();note('Main case   ·   B then Z to reopen the sample')
+}
+function forwardStart(){quietStart('forward')}
+function soundingStart(){quietStart('sounding')}
+function fittingStart(){quietStart('fitting')}
+function toothStart(){quietStart('salt')}
+function fareStart(){quietStart('fare')}
+function returnStart(){quietStart('tickets')}
+function worksStart(){quietStart(true)}
+function quietStart(pier=false){
+ const {data,bell,air,meal,coat,run,room,seat,sunday}=directStart73()
+ const order=['ask','piano','pair','tap','yes','share','sit','look','turn','holdTicket','book']
+ for(let count=0;count<59;count++){
+  const st=read73(data,bell,air,meal,coat,run,room,seat,sunday)
+  if(!st)break
+  if(st.done){
+   if(pier===true||pier==='film'||(pier==='tickets'||(pier==='fare'||(pier==='salt'||(pier==='fitting'||(pier==='sounding'||pier==='forward')))))){
+    const quiet=['take','lift','ask','wait','name','switch','desk','meeting']
+    if(!quiet74(st,quiet)?.done)break
+    if(pier==='film'||(pier==='tickets'||(pier==='fare'||(pier==='salt'||(pier==='fitting'||(pier==='sounding'||pier==='forward')))))){
+     const work=['appeal','iron','hold','front','why','conduct','stay','name']
+     if(!house76(works75(quiet74(st,quiet),work))?.open)break
+     if((pier==='tickets'||(pier==='fare'||(pier==='salt'||(pier==='fitting'||(pier==='sounding'||pier==='forward')))))){
+      const film=['work','thread','wide','visit','read','return','credit','show','sit','file']
+      if(!echo77(house76(works75(quiet74(st,quiet),work),film))?.open)break
+      const prior=(pier==='fare'||(pier==='salt'||(pier==='fitting'||(pier==='sounding'||pier==='forward'))))?['edge','hands','two','invite','carry','open','pair']:[]
+      const base=echo77(house76(works75(quiet74(st,quiet),work),film),prior)
+      if((pier==='fare'||(pier==='salt'||(pier==='fitting'||(pier==='sounding'||pier==='forward'))))&&!chime78(base)?.open)break
+      if((pier==='salt'||(pier==='fitting'||(pier==='sounding'||pier==='forward')))){
+       const fareLog=['wire','family','double','tin','driver','book','stop']
+       if(!undertow79(chime78(base,fareLog))?.open)break
+       if((pier==='fitting'||(pier==='sounding'||pier==='forward'))){
+        const log=['hook','bell','coin','shade','coin','know','still']
+        if(!needle80(undertow79(chime78(base,fareLog),log))?.open)break
+        if((pier==='sounding'||pier==='forward')){
+         const needleLog=['self','rail','guide','back','ask','alone','time','uncut']
+         const completed=needle80(undertow79(chime78(base,fareLog),log),needleLog)
+         if(!sounding81(completed)?.open)break
+         if(pier==='forward'){
+          const signalLog=['shoe','clock','close','keel','keel','child','wait','consent','along']
+          if(!forward82(sounding81(completed,signalLog))?.open)break
+          if(!enterSample80())return
+          resume({data,bell,air,meal,coat,run,room,seat,sunday,quiet,work,film,echo:prior,fareLog,toothLog:log,needleLog,signalLog,postLog:[],st,
+           car:{...spawn(2,-53),z:-5.2,a:Math.PI},sky:s.sky,walk:{x:17,z:9.8,a:Math.PI/2}})
+          save();note(title82+'   ·   G to Night Mail');return
+         }
+         if(!enterSample80())return
+         resume({data,bell,air,meal,coat,run,room,seat,sunday,quiet,work,film,echo:prior,fareLog,toothLog:log,needleLog,signalLog:[],st,
+          car:{...spawn(2,-53),z:-5.2,a:Math.PI},sky:s.sky,walk:{x:94.4,z:9.95,a:Math.PI/2}})
+         save();note(soundingTitle81+'   ·   G to meet Grace');return
+        }
+        if(!enterSample80())return
+        resume({data,bell,air,meal,coat,run,room,seat,sunday,quiet,work,film,echo:prior,fareLog,toothLog:log,needleLog:[],st,
+         car:{...spawn(2,-53),z:-5.2,a:Math.PI},sky:s.sky,walk:{x:-42,z:-10.8,a:-Math.PI/2}})
+        save();note(fittingTitle80+'   ·   G to the private line');return
+       }
+       resume({data,bell,air,meal,coat,run,room,seat,sunday,quiet,work,film,echo:prior,fareLog,st,
+        car:{...spawn(2,-53),z:-5.2,a:Math.PI},sky:s.sky,walk:{x:-49.9,z:-10.47,a:-.21}})
+       save();note(title79+'   ·   G to the old stop');return
+      }
+      resume({data,bell,air,meal,coat,run,room,seat,sunday,quiet,work,film,echo:prior,st,car:{...spawn(2,-53),z:-5.2,a:Math.PI},sky:s.sky,walk:{x:-70,z:-15.75,a:-1.57}})
+      save();note((pier==='fare'||(pier==='salt'||(pier==='fitting'||(pier==='sounding'||pier==='forward'))))?chimeTitle78+'   ·   G to the Exchange, level 2':'The Return Half   ·   G to Salt Terrace, level 3');return
+     }
+     resume({data,bell,air,meal,coat,run,room,seat,sunday,quiet,work,st,car:{...spawn(2,-53),z:-5.2,a:Math.PI},sky:s.sky,walk:{x:-70.82,z:-8.23,a:-1.46}})
+     save();note('The House Light  ·  G leads inside Low Tide Cinema');return
+    }
+    resume({data,bell,air,meal,coat,run,room,seat,sunday,quiet,st,car:{...spawn(2,-53),z:-5.2,a:Math.PI},sky:s.sky,
+     walk:{x:-56.85,z:8.23,a:1.4}})
+    save();note('The Third Weight  ·  G leads inside West Pier Lift Works');return
+   }
+   resume({data,bell,air,meal,coat,run,room,seat,sunday,st,car:spawn(2,28.3),sky:s.sky,
+    transit:{...freshTransit(),level:2},walk:{x:20.35,z:15.77,a:Math.PI}})
+   save();note('Quiet Hours  ·  G leads to Salt Terrace, level 3');return
+  }
+  const ids=st.row.choices.map(([k])=>k)
+  sunday.push(order.find(k=>ids.includes(k))||ids[0])
+ }
+ note('Could not prepare this sample. Your case is unchanged.')
+}
+function windowSeat(){
+ const {data,bell,air,meal,coat,run,room}=directStart71()
+ resume({data,bell,air,meal,coat,run,room,st:read73(data,bell,air,meal,coat,run,room,[]),car:spawn(2,28.3),sky:s.sky,walk:{x:17,z:10.02,a:Math.PI*.5}})
+ save()
+}
+function restart(){
+ if(rehearsal80){
+  open('confirm','Rain Market   /   Sample','Separate case','A starts The Forwarding Address. D starts The Sounding Line. F starts The First Fitting. Each replaces only the sample.',[
+   ['Continue sample',close],['M   Return to main case',mainCase80],['Export sample',backup],['F   The First Fitting',fittingStart],['D   The Sounding Line',soundingStart],['A   The Forwarding Address',forwardStart]
+  ])
+  return
+ }
+ function start(skip){
+  const data=skip?directStart65():begin64()
+  resume({data,st:read73(data,[],[],[],[],[],[]),car:spawn(skip?2:3,skip?13:-24),sky:s.sky,walk:null});save()
+ }
+ open('confirm','The Ebb Line   /   Rain Market','Choose chapter','A starts The Forwarding Address. D starts The Sounding Line. F starts The First Fitting. All three share the separate sample slot. Z resumes it. Other starts replace your local case. Export first. Y opens The Tooth That Slips, K opens The Fare in the Lid, J opens The Return Half, X opens The House Light, W opens The Third Weight, Q opens Quiet Hours, I opens Half a Sunday, 0 opens The Window Seat. G follows the next lead.',[
+  ['Keep my progress',close],['Export case',backup],['Waiting Time · Begin at Pilot Marine',()=>start(false)],['The Second Bell · Begin at the towers',()=>start(true)],['The Home Line · Fly the Petrel',launch],['The Thirteenth Place · Gannet Bakery',supper],['Borrowed Sleeves · Pearl Laundry',sleeves],['One More Green · Night hire',green],['The Quiet Tenant · East Steps',tenant],['The Window Seat · Beacon Radio',windowSeat],['Half a Sunday · The Exchange   /   I',halfSunday],['Quiet Hours · Salt Terrace   /   Q',quietStart],['The Third Weight · West Pier   /   W',worksStart],['The House Light · Low Tide Cinema   /   X',filmStart],['The Return Half · Gabriel Vega   /   J',returnStart],[chimeTitle78+' · June Mercer   /   K',fareStart],[title79+' · Salt Steps   /   Y',toothStart],[fittingTitle80+' · New sample   /   F',fittingStart],[soundingTitle81+' · New sample   /   D',soundingStart],[title82+' · New sample   /   A',forwardStart],['Z   Resume sample',continueSample80]
+ ])
+}
+function flightMenu(){
+ if(s.transit.riding||s.transfer)return
+ if(!s.pilot)return boardFlight()
+ const f=s.flight
+ const items=Object.keys(pads66).filter(k=>k!==f.docked).map(k=>[pads66[k].name+'   /   '+Math.round(Math.hypot(f.x-pads66[k].x,f.z-pads66[k].z))+' m',()=>{close();course(k)}])
+ open('flight','Rescue 04    /    Petrel','Flight plan','Choose a pad for an assisted flight. Take over with WASD. Arrow up and down change altitude. Hold Space to brake. A slow descent over a marked pad engages the landing gear.',[
+  ...items,[f.docked?'Step out':'Cancel route and hover',()=>{close();if(f.docked)exitFlight();else cancelCourse()}],['Resume',close]
+ ])
+}
+function cancelCourse(){
+ const f=s.flight
+ if(f.assist){f.assist=null;f.leg=0}
+ held.clear();note('Manual control · Space to brake')
+}
+function course(k){
+ if(!s.pilot||s.transfer)return
+ if(setCourse66(s.flight,k)){
+  clear();resetView(s.view===1?1:0)
+  save();note('Flying to '+pads66[k].name+' · Steer to take over')
+ }
+}
+function boardFlight(k=null){
+ if(s.transit.riding||s.transfer)return
+ if(s.pilot)return k?course(k):flightMenu()
+ if(!s.walk&&!exit())return
+ const dest=stepAt66(s.flight.docked)
+ if(Math.hypot(s.walk.x-dest.x,s.walk.z-dest.z)>.66||s.transit.level){
+  direct(dest.x,dest.z,.46,'aircraft',0)
+  heading.pad=k
+  return
+ }
+ startTransfer(true,k)
+}
+function startTransfer(enter,k=null){
+ clear();resetView();parked=false
+ s.transfer={enter,t:0,pad:k,from:s.walk?{...s.walk}:stepAt66(s.flight.docked)}
+ save()
+}
+function exitFlight(lead=false){
+ if(s.transfer)return
+ if(!s.flight.docked)return note('Descend over a landing pad or select Flight plan.')
+ startTransfer(false,lead?'lead':null)
+}
+function transferStep(dt){
+ const tr=s.transfer
+ tr.t+=dt/1.37
+ if(tr.t<1)return
+ s.transfer=null;s.pilot=tr.enter;s.walk=tr.enter?null:stepAt66(s.flight.docked)
+ resetView();save()
+ if(tr.enter){
+  if(tr.pad)course(tr.pad)
+  else note('W to launch · C for cockpit · L for flight plan')
+ }else{
+  s.walk.a+=Math.PI;save()
+  if(tr.pad==='lead')guide()
+  else note(pads66[s.flight.docked].name+' · P to board')
+ }
+}
+function roof(){return lens.roofs[s.flight.docked]}
+function flightStats(){
+ const f=s.flight,info=clearance66(f),target=f.assist||info.key,port=pads66[target]
+ const speed=Math.round(3.6*Math.hypot(f.vx,f.vz))
+ const bearing=Math.atan2(port.x-f.x,f.z-port.z)-f.a
+ const angle=Math.atan2(Math.sin(bearing),Math.cos(bearing))
+ const dir=Math.abs(angle)<.12?'↑':angle>0?'→':'←'
+ const left=Math.round(Math.hypot(f.x-port.x,f.z-port.z))
+ const arrival=f.docked||left<3
+ label('speed',f.docked?'Docked':speed+' km/h')
+ label('vehicle','Petrel   /   '+(f.assist?'Auto':'Manual')+'   /   '+Math.round(f.y)+' m')
+ label('stat','W S  Thrust   /   A D  Turn   /   ↑ ↓  Altitude   /   Space  Brake')
+ label('act',f.docked?'F   Step out':'L   Flight plan')
+ label('camera',['Cockpit','Starboard','Chase'][s.view])
+ label('floors','Flight plan')
+ label('garage','Petrel')
+ label('where',f.docked?port.name:dir+' '+port.name+'  ·  '+left+' m')
+ label('how',s.transfer?'Boarding':met()?'G   Answer radio':f.assist?'G   Manual control':status.done?'L   Flight plan':'G   Follow the case')
+ label('bearing',f.docked?'RESCUE   /   04':(f.assist?'AUTO   /   ':'HDG   '+String((Math.round(f.a*180/Math.PI)+360)%360).padStart(3,'0')+'°   /   ')+
+  (arrival?'DECK   '+Math.round(info.height)+' M':'V/S   '+f.vy.toFixed(1)+' M/S'))
+ $('dash').style.width=(12+speed*1.1)+'px'
+}
+function updateFlight(dt,down){
+ const f=s.flight
+ const input={forward:down('w')-down('s'),turn:down('d','arrowright')-down('a','arrowleft'),
+  strafe:down('e')-down('q'),rise:down('arrowup','i')-down('arrowdown','k'),brake:down(' ')}
+ const evt=fly66(f,dt,input,s.sky)
+ if(evt==='landed'){note('Locked · '+pads66[f.docked].name+' · F to step out');save()}
+ if(evt==='impact'){audio.impact();note('Clearance warning · L for a guided approach')}
+ if(evt==='boundary')note('End of the flight zone')
+ if(status.place==='air'&&met()&&!s.radioHold){s.radioHold=true;talk()}
+}
+function met(){return meet73(status,s)}
+function contact(){
+ const site=status.place,[,x,z,l=0]=destination73(site,s),side=Math.sign(z),prop=site.endsWith('Prop')
+ let profile=site==='june'?7:['bench','gannet'].includes(site)?6:actors66[site]??profile65[site]
+ if(site==='court'&&status.row.actor==='Leon')profile=1
+ if(site in stops73)s.contact={sunday:true,focus:site,x,side,l,prop:!['nell73','return73'].includes(site),talking:status.row.actor==='Nell Archer'}
+ else if(site in stops71)s.contact={seat:true,x,side,l,prop,talking:status.row.actor==='Marnie Cole'}
+ else if(site in stops70)s.contact={steps:true,prop,talking:!!status.row.actor?.endsWith(' Palmer')}
+ else if(site in driving69){s.contact={wheel:true,prop:true,talking:false}}
+ else if(prop||profile!=null){
+  s.contact={profile,x,side,l,prop,pad:site==='pad'||site==='dispatch',roof:atPort(s)?s.flight.docked:null,talking:!!status.row.actor&&!prop&&(!status.home67||/^(Inez|Perry|Frances|June)/.test(status.row.actor))&&!/telephone|Dispatch|door|Relay|^Eli$|^Jo$/.test(status.row.actor)}
+ }else s.contact=null
+ redraw=true
+}
+function talk(){
+ if(status.done)return nearest73()?lookAgain(nearest73()):journal()
+ if(!met())return
+ const row=status.row
+ contact()
+ open('talk',status.chapter+'   /   '+addresses[status.place][0],row.actor||'Rain Market',row.text,available73(status,s.car.variant).map(([id,text])=>[text,()=>{
+  if(!ticket.accepts(id))return note('Line up the two brass punches on the time strip.')
+  const last=status.place,oldChapter=status.chapter
+  if(!choose73(caseFile,bell,air,meal,coat,run,room,seat,sunday,id,s))return close()
+  status=read73(caseFile,bell,air,meal,coat,run,room,seat,sunday)
+  if(status.home67&&['stamp','delivery','lift'].includes(id))audio.strike(id)
+  if(status.place==='radioProp'&&last==='radio'&&status.home67)audio.strike('tape')
+  if(status.supper68&&!status.coat69&&['copy','original','private','refund','relief','strike','joint'].includes(id))audio.strike('stamp')
+  if(status.supper68&&!status.coat69&&['seat','meter','listen','play'].includes(id))audio.strike('tape')
+  if(status.coat69&&['touch','pair','stop'].includes(id))audio.strike('delivery')
+  if(status.sunday73&&['turn','wire','privateLine','punch','holdTicket','return','page','paper'].includes(id))audio.strike('stamp')
+  if(status.east71&&['hall','launch','carbon','forward','local'].includes(id))audio.strike('tape')
+  if(status.green70&&['cut','turn','draw','lace'].includes(id))audio.strike('tape')
+  if(last!==status.place)s.radioHold=false;save()
+  if(status.done){close();note(status.result?.later?'Call held · Return to your notes with N':'Filed · Your notes have been updated');return}
+  if(last===status.place)return talk()
+  close();note((status.chapter!==oldChapter?'Case filed · '+status.chapter+' / ':'Next · ')+addresses[status.place][0])
+ }]))
+}
+function changeSky(){s.sky=(s.sky+1)%3;redraw=true;save();stats()}
+function cycle(){
+ if(s.pilot){resetView((s.view+1)%3);note(['Chase','Cockpit','Starboard'][s.view]);return}
+ if(s.walk){s.walk.a+=Math.PI;resetView();return}
+ resetView((s.view+1)%4);note(names[s.view])
+}
+function garage(){
+ if(s.pilot||atPort(s))return flightMenu()
+ if(s.hire)return note('Take manual control before changing cars.')
+ if(!panel.hidden)return
+ if(s.walk)return note('Get back in the car to change vehicles.')
+ if(Math.abs(s.car.v)>.5)return note('Stop to change vehicles.')
+ if(status.place==='reader'&&status.vehicle!=null)return note('Finish this scan before changing vehicles.')
+ open('fleet','Public fleet · Last Lock','Choose a vehicle','Vale coupes turn more tightly than the long-wheelbase service fleet. The scale reads each vehicle’s class.',fleet64.map((name,variant)=>[name+(variant===s.car.variant?'   /   Current':''),()=>{
+  const replace={...spawn(variant),x:s.car.x,z:s.car.z,a:s.car.a}
+  if(!safeCar64(replace,s.cars))return note('Move away from the kerb or traffic first.')
+  s.car=replace;resetView();close();save();stats()
+ }]))
+}
+function recover(){
+ const c=spawn(s.car.variant,status.coat69?28.3:-24);s.hire=null;s.transit=freshTransit();s.flight=freshFlight66();s.pilot=false;s.transfer=null;s.radioHold=false
+ clear();s.car=c;s.walk=null;s.cars=traffic64(true);resetView();close();save();note(status.coat69?'Car restored at Gannet · G to continue':'Returned to Pilot Marine')
+}
+function toggleAudio(){
+ sound=!sound
+ try{sound=audio.enable(sound)}catch{sound=false}
+ note(sound?'Street sound on':'Street sound off')
+}
+function menu(){
+ if(!panel.hidden)return close()
+ open('menu','Last Lock   /   04','Rain Market','WASD moves or drives. Drag to look. Use the arrows to steer or turn. Space brakes. F enters or leaves your vehicle. G follows the lead. L opens the directory or lift. C changes view. V opens the fleet. H hides the display.',[
+ ['Case notes and saves',journal],['Open Route Four',board],[s.pilot?'Flight plan':atPort(s)?'Board the Petrel':'Tower directory and East Quay',directory],['Choose chapter',restart],['Street sound · '+(sound?'On':'Off'),()=>{close();toggleAudio()}],
+ ['Quality · '+(s.ultra?'Ultra':'Standard'),()=>{close();quality()}],
+ ['Recover vehicle',recover],['Hide display · Press H or double-tap',()=>{close();put('hud',false)}],['Resume',close],[s.pilot?'Flight plan · P':'Board the Petrel · P',()=>{close();flightMenu()}]
+ ])
+}
+function quality(){s.ultra=!s.ultra;redraw=true;note(s.ultra?'Ultra · Shadows and supersampling':'Standard')}
+function board(){
+ if(port)return
+ close();clear();save();audio.pause(true)
+ put('hud',false);put('port',true)
+ port=document.createElement('iframe');port.title='The Four · Night Service';port.id='routeFrame'
+ port.onload=()=>port?.focus()
+ port.srcdoc=coach
+ $('port').append(port)
+}
+bind('leavePort',()=>{
+ const ticket=port?.contentWindow?.marketTicket64?.()
+ port?.remove();port=null;put('port',false);put('hud',true)
+ last=0;redraw=true;audio.pause(false)
+ if(ticket)transfer({format:'ebb.four.63',ticket})
+})
+function reachCar(){
+ if(s.transit.riding)return
+ if(!s.transit.level&&dist(s.car.x,s.car.z)<=4.14){s.walk=null;clear();resetView(1);save();return}
+ direct(s.car.x,s.car.z,2.96,'car',0)
+}
+function exit(){
+ if(s.hire){note("G to take over. Stop before stepping out.");return false}
+ if(s.pilot)return exitFlight()
+ if(atPort(s))return boardFlight()
+ if(s.walk){if(!s.transit.riding)reachCar();return}
+ const spot=exit64(s.car,lens.maps(s.transit),s.cars)
+ if(!spot){note(Math.abs(s.car.v)>.6?'Brake before getting out':'Move to a clear stretch of kerb.');return false}
+ s.walk=spot;s.car.v=0;s.car.brake=1;clear();resetView();save();return true
+}
+function direct(x,z,r,goal,l=0){
+ if(s.transit.riding)return
+ clear();heading={x,z,goal};resetView()
+ if(atPort(s)){
+  route=roof().direct(s.walk,x,z,r)
+  if(!route.length)note('Path blocked. Try the centre aisle.')
+ }else route=travelPlan(s.transit,s.walk,x,z,l,r)
+}
+function visit(key){
+ close()
+ if(!s.walk&&!exit())return
+ const [,x,z,l=0]=addresses[key]
+ direct(x,z,.54,key,l)
+}
+function nearLift(){
+ const h=s.walk
+ return h&&(s.transit.level||h.x>14)&&Math.abs(h.x-17)<1.56&&Math.abs(h.z)>=16.4&&Math.abs(h.z)<21.15?Math.sign(h.z):0
+}
+function directory(){
+ if(s.pilot||atPort(s)){close();return flightMenu()}
+ if(s.transit.riding){close();return note('Wait until the doors open.')}
+ const side=nearLift(),tr=s.transit
+ const items=[...(case82()?.open?sites82:[]),...Object.keys(stops76),...sites75,...(status.sunday73?['tray72','cot72','piano72','pier73']:[]),'spoolProp','marnie71','grace70',...rooms65.map(([key])=>key),...sites79,'office','pad','gannet','havenProp','pearlProp']
+ function all(){
+  open('directory','Rain Market   /   Last Lock','Directory','N · North Post       S · Salt Market\nCross on level 2. Select a destination to walk there. Use movement keys to leave the guide.',[
+   ...items.map(key=>[addresses[key][0],()=>visit(key)]),
+   ['Choose chapter',restart],['Board the Petrel',()=>{close();boardFlight()}],['Return to vehicle',()=>{close();if(s.walk)reachCar()}]
+  ])
+ }
+ if(!side)return all()
+ const room=l=>l===0?(side>0?'post':'counter'):rooms65.find(a=>a[3]===side&&a[4]===l)[0]
+ const board=(l)=>{
+  close()
+  if(l===tr.level){
+   if(here(tr,side))return direct(17,side*16.0,.5,'exit',l)
+   clear();route=[{call:side}];heading={goal:'call',x:17,z:20*side};return
+  }
+  direct(17,side*15.6,.51,'floor',l)
+ }
+ const inside=inCab(s.walk,side),ready=here(tr,side)
+ open('directory',addresses[room(0)][0]+'   /   '+(tr.level||'G'),inside?'Lift controls':ready?'Lift waiting':'Call lift','Choose a floor to board. Level 2 connects the two towers.',[
+  ...[0,1,2,3].map(l=>[(l||'G')+'   /   '+addresses[room(l)][0]+(l===tr.level?(ready?'   ·   Exit':'   ·   Call here'):''),()=>board(l)]),
+  ['Full directory',all]
+ ])
+}
+const visits73=['tray72','cot72','piano72']
+function nearest73(){
+ if(!status.done||!status.sunday73||!s.walk||s.transit.riding||atPort(s)||s.pilot)return
+ return visits73.find(k=>dist(...addresses[k].slice(1))<1.04)
+}
+function reply74(id){
+ if(nearest73()!=='piano72')return close()
+ const next=[...quiet,id],result=quiet74(status,next)
+ if(!result)return note('That line is no longer available.')
+ quiet=next
+ if(id==='lift'||id==='ring')audio.strike('tap')
+ save()
+ lookAgain('piano72')
+}
+function lookAgain(site){
+ const late=quiet74(status,quiet)
+ let text=revisit73(status,site)
+ if(site==='tray72'&&late.outcome==='meeting')
+  text+='\n\nTwo place settings at table four. Both cups have been moved to the same side of the table.'
+ const [,x,z,l]=addresses[site]
+ s.contact={sunday:true,focus:site,x,side:Math.sign(z),l,prop:true,talking:false}
+ if(site==='piano72'&&late.open){
+  const {actor,text:words,choices}=late.row
+  open('quiet','Quiet Hours   /   Salt Terrace   /   S3',actor,words,choices.map(([id,label])=>[label,()=>reply74(id)]))
+ }else{
+  const piano=site==='piano72'
+  if(piano&&late.done)text=late.trace+'\n\n'+text
+  open('review',piano?'Quiet Hours   /   '+(late.label||'After hours'):'Half a Sunday   /   After hours',addresses[site][0],text,[
+    ...(piano&&!late.done?[['Take the call on the far left key',()=>reply74('take')]]:[]),
+    ['Step away',close],['Case notes',()=>{close();journal()}]
+  ])
+ }
+ redraw=true
+}
+function revisit(site){
+ close()
+ if(s.pilot||atPort(s)||s.transit.riding)return note('Return to the market on foot to revisit a room.')
+ if(!s.walk&&!exit())return
+ if(nearest73()===site)return lookAgain(site)
+ const [,x,z,l]=addresses[site]
+ direct(x,z,.52,site,l)
+}
+function atWorks(){
+ if(!s.walk||s.transit.riding||atPort(s)||s.pilot||s.transit.level)return
+ return sites75.find(k=>dist(...addresses[k].slice(1))<.88)
+}
+function workshop(site){
+ if(!site||site!==atWorks())return close()
+ clearTimeout(noticeTimer);put('banner',false)
+ const late=quiet74(status,quiet),page=works75(late,work),row=page.place===site?page.row:null
+ const [,x]=addresses[site]
+ s.walk.a=Math.PI/2
+ s.contact={sunday:true,focus:site,x,side:1,l:0,prop:true,talking:!!row&&site==='desk75'}
+ const replies=row?row.choices.map(([id,label])=>[label,()=>{
+  if(atWorks()!==site)return close()
+  const log=[...work,id],after=works75(late,log)
+  if(!after)return close()
+  work=log
+  if(site!=='desk75')audio.strike('stamp')
+  save()
+  if(after.done){close();note('A ticket for Low Tide Cinema  ·  G to cross the street')}
+  else if(after.place===site)workshop(site)
+  else{close();note('G   '+after.label)}
+ }]):[['Step away',close],['Case notes',()=>{close();journal()}]]
+ open('works','The Third Weight   /   '+(page.done?page.label:'West Pier'),row?.actor||addresses[site][0],
+  row?.text||imprint75(page,site),replies)
+ redraw=true
+}
+function show76(){return house76(works75(quiet74(status,quiet),work),film,wheel)}
+function atFilm(page=show76()){
+ if(!s.walk||s.transit.riding||atPort(s)||s.pilot||s.transit.level)return
+ return sites76.find(k=>(k!=='desk75'||page.done||page.place===k)&&dist(...addresses[k].slice(1))<.88)
+}
+function turn76(n){
+ if(panel.hidden||panel.dataset.kind!=='film'||atFilm()!=='reel76'||!show76().row?.editor)return
+ wheel=bound64(Math.round(n),0,2)
+ $('dial76').value=String(wheel)
+ label('cut76',cuts76[wheel][1]);label('detail76',cuts76[wheel][2])
+ $('rew76').disabled=wheel===0;$('fwd76').disabled=wheel===2
+ redraw=true;save()
+}
+bind('rew76',()=>turn76(wheel-1))
+bind('fwd76',()=>turn76(wheel+1))
+$('dial76').oninput=e=>turn76(Number(e.target.value))
+function screening(site){
+ const page=show76()
+ if(!site||site!==atFilm(page))return close()
+ clearTimeout(noticeTimer);put('banner',false)
+ const row=page.place===site?page.row:null
+ const [,x,z]=addresses[site],side=Math.sign(z)
+ s.walk.a=side*Math.PI/2
+ s.contact={sunday:true,focus:site,x,side,l:0,prop:true,talking:!!row&&(site==='booth76'||site==='desk75')}
+ function answer(id){
+  if(atFilm()!==site||show76().place!==site)return close()
+  const log=[...film,id],after=house76(works75(quiet74(status,quiet),work),log)
+  if(!after)return close()
+  film=log;wheel=0;save()
+  if(site==='reel76'||id==='file')audio.strike('stamp')
+  if(after.place===site)screening(site)
+  else{close();note('G   '+after.label)}
+ }
+ const replies=row?.editor?[['Thread this strip',()=>answer(cuts76[wheel][0])]]:
+  row?row.choices.map(([id,title])=>[title,()=>answer(id)]):[['Step away',close],['Case notes',()=>{close();journal()}]]
+ open('film','The House Light   /   '+(page.done?page.label:site==='desk75'?'West Pier':'Low Tide'),row?.actor||addresses[site][0],row?.text||imprint76(page,site),replies)
+ if(row?.editor){put('gate76',true);turn76(wheel)}
+ redraw=true
+}
+function return77(){return echo77(show76(),echo)}
+function near77(page=return77()){
+ if(!page.open||!s.walk||s.pilot||atPort(s)||s.transit.riding)return
+ return echoSites77.find(k=>(page.place===k||page.done||k==='piano72'&&echo.length>0)&&dist(...addresses[k].slice(1))<.88)
+}
+function unfold77(site){
+ const page=return77()
+ if(!site||near77(page)!==site)return close()
+ const [,x,z,l]=addresses[site],row=page.place===site?page.row:null
+ clearTimeout(noticeTimer);put('banner',false)
+ s.walk.a=site==='piano72'?Math.PI/2:-Math.PI/2
+ s.contact={sunday:true,focus:site,x,side:Math.sign(z),l,prop:true,talking:!!row&&site==='booth76',ticket:true}
+ const old=site==='booth76'?['Read the screening record',()=>screening(site)]:['Read the earlier call record',()=>lookAgain(site)]
+ const actions=row?row.choices.map(([id,title])=>[title,()=>{
+  if(near77()!==site||return77().place!==site)return close()
+  const next=[...echo,id],after=echo77(show76(),next)
+  if(!after)return close()
+  echo=next;save()
+  if(after.done)audio.strike('stamp')
+  if(after.place===site)unfold77(site)
+  else{close();note('G   '+after.label)}
+ }]):[['Step away',close],old,['Case notes',()=>{close();journal()}]]
+ open('echo','The Return Half   /   '+(page.done?page.label:site==='piano72'?'Salt Terrace · S3':'Low Tide'),row?.actor||addresses[site][0],row?.text||imprint77(page,site),actions)
+ redraw=true
+}
+function fare78(){return chime78(return77(),fareLog)}
+function near78(page=fare78()){
+ if(!page?.open||!s.walk||s.pilot||atPort(s)||s.transit.riding)return
+ return chimeSites78.find(k=>(page.done||page.place===k||k==='tray72'&&fareLog.length>0)&&dist(...addresses[k].slice(1))<.88)
+}
+function signal78(kind,reply=false){
+ if(!strikes78[kind])return
+ s.ring78={kind,start:performance.now()*.001,reply}
+ bellSound78.play(kind,sound,reply)
+ label('pattern78',kind==='double'?'Two close • •   then   •':'One tap •')
+ redraw=true
+}
+function rehearse78(kind){
+ if(!s.contact?.tin||!fare78().row?.bell||$('practice78').hidden||hud.hidden)return
+ signal78(kind)
+}
+$('one78').onclick=()=>rehearse78('single')
+$('three78').onclick=()=>rehearse78('double')
+$('sound78').onclick=()=>{
+ toggleAudio()
+ if(!sound)bellSound78.stop()
+ label('sound78',sound?'Mute bell · M':'Enable sound · M')
+}
+function handleTin78(site){
+ const page=fare78()
+ if(!site||near78(page)!==site)return close()
+ const [,x,z,l]=addresses[site],row=page.place===site?page.row:null
+ clearTimeout(noticeTimer);put('banner',false)
+ s.walk.a=-Math.PI/2
+ s.contact={sunday:true,focus:site,x,side:Math.sign(z),l,prop:true,talking:false,tin:true}
+ const old=site==='tray72'?['Read the earlier table record',()=>lookAgain(site)]:['Read the ticket record',()=>unfold77(site)]
+ const actions=row?row.choices.map(([id,title])=>[title,()=>{
+  if(near78()!==site||fare78().place!==site)return close()
+  const next=[...fareLog,id],after=chime78(return77(),next)
+  if(!after)return close()
+  fareLog=next;save()
+  if(after.place===site)handleTin78(site)
+  else{close();note('G   '+after.label)}
+  if(row.bell)signal78(id,after.answer)
+ }]):[['Step away',close],old,['Case notes',()=>{close();journal()}]]
+ open('chime',chimeTitle78+'   /   '+(page.done?page.label:site==='tray72'?'The Exchange · N2':'Low Tide'),
+  row?.actor||addresses[site][0],row?.text||imprint78(page,site),actions)
+ if(row?.bell){
+  put('practice78',true)
+  label('sound78',sound?'Mute bell · M':'Enable sound · M')
+  label('pattern78','Rehearse before answering')
+ }
+ redraw=true
+}
+function case79(){return undertow79(fare78(),toothLog)}
+function near79(){
+ if(!s.walk||s.pilot||atPort(s)||s.transit.riding||s.transit.level)return
+ return sites79.find(key=>dist(...addresses[key].slice(1))<.89)
+}
+let glassPage79=null,glassAt79=0,glassTick79=0,glassHeld79=false,glassTime79=0
+function drawPlate79(now,force=false){
+ if(!glassPage79||$('glass79').hidden||panel.hidden||hud.hidden)return
+ if(!force&&(glassHeld79||now-glassTick79<80))return
+ glassTick79=now
+ drawGlass79($('plate79'),glassTime79+(glassHeld79?0:Math.max(0,now-glassAt79))*.001,glassPage79)
+}
+function holdPlate79(held){
+ const now=performance.now()
+ if(!glassHeld79)glassTime79+=Math.max(0,now-glassAt79)*.001
+ glassAt79=now;glassHeld79=held
+ $('glass79').setAttribute('aria-pressed',String(held))
+ label('hold79',held?'Release the image':'Hold the image')
+ drawPlate79(now,true)
+}
+$('glass79').onclick=()=>{holdPlate79(!glassHeld79);$('glass79').blur()}
+function turn79(delta){
+ if(!s.contact?.crank||panel.hidden||panel.dataset.kind!=='salt'||hud.hidden)return
+ const index=(s.contact.view+delta+3)%3
+ s.contact.view=index
+ const views=['01   COIN','02   HEM','03   EYE']
+ const detail=['A crescent of light crosses the brass lip.','A line of stitching cuts the beam.','The light narrows to a pinprick.']
+ if(glassPage79){glassPage79.view=index;drawPlate79(performance.now(),true)}
+ label('position79',views[index])
+ label('preview79',detail[index])
+ Array.from($('choices').children).forEach((el,i)=>el.dataset.aligned=index===i?'yes':'no')
+ if(delta)audio.strike('lift')
+ redraw=true
+}
+$('back79').onclick=()=>turn79(-1)
+$('next79').onclick=()=>turn79(1)
+function open79(site){
+ if(!site||near79()!==site)return close()
+ const p=case79(),drum=site==='gallery79',row=p.place===site?p.row:null
+ const [name,x,z,l]=addresses[site]
+ clearTimeout(noticeTimer);put('banner',false)
+ s.walk.a=-Math.PI/2
+ s.contact={sunday:true,focus:site,x,side:Math.sign(z),l,prop:true,salt:true,crank:!!row?.crank,view:p.view??0}
+ const ambient=drum?'A brass change drum, polished bare on the right. Three little openings face the street. In the blind wall above them the brickwork still follows the arch of a bus shelter.':
+  'A thin draught pushes a loose blue thread towards you. The laundry motor cuts out overhead. You can hear the rain all the way down the shaft.'
+ const choices=row?row.choices.map(([id,caption])=>[caption,()=>{
+  if(near79()!==site||case79().place!==site)return close()
+  const path=[...toothLog,id],after=undertow79(fare78(),path)
+  if(!after)return close()
+  toothLog=path;save()
+  if(row.crank)audio.strike('lift')
+  if(after.done){open79(site);note('The First Fitting   ·   G to the private line')}
+  else if(after.place===site)open79(site)
+  else{close();note('G   '+after.label)}
+ }]):[['Step away',close],...(p.open&&!p.done?[['Follow the sound',()=>visit(p.place)]]:[]),
+ ['Cross to the '+(drum?'chute':'change drum'),()=>visit(drum?'chute79':'gallery79')],['Case notes',()=>{close();journal()}]]
+ open('salt',(p.open?title79:'Salt Steps')+'   /   '+(p.done?p.label:drum?'Change drum':'Laundry chute'),
+  row?.actor||name,row?.text||(p.open?trace79(p,site):ambient),choices)
+ if(row?.crank||p.first!==undefined&&(drum||!p.done)){
+  glassPage79={...p,view:s.contact.view}
+  glassAt79=performance.now();glassTime79=0;glassHeld79=true
+  put('glass79',true);holdPlate79(false)
+ }
+ if(row?.crank){put('crank79',true);turn79(0)}
+ redraw=true
+}
+function case80(){return needle80(case79(),needleLog)}
+function go80(site){
+ close()
+ if(!fittingSites80.includes(site)||s.pilot||atPort(s)||s.transit.riding)return note('Step onto a landing or pavement first.')
+ if(!s.walk&&!exit())return
+ if(nearest73()===site)return fitting80(site)
+ const [,x,z,l]=addresses[site]
+ direct(x,z,.54,'pattern/'+site,l)
+}
+function archive80(site){
+ if(nearest73()!==site)return close()
+ if(site==='tray72'&&near78()!=='tray72'||site==='piano72'&&near77()!=='piano72')return visit(site)
+ if(site==='tray72')handleTin78(site)
+ else if(site==='piano72')unfold77(site)
+ else lookAgain(site)
+}
+let litAt80=-1,plate80=null
+function paper80(now,force=false){
+ if(!plate80||$('paper80').hidden||panel.hidden||hud.hidden||!s.contact?.fitting)return
+ if(!force&&now-litAt80<100)return
+ litAt80=now
+ const preview=s.contact.preview
+ label('lamp80',['01   Flat light','02   Raking light','03   Backlight'][preview])
+ drawSwatch80($('swatch80'),now*.001,{...plate80,site:s.contact.focus,preview})
+}
+function angle80(step){
+ if(!s.contact?.fitting||panel.hidden||hud.hidden)return
+ s.contact.preview=(s.contact.preview+step+3)%3
+ paper80(performance.now(),true);redraw=true
+}
+$('prev80').onclick=()=>angle80(-1)
+$('next80').onclick=()=>angle80(1)
+$('older80').onclick=()=>archive80(s.contact?.focus)
+function fitting80(site){
+ const p=case80()
+ if(!p.open||!site||nearest73()!==site)return close()
+ const [,x,z,l]=addresses[site],row=p.place===site?p.row:null
+ clearTimeout(noticeTimer);put('banner',false)
+ const index=fittingSites80.indexOf(site)
+ const choices=row?row.choices.map(([id,caption])=>[caption,()=>{
+  if(!s.contact?.fitting||nearest73()!==site||case80().place!==site)return close()
+  const log=[...needleLog,id],after=needle80(case79(),log)
+  if(!after)return close()
+  needleLog=log;save()
+  if(!p.first&&after.first)audio.strike('stamp')
+  else if(id==='back'||id==='face'||after.done)audio.strike('tap')
+  if(after.place===site)fitting80(site)
+  else{close();note('G   '+after.label)}
+ }]):[['Step away',close],...(!p.done?[['Follow Rowan',()=>go80(p.place)]]:[]),
+  ['Visit '+addresses[fittingSites80[(index+1)%3]][0],()=>go80(fittingSites80[(index+1)%3])],
+  ['Case notes',()=>{close();journal()}]]
+ s.contact={sunday:true,focus:site,x,side:Math.sign(z),l,prop:true,fitting:true,preview:0}
+ open('fitting',fittingTitle80+'   /   '+(p.done?p.label:addresses[site][0]),
+  row?.actor||addresses[site][0],row?.text||trace80(p,site),choices)
+ plate80=p;put('paper80',true);paper80(performance.now(),true)
+ redraw=true
+}
+function case81(){return sounding81(case80(),signalLog)}
+function near81(page=case81()){
+ if(!page.open||!s.walk||s.pilot||atPort(s)||s.transit.riding||s.transit.level)return
+ return soundingSites81.find(k=>dist(...addresses[k].slice(1))<.86)
+}
+function next81(){
+ const page=case81()
+ return page.done?soundingSites81[(soundingSites81.indexOf(near81(page))+1)%3]:page.place
+}
+function go81(site){
+ close()
+ if(!soundingSites81.includes(site)||atPort(s)||s.pilot||s.transit.riding)return note('Leave the aircraft or lift first.')
+ if(!s.walk&&!exit())return
+ if(near81()===site)return harbour81(site)
+ const [,x,z]=addresses[site]
+ direct(x,z,.46,site,0)
+}
+let pulseStart81=0,drawAt81=0
+function meter81(now,force=false){
+ if(!s.contact?.dial||$('listen81').hidden||panel.hidden||hud.hidden)return
+ const elapsed=Math.max(0,now-pulseStart81)
+ if(!force&&(now-drawAt81<42||drawAt81>=pulseStart81+2500))return
+ drawAt81=now
+ const canvas=$('trace81'),g=canvas.getContext('2d')
+ if(!g)return
+ const band=s.contact.band,data=receiver81.trace(band),w=canvas.width,h=canvas.height,dx=w/data.length
+ g.fillStyle='#081d25';g.fillRect(0,0,w,h)
+ g.fillStyle='#1d3d41'
+ for(let j=0;j<10;j++)g.fillRect(w*j/10,0,1,h)
+ for(let j=1;j<4;j++)g.fillRect(0,h*j/4,w,1)
+ for(let i=0;i<data.length;i++){
+  const a=data[i],b=Math.max(h*.018,a*h*.88)
+  g.fillStyle=i/data.length<=elapsed/2500?['#81e4ed','#ffc261','#ffefd3'][band]:'#416168'
+  g.fillRect(i*dx,(h-b)/2,dx*.73,b)
+ }
+ g.fillStyle='#fff2cb';g.fillRect(Math.min(w-2,w*elapsed/2500),0,2,h)
+}
+function tune81(step){
+ if(!s.contact?.dial||panel.hidden||hud.hidden)return
+ const band=(s.contact.band+step+3)%3
+ s.contact.band=band
+ label('band81','0'+(band+1)+'   '+bands81[band])
+ label('cue81',cue81(band))
+ const live=receiver81.play(band,sound)
+ label('hear81',!sound?'Enable sound · M':live?'Mute · M':'Sound unavailable · M')
+ Array.from($('choices').children).forEach((el,i)=>el.dataset.aligned=band===i?'yes':'no')
+ pulseStart81=performance.now();meter81(pulseStart81,true)
+ redraw=true
+}
+$('left81').onclick=()=>tune81(-1)
+$('right81').onclick=()=>tune81(1)
+$('again81').onclick=()=>tune81(0)
+$('hear81').onclick=()=>{toggleAudio();tune81(0)}
+function harbour81(site){
+ const p=case81()
+ if(!p.open||!site||near81(p)!==site)return close()
+ const [,x,z,l]=addresses[site],row=p.place===site?p.row:null,boat=site==='listen81'
+ clearTimeout(noticeTimer);put('banner',false)
+ const choices=row?row.choices.map(([id,caption])=>[caption,()=>{
+  if(!s.contact?.sound81||near81()!==site||case81().place!==site)return close()
+  const log=[...signalLog,id],after=sounding81(case80(),log)
+  if(!after)return close()
+  signalLog=log;save()
+  if(after.place===site)harbour81(site)
+  else{close();note('G   '+after.label)}
+ }]):[['Step away',close],['Walk to '+addresses[next81()][0],()=>go81(next81())],['Case notes',()=>{close();journal()}]]
+ s.walk.a=Math.PI/2
+ s.contact={focus:site,x,side:1,l,sound81:true,steps:!boat,boat,dial:!!row?.dial,band:p.band,row,prop:boat,talking:!!row}
+ open('sounding',soundingTitle81+'   /   '+(p.done?p.label:addresses[site][0]),
+  row?.actor||addresses[site][0],row?.text||wake81(p,site),choices)
+ if(row?.dial){put('listen81',true);tune81(0)}
+ redraw=true
+}
+function case82(){return forward82(case81(),postLog)}
+function near82(page=case82()){
+ if(!page?.open||!s.walk||s.pilot||atPort(s)||s.transit.riding)return
+ return sites82.find(k=>addresses[k][3]===s.transit.level&&dist(...addresses[k].slice(1))<.86)
+}
+function next82(){
+ const p=case82()
+ return p.done?sites82[(sites82.indexOf(near82())+1)%3]:p.place
+}
+function go82(site){
+ close()
+ if(!sites82.includes(site)||!case82()?.open||atPort(s)||s.pilot||s.transit.riding)return note('Step out onto a street or landing first.')
+ if(!s.walk&&!exit())return
+ if(near82()===site)return post82(site)
+ const [,x,z,l]=addresses[site]
+ direct(x,z,.49,site,l)
+}
+function slide82(step){
+ if(panel.hidden||hud.hidden||!s.contact?.gate82)return
+ const k=(s.contact.slot82+step+3)%3
+ s.contact.slot82=k
+ label('address82','0'+(k+1)+'   '+slots82[k])
+ label('mark82',window82(k))
+ Array.from($('choices').children).forEach((el,i)=>el.dataset.aligned=k===i?'yes':'no')
+ redraw=true
+}
+$('left82').onclick=()=>slide82(-1)
+$('right82').onclick=()=>slide82(1)
+$('punch82').onclick=()=>{
+ if(!panel.hidden&&!hud.hidden&&s.contact?.gate82)menuChoices[s.contact.slot82]?.[1]()
+}
+function post82(site){
+ const p=case82()
+ if(!p.open||!site||near82(p)!==site)return close()
+ const [,x,z,l]=addresses[site],row=p.place===site?p.row:null
+ const choices=row?row.choices.map(([id,caption])=>[caption,()=>{
+  if(!s.contact?.post82||s.contact.row!==row||near82()!==site||case82().place!==site)return close()
+  const path=[...postLog,id],after=forward82(case81(),path)
+  if(!after)return close()
+  if(row.gate||after.done)audio.strike('stamp')
+  postLog=path;save()
+  if(row.gate||after.place===site)post82(site)
+  else{close();note('G   '+after.label)}
+ }]):[['Step away',close],['Walk to '+addresses[next82()][0],()=>go82(next82())],['Case notes',()=>{close();journal()}]]
+ s.walk.a=-Math.sign(z)*Math.PI/2
+ s.contact={focus:site,post82:true,x,side:Math.sign(z),l,row,gate82:!!row?.gate,slot82:p.slot,prop:true,talking:false}
+ open('forward',title82+'   /   '+(p.done?p.label:addresses[site][0]),row?.actor||addresses[site][0],row?.text||receipt82(p,site),choices)
+ if(row?.gate){put('gate82',true);slide82(0)}
+ redraw=true
+}
+function use(){if(near82())post82(near82());else if(near81())harbour81(near81());else if(nearest73()&&case80().open)fitting80(nearest73());else if(near79())open79(near79());else if(near78())handleTin78(near78());else if(near77())unfold77(near77());else if(atFilm())screening(atFilm());else if(atWorks())workshop(atWorks());else if(nearest73())lookAgain(nearest73());else if(nearLift()&&!met())directory();else guide()}
+function guide(){
+ if(!lens||!panel.hidden||s.transit.riding||s.transfer)return
+ if(s.hire){s.hire=null;note('Manual control · Space to brake');save();return}
+ if(status.place==='air'&&met())return talk()
+ if(s.pilot&&s.flight.assist)return cancelCourse()
+ if(route.length){clear();note('Walking guide off');return}
+ const ws=works75(quiet74(status,quiet),work)
+ const print=house76(ws,film,wheel)
+ const follow=echo77(print,echo),tin=chime78(follow,fareLog),salt=undertow79(tin,toothLog)
+ const fitting=needle80(salt,needleLog)
+ const signal=sounding81(fitting,signalLog)
+ const letter=forward82(signal,postLog)
+ if(letter.open&&!letter.done&&!s.pilot&&!atPort(s))return go82(letter.place)
+ if(signal.open&&!signal.done&&!s.pilot&&!atPort(s))return go81(signal.place)
+ if(fitting.open&&!fitting.done&&!s.pilot&&!atPort(s))return go80(fitting.place)
+ if(salt.open&&!salt.done&&!s.pilot&&!atPort(s))return near79()===salt.place?open79(salt.place):visit(salt.place)
+ if(tin.open&&!tin.done&&!s.pilot&&!atPort(s))return near78(tin)===tin.place?handleTin78(tin.place):visit(tin.place)
+ if(follow.open&&!follow.done&&!s.pilot&&!atPort(s))return near77(follow)===follow.place?unfold77(follow.place):visit(follow.place)
+ if(print.open&&!print.done&&!s.pilot&&!atPort(s))return atFilm(print)===print.place?screening(print.place):visit(print.place)
+ if(ws.open&&!ws.done&&!s.pilot&&!atPort(s))return atWorks()===ws.place?workshop(ws.place):visit(ws.place)
+ if(status.sunday73&&status.done&&!quiet74(status,quiet).done)return revisit('piano72')
+ if(status.done)return nearest73()?lookAgain(nearest73()):journal()
+ if(met())return talk()
+ const [,x,z,l=0,pad='home']=destination73(status.place,s)
+ const dest=pad==='air'?(!status.first?'wind':'home'):pad
+ if(s.pilot){
+  if(s.flight.docked===dest&&pad!=='air')return exitFlight(true)
+  return course(s.flight.docked===dest?(dest==='home'?'wind':'home'):dest)
+ }
+ if(s.flight.docked!==dest||pad==='air')return boardFlight(s.flight.docked===dest?(dest==='home'?'wind':'home'):dest)
+ const stop=journey()
+ if(stop!=null){
+  if(s.walk){reachCar();return}
+  if(Math.abs(s.car.v)>.38)return note('Brake to a stop or drive to the bay.')
+  if(stop<0)return talk()
+  s.hire=hire69(s.car,stop)
+  if(s.hire){resetView(1);save();note('Following the kerb · Steer or brake to take over')}
+  else note('Drive to the marked bay or R to restore the car at Gannet.')
+  return
+ }
+ if(status.place==='reader'){
+  if(s.walk)return reachCar()
+  if(Math.abs(s.car.v)>.6)return note('Follow the blue strip east. Stop on the scale.')
+  const remaining=x-s.car.x
+  if(remaining>4&&Math.abs(s.car.z-z)<1.0&&Math.abs(s.car.a)<.1){
+   parked=true;resetView(1);note('East scale assist · Steer or brake to cancel');return
+  }
+  return note('Use the eastbound kerb lane. Stop on the blue scale.')
+ }
+ if(!s.walk&&!exit())return
+ if(met())return talk()
+ direct(x,z,status.place==='carProp'?3.12:.64,'lead',l)
+}
+function roadTrip73(st){
+ if(st.place==='pier73')return 2
+ if(st.delivery73&&['return73','line73'].includes(st.place))return 0
+ return null
+}
+function journey(){
+ if(status.sunday73&&!status.done&&!s.walk){
+  if(s.hire)return s.hire.dest
+  const dest=roadTrip73(status)
+  if(dest!=null&&bay69(s.car)!==dest&&hire69(s.car,dest))return dest
+ }
+ if(!status.coat69||status.done||status.east71)return null
+ if(status.green70)return !s.walk&&Math.abs(s.car.x-97)>12?1:null
+ const stop=curb69[status.place]
+ if(stop!=null)return bay69(s.car)===stop?null:stop
+ return driving69[status.place]??null
+}
+function stats(){
+ const c=s.car,tr=s.transit,side=nearLift()
+ const late=quiet74(status,quiet)
+ const ws=works75(late,work)
+ const show=house76(ws,film,wheel)
+ const follow=echo77(show,echo),tin=chime78(follow,fareLog),salt=undertow79(tin,toothLog)
+ const fitting=needle80(salt,needleLog)
+ const signal=sounding81(fitting,signalLog)
+ const letter=forward82(signal,postLog)
+ s.story={...status,quiet74:late,works75:ws,house76:show,echo77:follow,chime78:tin,undertow79:salt,needle80:fitting,sounding81:signal,forward82:letter}
+ $('hud').classList.toggle('pilot',s.pilot)
+ put('bearing',s.pilot)
+ put('fly',!atPort(s)&&!s.pilot);put('garage',!atPort(s)&&!s.pilot)
+ label('garage',atPort(s)?'Board':'Fleet')
+ label('edition80',rehearsal80?'Sample   /   B then M for main case':'The Ebb Line   /   04')
+ label('chapter',letter.open?title82:signal.open?soundingTitle81:fitting.open?fittingTitle80:salt.open?title79:tin.open?chimeTitle78:follow.open?'The Return Half':show.open?'The House Light':ws.open?'The Third Weight':status.sunday73&&status.done?'Quiet Hours':status.chapter)
+ label('floors',tr.riding?'Riding':side?'Lift':'Directory')
+ label('sky',weather[s.sky])
+ if(s.pilot){flightStats();return}
+ if(atPort(s))label('floors','Board')
+ label('speed',tr.riding?'Lift → '+(cab(tr,tr.riding).target||'G'):tr.level?'Level '+tr.level:s.walk?'On foot':Math.round(Math.abs(c.v)*3.6)+' km/h')
+ $('dash').style.width=s.walk?'0px':15+Math.abs(c.v)*5+'px'
+ label('vehicle',s.walk?(Math.round(dist(c.x,c.z))+' m   /   '+fleet64[c.variant]):fleet64[c.variant])
+ label('stat',s.walk?'WASD  Walk    /    Drag  Look    /    Shift  Run    /    N  Notes':'WASD  Drive    /    Space  Brake    /    C  View    /    U  Ultra')
+ label('act',s.walk?tr.level||dist(c.x,c.z)>4.14?'F   Walk to car':'F   Get in':'F   Step out')
+ label('camera',s.walk?'Turn':'Camera')
+ if(atPort(s)){
+  label('vehicle',pads66[s.flight.docked].name+'   /   '+Math.round(Math.hypot(s.flight.x-s.walk.x,s.flight.z-s.walk.z))+' m to aircraft')
+  label('act','F   Board Petrel')
+ }
+ if(route.length&&heading.goal!=='lead'){
+  label('where',addresses[heading.goal?.replace(/^pattern\//,'')]?.[0]||'Following route');label('how','G   Stop walking');return
+ }
+ if(letter.open&&!atPort(s)){
+  const at=near82(letter)
+  if(at||!letter.done){
+   label('where',at?addresses[at][0]:letter.label)
+   label('how',at?'E   Inspect   /   G   Follow lead':near81(signal)?'E   Earlier line   /   G   Night Mail':'G   Follow the letter   /   L   Lift')
+   return
+  }
+ }
+ if(signal.open&&!atPort(s)){
+  const at=near81(signal)
+  if(at||!signal.done){
+   label('where',at?addresses[at][0]:signal.label)
+   label('how',at?(!signal.done&&signal.place!==at?'E   Inspect   /   G   Follow the lead':'E   Open line'):'G   Follow the sounding line')
+   return
+  }
+ }
+ if(fitting.open&&!atPort(s)){
+  const at=nearest73()
+  if(at||!fitting.done){
+   label('where',at?addresses[at][0]:fitting.label)
+   label('how',at?'E   Open pattern   /   G   Follow lead':near79()?'E   Salt Steps   /   G   Private line':'G   Follow the fitting')
+   return
+  }
+ }
+ const station=near79()
+ if(station){
+  label('where',addresses[station][0]);label('how',salt.open&&!salt.done&&salt.place!==station?'E   Inspect   /   G   Next lead':'E   Inspect');return
+ }
+ const atTin=near78(tin)
+ if(salt.open&&!salt.done){
+  label('where',salt.label);label('how',atTin||near77(follow)?'E   Earlier records   /   G   Salt Steps':'G   Follow the line');return
+ }
+ if(atTin||tin.open&&!tin.done&&!near77(follow)){
+  label('where',atTin?addresses[atTin][0]:tin.label)
+  label('how',atTin&&atTin===tin.place&&!tin.done?'E   Answer':atTin?'E   Inspect tin'+(tin.done?'':'   /   G   Next lead'):'G   Follow the service bell')
+  return
+ }
+ const local=near77(follow)
+ if(local||follow.open&&!follow.done){
+  label('where',local?addresses[local][0]:addresses[follow.place][0])
+  label('how',tin.open&&!tin.done?'E   Inspect ticket   /   G   Follow service bell':local&&local===follow.place&&!follow.done?'E   Talk':local?'E   Inspect ticket'+(follow.done?'':'   /   G   Next lead'):'G   Follow the ticket')
+  return
+ }
+ const spot=atFilm(show)
+ if(spot||show.open&&!show.done){
+  label('where',spot?addresses[spot][0]:show.label)
+  label('how',spot&&spot===show.place&&!show.done?'E   Investigate':spot?'E   Inspect'+(show.open&&!show.done?'   /   G   Next lead':''):'G   Follow the print')
+  return
+ }
+ const here75=atWorks()
+ if(here75||ws.open&&!ws.done){
+  label('where',here75?addresses[here75][0]:ws.label)
+  label('how',here75&&here75===ws.place&&!ws.done?'E   Investigate':here75?'E   Inspect'+(ws.open&&!ws.done?'   /   G   Next lead':''):'G   Walk to West Pier')
+  return
+ }
+ if(status.done){
+  const key=nearest73()
+  if(status.sunday73&&!late.done){
+   label('where','Salt Terrace   /   S3')
+   label('how',key==='piano72'?late.open?'E   Return to the line':'E   Inspect the upright':'G   Follow the call')
+   return
+  }
+  label('where',key?addresses[key][0]:status.result?.later?'Call on hold':'Case filed')
+  label('how',key?'E   Inspect again':'N   View notes')
+  return
+ }
+ const stop=journey()
+ if(status.green70&&stop===1)label('stat','G   East Steps    /    Space   Brake    /    F   Step out')
+ if(stop!=null&&s.flight.docked==='home'){
+  const [,a,b]=bays69[stop]||['Car',c.x,c.z]
+  const d=Math.hypot(a-c.x,b-c.z)
+  const target=stop<0?'Take the wheel':bays69[stop][0]+'  ·  '+Math.round(d)+' m'
+  const prompt=s.walk?route.length?'G   Stop walking':'F   Return to the car':s.hire?s.hire.waiting?'Yielding to traffic':'G   Manual control':met()?'E   Answer':stop<0?'Brake to take the call':Math.abs(c.v)>.38?'Space   Brake in the bay':'G   Drive assist'
+  label('where',target);label('how',prompt)
+  label('vehicle',s.hire?'Auto   /   '+fleet64[c.variant]:s.walk?Math.round(dist(c.x,c.z))+' m   /   '+fleet64[c.variant]:fleet64[c.variant])
+  return
+ }
+ const [name,x,z,l=0,pad='home']=destination73(status.place,s)
+ const remote=pad!==s.flight.docked,range=remote?Math.hypot((s.walk?.x??c.x)-x,(s.walk?.z??c.z)-z,(pads66[pad]?.y??25)-s.flight.y):atPort(s)?Math.hypot(s.walk.x-x,s.walk.z-z):dist(x,z,l)
+ label('where',name+(pad==='air'?'':('  ·  '+Math.round(range)+' m')))
+ label('how',route.length?'G   Stop walking':met()?'E   Investigate':remote?'G   Fly to lead':status.place==='reader'?s.walk?'F   Return to car':parked?'Brake to cancel':'G   East scale':'G   Walk to lead')
+}
+const actions={fly:()=>flightMenu(),floors:directory,garage,camera:cycle,sky:changeSky,ride:board,menu,act:exit,mission:()=>!route.length&&near82()?use():s.story?.forward82?.open&&!s.story.forward82.done?guide():!route.length&&near81()?use():s.story?.sounding81?.open&&!s.story.sounding81.done?guide():!route.length&&s.story?.needle80?.open&&nearest73()?use():s.story?.needle80?.open&&!s.story.needle80.done?guide():!route.length&&near79()?use():case79().open&&!case79().done?guide():!route.length&&near78()?use():fare78().open&&!fare78().done?guide():!route.length&&near77()?use():return77().open&&!return77().done?guide():!route.length&&atFilm()&&(!show76().open||show76().done||show76().place===atFilm())?use():!route.length&&atWorks()&&!(show76().open&&!show76().done)&&(!s.story?.works75?.open||s.story.works75.done)?use():guide(),close}
+for(const [id,fn] of Object.entries(actions))bind(id,()=>{
+ if(s.transfer)return
+ if(!lens&&id!=='ride'&&id!=='menu'&&id!=='close')return
+ if(!panel.hidden&&id!=='close'&&id!=='menu')return
+ parked=false;fn();$(id).blur();stats()
+})
+const keyMap={p:()=>flightMenu(),b:restart,f:exit,v:garage,c:cycle,z:changeSky,n:journal,g:guide,r:recover,m:toggleAudio,u:quality,e:use,l:directory,x:()=>resetView(1)}
+window.addEventListener('keydown',e=>{
+ if(s.transfer||!lens||port||e.ctrlKey||e.metaKey||e.altKey)return
+ const k=e.key.toLowerCase()
+ if(e.target?.closest?.('#ticket73')&&['arrowleft','arrowright','arrowup','arrowdown','home','end',' '].includes(k))return
+ if(e.target?.closest?.('#deck71')&&['arrowleft','arrowright','arrowup','arrowdown','home','end','enter',' '].includes(k))return
+ if((k==='enter'||k===' ')&&e.target?.dataset?.voice)return
+ if(k===' '||k.startsWith('arrow'))e.preventDefault()
+ if(k==='escape'&&!e.repeat){if(hud.hidden)put('hud',true);else menu();return}
+ if(!panel.hidden){
+  if(e.repeat)return
+  if(k==='h'&&['talk','review','quiet','works','film','echo','chime','salt','fitting','sounding','forward'].includes(panel.dataset.kind)){hud.hidden=!hud.hidden;redraw=true;return}
+  if(k==='m'&&panel.dataset.kind==='talk'&&status.supper68){toggleAudio();lesson.bind('talk',status,sound);desk.bind('talk',status,sound);return}
+  if(hud.hidden)return
+  if(panel.dataset.kind==='film'&&!$('gate76').hidden){
+   if(k==='arrowleft'||k==='arrowright')return turn76(wheel+(k==='arrowright'?1:-1))
+   if(k==='home'||k==='end'){e.preventDefault();return turn76(k==='home'?0:2)}
+  }
+  if(panel.dataset.kind==='chime'&&!$('practice78').hidden){
+   if(k==='m')return $('sound78').onclick()
+   if(k==='z'||k==='v')return rehearse78(k==='z'?'single':'double')
+  }
+  if(panel.dataset.kind==='salt'&&s.contact?.crank){
+   if(k==='arrowleft'||k==='arrowright')return turn79(k==='arrowleft'?-1:1)
+   if(k==='e'||k==='enter'){e.preventDefault();return menuChoices[s.contact.view]?.[1]()}
+  }
+  if(panel.dataset.kind==='fitting'&&s.contact?.fitting){
+   if(k==='arrowleft'||k==='arrowright')return angle80(k==='arrowleft'?-1:1)
+   if(k==='n')return archive80(s.contact.focus)
+  }
+  if(k==='m'&&menuChoices.some(([,fn])=>fn===mainCase80))return mainCase80()
+  if(k==='z'&&menuChoices.some(([,fn])=>fn===continueSample80))return continueSample80()
+  if(k==='a'&&menuChoices.some(([,fn])=>fn===forwardStart))return forwardStart()
+  if(panel.dataset.kind==='forward'&&s.contact?.post82){
+   if(k==='g'&&!s.contact.row)return go82(next82())
+   if(s.contact.gate82){
+    if(k==='arrowleft'||k==='arrowright'){e.preventDefault();return slide82(k==='arrowleft'?-1:1)}
+    if(k==='e'||k==='enter'){e.preventDefault();return $('punch82').onclick()}
+   }
+  }
+  if(k==='d'&&menuChoices.some(([,fn])=>fn===soundingStart))return soundingStart()
+  if(panel.dataset.kind==='sounding'&&s.contact?.sound81){
+   if(k==='g'&&!case81().row?.dial)return go81(next81())
+   if(s.contact.dial){
+    if(k==='arrowleft'||k==='arrowright')return tune81(k==='arrowleft'?-1:1)
+    if(k==='e'||k==='enter'){e.preventDefault();return menuChoices[s.contact.band]?.[1]()}
+    if(k==='m')return $('hear81').onclick()
+    if(k==='r')return tune81(0)
+   }
+  }
+  if(k==='f'&&menuChoices.some(([,fn])=>fn===fittingStart))return fittingStart()
+  if(k==='y'&&menuChoices.some(([,fn])=>fn===toothStart))return toothStart()
+  if(k==='k'&&menuChoices.some(([,fn])=>fn===fareStart))return fareStart()
+  if(k==='j'&&menuChoices.some(([,fn])=>fn===returnStart))return returnStart()
+  if(k==='x'&&menuChoices.some(([,fn])=>fn===filmStart))return filmStart()
+  if(k==='w'&&menuChoices.some(([,fn])=>fn===worksStart))return worksStart()
+  if(k==='q'&&menuChoices.some(([,fn])=>fn===quietStart))return quietStart()
+  if(k==='i'&&menuChoices.some(([,fn])=>fn===halfSunday))return halfSunday()
+  if(k==='0')menuChoices[9]?.[1]()
+  if(+k>0)menuChoices[+k-1]?.[1]()
+  if((k==='e'||k==='enter')&&menuChoices.length===1){e.preventDefault();menuChoices[0][1]()}
+  return
+ }
+ if(!e.repeat&&k==='h'){hud.hidden=!hud.hidden;return}
+ if(s.pilot&&(k==='q'||k==='e')){held.add(k);return}
+ if(!e.repeat&&keyMap[k]){if(parked&&(k==='g'||k==='e')){parked=false;return}parked=false;keyMap[k]();stats();return}
+ held.add(k)
+})
+window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()))
+window.addEventListener('blur',()=>{clear();parked=false;save()})
+window.addEventListener('pagehide',()=>{lesson.stop();save()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lesson.stop();bellSound78.stop()}clear();last=0;audio.pause(document.hidden||!!port||!panel.hidden&&!(status.home67&&panel.dataset.kind==='talk'))})
+for(const b of document.querySelectorAll('[data-hold]')){
+ const k=b.dataset.hold
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held.add(k)}
+ b.onpointercancel=b.onpointerup=b.onlostpointercapture=()=>held.delete(k)
+}
+canvas.onpointerdown=e=>{
+ if(!panel.hidden&&!hud.hidden&&s.contact?.gate82){
+  const box=canvas.getBoundingClientRect()
+  const index=lens.pick82(2*(e.clientX-box.left)/box.width-1,1-2*(e.clientY-box.top)/box.height)
+  if(index>=0)slide82(index-s.contact.slot82)
+  return
+ }
+ if(!panel.hidden||s.transfer)return
+ canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]
+}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+ if(s.walk)s.walk.a+=dx*.006
+ else s.pan+=dx*.006
+ s.tilt=bound64(s.tilt-dy*.004,-.72,.75);redraw=true;drag=[e.clientX,e.clientY]
+}
+canvas.onpointerup=canvas.onpointercancel=()=>{drag=null}
+canvas.ondblclick=()=>{if(hud.hidden)put('hud',true);else resetView()}
+function update(dt){
+ const down=(...keys)=>Number(keys.some(k=>held.has(k)))
+ const c=s.car
+ if(s.transfer||s.pilot){
+  stepTransit(s.transit,dt)
+  if(s.transfer)transferStep(dt)
+  else updateFlight(dt,down)
+  flow64(s.cars,dt,c,null,s.sky)
+  return
+ }
+ let f=down('w','arrowup')-down('s','arrowdown'),r=down('d','arrowright')-down('a','arrowleft'),brake=down(' ')
+ if(f||r||brake){route=[];parked=false;s.hire=null}
+ const tr=s.transit,was=tr.riding
+ stepTransit(tr,dt)
+ if(was&&!tr.riding)save()
+ if(s.walk){
+  if(!tr.riding&&route.length){
+   const err=atPort(s)?(roof().follow(s.walk,route,dt)?'':'Try the centre aisle.'):advance(tr,s.walk,route,dt,lens.maps,[c,...s.cars])
+   if(err){clear();note(err)}
+   else if(!route.length){
+    const goal=heading.goal
+    if(goal==='aircraft')startTransfer(true,heading.pad)
+    else if(goal==='car'&&dist(c.x,c.z)<4.14&&!tr.level){s.walk=null;resetView(1)}
+    else if(goal==='lead'&&met())talk()
+    else if(sites82.includes(goal)&&near82()===goal)post82(goal)
+    else if(soundingSites81.includes(goal)&&near81()===goal)harbour81(goal)
+    else if(goal.startsWith('pattern/')&&goal.slice(8)===nearest73())fitting80(goal.slice(8))
+    else if(sites79.includes(goal)&&near79()===goal)open79(goal)
+    else if(chimeSites78.includes(goal)&&near78()===goal)handleTin78(goal)
+    else if(echoSites77.includes(goal)&&near77()===goal)unfold77(goal)
+    else if(sites76.includes(goal)&&atFilm()===goal)screening(goal)
+    else if(sites75.includes(goal)&&atWorks()===goal)workshop(goal)
+    else if(visits73.includes(goal)&&nearest73()===goal)lookAgain(goal)
+    else{
+     const dir=goal==='exit'||goal==='floor'||goal.endsWith('Prop')?-1:1
+     s.walk.a=goal==='spoolProp'?0:goal==='pad'?-.055:Math.sign(heading.z)*dir*Math.PI/2
+     if(goal==='call')note('Lift ready · L to choose a floor')
+     else if(addresses[goal])note(addresses[goal][0]+(met()?' · E to investigate':''))
+    }
+    save()
+   }
+  }else if(!tr.riding){
+   s.walk.a+=dt*2.45*(down('arrowright')-down('arrowleft'))
+   if(atPort(s))roof().walk(s.walk,dt,f,down('d')-down('a'),down('shift'))
+   else walk64(s.walk,dt,f,down('d')-down('a'),down('shift'),lens.maps(tr),tr.level?[]:[c,...s.cars])
+  }
+ }else{
+  if(s.hire){
+   const result=taxi69(s.hire,c,s.cars,s.sky,dt)
+   flow64(s.cars,dt,c,null,s.sky,reservation69(s.hire))
+   if(result==='blocked'||result==='arrived'){
+    s.hire=null;save()
+    if(result==='blocked')note('Lane blocked · Take the wheel or R to recover')
+    else if(met())talk()
+    else note('Parked · F to get out or G to follow the lead')
+   }
+   return
+  }
+  if(parked){
+   const left=sites64.reader[1]-c.x
+   if(left<.86&&c.v<.3||left<-.35){c.v=0;c.brake=1;parked=false;talk();return}
+   const target=Math.min(12,Math.sqrt(Math.max(.01,16*(left-.23))))
+   f=c.v<target-.04?1:0;brake=c.v>target+.12
+   r=bound64((sites64.reader[2]-c.z)*.34-c.a*2.38,-.55,.55)
+  }
+  if((f||r||parked)&&s.view===0&&!drag)resetView(1)
+  if(drive64(c,dt,f,r,brake,s.cars,s.sky)){audio.impact();parked=false;note('Impact · Reposition or press R to recover')}
+ }
+ flow64(s.cars,dt,c,tr.level||tr.riding||atPort(s)?null:s.walk,s.sky)
+}
+function loop(now){
+ if(port||document.hidden||!panel.hidden&&!redraw&&!s.contact){last=now;requestAnimationFrame(loop);return}
+ if(!redraw&&now-last<(s.contact?50:s.ultra?15:29)){requestAnimationFrame(loop);return}
+ const dt=last?bound64((now-last)/1000,0,.16):0;last=now
+ if(panel.hidden){
+  const n=Math.ceil(dt*80)
+  for(let i=0;i<n&&panel.hidden;i++)update(dt/n)
+  audio.step(s,dt)
+ }
+ if(now-saveAt>3500){save();saveAt=now}
+ if(!$('practice78').hidden){
+  const taps=strikes78[s.ring78?.kind]||[]
+  const elapsed=performance.now()*.001-(s.ring78?.start||0)
+  for(let i=0;i<3;i++)$('lamp78'+i).classList.toggle('on',i<taps.length&&elapsed>=taps[i]&&elapsed<taps[i]+.165)
+ }
+ drawPlate79(now)
+ paper80(now)
+ meter81(now)
+ stats();s.clean=hud.hidden;s.deck=desk.frame(status,s.sky);s.mouth=status.row?.voice?lesson.mouth(status.row.voice):null;redraw=false;lens.render(s,dt)
+ requestAnimationFrame(loop)
+}
+window.addEventListener('resize',()=>redraw=true)
+function boot(){
+ try{
+  lens=createLens82(canvas,s)
+  try{const saved=restore(JSON.parse(localStorage.getItem(slot)??localStorage.getItem('ebb.market.81')??localStorage.getItem('ebb.market.80')??localStorage.getItem('ebb.market.79')??localStorage.getItem('ebb.market.78')??localStorage.getItem('ebb.market.77')??localStorage.getItem('ebb.market.76')??localStorage.getItem('ebb.market.75')??localStorage.getItem('ebb.market.74')));if(saved)resume(saved)}catch{memory=true}
+  stats();lens.render(s,0)
+  $('loadscreen').classList.add('ok');requestAnimationFrame(loop)
+ }catch(e){
+  console.error(e);label('loader','Rain Market needs WebGL 2. Try a browser with graphics acceleration, or open Route Four.');$('loadscreen').style.zIndex=0;put('road',false)
+ }
+}
+requestAnimationFrame(boot)

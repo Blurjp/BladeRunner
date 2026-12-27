@@ -1,3 +1,9 @@
+# The Ebb Line | The Forwarding Address · V82
+
+Use [OpenCode_Forwarding_Address.txt](OpenCode_Forwarding_Address.txt) and [FORWARDING_ADDRESS.md](FORWARDING_ADDRESS.md). Check the forwarding-address branch and local work before updating. Keep existing assets and builds.
+
+## Earlier releases
+
 # The Ebb Line | The Sounding Line · V81
 
 Use [OpenCode_Sounding_Line.txt](OpenCode_Sounding_Line.txt) and [the current setup](SOUNDING_LINE.md) on Windows. The Unreal project is Gannet67/Gannet.uproject. Keep previous work and restore only missing asset directories from earlier kits.

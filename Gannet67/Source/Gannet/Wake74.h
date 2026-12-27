@@ -12,6 +12,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Forward82.case"),TEXT("Forward82.sample")},
         {TEXT("Sounding81.case"),TEXT("Sounding81.sample")},
         {TEXT("Fitting80.case"),TEXT("Fitting80.sample")},
         {TEXT("Undertow79.case"),TEXT("Undertow79.sample")},
@@ -108,7 +109,10 @@ namespace Wake74
         const bool Fitted=Pattern<Mark;
         const auto Signal=Fitted?S.find('.',Pattern+1):std::string::npos;
         const bool Tuned=Signal<Mark;
-        if(Tuned&&Signal+1>=Mark)return false;
+        const auto Address=Tuned?S.find('.',Signal+1):std::string::npos;
+        const bool Posted=Address<Mark;
+        if(Posted&&Address+1>=Mark)return false;
+        if(Tuned&&Signal+1>=(Posted?Address:Mark))return false;
         if(Fitted&&Pattern+1>=(Tuned?Signal:Mark))return false;
         if(Threaded&&Drum+1>=(Fitted?Pattern:Mark))return false;
         if(Packed&&Tin+1>=(Threaded?Drum:Mark))return false;
@@ -141,8 +145,13 @@ namespace Wake74
         // Only committed replies reach the journal. Browsing the dial
         // never changes the encoded record, including migrated V80 saves.
         if(Tuned&&!R.Story.Needle.Done())return false;
-        const auto SoundingLog=Tuned?S.substr(Signal+1,Mark-Signal-1):std::string{};
+        const auto SoundingLog=Tuned?S.substr(Signal+1,(Posted?Address:Mark)-Signal-1):std::string{};
         if(!Sounding81::Restore(R.Story.Needle,SoundingLog,R.Story.Sounding))return false;
+        // Slot preview is transient. Pocket and witness are reconstructed
+        // from the committed replies and the preceding harbour case.
+        if(Posted&&!R.Story.Sounding.Done())return false;
+        const auto ForwardLog=Posted?S.substr(Address+1,Mark-Address-1):std::string{};
+        if(!Forward82::Restore(R.Story.Sounding,ForwardLog,R.Story.Forward))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -206,6 +215,10 @@ namespace Wake74
                 if(!R.Story.Needle.Done()||!R.Story.Sounding.Ready()||R.Story.Needle.Log.empty())return {};
                 S+="."+R.Story.Sounding.Log;
             }
+            if(!R.Story.Forward.Log.empty()){
+                if(!R.Story.Sounding.Done()||!R.Story.Forward.Ready()||R.Story.Sounding.Log.empty())return {};
+                S+="."+R.Story.Forward.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -229,7 +242,9 @@ namespace Wake74
            Back.Story.Needle.Log!=R.Story.Needle.Log||
            (R.Story.Needle.Ready()&&Back.Story.Needle.Id!=R.Story.Needle.Id)||
            Back.Story.Sounding.Log!=R.Story.Sounding.Log||
-           (R.Story.Sounding.Ready()&&Back.Story.Sounding.Id!=R.Story.Sounding.Id))return {};
+           (R.Story.Sounding.Ready()&&Back.Story.Sounding.Id!=R.Story.Sounding.Id)||
+           Back.Story.Forward.Log!=R.Story.Forward.Log||
+           (R.Story.Forward.Ready()&&Back.Story.Forward.Id!=R.Story.Forward.Id))return {};
         return S;
     }
 }

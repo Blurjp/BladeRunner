@@ -1,3 +1,11 @@
+# The Ebb Line | The Forwarding Address · V82
+
+A letter has arrived with the address on the inside. Carry a single impression from the night post to the hearing room and Beacon Radio.
+
+Download [The_Forwarding_Address.html](play/The_Forwarding_Address.html) and open it locally. Press B then A for the sample and G for guidance. In Unreal use X then A. See [the controls and Windows guide](FORWARDING_ADDRESS.md) and [OpenCode handoff](OpenCode_Forwarding_Address.txt).
+
+## Earlier releases
+
 # The Ebb Line | The Sounding Line · V81
 
 An arrival bell, a borrowed shoe and a launch holding off the wall. Follow the case from the East Steps repair shop to the listening post at East Quay.

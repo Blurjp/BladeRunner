@@ -1,3 +1,9 @@
+# The Ebb Line | The Forwarding Address · V82
+
+Start with [the current guide](FORWARDING_ADDRESS.md) and [OpenCode handoff](OpenCode_Forwarding_Address.txt). Gannet67/Gannet.uproject is the primary game. Protect both save slots, earlier choices, local edits and native art. Edit forward82.mjs then run node makeForward82.mjs. Use npm run test:forward, npm run test:city and the C++ tests. The previous asset importer remains import_sounding81.py. Keep in-game text in English. Earlier release notes apply to their own versions.
+
+## Earlier releases
+
 # The Ebb Line | The Sounding Line · V81
 
 Read [SOUNDING_LINE.md](SOUNDING_LINE.md) and [OpenCode_Sounding_Line.txt](OpenCode_Sounding_Line.txt). The primary project is Gannet67/Gannet.uproject. Keep the game in English, preserve earlier choices, saves, local exports and user edits. Edit sounding81.mjs and regenerate with node makeSounding81.mjs. Run npm run test:sounding, npm run test:city and the native tests. Use import_sounding81.py for the previous art chain and new harbour effects. The following notes apply to older builds.

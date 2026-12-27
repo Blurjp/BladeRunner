@@ -1,3 +1,9 @@
+# The Ebb Line | The Forwarding Address · V82
+
+Read [the V82 guide](../FORWARDING_ADDRESS.md). Launch the sample with X then A. The existing importer is import_sounding81.py. Test the new tower desk locations, previous saves and dispatch consequences.
+
+## Earlier releases
+
 # The Ebb Line | The Sounding Line · V81
 
 Read [the V81 guide](../SOUNDING_LINE.md) before building. The harbour uses generated mechanical effects and the existing Salt Steps art chain. Start the sample with X then D. Preserve both save slots and older builds.

@@ -6,6 +6,7 @@
 #include "Undertow79.h"
 #include "Needle80.h"
 #include "Sounding81.h"
+#include "Forward82.h"
 #include <string>
 
 namespace Towels74
@@ -51,6 +52,7 @@ namespace Towels74
         Undertow79::Run Undertow;
         Needle80::Run Needle;
         Sounding81::Run Sounding;
+        Forward82::Run Forward;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -121,7 +123,7 @@ namespace Towels74
     // every choice through the same dialogue transitions as a regular save.
     inline bool SaltSample(Run& Story)
     {
-        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready())return false;
+        if(!Story.Film.Ready()||Story.Echo.Ready()||Story.Chime.Ready()||Story.Undertow.Ready()||Story.Needle.Ready()||Story.Sounding.Ready()||Story.Forward.Ready())return false;
         Run Next=Story;
         for(int I=0;I<32&&!Next.Film.Done();++I)if(!Next.Film.Choose(1))return false;
         if(!Next.Film.Done()||!Echo77::Restore(Next.Film,"11111",Next.Echo)||!Next.Echo.Done()||
@@ -152,6 +154,18 @@ namespace Towels74
         if(!FittingSample(Next)||
            !Needle80::Restore(Next.Undertow,"11111111",Next.Needle)||!Next.Needle.Done()||
            !Sounding81::Restore(Next.Needle,"",Next.Sounding)||!Next.Sounding.ActiveAt(0))return false;
+        Story=Next;
+        return true;
+    }
+
+    // Reconstruct every prior receipt on a copy before changing a sample.
+    // An interrupted or stale route never replaces the player's record.
+    inline bool ForwardSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!SoundingSample(Next)||
+           !Sounding81::Restore(Next.Needle,"111111111",Next.Sounding)||!Next.Sounding.Done()||
+           !Forward82::Restore(Next.Sounding,"",Next.Forward)||!Next.Forward.ActiveAt(0))return false;
         Story=Next;
         return true;
     }
