@@ -63,17 +63,30 @@ test('In the Margin allows either search order and preserves privacy and custody
         assert.equal(margin98(p,bell).target,'case98')
         assert.equal(margin98(p,[...record,file]),null)
         const resolved=margin98(p,filed,'mae98')
-        assert.ok(resolved.done&&resolved.note.includes(file==='hearing'?(copy==='carbon'?'summonses':'disputed shift'):(floor==='invite'?'queue':'shoes')))
+        assert.ok(!resolved.done&&resolved.note.includes(file==='hearing'?(copy==='carbon'?'summonses':'disputed shift'):(floor==='invite'?'queue':'shoes')))
         assert.ok(margin98(p,filed,'rosa98').note)
         assert.equal(margin98(p,filed,'kit97').note,margin98(p,final,'kit97').note)
         assert.equal(margin98(p,filed,'proof98').note,margin98(p,path,'proof98').note)
         assert.equal(margin98(p,[...filed,file]),null)
-        count++
+        for(const focus of ['child','pay'])for(const voice of ['read','listen'])for(const place of ['chair','outside']){
+         const gate=[...filed,focus],talk=[...gate,voice],done=[...talk,place]
+         assert.equal(margin98(p,gate).target,'lane98')
+         assert.equal(margin98(p,talk).target,'rosa98')
+         assert.equal(margin98(p,[...gate,place]),null)
+         const pool=margin98(p,done,'lane98')
+         assert.ok(pool.done&&pool.actions.length===0)
+         assert.ok(pool.note.includes(place==='chair'?(voice==='read'?'write your bit':'catch'):(voice==='read'?'crossed out':'two voices')))
+         assert.ok(margin98(p,done,'rosa98').note.includes(focus==='child'?'goggles':'ticket stub'))
+         assert.equal(margin98(p,done,'mae98').note,resolved.note)
+         assert.equal(margin98(p,done,'case98').note,margin98(p,filed,'case98').note)
+         assert.equal(margin98(p,[...done,'chair']),null)
+         count++
+        }
        }
       }
      }
     }
    }
  }
- assert.equal(count,12288)
+ assert.equal(count,98304)
 })

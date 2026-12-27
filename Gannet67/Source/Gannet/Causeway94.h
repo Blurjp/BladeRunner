@@ -58,7 +58,7 @@ namespace Causeway94
                      Print0, Print1, Print2, Cutter, PressArm, Ticket, Perch, HeronHead,
                      Line0, Line1, Line2, Breaker, Semaphore,
                      Awaiting, AllDay, AfterDark, Repairs, Twin,
-                     JuneQuestion, JuneTea, OmarSeats, OmarTickets, NellCrew, NellFare,
+                     JuneQuestion, JuneTea, OmarSeats, OmarTickets, NellCrew, NellFare, BathPacket,
                      GroupCount };
         static_assert(GroupCount<=64,"One visibility bit per frame");
         enum Tone { Ink, Carbon, Lead, Zinc, Sea, Pine, Jade, Mist, Stone, Cream,

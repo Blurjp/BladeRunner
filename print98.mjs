@@ -1135,6 +1135,33 @@ export function print98(plates=[]){
  box(gold,0,-.067,0,.091,.127,.055,light)
  parent=marks[7]
  line(steel,.057,-.861,1.85,.119,.861,1.85,.119)
+ // A short hook at the left post, clear of all three selector labels.
+ const keepsakes=['First hour / goggles','First hour / wages'].map((name,i)=>{
+  const g=group(name,-.705,1.507,.348,marks[7]);parent=g
+  rod(brass,-.006,.264,-.118,.028,.254,metal,H)
+  ball(gold,-.006,.264,.013,.037,.037,.037,metal)
+  if(!i){
+   for(const sign of B){
+    const x=.066*sign
+    line(0x21576a,.015,-.006,.257,.001,sign*.125,.019,.001,canvas)
+    loop(cold,x,0,0,.108,enamel)
+    rod(deep,x,0,0,.099,.033,enamel,H)
+    rod(0x498897,x,0,.017,.085,.01,metal,H)
+    line(cream,.006,x-.027,.008,.024,x+.009,.028,.024,enamel)
+   }
+   box(steel,0,.008,0,.046,.018,.018,metal)
+   box(gold,.084,.099,.005,.037,.047,.013,metal,0,0,.48)
+  }else{
+   for(let j=0;j<11;j++){
+    const y=.129-.02*j,z=.005*j
+    box(j%2?cream:0xccac75,0,y,z,.219,.148,.004,canvas,0,0,.024*sin(j))
+   }
+   for(const sign of B)line(honey,.005,sign*.106,0,.054,0,-.075,.054,canvas)
+   box(brick,0,.028,.062,.018,.364,.012,canvas)
+   type('11',deep,-.054,-.105,.06,.037,canvas)
+  }
+  return g
+ })
  const staff=staff98(marks)
  const rain=own(new T.InstancedMesh(cube,shine('Canal rain',.32),186))
  rain.name='Canal rain';rain.frustumCulled=false;promenade.add(rain)
@@ -1206,6 +1233,9 @@ export function print98(plates=[]){
   clip98.rotation.z=custody===1?.093*sin(t*6.08+.27*sin(t*1.4)):0
   root.userData.custody=custody
   seal.visible=decision===1
+  const keepsake=id(p.keepsake,2)
+  keepsakes.forEach((g,j)=>{g.visible=keepsake===j+1})
+  root.userData.keepsake=keepsake
   const filing=id(p.filing,3),reply=filing?id(p.reply,2):0
   docket98.forEach((g,j)=>{g.visible=j<3?filing===j+1:reply===j-2})
   Object.assign(root.userData,{filing,reply})

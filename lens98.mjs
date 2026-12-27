@@ -720,7 +720,7 @@ export function createLens98(surface,game){
   if(works98.root.visible){
    const dial=site98>=0&&s.contact.groove87?s.contact.position87:
     site98===7&&target98(bath98)>=0?target98(bath98):site98===5&&bath98.cycle>=0?bath98.cycle:bath98.slot>=0?bath98.slot:1
-   works98.update(t,{filing:s.story.filing98,reply:s.story.reply98,custody:s.story.custody98,site:site98,dial,weather:sky,prior:outcomes97.indexOf(shift97.decision)+1,side:bath98.side||0,
+   works98.update(t,{keepsake:s.story.keepsake98,filing:s.story.filing98,reply:s.story.reply98,custody:s.story.custody98,site:site98,dial,weather:sky,prior:outcomes97.indexOf(shift97.decision)+1,side:bath98.side||0,
     decision:outcomes98.indexOf(bath98.decision)+1,x:bus?.x??0,z:bus?.z??0,level:bus?.rillLevel??0,height:bus?.rillHeight??0,gate:bus?.rillGate??1})
   }
   sound97.root.visible=site97>=0||site96<0&&site98<0&&x>1094

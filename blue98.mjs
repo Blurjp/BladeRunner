@@ -137,17 +137,17 @@ export function trace98(p,site){
 // A voluntary investigation after the filing. All progress is reconstructed
 // from a path of actions. Looking or travelling never spends an action.
 export function margin98(p,log=[],site='',wet=false){
- if(!Array.isArray(log)||log.length>14)return null
+ if(!Array.isArray(log)||log.length>17)return null
  if(!p?.done)return log.length?null:{active:false}
  const pilot=p.promise==='pilot',lead=pilot?'omar97':'june97',other=pilot?'june97':'omar97'
  const first=pilot?'light98':'lane98',last=pilot?'lane98':'light98'
  const a=pilot?'negative':'wax',b=pilot?'token':'label'
  const subject=pilot?'Omar':'June'
  const step=log.length
- const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial']]
+ const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial'],['child','pay'],['read','listen'],['chair','outside']]
  if(log.some((key,i)=>!routes[i].includes(key))||Object.keys(log).length!==step)return null
  const folded=log[3]==='turn',asked=log[4]==='press',lent=log[5]==='lend'
- const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','mae98'][step]
+ const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','rosa98','lane98','rosa98','lane98'][step]
  const actions=[]
  const action=(key,caption)=>actions.push([key,caption])
  let note=''
@@ -258,6 +258,36 @@ export function margin98(p,log=[],site='',wet=false){
    }else note=publicClaim?'A hearing number is pinned to the cork. The date has been rubbed out twice.':'The examiner has left a dry rag and a set of spanners. Nell has brought her own.'
   }
  }
- const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','Revisit Mae and Rosa separately.']
- return {active:true,target,note,actions,done:step===14,hint:clues[step],step}
+ if(step>=14){
+  const boy=log[14]==='child',spoken=log[15]==='read',present=log[16]==='chair'
+  const hearing=log[13]==='hearing',invited=log[12]==='invite'
+  if(site==='rosa98'){
+   if(step===14){
+    note+=' Nell sets a little pair of goggles on the counter. “Your boy left these in my bag.” Rosa goes on counting out change. She counts the same coin three times.'
+    action('child','Ask when Nell used to mind Rosa’s son')
+    action('pay','Ask where the Sunday money went')
+   }else if(step===15)note=boy?'“Every Sunday before the first boat. Ask her why he stopped coming.” Rosa hands you the goggles.':'Rosa unfolds eleven little wage packets. Each has a drawing on it. “He did those while we waited.”'
+   else if(step===16){
+    note=(spoken?'“He’d fall asleep with his hand in my pocket,” Nell tells Rosa. “I couldn’t wake him just to work for nothing.”':'“I missed the boat on purpose,” Nell tells Rosa. “He’d just learnt to float. I wanted to see him do it again.”')+' “I paid you to watch him,” Rosa says. “I thought you’d put the money aside.”\n\n“Rosa. I spent it on the fare to work.” Both look at the empty chair.'
+    action('chair','Sit down. Offer to put your part on the record')
+    action('outside','Take the keys and cover the door. Let them talk alone')
+   }else{
+    note=present?(hearing?'Rosa slides the chair under you. “On the record, then. Which one of us did you ask before you filed?”':'Rosa sets the clock by your elbow. “If you’re staying, time her. They give her ninety seconds on the pump.”'):'When you give the keys back, Rosa has a new entry in the rota. Every other Sunday, the first hour is hers to cover.'
+    note+=boy?' She leaves the goggles on the hook marked STAFF.':' The eleven envelopes lie open. Each holds a ticket stub.'
+   }
+  }else if(site==='lane98'){
+   if(step===14)note='Nell is picking a knot out of a length of elastic. “Could you ask Rosa if she still has the other half?”'
+   else if(step===15){
+    note=(boy?'“Every Sunday. Before the first boat.” Nell threads the strap through a buckle. “He stopped coming when he learned to read the board. He wanted to know why my name was never up there.”':'“She paid me every time. More than the yard ever did.” Nell turns a wage packet over. A child has drawn two women in the same blue coat.')+' '+(invited?'She hands you a folded page. “Read my bit. I’ve had enough of hearing myself today.”':'She has written out what she wanted to say downstairs. “You can read it if you like.”')
+    action('read','Read her words aloud. “I missed the boat on purpose.”')
+    action('listen','Wait for Nell to say it herself')
+   }else if(step===16)note=spoken?'“He’d fall asleep with his hand in my pocket. I couldn’t bear to wake him just to work for nothing.”':'“I missed the boat on purpose. He’d just learnt to float. I wanted somebody to be there when he did it again.”'
+   else{
+    note=present?(spoken?'Nell has added your name under hers. “You can do the reading next time too. But I’ll write your bit.”':'Nell starts the clock. “Listen for the catch. If it sticks, I want you to say what you heard.”'):(spoken?'A folded page waits under the gate. Someone has crossed out every “I” and written “we”.':'From behind the door come two voices, then the click of the clock. They are timing each other.')
+    note+=hearing?' A blank witness card sits beside the clock.':' The examiner’s whistle sounds from the bay below.'
+   }
+  }
+ }
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Mae has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Visit the lane gate and the bath counter separately.']
+ return {active:true,target,note,actions,done:step===17,hint:clues[step],step}
 }

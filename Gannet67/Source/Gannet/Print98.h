@@ -718,6 +718,16 @@ namespace Print98
                 W.Coin(Group(Basin+J),J==0?Mint:J==1?Ice:Amber,{X,44.,126.},25.,4.);
                 W.Label(Pool,{X,72.,89.},LaneNames[J],8.7f,90.);
             }
+            // NellFare is unused by the print scene. These parts share the pool floor.
+            for(double S:{-1.,1.}){
+                W.Rod(Indigo,{-74.,54.,184.},{-74.+12.*S,54.,160.},1.6,NellFare);
+                W.Coin(NellFare,Ice,{-74.+6.5*S,54.,160.},11.,3.);
+                W.Coin(NellFare,Sea,{-74.+6.5*S,56.,160.},8.,2.);
+            }
+            W.Add(NellFare,Brass,{-74.,54.,160.},{4.,2.,2.});
+            for(int J=0;J<11;++J)
+                W.Add(BathPacket,J%2?Cream:Buff,{-74.,53.+.4*J,176.-2.*J},{22.,.4,14.});
+            W.Add(BathPacket,Claret,{-74.,58.,166.},{2.,1.,36.});
             W.Parts[Handle]->SetRelativeLocation(W.Offset+FVector(0.,44.,117.));
             PoolLight=W.Lamp({-268.,-342.,54.},{.57f,.82f,1.f},1667.f,557.f);
             W.Offset=FVector::ZeroVector;
@@ -1014,7 +1024,7 @@ namespace Print98
         }
 
         void Update(double Time,int Site,int Dial,bool Wet,int Level,double Height,
-                    double Gate,int Decision,int Side,int Previous,int Custody=0,int Docket=0,int Letter=0)
+                    double Gate,int Decision,int Side,int Previous,int Custody=0,int Docket=0,int Letter=0,int Keepsake=0)
         {
             if(!Nodes[Quay]||!std::isfinite(Time)||!std::isfinite(Height)||!std::isfinite(Gate)){
                 Hide();return;
@@ -1035,6 +1045,8 @@ namespace Print98
                 Receipt->SetText(FText::FromString(Status[Order]));
                 LastOrder=Order;
             }
+            if((Floor==1||Site==7)&&(Keepsake==1||Keepsake==2))
+                Mask|=Bit(Keepsake==1?NellFare:BathPacket);
             if(Docket>=1&&Docket<=3&&Letter>=1&&Letter<=2){
                 Mask|=Bit(Group(DocketFirst+Docket-1))|Bit(Group(DocketFirst+Letter+2));
             }

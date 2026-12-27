@@ -35,9 +35,13 @@ Use G again to travel to the floating exchange or walk onto the boat through the
 
 After the payroll entry, the guide points to Mae in the type loft. You can still visit Kit and Elsie before leaving the harbour. Look for the old register upstairs, then return to Rosa on the ground floor. The last filing takes place outside on Rill Street. Visit both women after filing. At the street case press P to read the yard office notice. Use the left and right arrow keys to compare it with Nell’s reply. P returns to the case. You can also use Esc in the browser or Tab in Unreal. The centre panel retains the earlier decision. Neither the press nor the slip aboard the Kite changes ownership when you file.
 
+## The First Hour
+
+After the street filing, visit Rosa on the ground floor. Follow Nell to the lane gate using the service lift, then return to the counter. You can still visit Mae, inspect both notices and go back to the Kite between conversations. After the last choice, visit the gate and the bath entrance separately to hear both responses.
+
 ## Save compatibility
 
-Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. Eight-action saves resume at Kit. Eleven-action saves continue at the loft. New saves keep up to fourteen actions in marginLog. Keep a separate export when returning to an older edition. Earlier versions reject paths longer than their own limit. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
+Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. Eight-action saves resume at Kit. Eleven-action saves continue at the loft. Fourteen-action saves continue at the bath entrance. New saves keep up to seventeen actions in marginLog. Keep a separate export when returning to an older edition. Earlier versions reject paths longer than their own limit. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
 
 Regenerate the native response table with node makeMargin98.mjs after editing margin98 in blue98.mjs. Existing action codes must remain stable. Blue98_test.cpp exercises both invitations and round-trips each action prefix. Confirm keyboard focus, wrapping and imported art in the editor and the packaged game.
 

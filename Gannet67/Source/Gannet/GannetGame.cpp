@@ -429,7 +429,7 @@ namespace
         const auto& BathCase=Story.Towel;
         if(Story.Rill.Ready()&&!Story.Rill.Done())return RillBase98+Story.Rill.NextSite();
         if(const auto* Trail=Margin98::Read(Story.Rill)){
-            if(Story.Rill.Margin.size()<14||Trail->Target!=Here)return Trail->Target;
+            if(Story.Rill.Margin.size()<17||Trail->Target!=Here)return Trail->Target;
         }
         if(Here==RillBase98+4&&Story.Rill.Done())
             return SoundBase97+(Story.Rill.Current().Promise==2?1:0);
@@ -1942,8 +1942,9 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     Transit87.rillHeight,Transit87.rillGate,P98?P98->Decision:0,P98?P98->Side:0,
                     CallSheet97.Ready()?CallSheet97.Current().Decision:0,
                     Proof98.Done()&&Proof98.Margin.size()>=6?(Proof98.Margin[5]=='S'?2:1):0,
-                    Proof98.Done()&&Proof98.Margin.size()==14?(Proof98.Margin[13]=='T'?3:Proof98.Margin[11]=='E'?1:2):0,
-                    Proof98.Done()&&Proof98.Margin.size()==14?(Proof98.Margin[12]=='M'?1:2):0);
+                    Proof98.Done()&&Proof98.Margin.size()>=14?(Proof98.Margin[13]=='T'?3:Proof98.Margin[11]=='E'?1:2):0,
+                    Proof98.Done()&&Proof98.Margin.size()>=14?(Proof98.Margin[12]=='M'?1:2):0,
+                    Proof98.Done()&&Proof98.Margin.size()>=15?(Proof98.Margin[14]=='B'?1:2):0);
             }else Tower->RillScene.Hide();
         }
         if(Tower->SoundBuilt){
@@ -2499,7 +2500,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Tower->Reading98>=0){
             const int Site=Tower->Reading98;
             const auto* Local=Proof98.At(Site);
-            if(Site==6&&!Local&&Proof98.Done()&&Proof98.Margin.size()==14){
+            if(Site==6&&!Local&&Proof98.Done()&&Proof98.Margin.size()>=14){
                 int& Page=Tower->NoticePage98;
                 if(Press(EKeys::P)||(Page>=0&&Press(EKeys::Tab))){
                     Page=Page<0?0:-1;bHide=false;Aim();return;
@@ -4240,7 +4241,7 @@ void AGannetOverlay::DrawHUD()
         }
         Put(A+25,B+57,Local?Local->Actor:Blue98::Stop(Site).Name,Ice,1.12f);
         const auto* Clue=Margin98::Inspect(Proof98,RillBase98+Site);
-        const bool FiledNotice=Site==6&&!Local&&Proof98.Done()&&Proof98.Margin.size()==14;
+        const bool FiledNotice=Site==6&&!Local&&Proof98.Done()&&Proof98.Margin.size()>=14;
         const int NoticeIndex=FiledNotice?V->Tower->NoticePage98:-1;
         const TCHAR* PaperText=nullptr;
         if(NoticeIndex>=0){
@@ -4289,7 +4290,7 @@ void AGannetOverlay::DrawHUD()
                 TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
             if(Clue&&Clue->Options[0].Code){
-                Put(A+25,B+322,Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
+                Put(A+25,B+322,Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
                 for(int J=0;J<2;++J)if(Clue->Options[J].Code){
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
@@ -4368,7 +4369,7 @@ void AGannetOverlay::DrawHUD()
             }else Put(A+25,B+547,TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
             if(Clue&&Clue->Options[0].Code){
-                Put(A+25,B+322,Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
+                Put(A+25,B+322,Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
                 for(int J=0;J<2;++J)if(Clue->Options[J].Code){
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
