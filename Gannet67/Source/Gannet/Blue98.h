@@ -139,7 +139,7 @@ namespace Margin98
         return It==Bucket.end()?nullptr:It->second;
     }
     inline const State* Read(const Blue98::Run& Run,bool Wet=false){
-        if(!Run.Done()||Run.Margin.size()>21||Run.Margin.find_first_of("#~@!%")!=std::string::npos)return nullptr;
+        if(!Run.Done()||Run.Margin.size()>24||Run.Margin.find_first_of("#~@!%")!=std::string::npos)return nullptr;
         const int Promise=Run.Current().Promise;
         const auto* Base=Find(Promise,Run.Margin.substr(0,8));
         if(!Base||Run.Margin.size()<8)return Base;

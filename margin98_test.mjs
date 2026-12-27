@@ -89,11 +89,24 @@ test('In the Margin allows either search order and preserves privacy and custody
           assert.equal(margin98(p,mark).target,other)
           for(const sign of ['post','pocket']){
            const end=[...mark,sign],again=margin98(p,end,lead)
-           assert.ok(again.done&&again.target===lead&&!again.actions.length)
+           assert.ok(!again.done&&again.target===lead&&again.actions.length===2)
            assert.ok(again.note.includes(prompt==='tell'?'badly':'shoes'))
            assert.ok(again.note.includes(sign==='post'?(end[7]==='share'?'reading room':'public board'):'saucer'))
            assert.ok(margin98(p,end,'clock97').note.includes(dial==='arrival'?'transfer mark':'staff mark'))
            assert.equal(margin98(p,[...end,sign]),null)
+           assert.equal(margin98(p,[...end,'carry']),null)
+           for(const question of ['hands','mittens']){
+            const response=[...end,question],visit=[...response,'carry']
+            assert.equal(margin98(p,response,lead).actions[0][0],'carry')
+            assert.equal(margin98(p,visit).target,other)
+            for(const plan of ['practice','breakfast']){
+             const result=[...visit,plan],meal=margin98(p,result,'lane98')
+             assert.ok(meal.done&&meal.target==='lane98'&&!meal.actions.length)
+             assert.ok(meal.note.includes(dial==='arrival'?'inbound bell':'first boat'))
+             assert.ok(meal.note.includes(plan==='breakfast'?(question==='hands'?'loaf':'butter'):(question==='hands'?'seven':'towel')))
+             assert.equal(margin98(p,[...result,plan]),null)
+            }
+           }
           }
          }
          count++

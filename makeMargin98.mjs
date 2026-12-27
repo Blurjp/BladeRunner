@@ -1,6 +1,6 @@
 import {margin98} from './blue98.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
-const codes={fare:'F',keys:'K',negative:'N',wax:'W',token:'T',label:'L',turn:'R',hold:'H',press:'P',wait:'Q',lend:'G',seal:'S',own:'O',borrow:'B',share:'A',private:'V',runoff:'U',raking:'I',askKit:'D',spare:'X',name:'Y',correct:'C',leave:'Z',carbon:'E',initials:'J',invite:'M',quiet:'Q',hearing:'H',trial:'T',child:'B',pay:'P',read:'R',listen:'L',chair:'C',outside:'O',wind:'W',tell:'T',blind:'B',arrival:'A',departure:'D',post:'P',pocket:'K'}
+const codes={fare:'F',keys:'K',negative:'N',wax:'W',token:'T',label:'L',turn:'R',hold:'H',press:'P',wait:'Q',lend:'G',seal:'S',own:'O',borrow:'B',share:'A',private:'V',runoff:'U',raking:'I',askKit:'D',spare:'X',name:'Y',correct:'C',leave:'Z',carbon:'E',initials:'J',invite:'M',quiet:'Q',hearing:'H',trial:'T',child:'B',pay:'P',read:'R',listen:'L',chair:'C',outside:'O',wind:'W',tell:'T',blind:'B',arrival:'A',departure:'D',post:'P',pocket:'K',carry:'C',hands:'H',mittens:'M',breakfast:'B',practice:'P'}
 const memory={june98:84,omar98:85,clock97:78,lane98:91}
 const mill={mae98:88,rosa98:87,case98:90}
 const stops={june97:76,omar97:77,proof98:86,light98:89,lane98:91}

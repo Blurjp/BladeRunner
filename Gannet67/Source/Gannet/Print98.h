@@ -1023,6 +1023,7 @@ namespace Print98
             }
         }
 
+        USceneComponent *Tea98=nullptr,*Guests98=nullptr;
         USceneComponent *NellBody=nullptr,*NellHead=nullptr,*NellEyes=nullptr,*NellLids=nullptr,*NellArms=nullptr;
         USceneComponent *NellHip[2]{},*NellKnee[2]{},*NellBoot[2]{};
         void ApprenticePose(double Time,int Stage,bool ReadAloud,bool Stayed,int Site,int Floor,
@@ -1091,6 +1092,30 @@ namespace Print98
             Quayside(W);Facade(W);Interior(W);Baths(W);Lift(W);Notice(W);
             for(int I=0;I<8;++I)if(I!=6)Counter(W,I);
             Lockers(W);Press(W);Viewer(W);LaneGate(W);People(W);
+            {
+                USceneComponent* Service[GroupCount]{};
+                const FVector Shelf(Xs[7]-100.,-1024.,Rise+116.);
+                Tea98=Service[NellFare]=NewFrame(Anchor,Shelf);
+                Guests98=Service[BathPacket]=NewFrame(Anchor,Shelf);
+                TUniquePtr<Workshop> Tray(new Workshop{Owner,Service,{Cube,Column,Globe}});
+                Tray->Add(NellFare,Brass,{0.,0.,-1.5},{45.,24.,3.});
+                Tray->Add(NellFare,Cream,{0.,0.,1.},{16.,16.,1.4},FRotator::ZeroRotator,Cylinder);
+                Tray->Add(NellFare,Sea,{0.,0.,6.8},{11.,11.,10.4},FRotator::ZeroRotator,Cylinder);
+                Tray->Add(NellFare,Cream,{0.,0.,12.},{11.4,11.4,.6},FRotator::ZeroRotator,Cylinder);
+                Tray->Add(NellFare,Claret,{0.,0.,12.3},{9.8,9.8,.2},FRotator::ZeroRotator,Cylinder);
+                for(double S:{-1.,1.}){
+                    for(int J=0;J<10;++J){
+                        const double A=J*.31415926536,B=A+.31415926536;
+                        Tray->Rod(S<0.?Brass:Sea,{S*(5.+3.6*std::sin(A)),0.,7.+3.4*std::cos(A)},
+                            {S*(5.+3.6*std::sin(B)),0.,7.+3.4*std::cos(B)},.8,NellFare);
+                    }
+                    Tray->Add(BathPacket,Cream,{15.*S,-3.,1.},{12.,12.,1.2},FRotator::ZeroRotator,Cylinder);
+                    Tray->Add(BathPacket,Buff,{15.*S,-3.,6.},{8.,8.,9.},FRotator::ZeroRotator,Cylinder);
+                    Tray->Add(BathPacket,Claret,{15.*S,-3.,10.5},{7.,7.,.3},FRotator::ZeroRotator,Cylinder);
+                }
+                Tea98->SetVisibility(false,true);
+                Guests98->SetVisibility(false,true);
+            }
             // A local batch table keeps the independent rig out of the shared 64-bit scene mask.
             USceneComponent* Rig[GroupCount]{};
             NellBody=Rig[Arthur]=NewFrame(Anchor,FVector::ZeroVector);
@@ -1115,6 +1140,8 @@ namespace Print98
 
         void Hide()
         {
+            if(Tea98&&Tea98->IsVisible())Tea98->SetVisibility(false,true);
+            if(Guests98&&Guests98->IsVisible())Guests98->SetVisibility(false,true);
             if(NellBody&&NellBody->IsVisible())NellBody->SetVisibility(false,true);
             if(Shown)Show(0);
             Last=-1.;
@@ -1123,7 +1150,7 @@ namespace Print98
         void Update(double Time,int Site,int Dial,bool Wet,int Level,double Height,
                     double Gate,int Decision,int Side,int Previous,int Custody=0,int Docket=0,int Letter=0,int Keepsake=0,
                     int NellStage=0,bool ReadAloud=false,bool Stayed=false,
-                    Route87::State::EscortPose98 Walk={})
+                    Route87::State::EscortPose98 Walk={},int TeaSetting=0)
         {
             if(!Nodes[Quay]||!std::isfinite(Time)||!std::isfinite(Height)||!std::isfinite(Gate)){
                 Hide();return;
@@ -1144,6 +1171,9 @@ namespace Print98
                 Receipt->SetText(FText::FromString(Status[Order]));
                 LastOrder=Order;
             }
+            const bool Serve=(Floor==1||Site==7)&&TeaSetting>0;
+            if(Tea98&&Tea98->IsVisible()!=Serve)Tea98->SetVisibility(Serve,true);
+            if(Guests98&&Guests98->IsVisible()!=(Serve&&TeaSetting==1))Guests98->SetVisibility(Serve&&TeaSetting==1,true);
             if((Floor==1||Site==7)&&(Keepsake==1||Keepsake==2))
                 Mask|=Bit(Keepsake==1?NellFare:BathPacket);
             if(Docket>=1&&Docket<=3&&Letter>=1&&Letter<=2){

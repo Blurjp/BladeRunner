@@ -1168,6 +1168,23 @@ export function print98(plates=[]){
   }
   return g
  })
+ const tea=group('The other handle',-.994,1.164,.442,marks[7])
+ parent=tea
+ box(steel,0,-.016,0,.426,.027,.23,metal)
+ rod(ivory,0,.009,0,.164,.014,enamel)
+ rod(0x255e82,0,.068,0,.111,.105,enamel)
+ loop(cream,0,.121,0,.108,enamel,H)
+ rod(0x562815,0,.122,0,.098,.003,enamel)
+ loop(brass,-.061,.072,0,.068,metal)
+ loop(0x306887,.061,.072,0,.066,enamel)
+ for(const sign of B)box(cream,sign*.037,.066,.044,.006,.081,.006,enamel)
+ const saucers=group('Three places',0,0,0,tea)
+ parent=saucers
+ for(const sign of B){
+  rod(cream,sign*.148,.01,-.032,.116,.012,enamel)
+  rod(0xcacfbe,sign*.148,.058,-.032,.078,.09,enamel)
+  rod(0x62351c,sign*.148,.104,-.032,.069,.004,enamel)
+ }
  const staff=staff98(marks)
  const rain=own(new T.InstancedMesh(cube,shine('Canal rain',.32),186))
  rain.name='Canal rain';rain.frustumCulled=false;promenade.add(rain)
@@ -1240,6 +1257,7 @@ export function print98(plates=[]){
   root.userData.custody=custody
   seal.visible=decision===1
   const keepsake=id(p.keepsake,2)
+  tea.visible=p.cup===1||p.cup===2;saucers.visible=p.cup===1
   keepsakes.forEach((g,j)=>{g.visible=keepsake===j+1})
   root.userData.keepsake=keepsake
   const filing=id(p.filing,3),reply=filing?id(p.reply,2):0

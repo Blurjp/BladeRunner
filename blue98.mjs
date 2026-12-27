@@ -137,17 +137,17 @@ export function trace98(p,site){
 // A voluntary investigation after the filing. All progress is reconstructed
 // from a path of actions. Looking or travelling never spends an action.
 export function margin98(p,log=[],site='',wet=false){
- if(!Array.isArray(log)||log.length>21)return null
+ if(!Array.isArray(log)||log.length>24)return null
  if(!p?.done)return log.length?null:{active:false}
  const pilot=p.promise==='pilot',lead=pilot?'omar97':'june97',other=pilot?'june97':'omar97'
  const first=pilot?'light98':'lane98',last=pilot?'lane98':'light98'
  const a=pilot?'negative':'wax',b=pilot?'token':'label'
  const subject=pilot?'Omar':'June'
  const step=log.length
- const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial'],['child','pay'],['read','listen'],['chair','outside'],['wind'],['tell','blind'],['arrival','departure'],['post','pocket']]
+ const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial'],['child','pay'],['read','listen'],['chair','outside'],['wind'],['tell','blind'],['arrival','departure'],['post','pocket'],['hands','mittens'],['carry'],['breakfast','practice']]
  if(log.some((key,i)=>!routes[i].includes(key))||Object.keys(log).length!==step)return null
  const folded=log[3]==='turn',asked=log[4]==='press',lent=log[5]==='lend'
- const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','rosa98','lane98','rosa98','lane98',pilot?'omar98':'june98','clock97',pilot?'june98':'omar98',pilot?'omar98':'june98'][step]
+ const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','rosa98','lane98','rosa98','lane98',pilot?'omar98':'june98','clock97',pilot?'june98':'omar98',pilot?'omar98':'june98',pilot?'omar98':'june98',pilot?'june98':'omar98','lane98'][step]
  const actions=[]
  const action=(key,caption)=>actions.push([key,caption])
  let note=''
@@ -323,6 +323,35 @@ export function margin98(p,log=[],site='',wet=false){
    }else note=posted?'“I’m glad you used your own name.” '+second+' has cut the address off the bottom.':'“Will you still come round on Sunday if we never open it?”'
   }
  }
- const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Mae has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Eleven Minutes   /   Check the clock at the lane gate.','Take the luggage stub to '+(pilot?'Omar at Rill Baths.':'June at the night press.'),'Check the shift clock on the west quay.','Bring the result to '+(pilot?'June at the night press.':'Omar at Rill Baths.'),'Revisit '+(pilot?'Omar at the baths.':'June at the press.')]
- return {active:true,target,note,actions,done:step===21,hint:clues[step],step}
+ if(step>=21){
+  const firstPerson=pilot?'Omar':'June',nextPerson=pilot?'June':'Omar'
+  const askedHands=log[21]==='hands',table=log[23]==='breakfast'
+  const firstStop=pilot?'omar98':'june98',nextStop=pilot?'june98':'omar98'
+  if(site===firstStop){
+   if(step===21){
+    action('hands','“The cup with two handles. Who held the other one?”')
+    action('mittens','“I remember mittens. Could we leave it at that?”')
+   }else if(step===22)note=askedHands?
+    '“I did. For a week. I thought you’d forget me when the next shift came on.” '+firstPerson+' turns a teaspoon over. “Ask '+nextPerson+' how long I kept coming back.” A blue cup slides across the counter.':
+    '“All right.” '+firstPerson+' starts to tell you what colour they were, then stops. “Can you take this to '+nextPerson+' for me?” In the parcel is a blue cup with a seam of brass.'
+   else note=table?(askedHands?'“I’ll be there at five. You used to like the heel of the loaf. Do you still?”':'“I’ve told them no questions over breakfast. That goes for me, too.”'):(askedHands?'“I was hoping you’d keep it.” A pause. “Will you come to practice anyway?”':'“I didn’t put your name on it. I wrote how much milk.”')
+  }
+  if(site===firstStop&&step===22)action('carry','Take the blue cup to '+nextPerson)
+  if(site===nextStop&&step>=23){
+   if(step===23){
+    note=askedHands?nextPerson+' sets a blue cup on the counter. “'+firstPerson+' came back every morning for a year. I was jealous. I’d taught you to drink on your own, and as soon as the door opened you’d reach for that other hand.”':
+      nextPerson+' unwraps the cup. “I made that second handle out of a curtain ring. You were so proud the first time you managed on your own.” You start to ask about the mittens. “You can just try it, Eli.”'
+    note+=' The left handle is still warm.'
+    action('breakfast','Ask them both to breakfast at the pool before shift')
+    action('practice','Leave the cup for the early swimmers. Let Nell teach them')
+   }else note=table?(log[20]==='post'?'“I took the notice down for an hour. Can we have one meal without an audience?”':'“I won’t bring the envelope. Is there anything you won’t eat?”'):'“Nell asked me to make another handle. She’s got a left-handed swimmer.”'
+  }
+  if(step===24&&site==='lane98'){
+   note=table?(askedHands?'There are three settings by the gate. '+firstPerson+' has cut the heel off both ends of the loaf. “I couldn’t remember which end.”':'Three plates. For ten minutes nobody asks you a thing. Then '+nextPerson+' says, “More butter?” You find yourself laughing so hard you have to put the cup down.'):
+    (askedHands?'Nell counts aloud while a boy holds the cup. At seven he says, “You can let go.” She does. He keeps his hand on hers.':'Nell has looped a mitten through each handle. “Try it now.” You get tea down your front. She passes you a towel without a word.')
+   note+=log[19]==='arrival'?' The inbound bell goes. Nobody gets up.':' The first boat leaves without anyone at the gate checking the time.'
+  }
+ }
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Mae has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Eleven Minutes   /   Check the clock at the lane gate.','Take the luggage stub to '+(pilot?'Omar at Rill Baths.':'June at the night press.'),'Check the shift clock on the west quay.','Bring the result to '+(pilot?'June at the night press.':'Omar at Rill Baths.'),'Revisit '+(pilot?'Omar at the baths.':'June at the press.'),'Stay with '+subject+' for the answer.','Take the cup to '+(pilot?'June at the press.':'Omar at the baths.'),'Visit the lane gate upstairs before the next shift.']
+ return {active:true,target,note,actions,done:step===24,hint:clues[step],step}
 }
