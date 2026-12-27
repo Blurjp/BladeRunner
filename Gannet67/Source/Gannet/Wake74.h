@@ -294,7 +294,19 @@ namespace Wake74
         const auto Road=S.find('#',Mark+55);
         R.OnRoute=Road!=std::string::npos;
         R.Bus.wet=!R.Morning;
-        if(R.OnRoute&&(R.Afloat||R.Indoors||Road>=Last-1||!R.Bus.load(S.substr(Road+1,Last-Road-2))))return false;
+        if(R.OnRoute){
+            if(R.Afloat||R.Indoors||Road>=Last-1)return false;
+            auto Ride=S.substr(Road+1,Last-Road-2);
+            const auto Dest=Ride.find('>');
+            if(Dest==std::string::npos){
+                if(!R.Bus.load(Ride))return false;
+            }else{
+                if(Dest+3!=Ride.size()||Ride[Dest+1]<'0'||Ride[Dest+1]>'9'||
+                   Ride[Dest+2]<'0'||Ride[Dest+2]>'9')return false;
+                const int Goal=10*(Ride[Dest+1]-'0')+(Ride[Dest+2]-'0');
+                if(!R.Bus.load(Ride.substr(0,Dest))||!R.Bus.guide(Goal))return false;
+            }
+        }
         if(R.OnRoute&&R.Bus.escortStep98&&int(R.Story.Rill.Margin.size())!=R.Bus.escortStep98)return false;
         R.Bus.setWestShut(R.Story.Meridian.Closed());
         if(R.Indoors&&(R.Afloat||Hospital>=Last-1||!R.Ward.load(S.substr(Hospital+1,Last-Hospital-2))))return false;
@@ -433,6 +445,12 @@ namespace Wake74
                 const auto Ride=R.Bus.save();
                 if(R.Afloat||R.Indoors||Ride.empty()||R.Bus.exit)return {};
                 S+="#"+Ride;
+                if(R.Bus.target< -1||R.Bus.target>91)return {};
+                if(R.Bus.target>=0){
+                    S+='>';
+                    S+=char('0'+R.Bus.target/10);
+                    S+=char('0'+R.Bus.target%10);
+                }
             }
             if(R.Indoors){
                 const auto WardState=R.Ward.save();
@@ -497,7 +515,7 @@ namespace Wake74
            (R.Story.Signature.Ready()&&Back.Story.Signature.Id!=R.Story.Signature.Id)||
            Back.Story.Window.Log!=R.Story.Window.Log||
            (R.Story.Window.Ready()&&Back.Story.Window.Id!=R.Story.Window.Id)||
-           Back.OnRoute!=R.OnRoute||(R.OnRoute&&Back.Bus.save()!=R.Bus.save())||
+           Back.OnRoute!=R.OnRoute||(R.OnRoute&&(Back.Bus.save()!=R.Bus.save()||Back.Bus.target!=R.Bus.target))||
            Back.Indoors!=R.Indoors||(R.Indoors&&Back.Ward.save()!=R.Ward.save())||
            Back.Afloat!=R.Afloat||(R.Afloat&&Back.Crossing.save()!=R.Crossing.save()))return {};
         return S;

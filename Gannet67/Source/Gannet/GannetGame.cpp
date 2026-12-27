@@ -3408,7 +3408,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     if(Tower->OnRoute){
         const bool Go=Press(EKeys::G);
         if(Press(EKeys::C)&&Transit87.onboard())Tower->Chase87=!Tower->Chase87;
-        if(Go&&Transit87.target>=0){Transit87.cancel();Aim();return;}
+        if(Go&&Transit87.target>=0){Transit87.cancel();if(Errand.Started())WriteCase();Aim();return;}
         const int Here87=Transit87.station();
         const auto* InquiryHere98=Margin98::Inspect(Proof98,Here87);
         const bool LeadHere88=InquiryHere98&&InquiryHere98->Options[0].Code?true:RillStop98(Here87)?Proof98.ActiveAt(Here87-RillBase98):
@@ -3566,7 +3566,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             if(Errand.Started())WriteCase();
             return;
         }
-        if((WasLaunch97!=Transit87.launchMoving()||WasReed94!=Transit87.reedMoving()||WasLifts93!=MillLifts93()||WasSailing92!=Transit87.ferryMoving()||WasFreight91!=Transit87.marketRising()||WasOnLine90!=Transit87.tramMoving()||WasMoving!=Transit87.moving()||WasRising89!=Transit87.rising())&&Errand.Started())WriteCase();
+        if((Go||(Manual&&Request>=0&&Transit87.target<0)||WasLaunch97!=Transit87.launchMoving()||WasReed94!=Transit87.reedMoving()||WasLifts93!=MillLifts93()||WasSailing92!=Transit87.ferryMoving()||WasFreight91!=Transit87.marketRising()||WasOnLine90!=Transit87.tramMoving()||WasMoving!=Transit87.moving()||WasRising89!=Transit87.rising())&&Errand.Started())WriteCase();
         BusScene();Aim();return;
     }
     if(Tower->Indoors){

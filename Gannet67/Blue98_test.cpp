@@ -49,7 +49,7 @@ namespace
         const auto Text=Wake74::Write(R);
         Wake74::Record Out;
         assert(!Text.empty()&&Wake74::Read(Text,Out,true));
-        assert(Text==Wake74::Write(Out)&&Out.OnRoute&&R.OnRoute);
+        assert(Text==Wake74::Write(Out)&&Out.OnRoute&&R.OnRoute&&R.Bus.target==Out.Bus.target);
         assert(Out.Story.Meridian.Log==R.Story.Meridian.Log&&Out.Story.Spindle.Log==R.Story.Spindle.Log);
         assert(Out.Story.Spindle.Id==R.Story.Spindle.Id&&Out.Bus.westShut==Out.Story.Meridian.Closed());
         assert(Out.Story.Rill.Id==R.Story.Rill.Id&&Out.Story.Rill.Log==R.Story.Rill.Log);
@@ -96,13 +96,15 @@ namespace
                 const bool Riding=P.Z>.02&&P.Z<4.38;
                 if(Riding){Rode=true;assert(std::abs(P.Z-B.rillHeight)<1.e-7);}
                 if(Frame==41||(Riding&&!Resumed)){
-                    B.cancel();
                     R=Check(R);
+                    assert(B.target==Goal);
+                    auto Invalid=R;
+                    Invalid.Bus.target=92;
+                    assert(Wake74::Write(Invalid).empty());
                     const auto Back=B.escortPose98();
                     assert(Back.Visible&&std::abs(P.Distance-Back.Distance)<.00002);
                     assert(std::abs(P.Z-Back.Z)<.0002);
                     if(Riding)Resumed=true;
-                    assert(B.guide(Goal));
                 }
             }
             assert(Rode&&Resumed&&!B.escortStep98&&B.station()==Goal);

@@ -53,6 +53,12 @@ Use P at the shift clock after interviewing the first witness. Left and right co
 
 Revisit the first witness after filing or sealing the correction. Choose whether to ask for a name or keep one memory to yourself. Stay for the answer, take the parcel to the second witness, then return to the upstairs lane gate. Check back with both witnesses after the morning shift. Each remembers the decision differently.
 
+## Waterfront directory
+
+In the offline browser game, press L from First Light eastward. Use left and right to browse four districts and 1–8 to walk to a stop. G beside a room in the directory means ground floor. Use 9 for the next district, 0 for the full route menu, or L to return. The guide follows the street, uses the Kite and calls lifts. Use G or movement keys to cancel. On foot, press E to summon an empty lift. Inside Meridian Court use 0, 1 or 2. Rill Baths has floors 0 and 1.
+
+A saved waterfront route now remembers its destination. Previous saves remain stationary until a destination is selected. The native campaign stores a three-character suffix only while guiding. The browser saves an optional guide98 field. Keep a copy before opening new saves on older builds.
+
 ## Save compatibility
 
 Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. Eight-action saves resume at Kit. Eleven-action saves continue at the loft. Fourteen-action saves continue at the bath entrance. Seventeen-action saves resume at the lane clock. Twenty-one-action saves resume with the first witness. New saves keep up to twenty-four actions in marginLog. Keep a separate export when returning to an older edition. Earlier versions reject paths longer than their own limit. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
