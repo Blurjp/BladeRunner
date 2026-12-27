@@ -1,4 +1,4 @@
-rr"""Build Low Tide assets in a fresh staging directory and preflight before installing.
+r"""Build Low Tide assets in a fresh staging directory and preflight before installing.
 
 From the repository root run
     py -3 prepare_cinema77.py --blender "E:\Blender\blender.exe" --install
