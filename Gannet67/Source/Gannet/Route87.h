@@ -9,6 +9,7 @@
 // 28 to 35 run along the fish market. The lower arcade is at y=-4.4.
 // 36 to 43 cover the radio booth, passenger ferry and lodge.
 // 44 to 51 cover the glassworks, washhouse and their upper bridge.
+// 52 to 59 cross the flooded causeway by amphibious bus.
 namespace Route87
 {
     struct State
@@ -24,13 +25,35 @@ namespace Route87
         bool ferryRider=false;
         int worksLevel=0;
         double worksHeight[2]={0.,0.},worksGate[2]={1.,1.};
+        double reed=660.,reedDoor=1.,reedClock=0.,reedSpeed=0.;
+        int reedPhase=0;
+        bool reedRider=false;
         bool exit=false,wet=false;
 
         void reset(){*this=State{};}
         bool moving()const{return phase==1||phase==3;}
         bool tramMoving()const{return tramPhase==1||tramPhase==3;}
         bool ferryMoving()const{return ferryPhase==1||ferryPhase==3;}
-        bool onFerry()const{return onboard()&&x>421.78;}
+        bool onFerry()const{return onboard()&&x>421.78&&x<=622.78;}
+        bool reedMoving()const{return reedPhase==1||reedPhase==3;}
+        bool reedAboard()const{return !exit&&x>622.78&&z>=2.41;}
+        bool reedCall()const{
+            if(exit||z>1.23||x<=622.78)return false;
+            const double dx=x-(x>=746.22?750.:660.),dz=z-.65;
+            return dx*dx+dz*dz<=1.69;
+        }
+        bool reedUse(){
+            if(exit||reedMoving())return false;
+            if(reedAboard()){
+                if(!clear(x,z))return false;
+                cancel();reedStart(true);
+                return true;
+            }
+            if(!reedCall())return false;
+            cancel();
+            if((x>=746.22)!=(reedPhase==2))reedStart(false);
+            return true;
+        }
         bool onTram()const{return onboard()&&x>250.&&x<=421.78;}
         bool onboard()const{return !exit&&z>1.45;}
         // Lift indices are west 0, east 1 and -1 away from both cars.
@@ -146,7 +169,10 @@ namespace Route87
         }
         int station()const{
             if(exit)return -1;
-            if(onFerry()){
+            if(reedAboard()){
+                if(closeTo(reed-4.,4.95))return 55;
+                if(closeTo(reed+4.,4.95))return 56;
+            }else if(onFerry()){
                 if(closeTo(ferry-4.,4.95))return 39;
                 if(closeTo(ferry+4.,4.95))return 40;
             }else if(onTram()){
@@ -194,16 +220,23 @@ namespace Route87
                 if(closeTo(614.,-12.65))return worksLevel?50:47;
                 if(!worksLevel&&closeTo(595.,-12.65))return 48;
                 if(worksLevel&&closeTo(584.,-7.76))return 49;
+                if(closeTo(625.,0.))return 52;
+                if(closeTo(638.,-9.65))return 53;
+                if(closeTo(650.,-9.65))return 54;
+                if(closeTo(755.,0.))return 57;
+                if(closeTo(766.,-9.65))return 58;
+                if(closeTo(782.,-9.65))return 59;
             }
             return -1;
         }
         bool guide(int i){
-            if(exit||i<0||i>51)return false;
+            if(exit||i<0||i>59)return false;
             target=i;
             return true;
         }
         void cancel(){target=-1;}
         bool depart(){
+            if(x>622.78)return reedAboard()&&reedUse();
             if(exit||z<2.41||!clear(x,z)||(onFerry()?ferryMoving():onTram()?tramMoving():moving()))return false;
             cancel();
             if(onFerry())ferryStart(true);
@@ -212,6 +245,7 @@ namespace Route87
             return true;
         }
         bool call(){
+            if(x>622.78)return reedCall()&&reedUse();
             if(x>421.78){
                 const bool island=x>=510.;
                 const double berth=x-(island?513.:449.),edge=z-.65;
@@ -258,6 +292,7 @@ namespace Route87
                 }
                 syncFeet();
                 if(x<=1.e-10){x=0.;exit=true;cancel();}
+                if(reedMoving())reedTick(h);
                 if(ferryMoving())ferryTick(h);
                 if(tramMoving())tramTick(h);
                 if(moving()){
@@ -278,18 +313,19 @@ namespace Route87
         // feet are stored in deck space. Omit trailing empty sections
         // to keep the original 25/33/41/49/57 byte checkpoints intact.
         // The bridge adds one shared level byte and seven per lift.
+        // The amphibious bus adds eight only when away or in transit.
         std::string save()const{
             if(!valid())return {};
             const bool post=x>=164.-.00005;
             std::string s=post?"p":"r";
             s+=char('0'+phase);s+=(rider?'1':'0');s+=(exit?'1':'0');
-            const double px=ferryRider?x-ferry+7.:tramRider?x-rail+6.:rider?x-centre()+5.:x;
+            const double px=reedRider?x-reed+7.:ferryRider?x-ferry+7.:tramRider?x-rail+6.:rider?x-centre()+5.:x;
             append(s,std::max(exit?0:1,int(std::floor(px*10000.+.5))),6);
             const int depth=int(std::floor((shelter(x,z)+(post?20.:10.))*10000.+.5));
             append(s,depth,5);
             // Match the ramp level to the stored, rounded foot position.
             const int deck=marketRamp()?(depth<=53500?1:0):marketLevel;
-            const bool works=worksLevel||worksFrom[0]||worksTo[0]||worksFrom[1]||worksTo[1];
+            const bool works=worksLevel||worksFrom[0]||worksTo[0]||worksFrom[1]||worksTo[1]||reedPhase;
             const bool market=deck||marketFrom||marketTo||ferryPhase||works;
             append(s,std::min(2179999,int(std::floor(elapsed*100000.+.5))),6);
             if(level||from89||to89||tramPhase||market){
@@ -316,11 +352,15 @@ namespace Route87
                     append(s,std::min(519999,int(std::floor(worksClock[k]*100000.+.5))),5);
                 }
             }
+            if(reedPhase){
+                s+=char('0'+reedPhase);s+=(reedRider?'1':'0');
+                append(s,std::min(2179999,int(std::floor(reedClock*100000.+.5))),6);
+            }
             append(s,journalCheck(s),4);
             return s;
         }
         bool load(const std::string& s){
-            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49&&s.size()!=57&&s.size()!=72)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
+            if((s.size()!=25&&s.size()!=33&&s.size()!=41&&s.size()!=49&&s.size()!=57&&s.size()!=72&&s.size()!=80)||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
                s[3]<'0'||s[3]>'1')return false;
             for(std::size_t i=4;i<s.size();++i){
                 const char c=s[i];
@@ -347,7 +387,14 @@ namespace Route87
                 r.ferryClock=parse(s,47,6)/100000.;
                 r.ferryPose();
             }
-            r.x=parse(s,4,6)/10000.+(r.ferryRider?r.ferry-7.:r.tramRider?r.rail-6.:r.rider?r.centre()-5.:0.);
+            if(end==76){
+                if(s[68]<'1'||s[68]>'3'||s[69]>'1')return false;
+                r.reedPhase=s[68]-'0';
+                r.reedRider=s[69]=='1';
+                r.reedClock=parse(s,70,6)/100000.;
+                r.reedPose();
+            }
+            r.x=parse(s,4,6)/10000.+(r.reedRider?r.reed-7.:r.ferryRider?r.ferry-7.:r.tramRider?r.rail-6.:r.rider?r.centre()-5.:0.);
             const bool post=s[0]=='p';
             if(post!=(r.x>=164.))return false;
             r.z=(parse(s,10,5)-(post?200000:100000))/10000.;
@@ -365,7 +412,7 @@ namespace Route87
                 if(end==45&&!r.marketLevel&&!r.marketFrom&&!r.marketTo)return false;
                 r.marketPose();
             }
-            if(end==68){
+            if(end>=68){
                 if(s[53]>'1')return false;
                 r.worksLevel=s[53]-'0';
                 for(int k=0;k<2;++k){
@@ -375,7 +422,7 @@ namespace Route87
                     r.worksClock[k]=parse(s,base+2,5)/100000.;
                     r.worksPose(k);
                 }
-                if(!r.worksLevel&&!r.worksFrom[0]&&!r.worksTo[0]&&!r.worksFrom[1]&&!r.worksTo[1])return false;
+                if(end==68&&!r.worksLevel&&!r.worksFrom[0]&&!r.worksTo[0]&&!r.worksFrom[1]&&!r.worksTo[1])return false;
             }
             if(!r.valid())return false;
             r.syncFeet();
@@ -429,9 +476,9 @@ namespace Route87
             return pz>=-16.77&&across<=1.15+1.e-10&&(!worksRising(k)||worksInside()==k);
         }
         void worksStep(int i,double budget){
-            const bool visit=i>=45;
-            const int dest=i>=49?1:0;
-            const int wing=i==47||i==48||i==50?1:0;
+            const bool visit=i>=45&&i<=51;
+            const int dest=i>=49&&i<=51?1:0;
+            const int wing=i==47||i==48||i==50||i>=52?1:0;
             if(x>575.65&&x<592.35){
                 if(i==49)walk(584.,-7.76,budget,true);
                 else walk(wing?593.:575.,-7.,budget);
@@ -573,8 +620,14 @@ namespace Route87
         }
         double room(double px)const{return px<72.?9.:px<144.?135.:153.;}
         bool clear(double px,double pz)const{
-            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>622.78)return false;
+            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>792.78)return false;
             if(pz>1.23){
+                if(px>622.78){
+                    if(reedMoving()&&!reedRider)return false;
+                    const double span=std::abs(px-reed);
+                    if(pz<2.41)return !reedMoving()&&span<=.78+1.e-10;
+                    return span<=6.28+1.e-10&&pz<=5.49;
+                }
                 if(px>421.78){
                     if(ferryMoving()&&!ferryRider)return false;
                     const double span=std::abs(px-ferry);
@@ -592,7 +645,14 @@ namespace Route87
                 if(pz<2.41)return !moving()&&d<=.78+1.e-10;
                 return d<=4.78+1.e-10&&pz<=3.49;
             }
-            if(rider||tramRider||ferryRider)return false;
+            if(rider||tramRider||ferryRider||reedRider)return false;
+            if(px>622.78){
+                if(level||marketLevel||worksLevel||(px>663.78&&px<746.22))return false;
+                if(pz>=-1.23)return true;
+                const bool tide=px>=746.22;
+                if(pz> -2.1)return std::abs(px-(tide?774.:634.))<=.78+1.e-10;
+                return pz>=-10.12&&(tide?(px>=761.35&&px<=786.65):(px>=628.35&&px<=653.65));
+            }
             if(px>544.78)return worksClear(px,pz);
             if(px>421.78){
                 if(level||marketLevel||(px>452.&&px<510.))return false;
@@ -631,9 +691,13 @@ namespace Route87
             if(level&&(x<212||z> -2.1))return false;
             if(rising()?clock89<0||clock89>=5.2:clock89!=0)return false;
             if(phase<0||phase>3||exit!=(x==0.)||!clear(x,shelter(x,z)))return false;
+            if(reedPhase<0||reedPhase>3)return false;
+            if(reedMoving()){
+                if(!(reedClock>=0.&&reedClock<21.8)||reedRider!=reedAboard())return false;
+            }else if(reedRider||reedClock!=0.)return false;
             if(ferryPhase<0||ferryPhase>3)return false;
             if(ferryMoving()){
-                if(!(ferryClock>=0.&&ferryClock<17.8)||ferryRider!=(z>=2.41&&x>421.78))return false;
+                if(!(ferryClock>=0.&&ferryClock<17.8)||ferryRider!=(z>=2.41&&x>421.78&&x<=622.78))return false;
             }else if(ferryRider||ferryClock!=0.)return false;
             if(tramPhase<0||tramPhase>3)return false;
             if(tramMoving()){
@@ -717,6 +781,33 @@ namespace Route87
             ferryPose();
             if(riding)x=ferry+across;
         }
+        // Two dry landings and no pedestrian path over the flooded road.
+        // Hold the doors for 0.9 s at each end of the 20 s crossing.
+        void reedPose(){
+            if(!reedMoving()){
+                reed=reedPhase==2?750.:660.;reedDoor=1.;reedSpeed=0.;return;
+            }
+            const double u=std::min(1.,std::max(0.,(reedClock-.9)/20.));
+            reed=660.+90.*(reedPhase==1?ease(u):1.-ease(u));
+            reedSpeed=std::min(1.,16.*u*u*(1.-u)*(1.-u));
+            reedDoor=1.-ease(reedClock/.9)+ease((reedClock-20.9)/.9);
+        }
+        void reedStart(bool occupied){
+            reedPhase=reedPhase==0?1:3;
+            reedClock=0.;reedRider=occupied;
+            reedPose();
+        }
+        void reedTick(double dt){
+            const double across=x-reed;
+            const bool riding=reedRider;
+            reedClock+=dt;
+            if(reedClock>=21.8-1.e-10){
+                reedPhase=reedPhase==1?2:0;
+                reedClock=0.;reedRider=false;
+            }
+            reedPose();
+            if(riding)x=reed+across;
+        }
         bool walk(double tx,double tz,double budget,bool finish=false){
             const double dx=tx-x,dz=tz-z,gap=std::hypot(dx,dz);
             if(gap<=budget){
@@ -736,11 +827,30 @@ namespace Route87
             const bool deck=i==39||i==40;
             const bool booth=i==37||i==38;
             const bool lodge=i==42||i==43;
-            const double tx=i==44?548.:i>=45?584.:
+            const bool passenger=i==55||i==56;
+            const bool shed=i==53||i==54;
+            const bool houses=i==58||i==59;
+            const double tx=i==52?625.:i==53?638.:i==54?650.:passenger?660.:i==57?755.:i==58?766.:i==59?782.:
+                i==44?548.:i>=45?584.:
                 i==36?424.:i==37?429.:i==38?439.:deck?449.:i==41?517.:i==42?524.:i==43?537.:
                 i==28?361.:i==35?419.:i>=29?380.:
                 i==21?261.:tram?264.:i==24?303.:i==25?336.:i==26?350.:i==27?356.:
                 i==15?216:i>=16?225:i==9?170:i==10?178:i==11?201:i==12?185:i==13?196:i==14?208:i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
+            if(z>1.23&&x>622.78){
+                if(passenger){
+                    if(z<2.41)walk(reed,2.95,budget);
+                    else walk(reed+(i==55?-4.:4.),4.95,budget,true);
+                    return;
+                }
+                if(reedMoving())return;
+                if((i>=57)!=(reedPhase==2)){
+                    if(walk(reed,2.95,budget))reedStart(true);
+                    return;
+                }
+                if(std::abs(x-reed)>.78)walk(reed,z,budget);
+                else walk(reed,.65,budget);
+                return;
+            }
             if(z>1.23&&x>421.78){
                 if(deck){
                     if(z<2.41)walk(ferry,2.95,budget);
@@ -787,6 +897,16 @@ namespace Route87
                 }
                 if(std::abs(x-dock)>.78)walk(dock,z,budget);
                 else walk(dock,.65,budget);
+                return;
+            }
+            if(z< -1.23&&x>622.78){
+                const bool tide=x>=746.22;
+                const double entry=tide?774.:634.;
+                if(tide?houses:shed){
+                    if(z> -2.1)walk(entry,-3.,budget);
+                    else walk(tx,-9.65,budget,true);
+                }else if(std::abs(x-entry)>.78)walk(entry,z,budget);
+                else walk(entry,0.,budget);
                 return;
             }
             if(z< -1.23&&x>544.78){worksStep(i,budget);return;}
@@ -840,6 +960,15 @@ namespace Route87
             }
             // Exit the island before choosing westward transport. From
             // the far west take the bus before approaching the ferry.
+            const bool tideSide=x>=746.22;
+            if(x>=510.&&(passenger||tideSide!=(i>=57))){
+                const double berth=tideSide?750.:660.;
+                if(reedMoving()||(reedPhase==2)!=tideSide){
+                    if(walk(berth,.65,budget)&&!reedMoving())reedStart(false);
+                }else if(std::abs(x-berth)>.78)walk(berth,.65,budget);
+                else walk(berth,2.95,budget);
+                return;
+            }
             const bool islandSide=x>=510.;
             if(x>81.&&(deck||islandSide!=(i>=41))){
                 const double pier=islandSide?513.:449.;
@@ -865,7 +994,11 @@ namespace Route87
                     if(walk(platform,.65,budget)&&!tramMoving())tramStart(false);
                 }else if(std::abs(x-platform)>.78)walk(platform,.65,budget);
                 else walk(platform,2.95,budget);
-            }else if(i>=45){
+            }else if(shed||houses){
+                const double entry=houses?774.:634.;
+                if(std::abs(x-entry)>.78)walk(entry,0.,budget);
+                else walk(entry,-3.,budget);
+            }else if(i>=45&&i<=51){
                 const bool wash=i>=49?x>=584.:i==47||i==48;
                 const double entry=wash?610.:558.;
                 if(std::abs(x-entry)>.78)walk(entry,0.,budget);
