@@ -1,3 +1,9 @@
+# The Ebb Line | The Wake-Up Call · V97
+
+Use [OpenCode_Spindle_Sound.txt](OpenCode_Spindle_Sound.txt) with the spindle-sound branch or compatible newer work. Find Windows instructions in [SPINDLE_SOUND.md](SPINDLE_SOUND.md).
+
+## Earlier releases
+
 # The Ebb Line | The Morning Answer · V96
 
 Paste [OpenCode_Meridian_Court.txt](OpenCode_Meridian_Court.txt) into OpenCode. Start from meridian-court or a newer compatible checkout. See [MERIDIAN_COURT.md](MERIDIAN_COURT.md) for tests, controls and Windows build steps.

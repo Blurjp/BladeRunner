@@ -1,3 +1,9 @@
+# The Ebb Line | The Wake-Up Call · V97
+
+Open [Gannet.uproject](Gannet.uproject) with UE 5.4. Read [SPINDLE_SOUND.md](../SPINDLE_SOUND.md) for build steps. Protect the shared sample before starting a new one with X then Q. G guides you. X then E resumes a sample, and X then Tab returns to the campaign. Test crossing and returning in both weather states, include mid-voyage saves and check the recorder with M.
+
+## Earlier releases
+
 # The Ebb Line | The Morning Answer · V96
 
 Use Unreal Engine 5.4 for [Gannet.uproject](Gannet.uproject). Read [MERIDIAN_COURT.md](../MERIDIAN_COURT.md) for build and test steps. X then K starts a new shared sample. G follows the appointment. X then E resumes the sample. X then Tab returns to the campaign. Back up Saved before trying new samples. Recheck moving lifts and stairs, thread progress, return visits and previous saves in the editor and Win64 package.

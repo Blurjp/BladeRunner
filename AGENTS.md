@@ -1,3 +1,9 @@
+# The Ebb Line | The Wake-Up Call · V97
+
+Current baseline is spindle-sound. Read [SPINDLE_SOUND.md](SPINDLE_SOUND.md) and [OpenCode_Spindle_Sound.txt](OpenCode_Spindle_Sound.txt). The entries below describe their own releases. Keep all content in English. Preserve local assets, prior response order, route indices and save formats. Edit call97.mjs and wax97.mjs before regenerating their native tables. Run test:call97, test:city, check:native-story, check:preview, build, check, npm test and the documented C++ tests. Verify the Windows editor, audio and packaged build separately.
+
+## Earlier releases
+
 # The Ebb Line | The Morning Answer · V96
 
 Current baseline is meridian-court. Read [MERIDIAN_COURT.md](MERIDIAN_COURT.md) and [OpenCode_Meridian_Court.txt](OpenCode_Meridian_Court.txt) first. Earlier entries below describe their own releases. Protect user assets, saves, English content, route indices and reply order. Edit answer96.mjs and regenerate Answer96.inl with node makeAnswer96.mjs. Test the lift, stair, all appointments, return visits, previous saves and the portable launcher. Run the documented JavaScript and standalone C++ checks. Verify the native build in UE 5.4 and a packaged session separately.
