@@ -1,3 +1,9 @@
+# The Ebb Line | A Passenger in Winter · V84
+
+Follow [the V84 build guide](../PASSENGER_IN_WINTER.md). Check the far quay extension, furniture clearances and return to the lamp. Run Spool84_test.cpp and Passenger84_test.cpp. Use X then P in Play In Editor.
+
+## Earlier releases
+
 # The Ebb Line | The Night Visitor · V83
 
 Start with [the V83 guide](../NIGHT_VISITOR.md). Build GannetEditor, run the apartment and case tests and check the optional import_visitor83.py audio bank. Press X then V to start the sample.

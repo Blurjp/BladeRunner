@@ -29,7 +29,8 @@ namespace Spool84
             Site==1?FVector(0.,59.,0.):Site==2?FVector(0.,-59.,0.):
             FVector(-77.,0.,0.);
         Target=Door()+Focus+(Clean?FVector::ZeroVector:Shift);
-        Eye=Target+View;
+        // Keep the eye centred on the cutout when the near blades move.
+        Eye=(Site==3?Door()+Focus:Target)+View;
         Fov=Clean?(Site==0?65.f:Site==1?68.f:Site==2?65.f:70.f):(Site==3?94.f:84.f);
     }
 

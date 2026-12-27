@@ -1118,7 +1118,12 @@ void AGannetVisitor::Aim()
     if(bOpen&&Tower->Reading84>=0){
         FVector Target;
         float Fov=72.f;
-        Spool84::Frame(Tower->Reading84,bHide,At,Target,Fov);
+        if(Tower->Reading84==4){
+            const FVector Offset=bHide?FVector::ZeroVector:FVector(-74.,0.,0.);
+            At=Home83::Door()+FVector(-123.,714.,146.)+Offset;
+            Target=Home83::Door()+FVector(-44.,918.,114.)+Offset;
+            Fov=bHide?66.f:85.f;
+        }else Spool84::Frame(Tower->Reading84,bHide,At,Target,Fov);
         Eye->SetFieldOfView(Fov);
         Eye->SetWorldLocationAndRotation(At,(Target-At).Rotation());
         return;
@@ -1424,7 +1429,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             PassengerCase.Ready()&&PassengerCase.Current().Mirror,PassengerCase.Ready()&&PassengerCase.Current().Thread,!bMorning);
         const int Room83=bOpen&&!bConfirm&&Night.Ready()?Tower->Reading83:-1;
         Tower->Home.Update(Elapsed,X,Y,Room83,Room83==1?Tower->Minute83:Night.Slot(),
-            Night.Ready()?Night.Current().Decision:0,Night.Ready()&&Night.Current().Soil==1,!bMorning);
+            Night.Ready()?Night.Current().Decision:0,Night.Ready()&&Night.Current().Soil==1,!bMorning,
+            PassengerCase.Done()?PassengerCase.Current().Watch:0);
         const bool Present=!Forward.Done()||Forward.Current().Decision==3;
         if(Tower->Marnie82&&Tower->Marnie82->IsVisible()!=Present)Tower->Marnie82->SetVisibility(Present);
         const int Desk=bOpen&&!bConfirm&&Forward.Ready()?Tower->Reading82:-1;
@@ -1605,7 +1611,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             int Key=Press(EKeys::One)?1:Press(EKeys::Two)?2:Press(EKeys::Three)?3:Press(EKeys::Four)?4:0;
             const bool Other=Local&&Page.Rooms==2;
             if((!Local&&Press(EKeys::G))||(Other&&(Key==Local->Count+1||Press(EKeys::G)))){
-                const int Next=Other?(Site==1?2:1):PassengerCase.Done()?(Site+1)%4:PassengerCase.NextSite();
+                const int Next=Other?(Site==1?2:1):PassengerCase.Done()?(Site+1)%5:PassengerCase.NextSite();
                 const auto& To=Passenger84::Stop(Next);
                 if(Lift72::Plan(Route,Lift,{Feet.X,Feet.Y},To.Feet,To.Level,Hire)){
                     bToDoor=false;Tower->Detour84=Next;Tower->Reading84=-1;
@@ -2016,9 +2022,9 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         Tower->Guide={};Tower->Reading83=Tower->Reading82=Tower->Reading81=Tower->Reading80=Tower->Reading79=Tower->Reading78=-1;
         Tower->Reading77=Tower->Reading76=Tower->Reading75=-1;
         Tower->Reading84=Site;Tower->Aperture84=PassengerCase.Slot();
-        Tower->Review.Leave();bOpen=true;bHide=false;Heading=Site==1?0:Site==3?90:180;Pitch=0;UpdateStage();Aim();
+        Tower->Review.Leave();bOpen=true;bHide=false;Heading=Site==1?0:Site>=3?90:180;Pitch=0;UpdateStage();Aim();
     };
-    if(Site84>=0&&PassengerCase.Ready()&&(Press(EKeys::E)||(Guide&&PassengerCase.ActiveAt(Site84)))){
+    if(Site84>=0&&PassengerCase.Ready()&&(Site84!=4||PassengerCase.Current().Decision)&&(Press(EKeys::E)||(Guide&&PassengerCase.ActiveAt(Site84)))){
         Inspect84(Site84);return;
     }
     const bool Pending83=Night.Ready()&&!Night.Done();
@@ -2355,7 +2361,7 @@ void AGannetOverlay::DrawHUD()
         Panel(A,B,621,552);
         Put(A+25,B+20,TEXT("CASE NOTES    /    A PASSENGER IN WINTER"),Gold);
         Put(A+25,B+61,Page.Label,Ice,1.1f);
-        const float Cursor=Flow(A+25,B+105,556,PassengerCase.Done()?Page.Trace[0]:Page.Rooms==2?
+        const float Cursor=Flow(A+25,B+105,556,PassengerCase.Done()?Page.Trace[4]:Page.Rooms==2?
             TEXT("Try the mirror or the machine in either order. Slide the cloth at the pattern light before committing to one impression."):
             Page.Trace[PassengerCase.NextSite()],Ink);
         Put(A+25,Cursor+20,TEXT("THE NIGHT VISITOR"),Gold);
@@ -2368,7 +2374,7 @@ void AGannetOverlay::DrawHUD()
         const bool Dial=Local&&Local->Dial;
         const float A=W-653,B=H-631;
         Panel(A,B,621,603);
-        Put(A+25,B+19,PassengerCase.Done()?Page.Label:TEXT("A PASSENGER IN WINTER     /     NO. 14"),Gold);
+        Put(A+25,B+19,PassengerCase.Done()?Page.Label:Site==4?TEXT("THE NIGHT BOOK     /     NO. 12"):TEXT("A PASSENGER IN WINTER     /     NO. 14"),Gold);
         Put(A+25,B+57,Local?Local->Actor:Passenger84::Stop(Site).Name,Ice,1.16f);
         float Cursor=Flow(A+25,B+99,558,Local?Local->Text:Page.Trace[Site],Ink)+16;
         if(Local){
@@ -2379,7 +2385,7 @@ void AGannetOverlay::DrawHUD()
             if(Page.Rooms==2)Flow(A+25,Cursor,555,FString::Printf(TEXT("%d    Leave it untouched. Try the other clue"),Local->Count+1),Ink);
         }else{
             Put(A+25,B+477,PassengerCase.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);
-            Put(A+25,B+509,Passenger84::Stop(PassengerCase.Done()?(Site+1)%4:PassengerCase.NextSite()).Name,Ice);
+            Put(A+25,B+509,Passenger84::Stop(PassengerCase.Done()?(Site+1)%5:PassengerCase.NextSite()).Name,Ice);
         }
         if(Dial){
             const TCHAR* Hint[]={TEXT("A hospital cot. A second date in the seam."),
@@ -2903,7 +2909,7 @@ void AGannetOverlay::DrawHUD()
         const bool Pending80=Needle.Ready()&&!Needle.Done();
         const bool Pending84=PassengerCase.Ready()&&!PassengerCase.Done();
         const int Site84=Passenger84::Near(P,Lift.Level,Lift.Riding!=0,V->bDriving);
-        const bool Here84=Site84>=0&&PassengerCase.Ready();
+        const bool Here84=Site84>=0&&PassengerCase.Ready()&&(Site84!=4||PassengerCase.Current().Decision);
         const bool Pending83=Night.Ready()&&!Night.Done();
         const int Site83=Visitor83::Near(P,Lift.Level,Lift.Riding!=0,V->bDriving);
         const bool Here83=Site83>=0&&Night.Ready();
@@ -2985,7 +2991,7 @@ void AGannetOverlay::DrawHUD()
             Here84&&PassengerCase.ActiveAt(Site84)?TEXT("E   Continue here     N   Notes"):
             Pending84&&!V->bDriving?(Here84||Here83||Here82||Here81||Here80||Here79||Here78||Here77||Here76||Site75>=0?
                 TEXT("E   Inspect here     G   Follow lead     N   Notes"):TEXT("G   Follow the lead     N   Notes")):
-            Here84?TEXT("E   Inspect here     N   Notes     G   Follow lead"):
+            Here84?TEXT("E   Inspect here     N   Notes     G   Visit rooms"):
             Here83&&Night.ActiveAt(Site83)?TEXT("E   Continue here     N   Notes"):
             Pending83&&!V->bDriving?(Here83||Here82||Here81||Here80||Here79||Here78||Here77||Here76||Site75>=0?
                 TEXT("E   Inspect here     G   Follow lead     N   Notes"):TEXT("G   Follow the lead     N   Notes")):

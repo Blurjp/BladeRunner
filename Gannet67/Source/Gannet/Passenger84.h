@@ -18,9 +18,10 @@ namespace Passenger84
         Interview At[2];
         int Count;
         Option Choices[5];
-        const TCHAR* Trace[4];
+        const TCHAR* Trace[5];
         int Decision,Slot;
         bool Mirror,Thread;
+        int Watch;
     };
     #include "Passenger84.inl"
 
@@ -29,13 +30,14 @@ namespace Passenger84
         {{13529.,116.},0,TEXT("East Quay   /   No. 14   /   Letter slot")},
         {{13626.,330.},0,TEXT("No. 14   /   Fitting glass")},
         {{13564.,557.},0,TEXT("No. 14   /   Treadle machine")},
-        {{13580.,714.},0,TEXT("No. 14   /   Pattern light")}
+        {{13580.,714.},0,TEXT("No. 14   /   Pattern light")},
+        {{11034.,843.},0,TEXT("No. 12   /   The reading lamp")}
     };
     inline const Sunday73::Place& Stop(int Site){return Stops[Site];}
     inline int Near(Sunday73::Point P,int Floor,bool Riding,bool Driving)
     {
         if(Floor||Riding||Driving)return -1;
-        for(int I=0;I<4;++I){
+        for(int I=0;I<5;++I){
             const auto Q=Stops[I].Feet;
             const double X=P.X-Q.X,Y=P.Y-Q.Y;
             if(X*X+Y*Y<79.*79.)return I;
@@ -65,7 +67,7 @@ namespace Passenger84
         bool ActiveAt(int Site)const{return At(Site)!=nullptr;}
         int Slot()const{return Ready()&&Current().Slot>=0?Current().Slot:1;}
         bool Record(int Key){
-            if(!Ready()||Log.size()>=7||Key<1||Key>Current().Count)return false;
+            if(!Ready()||Log.size()>=8||Key<1||Key>Current().Count)return false;
             const int Next=Current().Choices[Key-1].Next;
             if(Next<0||Next>=int(sizeof Pages/sizeof Pages[0]))return false;
             Log+=char('0'+Key);
@@ -79,7 +81,7 @@ namespace Passenger84
     };
     inline bool Restore(const Visitor83::Run& Before,const std::string& Log,Run& Result)
     {
-        if(Log.size()>7)return false;
+        if(Log.size()>8)return false;
         Run R;
         if(Before.Done()){
             const auto& Prev=Before.Current();

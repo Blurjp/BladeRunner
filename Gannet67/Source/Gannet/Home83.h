@@ -41,7 +41,7 @@ namespace Home83
         UPointLightComponent *Bed=nullptr,*Chair=nullptr,*Bells[2]{},*Rim=nullptr,*Desk=nullptr;
         UMaterialInstanceDynamic* Earth=nullptr;
         unsigned Visible=0;
-        int Notch=-1,Previous=-1;
+        int Notch=-1,Previous=-1,PreviousWatch=-1;
         bool PreviousWet=false;
         double Changed=0.,Angle=0.,From=0.,Last=-1.,Pulled=0.;
 
@@ -561,7 +561,7 @@ namespace Home83
             return true;
         }
 
-        void Update(double Seconds,double X,double Y,int Site,int Slot,int Decision,bool Wet,bool Rainy)
+        void Update(double Seconds,double X,double Y,int Site,int Slot,int Decision,bool Wet,bool Rainy,int Watch=0)
         {
             if(!Nodes[House])return;
             if(!std::isfinite(Seconds)||!std::isfinite(X)||!std::isfinite(Y)||(X<=1200.&&Site<0)){
@@ -616,11 +616,15 @@ namespace Home83
                 Nodes[Key]->SetRelativeLocationAndRotation({311.,578.,Reveal?122.51:120.97},
                                                           FRotator(0.,18.,Reveal?83.:76.));
             }
+            if(Watch)Mask&=~(Bit(ChairBulb)|Bit(BedBulb));
+            if(Watch>=2)Mask|=Bit(ChairBulb);
+            if(Watch==3)Mask|=Bit(BedBulb);
             if(Rainy)Mask|=Bit(Rain);
             Show(Mask);
-            if(Cut||Previous!=End){
-                Bed->SetIntensity(End==4?821.f:0.f);
-                Chair->SetIntensity(End==1?1170.f:0.f);
+            if(Cut||Previous!=End||PreviousWatch!=Watch){
+                PreviousWatch=Watch;
+                Bed->SetIntensity((Watch?Watch==3:End==4)?821.f:0.f);
+                Chair->SetIntensity((Watch?Watch>=2:End==1)?1170.f:0.f);
                 Bells[0]->SetIntensity(Pair?8.f:0.f);
                 Bells[1]->SetIntensity(Pair?8.f:0.f);
             }

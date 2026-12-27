@@ -1,6 +1,6 @@
 // Keep the two legal inspection sites in one state. The save records the
 // resolved choice index across rows, never the last camera or hovered minute.
-import {passenger84,trace84,sites84,outcomes84} from './passenger84.mjs'
+import {passenger84,trace84,sites84,outcomes84,watches84} from './passenger84.mjs'
 import {visits83} from './visitor83.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 const pack=list=>'{'+list.join(',')+'}'
@@ -28,9 +28,9 @@ function page(before,path=[]){
   return pack([site,words(row.actor),words(row.text),base,row.choices.length,row.dial?'true':'false'])
  })
  const result=outcomes84.indexOf(p.decision)+1
- if(options.length>5||p.done!==!!result)throw Error('Bad reply count')
+ if(options.length>5||p.done!==!!p.watch||!!result!==(path.length>=7))throw Error('Bad reply count')
  const item=pack([words(p.label),entries.length,pack(entries),options.length,pack(options),
-  pack(sites84.map(site=>words(trace84(p,site)))),result,p.slot,p.mirror?'true':'false',p.thread?'true':'false'])
+  pack(sites84.map(site=>words(trace84(p,site)))),result,p.slot,p.mirror?'true':'false',p.thread?'true':'false',watches84.indexOf(p.watch)+1])
  if(!ids.has(item))ids.set(item,ids.size)
  return ids.get(item)
 }

@@ -1,3 +1,9 @@
+# The Ebb Line | A Passenger in Winter · V84
+
+Start with [PASSENGER_IN_WINTER.md](PASSENGER_IN_WINTER.md) and [OpenCode_Passenger_in_Winter.txt](OpenCode_Passenger_in_Winter.txt). Gannet67/Gannet.uproject is the primary project. Preserve the English game, edited assets, existing replies, local work, campaign and rehearsal. Edit passenger84.mjs and regenerate with node makePassenger84.mjs. Run test:passenger, test:city, check:preview and the native tests. Use earlier guides for earlier assets.
+
+## Earlier releases
+
 # The Ebb Line | The Night Visitor · V83
 
 Use [NIGHT_VISITOR.md](NIGHT_VISITOR.md) and [OpenCode_Night_Visitor.txt](OpenCode_Night_Visitor.txt). The main game is Gannet67/Gannet.uproject. Preserve existing art, local work, saves and replies. Keep the game in English. Edit visitor83.mjs and run node makeVisitor83.mjs. Check npm run test:visitor, npm run test:city and the native tests. The optional new import ends with import_visitor83.py. Earlier notes refer to earlier builds.
