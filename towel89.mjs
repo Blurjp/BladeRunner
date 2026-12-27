@@ -39,8 +39,8 @@ function* play(p){
   [['wait','Wait until the woman at the desk comes out for you'],['early','Ask the boys to let you in before the shift changes']]:
   [['listen','Answer her. Promise you will leave the cuff alone'],['record','Put the woman on the public address system']])
  p.kept=action==='wait'||action==='listen'
- const memory=p.kept?'Dora Webb meets you with a piece of bread folded round some butter. She has already taken a bite. “Sorry. I had to see if it was still good.”':'Dora Webb bolts the door behind you. “You could have let her finish.”'
- p.gift=(yield one(1,'Dora Webb · First towel',memory+' A green comb falls out of your coat. She runs a finger over a gap in the teeth. “I broke that on your hair. You wouldn’t let anyone cut it.”',
+ const memory=p.kept?'Dora Webb meets you with a piece of bread folded round some butter. She has already taken a bite. “Sorry. I had to see if it was still good.”':wait?'Dora Webb takes the boys’ bags. “I asked you to wait. Now they’ll be docked a quarter hour.”':'Dora Webb bolts the door behind you. “You could have let her finish.”'
+ p.gift=(yield one(1,'Dora Webb · First towel',memory+' You set your comb on the counter to find change for a towel. Green bone, worn thin where your thumb goes. She runs a finger over a gap in the teeth. “I broke that on your hair. You wouldn’t let anyone cut it.”',
   [['hold','Put the comb in her hand. Ask her to keep it safe'],['ask','Keep it. Ask who used to cut your hair']]))==='hold'
  for(let n=0;n<2;n++){
   const r=yield rooms(p)
@@ -48,7 +48,7 @@ function* play(p){
   if(r==='hem'||r==='lift')p.hem=r==='hem'
   else p.gear=r==='feed'
  }
- const piece=p.hem?'The tracing includes a little waxed square of lining. It came away on the paper.':'A waxed pocket is sewn to the lining. The green cuff has gone white where you held it.'
+ const piece=p.hem?'A flat waxed pocket came away on the tracing paper. Inside it, something stiff the length of a finger.':'A waxed pocket is sewn to the lining. The green cuff has gone white where you held it.'
  const charge=p.gear?'The small boiler is breathing.':'The small boiler is cold.'
  const mark=yield one(3,'Steam press · One pass',piece+' '+charge+' Dora asks you to keep the chalk marks. Tomas needs the heat. There is time for one pass before the doors open.',
   [['cold','Take a dry copy'],['warm','Steam the wax loose'],['hot','Develop the laundry ink']],true)
@@ -95,15 +95,38 @@ export function towel89(before,log=[]){
 }
 const traces={
  fold:['A row of people are putting their coats back on.','Dora has pressed the lining between two sheets of paper.','Soap still wrapped in brown paper.','The drying rack holds an entire childhood.','An empty purse on the gauge.','The last towel is folded in four.'],
- rinse:['A clean pair of socks hangs on the wire.','Dora is fishing threads of green wool out of the trap.','A damp hanger. Nothing else.','One long streak of green.','The pump ticks as it cools.','The lamp is the colour of weak tea.'],
+ rinse:['A clean pair of socks hangs on the wire.','Dora is fishing threads of green wool out of the trap.','The hook is dripping green.','One long streak of green.','The pump ticks as it cools.','The lamp is the colour of weak tea.'],
  count:['The conductor is counting to fifteen.','An empty cash drawer.','A blank space in the register.','The press is cold.','A line through one name.','The chalk has worked its way into the wood.'],
- share:['A wet glove hangs over the receiver.','Dora is handing out tea in the good cups.','The old coat has a new hook.','A knot of string round the warm button.','Two boilers ticking five seconds apart.','The hatch has been propped open with a shoe.']
+ share:['A wet glove hangs over the receiver.','Dora is handing out tea in the good cups.','Two damp towels hang off a single hook.','A knot of string round the warm button.','Two boilers ticking five seconds apart.','The hatch has been propped open with a shoe.']
 }
 export function trace89(p,site){
  const i=sites89.indexOf(site)
  if(!p?.open||i<0)return ''
  if(p.decision)return traces[p.decision][i]+(i===0&&p.promise?(p.promise==='ride'?' You kept a seat for Tomas.':' You promised to walk Dora home.'):'')
- return [p.kept?'The boys have hung up their bags.':'The receiver is cold.',p.gift?'Dora keeps a hand over her apron pocket.':'A little green tooth on the counter.',
- p.hem?'The cuff is still there.':'The door swings a little on its hinges.',p.slot<0?'A single sheet of damp cotton.':heat[p.slot],
+ return [p.kept?(p.last==='stairs'?'The boys have hung up their bags.':'Someone has wiped the mouthpiece clean.'):'The receiver is cold.',p.gift?'Dora keeps a hand over her apron pocket.':'A little green tooth on the counter.',
+ p.hem===undefined?'A brown ticket is stuck in the latch.':p.hem?'The cuff is still there.':'The door swings a little on its hinges.',p.slot<0?'A single sheet of damp cotton.':heat[p.slot],
  p.gear?'A second needle has come to life.':'The little tank is quiet.','A spring holds the hatch shut.'][i]
+}
+
+const postOffice89=[
+ [
+  "Nadine is selling tram tickets through the parcel window. On the till, in her small neat hand, a tally of what she owes Tomas.",
+  "Mara says a man tried to pay his fare with a cake of soap. “I took it. He put it down as if it were the last thing he owned.”"
+ ],
+ [
+  "A woman in a clean shirt has come to collect her letters. Nadine lets her open them at the counter. Neither of them looks up.",
+  "Mara holds the receiver out over the rail. The night shift is singing in the queue for the tram. One voice lets the others get a whole bar ahead."
+ ],
+ [
+  "Fifteen forms are drying on the radiator. Nadine takes a sixteenth from the drawer. “Just in case she changes her mind.”",
+  "Mara asks if the name will show through the chalk. “She’s my lodger. They read the lists where she works.”"
+ ],
+ [
+  "Two men from the queue are wringing out the mail sacks. Nadine takes off her rings. For once she lets someone else hold them.",
+  "Mara wants to know how to get a wet glove off a telephone. You tell her to turn it inside out. She laughs. “That’s how it got there.”"
+ ]
+]
+export function afterWash89(p,site){
+ if(!p?.done||!['diver88','call88'].includes(site))return ''
+ return postOffice89[outcomes89.indexOf(p.decision)]?.[site==='diver88'?0:1]||''
 }

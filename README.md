@@ -1,3 +1,13 @@
+# The Ebb Line | The Last Towel · V89
+
+Sixteen people have come off the night tram. One boiler is still hot. There’s a waxed pocket inside a child’s coat, and whoever rang you at the post office doesn’t want you to open it.
+
+Download the raw [The_Last_Towel.html](play/The_Last_Towel.html) and open the saved file in a WebGL 2 browser. Press B, then the letter O, then G. For the Unreal project use Gannet67/Gannet.uproject and press X, U, G in Play In Editor. Starting a sample replaces the shared sample slot. Back it up first.
+
+[Play and build guide](LAST_TOWEL.md) · [OpenCode handoff](OpenCode_Last_Towel.txt) · [Previous investigation](SECOND_SIGNATURE.md)
+
+## Earlier releases
+
 # The Ebb Line | The Second Signature · V88
 
 A diver brings up a letter from a post office that disappeared sixteen years ago. Two sisters have kept a telephone line open ever since. One wants you to sign for the letter.

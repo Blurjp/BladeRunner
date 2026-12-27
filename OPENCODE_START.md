@@ -1,3 +1,9 @@
+# The Ebb Line | The Last Towel · V89
+
+Paste [OpenCode_Last_Towel.txt](OpenCode_Last_Towel.txt) into OpenCode on Windows. Read [LAST_TOWEL.md](LAST_TOWEL.md). Use the last-towel branch or compatible newer work. Start by building the native GannetEditor target and playing the existing route in Unreal.
+
+## Earlier releases
+
 # The Ebb Line | The Second Signature · V88
 
 Start with [OpenCode_Second_Signature.txt](OpenCode_Second_Signature.txt) and the [V88 Windows build guide](SECOND_SIGNATURE.md). Use second-signature or compatible newer local work. Build and play the Unreal version first.

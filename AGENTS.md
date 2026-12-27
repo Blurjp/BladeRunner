@@ -1,3 +1,9 @@
+# The Ebb Line | The Last Towel · V89
+
+Read [LAST_TOWEL.md](LAST_TOWEL.md) and [OpenCode_Last_Towel.txt](OpenCode_Last_Towel.txt). Maintain the English Unreal project Gannet67/Gannet.uproject and its offline browser companion. The current story source is towel89.mjs. Run node makeTowel89.mjs after changing dialogue. Preserve reply order, both save slots, local Content and the checks for earlier releases. Verify the old route, both lift landings and mid-ride recovery. Keep both versions of the callbacks in sync. Run test:towel89, check:native-story, test:city, check:preview, the native tests and a real UE build when available. Earlier sections cover historical releases.
+
+## Earlier releases
+
 # The Ebb Line | The Second Signature · V88
 
 Read [SECOND_SIGNATURE.md](SECOND_SIGNATURE.md) and [OpenCode_Second_Signature.txt](OpenCode_Second_Signature.txt). Continue Gannet67/Gannet.uproject and its browser counterpart. Preserve English content, reply indices, local assets and both save slots. Edit signature88.mjs, regenerate via node makeSignature88.mjs and keep callbacks aligned. Run test:signature, check:native-story, test:city, check:preview and the C++ tests. Check the flood, both crossings, Mara’s shift, callbacks, older lift routes and the bus in PIE.

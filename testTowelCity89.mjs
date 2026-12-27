@@ -1406,8 +1406,129 @@ function first(t){
   key('1','r');reach87('quay',false)
  }
  ok(saves['ebb.market.89.sample']===sample88,'independent Low Water Post rehearsal')
- return {checks,draws:draws(),last:c.case88().label}
+ const root89=()=>c.lens().scene.getObjectByName('Argent Baths')
+ const sights89=i=>{
+  const {camera,scene}=c.lens(),r=root89()
+  const b=bus87()
+  const where=new c.V(232+[216,225,248,225,248,241][i],1.335+(i===3||i===4?4.4:0),10.34+(i?-11.65:1.76))
+  for(const [w,h] of [[1440,810],[390,844]]){
+   els.road.clientWidth=w;els.road.clientHeight=h;frame()
+   const v=where.clone().project(camera)
+   ok(Math.abs(v.x)<.93&&Math.abs(v.y)<.91&&(w>h?v.x<-.12:v.y>.28),'bathhouse frame '+[i,v.x,v.y])
+   const delta=where.clone().sub(camera.position),far=delta.length()+.42,ray=new c.Ray(camera.position,delta.normalize()),hits=[]
+   scene.traverseVisible(o=>{if(o.isMesh&&o.material?.visible!==false&&!(o.material?.transparent&&o.material.opacity<.22))
+    o.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)})
+   hits.sort((a,b)=>a.distance-b.distance)
+   if(i===1||i===4){
+    const who=i===1?'Dora Webb':'Tomas Reed',head=r.getObjectByName(who+' / head')
+    const at=head.getWorldPosition(new c.V()),screen=at.clone().project(camera)
+    ok(Math.abs(screen.x)<.8&&Math.abs(screen.y)<.8&&(w>h?screen.x<-.13:screen.y>.31),'face clear of text '+who)
+    const d=at.sub(camera.position),far=d.length()+.04,ray=new c.Ray(camera.position,d.normalize()),faces=[]
+    scene.traverseVisible(o=>{if(o.isMesh&&o.material?.visible!==false&&!(o.material?.transparent&&o.material.opacity<.22))
+      o.raycast({ray,near:camera.near,far,params:{Mesh:{}}},faces)})
+    faces.sort((a,b)=>a.distance-b.distance)
+    ok(faces[0]?.object.name.startsWith(who),'face obstruction '+who+' '+faces[0]?.object.name)
+   }
+   ok(hits[0]?.object.userData.site===i&&r.userData.site===i,'blocked bathhouse sight '+i+' '+JSON.stringify(hits.slice(0,3).map(h=>[h.object.name,h.object.userData.site])))
+  }
+  els.road.clientWidth=1280;els.road.clientHeight=720;frame()
+ }
+ const wait89=n=>{for(let i=0;i<n;++i)c.update(.0125);frame()}
+ const main89=JSON.stringify(c.serialize())
+ key('b','o');frame()
+ const start89=c.serialize()
+ ok(c.case89().open&&c.case89().prior==='relay'&&c.case89().key&&c.case89().last==='stairs','bathhouse sample')
+ ok(saves['ebb.market.89']===main89&&bus87().x===213,'old campaign and new position')
+ const clear89=(x,z,dx,dz,far,y=0)=>{
+  const ray=new c.Ray(new c.V(232+x,1.69+y,10.34+z),new c.V(dx,0,dz)),hits=[]
+  c.lens().scene.traverseVisible(o=>{if(o.isMesh&&o.material?.visible!==false&&!(o.material?.transparent&&o.material.opacity<.22))
+   o.raycast({ray,near:.03,far,params:{Mesh:{}}},hits)})
+  ok(!hits.length,'blocked at '+[x,z,hits[0]?.object.name,hits[0]?.point.x,hits[0]?.point.z])
+ }
+ clear89(208,0,1,0,49.4);clear89(225,0,0,-1,10.23)
+ for(const y of [0,4.4])clear89(220.8,-6.5,1,0,30,y)
+ move('s',180);frame();ok(c.near87()==='chute88','walk across old end rail')
+ move('w',609);move('a',232);move('w',393);move('a',141);frame()
+ ok(bus87().atLift()&&!bus87().inside(),'walk from street to lift call point')
+ clear89(236,-10.4,0,-1,3.3)
+ key('e');move('a',64);key('1');frame()
+ ok(!bus87().rising()&&!bus87().inside(),'no departure at threshold')
+ move('a',42);key('1');wait89(208)
+ const midway=c.serialize(),deck=bus87().y
+ ok(bus87().rising()&&bus87().inside()&&Math.abs(deck-2.2)<.00001&&bus87().gate===0,'closed during ascent')
+ ok(root89().userData.door===0&&Math.abs(root89().userData.height-deck)<.00001,'cabin follows rider')
+ ok(Math.abs(c.lens().camera.position.y-deck-1.835)<.01,'camera follows the cabin')
+ ok(midway.bus.length===33&&!c.restore({...midway,bus:midway.bus.slice(0,-2)}),'lift checkpoint validation')
+ key('b','m');frame()
+ ok(JSON.stringify(c.serialize())===main89,'safe main campaign')
+ key('b','z');frame()
+ ok(bus87().rising()&&Math.abs(bus87().y-deck)<.0001,'resume in motion')
+ wait89(230)
+ ok(bus87().level===1&&bus87().gate===1&&Math.abs(c.lens().camera.position.y-6.235)<.01,'on upper floor')
+ clear89(236,-13.5,0,1,3.4,4.4)
+ move('d',249);move('w',428);move('a',135);frame()
+ ok(c.near87()==='pump89','walk into pump room')
+ key('e');reach87('pump89',false)
+ key('escape','r');reach87('quay',false)
+ key('b','m');frame()
+ ok(JSON.stringify(c.serialize())===main89,'return after elevator')
+ const sample89=saves['ebb.market.89.sample']
+ for(const [i,decision] of ['fold','rinse','count','share'].entries()){
+  const prior=['watch','close','wait','relay'][i],promise=i%2?'wire':'stairs',took=i!==1
+  const old={...start89,format:'ebb.market.88',bus:null,walk:{x:231,z:10.34,a:0},
+   signatureLog:['dry','patch','dial','fold','ask',prior,took?'key':'print',promise]}
+  delete old.towelLog
+  if(!i)old.signatureLog.pop()
+  c.transfer(old);key('1');frame()
+  if(!i){c.go87('diver88');reach87('diver88',false);key('1')}
+  ok(c.case89().open&&c.case89().prior===prior&&c.case89().last===promise&&c.case89().key===took,'V88 handoff '+i)
+  reach87('steps89')
+  if(!i)sights89(0)
+  key('1');reach87('comb89')
+  if(!i)sights89(1)
+  key(i===2?'2':'1')
+  const first=i%2?'pump89':'locker89',other=i%2?'locker89':'pump89'
+  reach87(first);reach87(other);reach87(first)
+  ok(c.serialize().towelLog.length===2&&root89().userData.coat,'change leads between floors')
+  if(!i)sights89(2)
+  const locker=i===1?'2':'1',boiler=i===2?'2':'1'
+  key(i%2?boiler:locker);reach87(other)
+  if(!i)sights89(4)
+  key(i%2?locker:boiler);reload();reach87('steam89')
+  ok(root89().userData.coat===(i!==1)&&root89().userData.heated===(i!==2),'props follow the saved choices')
+  if(!i)sights89(3)
+  const stamp=JSON.stringify(c.serialize())
+  key('arrowright');frame()
+  ok(els.track87.textContent==='HOT'&&root89().userData.index===2&&JSON.stringify(c.serialize())===stamp,'preview without spending steam')
+  key('escape');reload();c.go87('steam89');reach87('steam89',false)
+  ok(root89().userData.index===1&&c.case89().slot===-1,'preview is temporary')
+  if(!i)key('arrowleft')
+  if(i===2)key('arrowright')
+  key('e');reach87('pump89')
+  ok(c.case89().slot===[0,1,2,1][i],'heat selected')
+  key('1');reach87('chute89')
+  if(!i)sights89(5)
+  if(i===2)ok(!c.case89().rows[0].choices.some(([id])=>id==='rinse'),'hot cycle used the water')
+  if(i===3)ok(c.case89().rows[0].choices.length===4,'earned the short wash')
+  key(i===2?'2':String(i+1));frame()
+  ok(c.case89().decision===decision&&root89().userData.decision===i+1,'towel return '+i)
+  reach87('steps89');key(i%2?'2':'1');frame()
+  const done=c.serialize()
+  ok(c.case89().done&&c.case89().promise===(i%2?'walk':'ride'),'first tram')
+  ok(!c.restore({...done,towelLog:[...done.towelLog,'walk']})&&!c.restore({...done,signatureLog:done.signatureLog.slice(0,-1)}),'no double promise or missing delivery')
+  key('1');reload();c.go87('call88');reach87('call88',false)
+  ok(els.copy.textContent.includes(['cake of soap','singing in the queue','read the lists','wet glove'][i]),'Mara remembers wash '+i)
+  c.go87('diver88');reach87('diver88',false)
+  ok(els.copy.textContent.includes(['tally of what','clean shirt','sixteenth','takes off her rings'][i]),'Nadine remembers wash '+i)
+  c.go87('chute88');reach87('chute88',false)
+  ok(!/You promised to wait|You offered to answer/.test(els.copy.textContent),'retire old promise '+i)
+  c.go87('locker89');reach87('locker89',false)
+  ok(root89().userData.decision===i+1&&els.copy.textContent.length>16,'return to room fourteen after the post office')
+  key('1','r');reach87('quay',false)
+ }
+ ok(saves['ebb.market.89.sample']===sample89,'independent rehearsal at the baths')
+ return {checks,draws:draws(),last:c.case89().label}
 }
 const results=check()
-if(results.checks<3363||results.draws<4668)throw Error('Scene coverage incomplete')
+if(results.checks<3683||results.draws<5112)throw Error('Scene coverage incomplete')
 console.log(results.checks,'controller checks,',results.draws,'simulated draw calls')

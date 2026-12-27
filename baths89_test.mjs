@@ -141,7 +141,7 @@ test('Six clue rays, the comb, locker number and mended cuff are unobstructed, i
   assert.equal(lens(r,views89(1),aim).object.parent===comb,i!==9&&i!==10)
  }
  assert.equal(lens(r,views89(2),world(248,1.712,-11.25)).object.material.name,'Dulled gilt')
- assert.equal(lens(r,views89(2),world(248.308,.812,-11.355)).object.parent.name,'Locker 14')
+ assert.equal(lens(r,views89(2),world(248.308,.812,-11.355)).object.parent.name,'Locker 14 / garment')
  assert.equal(views89(-1),null)
  f.dispose()
 })

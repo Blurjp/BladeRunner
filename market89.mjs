@@ -1,4 +1,4 @@
-import {towel89,sites89,stops89,trace89,title89,cue89,windows89} from './towel89.mjs'
+import {towel89,afterWash89,sites89,stops89,trace89,title89,cue89,windows89} from './towel89.mjs'
 import {signature88,home88,sites88,stops88,trace88,title88,cue88,windows88} from './signature88.mjs'
 import {route89} from './route89.mjs'
 import {window87,sites87,stops87,trace87,title87,windows87,cue87} from './window87.mjs'
@@ -1706,8 +1706,10 @@ function enter87(site){
  s.walk.a=['punch87','cord87','diver88','tide88','call88','chute88','steps89'].includes(site)?Math.PI/2:-Math.PI/2
  s.contact={hill87:true,bath89:bath,mail88:postal,focus:site,x:addresses[site][1],l:0,row,groove87:!!row?.dial,position87:p.slot<0?1:p.slot,prop:true,talking:false}
  const delivered=!postal&&!bath&&case88().trust!==undefined
+ const washAtPost=postal?case89():null
+ const echo89=afterWash89(washAtPost,site)
  const letterHome=delivered?home88(case88(),site):''
- open('window',(bath?title89:postal?title88:title87)+'   /   '+(p.done?p.label:addresses[site][0]),row?.actor||addresses[site][0],row?.text||(bath?trace89(p,site)||ambient89[sites89.indexOf(site)]:postal?trace88(p,site)||ambient88[sites88.indexOf(site)]:(trace87(delivered?{...p,promise:null}:p,site)||ambient87[sites87.indexOf(site)])+(letterHome?'\n\n'+letterHome:'')),choices)
+ open('window',(bath?title89:postal?title88:title87)+'   /   '+(p.done?p.label:addresses[site][0]),row?.actor||addresses[site][0],row?.text||(bath?trace89(p,site)||ambient89[sites89.indexOf(site)]:postal?(trace88(washAtPost.kept!==undefined?{...p,promise:null}:p,site)||ambient88[sites88.indexOf(site)])+(echo89?'\n\n'+echo89:''):(trace87(delivered?{...p,promise:null}:p,site)||ambient87[sites87.indexOf(site)])+(letterHome?'\n\n'+letterHome:'')),choices)
  if(row?.dial){put('groove87',true);scrub87(0)}
  redraw=true
 }

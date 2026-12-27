@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {signature88,outcomes88,promises88} from './signature88.mjs'
-import {towel89,sites89,trace89,cue89,promises89,outcomes89} from './towel89.mjs'
+import {towel89,afterWash89,sites89,trace89,cue89,promises89,outcomes89} from './towel89.mjs'
 
 test('The key, the promise and the remaining steam each change the case',()=>{
  const prior=signature88({done:true,decision:'table',promise:'stay'},['dry','patch','dial','fold','ask','relay','key','stairs'])
@@ -70,4 +70,19 @@ test('Both native room offsets and all journal reply numbers match browser repla
  assert.equal(complete.size,4)
  assert.equal(states.size,pages.length)
  assert.equal(paths,16592)
+})
+test('Both return visits remember every wash once the party line closes',()=>{
+ const header=readFileSync('Gannet67/Source/Gannet/Towel89.h','utf8')
+ const voices=new Set()
+ for(const decision of outcomes89){
+  const p={decision,done:true}
+  assert.equal(afterWash89(p,'chute88'),'')
+  for(const site of ['diver88','call88']){
+   const line=afterWash89(p,site)
+   assert.ok(line&&header.includes('TEXT('+JSON.stringify(line)+')'))
+   assert.equal(afterWash89({...p,done:false},site),'')
+   voices.add(line)
+  }
+ }
+ assert.equal(voices.size,8)
 })

@@ -1,3 +1,9 @@
+# The Ebb Line | The Last Towel · V89
+
+See [V89 play and build instructions](../LAST_TOWEL.md). Build the standalone tests through Towel89_test.cpp with assertions enabled. In Play In Editor press X, U, G in order. Test the walk from the post office, both floor calls, F5 and reload with the lift moving, press temperature, return visits and earlier tower lifts. Retain the older campaign and sample slots when testing migration.
+
+## Earlier releases
+
 # The Ebb Line | The Second Signature · V88
 
 See [V88 build and play instructions](../SECOND_SIGNATURE.md). Run Route87_test.cpp, Window87_test.cpp and Signature88_test.cpp with assertions enabled. In Play In Editor press X then M then G. Check both walkways during a weather change and after a reload. Verify the post office, callbacks on Lantern Hill, Mara’s location, the hospital and tower lifts, and the way back across the viaduct.

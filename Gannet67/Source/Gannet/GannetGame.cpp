@@ -3330,7 +3330,18 @@ void AGannetOverlay::DrawHUD()
         Put(A+25,B+19,Letter88.Done()?Page->Label:Site==3||Site==4?TEXT("SORTING HALL"):TEXT("LOW WATER POST"),Gold);
         Put(A+25,B+57,Local?Local->Actor:Signature88::Stop(Site).Name,Ice,1.14f);
         const auto* Words88=Local?Local->Text:Page?Page->Trace[Site]:Ambient[Site];
-        float Cursor=Flow(A+25,B+99,555+Extra88,Words88,Ink)+16;
+        FString Visit89(Words88);
+        if(Site==5&&!Claim89.Log.empty()){
+            Visit89.RemoveFromEnd(TEXT(" You promised to wait on the steps."));
+            Visit89.RemoveFromEnd(TEXT(" You offered to answer the first call."));
+        }
+        if(Claim89.Done()){
+            if(const auto* Reminder89=Towel89::AfterWash(Claim89.Current().Decision,Site)){
+                Visit89+=TEXT("\n\n");
+                Visit89+=Reminder89;
+            }
+        }
+        float Cursor=Flow(A+25,B+99,555+Extra88,Visit89,Ink)+16;
         if(Local&&Page){
             for(int K=0;K<Local->Count;++K){
                 const auto* Label88=Page->Choices[Local->Offset+K].Text;
