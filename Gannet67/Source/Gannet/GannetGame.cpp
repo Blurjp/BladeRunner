@@ -13,6 +13,7 @@
 #include "FittingProps80.h"
 #include "Harbour81.h"
 #include "Sorter82.h"
+#include "Spool84.h"
 #include "Home83.h"
 #include "Foley83.h"
 #include "Counter74.h"
@@ -59,6 +60,8 @@ struct FBeaconRuntime
     Gabriel78::Portrait Gabriel;
     Salt79::Scene Salt;
     FittingProps80::Scene Fitting;
+    Spool84::Scene Tailor;
+    int Reading84=-1,Detour84=-1,Aperture84=1;
     Home83::Scene Home;
     Foley83::Bank Effects;
     int Reading83=-1,Detour83=-1,Minute83=1;
@@ -466,6 +469,9 @@ void AGannetVisitor::BeginPlay()
             }
         }
         if(bReady)Tower->Effects.Build(this);
+        if(bReady&&!Tower->Tailor.Build(this)){
+            UE_LOG(LogTemp,Warning,TEXT("East Quay | No. 14 unavailable. Check engine meshes."));
+        }
         if(bReady&&!Tower->Home.Build(this)){
             UE_LOG(LogTemp,Warning,TEXT("East Quay | No. 12 unavailable. Verify engine meshes before playing."));
         }
@@ -883,6 +889,7 @@ void AGannetVisitor::RestoreFooting()
     Tower->Guide={};
     Tower->Reading75=Tower->Reading76=Tower->Reading77=Tower->Reading78=-1;
     Tower->Effects.Stop();
+    Tower->Reading84=Tower->Detour84=-1;Tower->Aperture84=1;
     Tower->Reading83=Tower->Detour83=-1;Tower->Minute83=1;
     Tower->Reading82=Tower->Detour82=-1;Tower->Slot82=0;
     Tower->Reading81=Tower->Detour81=-1;Tower->Band81=0;
@@ -1106,6 +1113,14 @@ void AGannetVisitor::Aim()
         if(FVector::Dist2D(At,Centre)<356)At.Z+=490;
         Eye->SetFieldOfView(bOpen?54.f:73.f);
         Eye->SetWorldLocationAndRotation(At,(AimPoint-At).Rotation());
+        return;
+    }
+    if(bOpen&&Tower->Reading84>=0){
+        FVector Target;
+        float Fov=72.f;
+        Spool84::Frame(Tower->Reading84,bHide,At,Target,Fov);
+        Eye->SetFieldOfView(Fov);
+        Eye->SetWorldLocationAndRotation(At,(Target-At).Rotation());
         return;
     }
     if(bOpen&&Tower->Reading83>=0){
@@ -1396,12 +1411,17 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     auto& Chime=Errand.Chime;
     auto& Undertow=Errand.Undertow;
     auto& Needle=Errand.Needle;
+    auto& PassengerCase=Errand.Passenger;
     auto& Night=Errand.Visitor;
     auto& Forward=Errand.Forward;
     auto& Sounding=Errand.Sounding;
-    if(!Route.Active)Tower->Detour83=Tower->Detour82=Tower->Detour81=Tower->Detour79=-1;
+    if(!Route.Active)Tower->Detour84=Tower->Detour83=Tower->Detour82=Tower->Detour81=Tower->Detour79=-1;
     const auto UpdateStage=[&](){
         const auto X=bDriving?Hire.X:Feet.X,Y=bDriving?Hire.Y:Feet.Y;
+        const int Room84=bOpen&&!bConfirm&&PassengerCase.Ready()?Tower->Reading84:-1;
+        Tower->Tailor.Update(Elapsed,X,Y,Room84,Room84==3?Tower->Aperture84:PassengerCase.Slot(),
+            PassengerCase.Ready()?PassengerCase.Current().Decision:0,
+            PassengerCase.Ready()&&PassengerCase.Current().Mirror,PassengerCase.Ready()&&PassengerCase.Current().Thread,!bMorning);
         const int Room83=bOpen&&!bConfirm&&Night.Ready()?Tower->Reading83:-1;
         Tower->Home.Update(Elapsed,X,Y,Room83,Room83==1?Tower->Minute83:Night.Slot(),
             Night.Ready()?Night.Current().Decision:0,Night.Ready()&&Night.Current().Soil==1,!bMorning);
@@ -1503,12 +1523,13 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             RestoreFooting();ResumeCase();ChangeLight();UpdateStage();Aim();
             return;
         }
+        const bool PassengerStart=Tower->ReplaceFilm&&Press(EKeys::P);
         const bool NightStart=Tower->ReplaceFilm&&Press(EKeys::V);
         const bool ForwardStart=Tower->ReplaceFilm&&Press(EKeys::A);
         const bool SoundingStart=Tower->ReplaceFilm&&Press(EKeys::D);
         const bool FittingStart=Tower->ReplaceFilm&&Press(EKeys::F);
         const bool SaltStart=Tower->ReplaceFilm&&Press(EKeys::C);
-        if(NightStart||ForwardStart||SoundingStart||FittingStart||SaltStart||Press(EKeys::Y)){
+        if(PassengerStart||NightStart||ForwardStart||SoundingStart||FittingStart||SaltStart||Press(EKeys::Y)){
             if(Tower->ReplaceFilm)Tower->Sample=true;
             Errand={};
             History=Tower->ReplaceShift?FString(UTF8_TO_TCHAR(Towels74::Preset().c_str())):bSunday?FString(GannetService::SundayPreset):bBeacon?FString(GannetService::BeaconPreset):bSteps?FString(GannetService::StepsPreset):bNight?FString(GannetService::NightPreset):bSkip?FString(GannetService::PearlPreset):FString();
@@ -1527,16 +1548,18 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     for(int I=0;I<8&&!Work.Done();++I)if(!Work.Choose(1))break;
                     House76::Restore(Work,"",0,Film);
                     Feet=FVector(Stage76::BoothX,-2190,0);Heading=-90;
-                    if(NightStart||ForwardStart||SoundingStart||FittingStart||SaltStart){
-                        if(NightStart?Towels74::VisitorSample(Errand):
+                    if(PassengerStart||NightStart||ForwardStart||SoundingStart||FittingStart||SaltStart){
+                        if(PassengerStart?Towels74::PassengerSample(Errand):
+                           NightStart?Towels74::VisitorSample(Errand):
                            ForwardStart?Towels74::ForwardSample(Errand):
                            SoundingStart?Towels74::SoundingSample(Errand):
                            FittingStart?Towels74::FittingSample(Errand):Towels74::SaltSample(Errand)){
-                            const auto Start=NightStart?Visitor83::SampleStart:ForwardStart?Forward82::SampleStart:SoundingStart?Sounding81::SampleStart:Needle80::SampleStart;
-                            if(NightStart||ForwardStart||SoundingStart)Heading=90;
+                            const auto Start=PassengerStart?Passenger84::SampleStart:NightStart?Visitor83::SampleStart:ForwardStart?Forward82::SampleStart:SoundingStart?Sounding81::SampleStart:Needle80::SampleStart;
+                            if(PassengerStart||NightStart||ForwardStart||SoundingStart)Heading=90;
                             Feet=FVector(Start.X,Start.Y,0);
                             RefreshRelays();
-                            Message=NightStart?TEXT("The Night Visitor    /    G to the entry bell"):
+                            Message=PassengerStart?TEXT("A Passenger in Winter    /    G to the letter slot"):
+                                NightStart?TEXT("The Night Visitor    /    G to the entry bell"):
                                 ForwardStart?TEXT("The Forwarding Address    /    G to reach Night Mail"):
                                 SoundingStart?TEXT("The Sounding Line    /    G to reach East Steps"):
                                 FittingStart?TEXT("The First Fitting    /    G to follow the lead"):
@@ -1545,7 +1568,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                         Hold=4.;
                     }
                 }
-                GannetService::Berth(Hire,(NightStart||SoundingStart)?1:2);PoseCar();MoveTowers();
+                GannetService::Berth(Hire,(PassengerStart||NightStart||SoundingStart)?1:2);PoseCar();MoveTowers();
             }
             UpdateStage();WriteCase();Aim();
         }else if(Press(EKeys::N)||Press(EKeys::R))bConfirm=false;
@@ -1568,6 +1591,38 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Tower->FilmNotes){
             if(Press(EKeys::N)||Press(EKeys::Tab)||Press(EKeys::E)){
                 Tower->FilmNotes=false;bOpen=false;Aim();
+            }
+            return;
+        }
+        if(Tower->Reading84>=0){
+            const int Site=Tower->Reading84;
+            const auto* Local=PassengerCase.At(Site);
+            const auto& Page=PassengerCase.Current();
+            if(Press(EKeys::Tab)||(!Local&&Press(EKeys::E))){
+                Tower->Reading84=-1;bOpen=bHide=false;UpdateStage();Aim();return;
+            }
+            if(bHide)return;
+            int Key=Press(EKeys::One)?1:Press(EKeys::Two)?2:Press(EKeys::Three)?3:Press(EKeys::Four)?4:0;
+            const bool Other=Local&&Page.Rooms==2;
+            if((!Local&&Press(EKeys::G))||(Other&&(Key==Local->Count+1||Press(EKeys::G)))){
+                const int Next=Other?(Site==1?2:1):PassengerCase.Done()?(Site+1)%4:PassengerCase.NextSite();
+                const auto& To=Passenger84::Stop(Next);
+                if(Lift72::Plan(Route,Lift,{Feet.X,Feet.Y},To.Feet,To.Level,Hire)){
+                    bToDoor=false;Tower->Detour84=Next;Tower->Reading84=-1;
+                    bOpen=false;UpdateStage();Aim();
+                }else{Message=TEXT("Step away from the cabinet and try again.");Hold=3;}
+                return;
+            }
+            if(!Local)return;
+            if(Local->Dial&&(Press(EKeys::Left)||Press(EKeys::Right))){
+                Tower->Aperture84=Passenger84::Turn(Tower->Aperture84,Press(EKeys::Right)?1:-1);
+                UpdateStage();return;
+            }
+            if(!Key&&Local->Dial&&Press(EKeys::E))Key=Tower->Aperture84+1;
+            if(PassengerCase.Choose(Site,Key)){
+                Tower->Aperture84=PassengerCase.Slot();
+                if(!PassengerCase.Done()&&!PassengerCase.ActiveAt(Site)){Tower->Reading84=-1;bOpen=false;}
+                UpdateStage();WriteCase();Aim();
             }
             return;
         }
@@ -1605,6 +1660,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 if(Site==2)Tower->Effects.Play(Key==1?3:4);
                 if(Site==0&&Night.Log.size()==1)Tower->Effects.Play(5);
                 Tower->Minute83=Night.Slot();
+                if(Night.Done())Passenger84::Restore(Night,"",PassengerCase);
                 if(!Night.Done()&&!Night.ActiveAt(Site)){Tower->Reading83=-1;bOpen=false;}
                 UpdateStage();WriteCase();Aim();
             }
@@ -1954,6 +2010,17 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         }
     }
     const bool Review=Tower->Touring();
+    const bool Pending84=PassengerCase.Ready()&&!PassengerCase.Done();
+    const int Site84=Passenger84::Near(P,Lift.Level,Lift.Riding!=0,bDriving);
+    const auto Inspect84=[&](int Site){
+        Tower->Guide={};Tower->Reading83=Tower->Reading82=Tower->Reading81=Tower->Reading80=Tower->Reading79=Tower->Reading78=-1;
+        Tower->Reading77=Tower->Reading76=Tower->Reading75=-1;
+        Tower->Reading84=Site;Tower->Aperture84=PassengerCase.Slot();
+        Tower->Review.Leave();bOpen=true;bHide=false;Heading=Site==1?0:Site==3?90:180;Pitch=0;UpdateStage();Aim();
+    };
+    if(Site84>=0&&PassengerCase.Ready()&&(Press(EKeys::E)||(Guide&&PassengerCase.ActiveAt(Site84)))){
+        Inspect84(Site84);return;
+    }
     const bool Pending83=Night.Ready()&&!Night.Done();
     const int Site83=Visitor83::Near(P,Lift.Level,Lift.Riding!=0,bDriving);
     const auto Inspect83=[&](int Site){
@@ -2084,7 +2151,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     if(Down(EKeys::W)||Down(EKeys::S)||Down(EKeys::A)||Down(EKeys::D))Tower->Guide={};
     if(Guide&&(Follow||Line.Count||Review)){
         if(Dest>=0){Door();return;}
-        const auto Visit=Pending83?Visitor83::Stop(Night.NextSite()):
+        const auto Visit=Pending84?Passenger84::Stop(PassengerCase.NextSite()):
+            Pending83?Visitor83::Stop(Night.NextSite()):
             Pending82?Forward82::Stop(Forward.Current().Site):
             Pending81?Sounding81::Stop(Sounding.Current().Site):
             Pending80?Needle80::Stop(Needle.Current().Site):
@@ -2131,6 +2199,10 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 const int Place=Visitor83::Near(Here,Lift.Level,Lift.Riding!=0,false);
                 if(Place>=0&&(Place==Tower->Detour83||Night.ActiveAt(Place)))Inspect83(Place);
                 Tower->Detour83=-1;
+            }else if(Tower->Detour84>=0||Pending84){
+                const int Place=Passenger84::Near(Here,Lift.Level,Lift.Riding!=0,false);
+                if(Place>=0&&(Place==Tower->Detour84||PassengerCase.ActiveAt(Place)))Inspect84(Place);
+                Tower->Detour84=-1;
             }else if(Pending80){
                 const int Place=Needle80::Near(Here,Lift.Level,Lift.Riding!=0,false);
                 if(Needle.ActiveAt(Place))Inspect80(Place);
@@ -2220,13 +2292,15 @@ void AGannetOverlay::DrawHUD()
     const auto& Chime=Errand.Chime;
     const auto& Undertow=Errand.Undertow;
     const auto& Needle=Errand.Needle;
+    const auto& PassengerCase=Errand.Passenger;
     const auto& Night=Errand.Visitor;
     const auto& Forward=Errand.Forward;
     const auto& Sounding=Errand.Sounding;
     const bool ViewingSalt=V->Tower->Reading79>=0;
     const bool CurrentSalt=Undertow.Ready()&&V->Tower->Reading78<0&&V->Tower->Reading77<0&&
         V->Tower->Reading76<0&&V->Tower->Reading75<0&&V->Tower->Review.Reading<0;
-    Put(50,66,CurrentSalt&&Night.Ready()&&!ViewingSalt&&V->Tower->Reading80<0&&V->Tower->Reading81<0&&V->Tower->Reading82<0?TEXT("The Night Visitor"):
+    Put(50,66,CurrentSalt&&PassengerCase.Ready()&&!ViewingSalt&&V->Tower->Reading80<0&&V->Tower->Reading81<0&&V->Tower->Reading82<0&&V->Tower->Reading83<0?TEXT("A Passenger in Winter"):
+        CurrentSalt&&Night.Ready()&&!ViewingSalt&&V->Tower->Reading80<0&&V->Tower->Reading81<0&&V->Tower->Reading82<0?TEXT("The Night Visitor"):
         CurrentSalt&&Forward.Ready()&&!ViewingSalt&&V->Tower->Reading80<0&&V->Tower->Reading81<0?TEXT("The Forwarding Address"):
         CurrentSalt&&Sounding.Ready()&&!ViewingSalt&&V->Tower->Reading80<0?TEXT("The Sounding Line"):
         CurrentSalt&&Needle.Ready()&&!ViewingSalt?TEXT("The First Fitting"):
@@ -2262,18 +2336,61 @@ void AGannetOverlay::DrawHUD()
         Put(458,38,TEXT("SAMPLE    X then Tab   Main"),Gold,.95f);
     }
     if(V->bConfirm&&V->Tower->ReplaceFilm){
-        Panel(W/2-325,H/2-131,650,262);
+        Panel(W/2-325,H/2-131,650,287);
         Put(W/2-300,H/2-107,TEXT("SAMPLES    /    RAIN MARKET"),Gold,1.1f);
         Put(W/2-300,H/2-71,TEXT("Starting over replaces only the sample save."),Ink);
         Put(W/2-300,H/2-35,TEXT("Y    Start at Low Tide        C    Start at Salt Steps"),Gold,.97f);
         Put(W/2-300,H/2-5,TEXT("F    The First Fitting            D    The Sounding Line"),Gold,.97f);
         Put(W/2-300,H/2+23,TEXT("A    The Forwarding Address     V    The Night Visitor"),Gold,.97f);
-        Put(W/2-300,H/2+52,TEXT("E    Resume sample          N    Cancel"),Ice,.97f);
-        if(V->Tower->Sample)Put(W/2-300,H/2+82,TEXT("Tab    Reopen your main case"),Gold);
+        Put(W/2-300,H/2+52,TEXT("P    A Passenger in Winter"),Gold,.97f);
+        Put(W/2-300,H/2+81,TEXT("E    Resume sample          N    Cancel"),Ice,.97f);
+        if(V->Tower->Sample)Put(W/2-300,H/2+110,TEXT("Tab    Reopen your main case"),Gold);
     }else if(V->bConfirm){
         Panel(W/2-310,H/2-60,620,120);
         Put(W/2-283,H/2-34,V->Tower->ReplaceWorks?TEXT("Replace your case with the Lift Works preset?"):V->Tower->ReplaceShift?TEXT("Replace your case with the Two Towels preset?"):V->bSunday?TEXT("Replace case with the lunch hall preset?"):V->bBeacon?TEXT("Replace case with the Beacon Radio preset?"):V->bSteps?TEXT("Replace case with the repair shop preset?"):V->bNight?TEXT("Replace case with the night hire preset?"):V->bSkip?TEXT("Replace case with the Pearl preset?"):TEXT("Replace your case and begin again?"),Gold,1.2f);
         Put(W/2-283,H/2+8,TEXT("Y    Confirm           N    Keep my case"),Ink);
+    }else if(V->bOpen&&V->Tower->FilmNotes&&PassengerCase.Ready()){
+        const auto& Page=PassengerCase.Current();
+        const float A=W-653,B=H-580;
+        Panel(A,B,621,552);
+        Put(A+25,B+20,TEXT("CASE NOTES    /    A PASSENGER IN WINTER"),Gold);
+        Put(A+25,B+61,Page.Label,Ice,1.1f);
+        const float Cursor=Flow(A+25,B+105,556,PassengerCase.Done()?Page.Trace[0]:Page.Rooms==2?
+            TEXT("Try the mirror or the machine in either order. Slide the cloth at the pattern light before committing to one impression."):
+            Page.Trace[PassengerCase.NextSite()],Ink);
+        Put(A+25,Cursor+20,TEXT("THE NIGHT VISITOR"),Gold);
+        Flow(A+25,Cursor+53,556,Night.Current().Label,Ice);
+        Put(A+25,B+509,TEXT("N   Close notes     E   Inspect     F5   Save"),Gold);
+    }else if(V->bOpen&&V->Tower->Reading84>=0){
+        const int Site=V->Tower->Reading84;
+        const auto& Page=PassengerCase.Current();
+        const auto* Local=PassengerCase.At(Site);
+        const bool Dial=Local&&Local->Dial;
+        const float A=W-653,B=H-631;
+        Panel(A,B,621,603);
+        Put(A+25,B+19,PassengerCase.Done()?Page.Label:TEXT("A PASSENGER IN WINTER     /     NO. 14"),Gold);
+        Put(A+25,B+57,Local?Local->Actor:Passenger84::Stop(Site).Name,Ice,1.16f);
+        float Cursor=Flow(A+25,B+99,558,Local?Local->Text:Page.Trace[Site],Ink)+16;
+        if(Local){
+            for(int K=0;K<Local->Count;++K){
+                const bool Aligned=Dial&&K==V->Tower->Aperture84;
+                Cursor=Flow(A+25,Cursor,555,FString::Printf(TEXT("%d    %s"),K+1,Page.Choices[Local->Offset+K].Text),Aligned?Gold:Ice)+8;
+            }
+            if(Page.Rooms==2)Flow(A+25,Cursor,555,FString::Printf(TEXT("%d    Leave it untouched. Try the other clue"),Local->Count+1),Ink);
+        }else{
+            Put(A+25,B+477,PassengerCase.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);
+            Put(A+25,B+509,Passenger84::Stop(PassengerCase.Done()?(Site+1)%4:PassengerCase.NextSite()).Name,Ice);
+        }
+        if(Dial){
+            const TCHAR* Hint[]={TEXT("A hospital cot. A second date in the seam."),
+                TEXT("One of the belt holes is stopped with wax."),TEXT("The last needle hole sits out in the river.")};
+            Panel(32,H-146,500,117);
+            Put(50,H-130,Hint[V->Tower->Aperture84],Ice,.92f);
+            for(int K=0;K<3;++K)Put(50+150.f*K,H-81,Passenger84::Destination(K),K==V->Tower->Aperture84?Gold:Ink,1.13f);
+        }
+        Put(A+25,B+560,Dial?TEXT("Arrows   Slide    E   Take impression     Tab   Leave"):
+            !Local?TEXT("G   Next stop     Tab   Leave     H   View     F5   Save"):
+            TEXT("Number   Reply     Tab   Leave     H   View     F5   Save"),Gold);
     }else if(V->bOpen&&V->Tower->FilmNotes&&Night.Ready()){
         const auto& Page=Night.Current();
         const float A=W-653,B=H-580;
@@ -2784,6 +2901,9 @@ void AGannetOverlay::DrawHUD()
         const bool Follow=Errand.Active(),Review=V->Tower->Touring();
         const auto Site=Follow?Errand.Current().At:Pier74::Site::Nell;
         const bool Pending80=Needle.Ready()&&!Needle.Done();
+        const bool Pending84=PassengerCase.Ready()&&!PassengerCase.Done();
+        const int Site84=Passenger84::Near(P,Lift.Level,Lift.Riding!=0,V->bDriving);
+        const bool Here84=Site84>=0&&PassengerCase.Ready();
         const bool Pending83=Night.Ready()&&!Night.Done();
         const int Site83=Visitor83::Near(P,Lift.Level,Lift.Riding!=0,V->bDriving);
         const bool Here83=Site83>=0&&Night.Ready();
@@ -2809,7 +2929,8 @@ void AGannetOverlay::DrawHUD()
         const bool Here76=Site76>=0&&Film.Ready()&&(Site76!=3||Film.ActiveAt(3)||Film.Done());
         const bool Pending75=Errand.Register.Ready()&&!Errand.Register.Done();
         const int Site75=Register75::Near(P,Lift.Level,Lift.Riding!=0,V->bDriving);
-        const auto Visit=Pending83?Visitor83::Stop(Night.NextSite()):
+        const auto Visit=Pending84?Passenger84::Stop(PassengerCase.NextSite()):
+            Pending83?Visitor83::Stop(Night.NextSite()):
             Pending82?Forward82::Stop(Forward.Current().Site):
             Pending81?Sounding81::Stop(Sounding.Current().Site):
             Pending80?Needle80::Stop(Needle.Current().Site):
@@ -2828,9 +2949,11 @@ void AGannetOverlay::DrawHUD()
         const int Dest=Follow?Pier74::Destination(Site,D):GannetService::Destination(L,D);
         Panel(32,H-134,826,104);
         const int Local=Review?Sunday73::Near(P,Lift.Level,Lift.Riding!=0,V->bDriving):-1;
-        Put(52,H-120,V->Tower->Guide.Active&&V->Tower->Detour83>=0?Visitor83::Stop(V->Tower->Detour83).Name:
+        Put(52,H-120,V->Tower->Guide.Active&&V->Tower->Detour84>=0?Passenger84::Stop(V->Tower->Detour84).Name:
+            V->Tower->Guide.Active&&V->Tower->Detour83>=0?Visitor83::Stop(V->Tower->Detour83).Name:
             V->Tower->Guide.Active&&V->Tower->Detour82>=0?Forward82::Stop(V->Tower->Detour82).Name:
             V->Tower->Guide.Active&&V->Tower->Detour81>=0?Sounding81::Stop(V->Tower->Detour81).Name:
+            Pending84?PassengerCase.Current().Label:Here84?Passenger84::Stop(Site84).Name:
             Pending83?Night.Current().Label:Here83?Visitor83::Stop(Site83).Name:
             Pending82?Visit.Name:Here82?Forward82::Stop(Site82).Name:
             Pending81?Visit.Name:Here81?Sounding81::Stop(Site81).Name:
@@ -2859,6 +2982,10 @@ void AGannetOverlay::DrawHUD()
             Put(W-430,113,Tip,Ice);
         }
         const FString Prompt=V->Tower->Guide.Active?TEXT("Walking   /   G or WASD to stop"):
+            Here84&&PassengerCase.ActiveAt(Site84)?TEXT("E   Continue here     N   Notes"):
+            Pending84&&!V->bDriving?(Here84||Here83||Here82||Here81||Here80||Here79||Here78||Here77||Here76||Site75>=0?
+                TEXT("E   Inspect here     G   Follow lead     N   Notes"):TEXT("G   Follow the lead     N   Notes")):
+            Here84?TEXT("E   Inspect here     N   Notes     G   Follow lead"):
             Here83&&Night.ActiveAt(Site83)?TEXT("E   Continue here     N   Notes"):
             Pending83&&!V->bDriving?(Here83||Here82||Here81||Here80||Here79||Here78||Here77||Here76||Site75>=0?
                 TEXT("E   Inspect here     G   Follow lead     N   Notes"):TEXT("G   Follow the lead     N   Notes")):

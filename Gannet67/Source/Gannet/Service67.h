@@ -108,9 +108,33 @@ namespace GannetService
             if(U>W.L&&U<W.R&&D>W.A&&D<W.B)return false;
         return true;
     }
+    // No. 14 occupies a new landing east of the listening platform. The
+    // 200 cm doorway has 156 cm of clear walking width for the same 22 cm
+    // visitor radius as No. 12. Roof and furniture never enter a car lane.
+    inline constexpr double SpoolX84=13580.,SpoolY84=-8.;
+    inline constexpr double PostEdge84=13200.,WharfEnd84=13830.;
+    inline constexpr HomeBox83 SpoolBlocks84[]={
+        // Open water beside and behind the apartment. Keep the old pier
+        // edge legal and the approach on the continuous flat pavement.
+        {PostEdge84-SpoolX84,-190.,QuaySeam81-SpoolY84,1160.},
+        {190.,WharfEnd84-SpoolX84+1.,QuaySeam81-SpoolY84,1160.},
+        {-191.,191.,870.,1160.},
+        {-191.,-78.,QuaySeam81-SpoolY84,30.},{78.,191.,QuaySeam81-SpoolY84,30.},
+        // Shelf, workbench, sewing table and lightbox, expanded once.
+        {-232.,-110.,64.,184.},{104.,232.,246.,430.},
+        {-232.,-70.,473.,657.},{-177.,177.,775.,911.}
+    };
+    inline bool SpoolFloor84(double X,double Y)
+    {
+        if(!(X>=SpoolX84-190.&&X<=SpoolX84+190.&&Y>QuaySeam81&&Y<=SpoolY84+870.))return false;
+        for(const auto& W:SpoolBlocks84)
+            if(X>SpoolX84+W.L&&X<SpoolX84+W.R&&Y>SpoolY84+W.A&&Y<SpoolY84+W.B)return false;
+        return true;
+    }
     inline bool QuayFloor81(double X,double Y)
     {
-        if(!(X>=10360.&&X<=13200.&&Y>=QuayLow81&&Y<=1150.))return false;
+        if(!(X>=10360.&&X<=WharfEnd84&&Y>=QuayLow81&&Y<=1150.))return false;
+        if(X>PostEdge84)return Y<=QuaySeam81||SpoolFloor84(X,Y);
         if(X<QuayTurn81&&Y>QuaySeam81)return HomeFloor83(X,Y);
         for(double B:Bollards81)
             if((X-B)*(X-B)+(Y-BollardY81)*(Y-BollardY81)<BollardRadius81*BollardRadius81)return false;

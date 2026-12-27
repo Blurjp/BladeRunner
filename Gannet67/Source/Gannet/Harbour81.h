@@ -117,6 +117,17 @@ namespace Harbour81
             // The west end meets the last 105 m of the old street at Z=0.
             Add(Wharf,Slate,{11870,-182.5,-32},{2740,365,64});
             Add(Wharf,Slate,{12550,595,-32},{1380,1190,64});
+            // Continue the flat quay beyond the gantry to No. 14. The
+            // incoming street, old rail and pier share the same datum.
+            Add(Wharf,Slate,{13550,-182.5,-32},{620,365,64});
+            for(int I=0;I<8;++I){
+                const double X=13278.75+I*77.5;
+                Add(Wharf,I%3?Concrete:Slate,{X,-181,.13},{76.3,351,.26});
+                if(I%2)Add(Wharf,White,{X,-321,.41},{54,5,.26});
+            }
+            for(int I=0;I<11;++I)
+                Add(Wharf,I==0||I==10?Brass:Pitch,{13580.,-85.+I*7.5,.42},{156,4.6,.32});
+            Lamp(Wharf,{13580.,-93.,246.},Warm,435,225);
             for(int I=0;I<34;I++){
                 const double X=10540.+80.5*I;
                 Add(Wharf,I%3?Concrete:Slate,{X,-181,.13},{79.3,351,.26});
@@ -126,11 +137,12 @@ namespace Harbour81
                     Add(Wharf,(I+J)%4?Slate:Concrete,{11901.+80.5*I,Y,.19},{79.,167.,.38});
                 }
             }
-            const auto Rail=[&](FVector A,FVector B,int N){
+            const auto Rail=[&](FVector A,FVector B,int N,bool ShareStart=false,bool ShareEnd=false){
                 for(double Z:{53.,104.}){
                     const FVector H(0,0,Z);Beam(Wharf,Galvanized,A+H,B+H,6.);
                 }
-                for(int I=0;I<=N;++I){
+                // Joined spans share uprights at the corners.
+                for(int I=ShareStart?1:0;I<=N-int(ShareEnd);++I){
                     const FVector P=A+(B-A)*(double(I)/N);
                     Post(Wharf,Pitch,P+FVector(0,0,54),8,108);
                     if(I%3==0)Post(Wharf,Orange,P+FVector(0,0,109),10.,5.);
@@ -145,8 +157,17 @@ namespace Harbour81
                 Beam(Wharf,Galvanized,{10961,-8,Z},{11064,-8,Z},6.);
                 Beam(Wharf,Galvanized,{11336,-8,Z},{11416,-8,Z},6.);
             }
-            Rail({11871,-8,0},{11871,1181,0},8);
-            Rail({13230,-357,0},{13230,1181,0},9);
+            Rail({11871,-8,0},{11871,1181,0},8,true,true);
+            // The old eastern return now starts at the listening platform.
+            // Leave a 250 cm gap between uprights at the sliding entrance.
+            Rail({13230,-8,0},{13230,1181,0},7,false,true);
+            Rail({13230,-357,0},{13860,-357,0},4,true);
+            Rail({13860,-357,0},{13860,-8,0},2,true);
+            Rail({13230,-8,0},{13455,-8,0},2,true);
+            Rail({13705,-8,0},{13860,-8,0},1,false,true);
+            Add(Wharf,Pitch,{13321,-22,74},{123,9,43});
+            Add(Wharf,Teal,{13321,-27,74},{115,2,35});
+            Tag(Wharf,{13321,-29,74},TEXT("NO. 14"),13.f);
             Rail({11871,1181,0},{13230,1181,0},8);
             for(int X:{12100,13070}){
                 Post(Wharf,Black,{double(X),1040,17},59,34);
@@ -159,7 +180,7 @@ namespace Harbour81
                 Add(Wharf,Brass,{X,1208,-28},{37,4,11});
                 if(I%2==0)Post(Wharf,Pitch,{X,1102,-210},51,330);
             }
-            for(int I=0;I<6;I++){
+            for(int I=0;I<7;I++){
                 const double X=10565.+I*489.;
                 Post(Wharf,Slate,{X,-353,237},11,475);
                 Beam(Wharf,Galvanized,{X,-353,461},{X,-274,519},8.);
