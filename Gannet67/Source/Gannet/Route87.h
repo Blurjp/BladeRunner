@@ -10,8 +10,11 @@
 // 36 to 43 cover the radio booth, passenger ferry and lodge.
 // 44 to 51 cover the glassworks, washhouse and their upper bridge.
 // 52 to 59 cross the flooded causeway by amphibious bus.
+// 60 to 67 cover three island shops, their rear lane and the east gate.
 namespace Route87
 {
+    inline constexpr double laneStops95[]={802.,814.,830.,842.,858.,870.,822.,878.};
+    inline double laneDoor95(double px){return px<822.?808.:px<850.?836.:864.;}
     struct State
     {
         double x=.55,z=0.,progress=0.,door=1.,speed=0.;
@@ -55,7 +58,7 @@ namespace Route87
             return true;
         }
         bool onTram()const{return onboard()&&x>250.&&x<=421.78;}
-        bool onboard()const{return !exit&&z>1.45;}
+        bool onboard()const{return !exit&&z>1.45+1e-10;}
         // Lift indices are west 0, east 1 and -1 away from both cars.
         int worksInside()const{
             if(z> -14.64)return -1;
@@ -226,11 +229,13 @@ namespace Route87
                 if(closeTo(755.,0.))return 57;
                 if(closeTo(766.,-9.65))return 58;
                 if(closeTo(782.,-9.65))return 59;
+                if(x>792.78)for(int i=0;i<8;++i)
+                    if(closeTo(laneStops95[i],i<6?-9.65:0.))return 60+i;
             }
             return -1;
         }
         bool guide(int i){
-            if(exit||i<0||i>59)return false;
+            if(exit||i<0||i>67)return false;
             target=i;
             return true;
         }
@@ -620,7 +625,7 @@ namespace Route87
         }
         double room(double px)const{return px<72.?9.:px<144.?135.:153.;}
         bool clear(double px,double pz)const{
-            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>792.78)return false;
+            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>882.78)return false;
             if(pz>1.23){
                 if(px>622.78){
                     if(reedMoving()&&!reedRider)return false;
@@ -649,6 +654,11 @@ namespace Route87
             if(px>622.78){
                 if(level||marketLevel||worksLevel||(px>663.78&&px<746.22))return false;
                 if(pz>=-1.23)return true;
+                if(px>792.78){
+                    if(pz<=-13.8)return pz>=-16.2&&px>=797.65&&px<=874.35;
+                    const bool jamb=pz> -2.1||pz< -10.12;
+                    return std::abs(px-laneDoor95(px))<=(jamb?.78:10.35)+1.e-10;
+                }
                 const bool tide=px>=746.22;
                 if(pz> -2.1)return std::abs(px-(tide?774.:634.))<=.78+1.e-10;
                 return pz>=-10.12&&(tide?(px>=761.35&&px<=786.65):(px>=628.35&&px<=653.65));
@@ -818,6 +828,24 @@ namespace Route87
             x+=dx*(budget/gap);z+=dz*(budget/gap);
             return false;
         }
+        // The covered lane links the three back doors. Derive the path from
+        // the current position so a manual detour or reload needs no waypoint.
+        void laneStep(bool shop,double tx,double budget){
+            const double opening=laneDoor95(x),next=laneDoor95(tx);
+            if(z<=-13.8){
+                const double via=tx==822.&&x<822.?808.:next;
+                if(std::abs(x-via)>.78)walk(via,-15.,budget);
+                else walk(via,-9.65,budget);
+            }else if(z< -10.12){
+                walk(opening,shop&&next!=opening?-15.:-9.65,budget);
+            }else if(z> -2.1){
+                walk(opening,shop&&next==opening?-3.:0.,budget);
+            }else if(shop&&next==opening){
+                walk(tx,-9.65,budget,true);
+            }else if(std::abs(x-opening)>.78){
+                walk(opening,z,budget);
+            }else walk(opening,shop?-15.:0.,budget);
+        }
         void direct(double budget){
             const int i=target;
             const bool cab=i==1||i==2;
@@ -830,7 +858,8 @@ namespace Route87
             const bool passenger=i==55||i==56;
             const bool shed=i==53||i==54;
             const bool houses=i==58||i==59;
-            const double tx=i==52?625.:i==53?638.:i==54?650.:passenger?660.:i==57?755.:i==58?766.:i==59?782.:
+            const bool shop=i>=60&&i<66;
+            const double tx=i>=60&&i<=67?laneStops95[i-60]:i==52?625.:i==53?638.:i==54?650.:passenger?660.:i==57?755.:i==58?766.:i==59?782.:
                 i==44?548.:i>=45?584.:
                 i==36?424.:i==37?429.:i==38?439.:deck?449.:i==41?517.:i==42?524.:i==43?537.:
                 i==28?361.:i==35?419.:i>=29?380.:
@@ -899,6 +928,7 @@ namespace Route87
                 else walk(dock,.65,budget);
                 return;
             }
+            if(z< -1.23&&x>792.78){laneStep(shop,tx,budget);return;}
             if(z< -1.23&&x>622.78){
                 const bool tide=x>=746.22;
                 const double entry=tide?774.:634.;
@@ -994,6 +1024,10 @@ namespace Route87
                     if(walk(platform,.65,budget)&&!tramMoving())tramStart(false);
                 }else if(std::abs(x-platform)>.78)walk(platform,.65,budget);
                 else walk(platform,2.95,budget);
+            }else if(shop){
+                const double entry=laneDoor95(tx);
+                if(std::abs(x-entry)>.78)walk(entry,0.,budget);
+                else walk(entry,-3.,budget);
             }else if(shed||houses){
                 const double entry=houses?774.:634.;
                 if(std::abs(x-entry)>.78)walk(entry,0.,budget);

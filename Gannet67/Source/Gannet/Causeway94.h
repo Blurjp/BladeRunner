@@ -15,6 +15,7 @@
 // Route Four. The sprung body and the two landings share the East Quay
 // datum. Centre takes the bus position in metres, Door and Speed are
 // normalized. A moving frame holds both the cabin and its passengers.
+namespace Lane95 { class Scene; }
 namespace Causeway94
 {
     inline FVector Origin(){return FVector(13860.,-183.,0.);}
@@ -39,6 +40,7 @@ namespace Causeway94
 
     class Scene
     {
+        friend class Lane95::Scene;
         // Every node before Pier is a child of the vehicle.
         enum Group { Hull, Port, Starboard, Droplets, Churn, RoofFan,
                      Axle0, Axle1, Axle2, Axle3, Axle4, Axle5,
@@ -575,10 +577,6 @@ namespace Causeway94
             const double End=East?A-3.:B+3.;
             W.Box(Lead,{End,0.,51.},{4.,288.,101.});
             W.Box(Amber,{End,0.,99.},{6.,286.,7.});
-            if(East){
-                W.Box(Lead,{79304.,0.,55.},{5.,288.,111.});
-                W.Box(Brass,{79305.,0.,110.},{9.,288.,8.});
-            }
             for(int J=0;J<6;++J){
                 const double U=A+Span*(.076+.16*J);
                 if(std::abs(U-Dock)<195.)continue;
