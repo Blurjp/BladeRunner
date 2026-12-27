@@ -2,6 +2,12 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V78 · The Fare in the Lid
+
+[Downloadable city preview](play/The_Fare_in_the_Lid.html) · [Unreal setup and controls](FARE_IN_THE_LID.md) · [OpenCode handoff](OpenCode_Fare_in_the_Lid.txt)
+
+A sweets counter, two enamel tins and a call from the last bus route. Export your browser case using N before trying the sample with B then K. Use G to find the service hatch. During rehearsal, try Z and V. Listen or watch the lamp.
+
 ## V77 · The Return Half
 
 [Downloadable browser preview](play/The_Return_Half.html) · [Windows and Unreal setup](RETURN_HALF.md) · [OpenCode prompt](OpenCode_Return_Half.txt)

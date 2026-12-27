@@ -1,3 +1,11 @@
+# The Ebb Line | The Fare in the Lid · V78
+
+Start with [FARE_IN_THE_LID.md](FARE_IN_THE_LID.md) and [OpenCode_Fare_in_the_Lid.txt](OpenCode_Fare_in_the_Lid.txt). Preserve the V75 kit and all existing work. Use the current V78 commands. Earlier documents describe their own builds.
+
+Use Gannet67/Gannet.uproject as the primary game. The complete import ends with import_gabriel78.py. Source for the new case is chime78.mjs. Regenerate Chime78.inl with makeChime78.mjs and preserve reply IDs and ordering. Keep both earlier record views available. The browser game starts in market78.mjs and lens78.mjs. Test the case and the earlier city routes and report what was actually run. Keep the entire game in English.
+
+## Historical notes
+
 # The Ebb Line | The Return Half · V77
 
 Start with [RETURN_HALF.md](RETURN_HALF.md) and [OpenCode_Return_Half.txt](OpenCode_Return_Half.txt). This branch targets Windows UE 5.4. Keep the earlier content, story IDs, saved cases and source kit. The older handoffs below describe their respective releases.

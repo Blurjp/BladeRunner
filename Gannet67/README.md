@@ -1,3 +1,9 @@
+# The Fare in the Lid | V78
+
+Read [the setup guide](../FARE_IN_THE_LID.md) for the portrait, service bell, asset chain, save migration and the new Chime78_test.cpp. The V75 exports are still required. The current full importer is import_gabriel78.py.
+
+## Prior releases
+
 # The Ebb Line | The Return Half · V77
 
 Use [the V77 setup](../RETURN_HALF.md) for Windows native tests, the Blender build and Unreal import. Keep the original V75 exported assets. The new script import_cinema77.py includes import_works75.py. Try the cinema in Play In Editor and confirm the log records which performance loaded. The street setup remains accessible with only the original exports.
