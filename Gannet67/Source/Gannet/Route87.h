@@ -4,7 +4,7 @@
 #include <string>
 
 // Local metres. x includes the bus translation. Guide 6 goes back to
-// the city. Guides 7 and 8 stop on the west and east platforms.
+// the city. Guides 7 and 8 are the platforms. 9 to 14 serve Low Water Post.
 namespace Route87
 {
     struct State
@@ -26,11 +26,17 @@ namespace Route87
                 if(closeTo(135.,-8.65))return 3;
                 if(closeTo(153.,-8.65))return 4;
                 if(closeTo(162.,0.))return 5;
+                if(closeTo(170,0))return 9;
+                if(closeTo(178,0))return 10;
+                if(closeTo(201,0))return 11;
+                if(closeTo(185,-14.65))return 12;
+                if(closeTo(196,-14.65))return 13;
+                if(closeTo(208,0))return 14;
             }
             return -1;
         }
         bool guide(int i){
-            if(exit||i<0||i>8)return false;
+            if(exit||i<0||i>14)return false;
             target=i;
             return true;
         }
@@ -86,17 +92,18 @@ namespace Route87
         // feet are stored in deck space. A summoned bus can travel empty.
         std::string save()const{
             if(!valid())return {};
-            std::string s="r";
+            const bool post=x>=164.-.00005;
+            std::string s=post?"p":"r";
             s+=char('0'+phase);s+=(rider?'1':'0');s+=(exit?'1':'0');
             const double px=rider?x-centre()+5.:x;
             append(s,std::max(exit?0:1,int(std::floor(px*10000.+.5))),6);
-            append(s,int(std::floor((shelter(x,z)+10.)*10000.+.5)),5);
+            append(s,int(std::floor((shelter(x,z)+(post?20.:10.))*10000.+.5)),5);
             append(s,std::min(2179999,int(std::floor(elapsed*100000.+.5))),6);
             append(s,journalCheck(s),4);
             return s;
         }
         bool load(const std::string& s){
-            if(s.size()!=25||s[0]!='r'||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
+            if(s.size()!=25||(s[0]!='r'&&s[0]!='p')||s[1]<'0'||s[1]>'3'||s[2]<'0'||s[2]>'1'||
                s[3]<'0'||s[3]>'1')return false;
             for(std::size_t i=4;i<s.size();++i){
                 const char c=s[i];
@@ -109,7 +116,9 @@ namespace Route87
             r.elapsed=parse(s,15,6)/100000.;
             r.pose();
             r.x=parse(s,4,6)/10000.+(r.rider?r.centre()-5.:0.);
-            r.z=(parse(s,10,5)-100000)/10000.;
+            const bool post=s[0]=='p';
+            if(post!=(r.x>=164.))return false;
+            r.z=(parse(s,10,5)-(post?200000:100000))/10000.;
             if(!r.valid())return false;
             r.z=r.shelter(r.x,r.z);
             *this=r;
@@ -132,7 +141,7 @@ namespace Route87
         }
         double room(double px)const{return px<72.?9.:px<144.?135.:153.;}
         bool clear(double px,double pz)const{
-            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>163.78)return false;
+            if(!std::isfinite(px)||!std::isfinite(pz)||px<0.||px>211.78)return false;
             if(pz>1.23){
                 if(moving()&&!rider)return false;
                 const double d=std::abs(px-centre());
@@ -141,6 +150,14 @@ namespace Route87
             }
             if(rider)return false;
             if(pz>=-1.23)return pz==shelter(px,pz);
+            if(px>=164){
+                if(pz<=-9.22)return pz>=-15.24&&px>=172.22&&px<=206.78;
+                const bool west=std::abs(px-178)<=.78+1e-10;
+                // No new entrants during a flood. Anyone already on the
+                // low span may finish crossing, including on resumption.
+                if(west&&wet&&(z>=-1.23||z<=-9.22))return false;
+                return west||std::abs(px-201)<=.78+1e-10;
+            }
             return pz>=-9.18&&std::abs(px-room(px))<=(pz>-1.67?.78:5.78)+1.e-10;
         }
         bool valid()const{
@@ -183,7 +200,7 @@ namespace Route87
             const int i=target;
             const bool cab=i==1||i==2;
             const bool building=i==0||i==3||i==4;
-            const double tx=i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
+            const double tx=i==9?170:i==10?178:i==11?201:i==12?185:i==13?196:i==14?208:i==0||i==7?9.:i==3?135.:i==4||i==8?153.:i==5?162.:0.;
             if(z>1.23){
                 const double dock=centre();
                 if(cab){
@@ -198,6 +215,20 @@ namespace Route87
                 }
                 if(std::abs(x-dock)>.78)walk(dock,z,budget);
                 else walk(dock,.65,budget);
+                return;
+            }
+            if(z< -1.23&&x>=164){
+                const bool inside=i==12||i==13;
+                if(z<=-9.22){
+                    if(inside){walk(tx,-14.65,budget,true);return;}
+                    const bool eastGate=wet||tx>=190;
+                    const double gate=eastGate?201:178;
+                    if(std::abs(x-gate)>.78)walk(gate,-11,budget);
+                    else walk(gate,0,budget);
+                }else{
+                    const double bay=x<190?178:201;
+                    walk(bay,inside?-11:0,budget);
+                }
                 return;
             }
             if(z< -1.23){
@@ -223,10 +254,14 @@ namespace Route87
                 else walk(dock,2.95,budget);
                 return;
             }
-            if(building){
+            if(i==12||i==13){
+                const double gate=wet||i==13?201:178;
+                if(std::abs(x-gate)>.78)walk(gate,0,budget);
+                else walk(gate,-11,budget);
+            }else if(building){
                 if(std::abs(x-tx)>.78)walk(tx,0.,budget);
                 else walk(tx,-8.65,budget);
-            }else walk(tx,i>=7?.65:0.,budget,true);
+            }else walk(tx,(i==7||i==8)?.65:0.,budget,true);
         }
         static int parse(const std::string& s,int at,int n){
             int v=0;

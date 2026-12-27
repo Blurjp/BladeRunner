@@ -1,4 +1,4 @@
-// g++ -std=c++17 -O2 Route87_test.cpp -o route87 && ./route87
+// g++ -std=c++17 -O2 Route87_test.cpp -o route88 && ./route88
 #ifdef NDEBUG
 #error Enable assertions for the bus audit
 #endif
@@ -16,7 +16,7 @@ namespace
     void Inspect(const State& B){
         ++Frames;
         const double X=B.x,Z=B.z;
-        assert(X>=0.&&X<=163.78+Eps&&B.progress>=0.&&B.progress<=1.);
+        assert(X>=0.&&X<=211.78+Eps&&B.progress>=0.&&B.progress<=1.);
         assert(B.speed>=0.&&B.speed<=1.&&B.door>=0.&&B.door<=1.);
         if(B.speed>Eps)Close(B.door,0.);
         if(B.door>Eps)Close(B.progress,std::round(B.progress));
@@ -26,6 +26,9 @@ namespace
             const double U=std::abs(X-9.-144.*B.progress);
             if(Z<2.41-Eps)assert(U<=.78+Eps&&!B.moving());
             else assert(B.onboard()&&U<=4.78+Eps&&Z<=3.49+Eps);
+        }else if(X>=164.&&Z< -1.23-Eps){
+            if(Z<=-9.22+Eps)assert(X>=172.22-Eps&&X<=206.78+Eps&&Z>=-15.24-Eps);
+            else assert(std::min(std::abs(X-178.),std::abs(X-201.))<=.78+Eps);
         }else if(Z< -1.23-Eps){
             const double D=std::min({std::abs(X-9.),std::abs(X-135.),std::abs(X-153.)});
             assert(Z>=-9.18-Eps&&D<=(Z>-1.67+Eps?.78:5.78)+Eps);
@@ -44,7 +47,7 @@ namespace
     }
     void Trip(State& B,int I,int Hz){
         assert(B.guide(I));
-        for(int N=0;N<Hz*110&&B.target>=0;++N){
+        for(int N=0;N<Hz*147&&B.target>=0;++N){
             const double X=B.x,Z=B.z,P=B.progress;
             const bool Aboard=B.onboard();
             B.tick(1./Hz);
@@ -55,7 +58,7 @@ namespace
             if(N%Hz==0)Checkpoint(B);
         }
         assert(B.target==-1);
-        if(I<6)assert(B.station()==I);
+        if(I<6||I>=9)assert(B.station()==I);
         else if(I==6)assert(B.exit);
         else{Close(B.x,I==7?9.:153.);Close(B.z,.65);}
         Checkpoint(B);++Trips;
@@ -63,7 +66,7 @@ namespace
     void Manual(){
         State B;
         assert(B.save()=="r00000157c186a000000061b9");
-        assert(!B.call()&&!B.depart()&&!B.guide(-1)&&!B.guide(9));
+        assert(!B.call()&&!B.depart()&&!B.guide(-1)&&!B.guide(15));
         B.tick(.3,-1.,0.);
         assert(B.exit&&B.save()=="r001000000186a0000000ca08"&&!B.guide(1));
         B.reset();
@@ -140,8 +143,15 @@ namespace
 
 int main(){
     Manual();Weather();Malformed();
+    State Town; Town.x=178.;Town.wet=true;
+    Town.tick(1.,0.,-5.);Close(Town.z,-1.23,.026);
+    Town.wet=false;Town.tick(1.,0.,-4.);
+    Town.wet=true;Checkpoint(Town);
+    Town.tick(2.,0.,-7.);assert(Town.z< -10.);Checkpoint(Town);
+    Town.tick(4.,0.,15.);Close(Town.z,-9.22,.026);
+    Trip(Town,9,60);Trip(Town,12,60);Trip(Town,6,60);
     for(int Hz:{24,60,144}){
-        for(int I:{0,1,2,3,4,5,7,8})for(int J=0;J<9;++J){
+        for(int I:{0,1,2,3,4,5,7,8,9,10,11,12,13,14})for(int J=0;J<15;++J){
             State B;
             B.wet=(I+J)%2==0;
             Trip(B,I,Hz);Trip(B,J,Hz);
@@ -153,7 +163,7 @@ int main(){
             "r3000c5c101569406ddd07387","r000017e081b83c000000c16b","r200169dd81e4c40000001ed6",
             "r110017e0820ef403f7a019ac","r3100008981e4c411da50166b","r000085bd8156940000005f2f",
             "r2000f4ad815694000000b61f"
-        })for(int I=0;I<9;++I){
+        })for(int I=0;I<15;++I){
             State B;B.wet=true;
             assert(B.load(S));
             Trip(B,I,Hz);

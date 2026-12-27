@@ -148,7 +148,7 @@ namespace
         auto Trip=Arrive(Seed,false);
         auto& B=Trip.Bus;
         assert(!B.onboard()&&!B.depart()&&!B.call());
-        assert(!B.guide(-1)&&!B.guide(9));
+        assert(!B.guide(-1)&&!B.guide(15));
         Go(B,1);
         assert(B.onboard()&&B.depart());
         B.tick(8.);
