@@ -1,6 +1,6 @@
 # The Ebb Line | The Blue Hour · V98
 
-The baseline is rill-baths. Read [RILL_BATHS.md](RILL_BATHS.md) and [OpenCode_Rill_Baths.txt](OpenCode_Rill_Baths.txt). Keep content in English, preserve older saves, choice IDs and route indices, and protect private assets. Regenerate Blue98.inl and the portable preview from source. Run test:blue98, test:city, check:native-story, check:preview, build, check and the native tests. Validate the editor and packaged build separately.
+The baseline is margin-native. Keep Margin98.inl synchronized using node makeMargin98.mjs. Read [RILL_BATHS.md](RILL_BATHS.md) and [OpenCode_Rill_Baths.txt](OpenCode_Rill_Baths.txt). Keep content in English, preserve older saves, choice IDs and route indices, and protect private assets. Regenerate Blue98.inl and the portable preview from source. Run test:blue98, test:city, check:native-story, check:preview, build, check and the native tests. Validate the editor and packaged build separately.
 
 ## Earlier releases
 

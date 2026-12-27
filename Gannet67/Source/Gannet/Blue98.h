@@ -53,7 +53,7 @@ namespace Blue98
     struct Run
     {
         int Id=-1;
-        std::string Log;
+        std::string Log,Margin;
         bool Ready()const{return Id>=0;}
         const Page& Current()const{return Pages[Id];}
         bool Done()const{return Ready()&&!Current().Rooms;}
@@ -101,6 +101,43 @@ namespace Blue98
         }
         for(char Key:Log)if(!R.Record(Key-'0'))return false;
         Result=R;
+        return true;
+    }
+}
+
+namespace Margin98
+{
+    struct Reply { char Code; const TCHAR* Label; };
+    struct Panel { int Site; const TCHAR* Note; Reply Options[2]; };
+    struct State {
+        int Promise;
+        const char* Log;
+        int Target;
+        const TCHAR* Hint;
+        Panel Panels[5];
+        const Panel* At(int Site)const{
+            for(const auto& Row:Panels)if(Row.Site==Site)return &Row;
+            return nullptr;
+        }
+    };
+    inline constexpr State Entries[]={
+#include "Margin98.inl"
+    };
+    inline const State* Read(const Blue98::Run& Run){
+        if(!Run.Done()||Run.Margin.size()>6)return nullptr;
+        for(const auto& Entry:Entries)
+            if(Entry.Promise==Run.Current().Promise&&Run.Margin==Entry.Log)return &Entry;
+        return nullptr;
+    }
+    inline const Panel* Inspect(const Blue98::Run& Run,int Site){
+        const auto* StateNow=Read(Run);
+        return StateNow?StateNow->At(Site):nullptr;
+    }
+    inline bool Choose(Blue98::Run& Run,int Site,int Key){
+        if(Key<1||Key>2)return false;
+        const auto* Row=Inspect(Run,Site);
+        if(!Row||!Row->Options[Key-1].Code)return false;
+        Run.Margin+=Row->Options[Key-1].Code;
         return true;
     }
 }

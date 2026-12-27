@@ -427,6 +427,9 @@ namespace
         const auto& PostCase=Story.Signature;
         const auto& BathCase=Story.Towel;
         if(Story.Rill.Ready()&&!Story.Rill.Done())return RillBase98+Story.Rill.NextSite();
+        if(const auto* Trail=Margin98::Read(Story.Rill)){
+            if(Story.Rill.Margin.size()<6||Trail->Target!=Here)return Trail->Target;
+        }
         if(Here==RillBase98+4&&Story.Rill.Done())
             return SoundBase97+(Story.Rill.Current().Promise==2?1:0);
         if(RillStop98(Here))return Here==RillBase98+7?0:Here+1;
@@ -2484,6 +2487,14 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             }
             if(bHide)return;
             if(!Local){
+                if(Proof98.Done()){
+                    const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
+                    if(Pick&&Margin98::Choose(Proof98,RillBase98+Site,Pick)){
+                        Tower->Reading98=-1;bOpen=false;
+                        if(const auto* Trail=Margin98::Read(Proof98)){Message=Trail->Hint;Hold=4.;}
+                        BusScene();WriteCase();Aim();return;
+                    }
+                }
                 if(Press(EKeys::G))Guide87(RouteLead89(Errand,RillBase98+Site,Transit87.x));
                 return;
             }
@@ -2523,6 +2534,14 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             }
             if(bHide)return;
             if(!Local){
+                if(Proof98.Done()){
+                    const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
+                    if(Pick&&Margin98::Choose(Proof98,SoundBase97+Site,Pick)){
+                        Tower->Reading97=-1;bOpen=false;
+                        if(const auto* Trail=Margin98::Read(Proof98)){Message=Trail->Hint;Hold=4.;}
+                        BusScene();WriteCase();Aim();return;
+                    }
+                }
                 if(Press(EKeys::G))Guide87(RouteLead89(Errand,SoundBase97+Site,Transit87.x));
                 return;
             }
@@ -3321,7 +3340,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Press(EKeys::C)&&Transit87.onboard())Tower->Chase87=!Tower->Chase87;
         if(Go&&Transit87.target>=0){Transit87.cancel();Aim();return;}
         const int Here87=Transit87.station();
-        const bool LeadHere88=RillStop98(Here87)?Proof98.ActiveAt(Here87-RillBase98):
+        const auto* InquiryHere98=Margin98::Inspect(Proof98,Here87);
+        const bool LeadHere88=InquiryHere98&&InquiryHere98->Options[0].Code?true:RillStop98(Here87)?Proof98.ActiveAt(Here87-RillBase98):
             SoundStop97(Here87)?CallSheet97.ActiveAt(Here87-SoundBase97):
             CourtStop96(Here87)?Morning96.ActiveAt(Here87-CourtBase96):
             LaneStop95(Here87)?Dawn95.ActiveAt(Here87-LaneBase95):
@@ -4155,7 +4175,8 @@ void AGannetOverlay::DrawHUD()
                 }
             }else{
                 Flow(A+25,B+213,600,P.Trace[Proof98.NextSite()],Ice);
-                Put(A+25,B+272,TEXT("June and Omar are back at the west quay."),Ice);
+                if(const auto* Inquiry=Margin98::Read(Proof98))
+                    Flow(A+25,B+267,600,Inquiry->Hint,Ice);
             }
             if(P.Slot>=0)Put(A+25,B+332,FString::Printf(TEXT("Ink     %s"),Blue98::Tap(2,P.Slot)),Gold);
             if(P.Cycle>=0)Put(A+284,B+332,FString::Printf(TEXT("Layer     %s"),Blue98::Tap(5,P.Cycle)),Gold);
@@ -4183,7 +4204,8 @@ void AGannetOverlay::DrawHUD()
             if(Storm||Bridge)Put(A+493,B+19,Storm&&Bridge?TEXT("P   Compare prints"):TEXT("P   View print"),Ice,.91f);
         }
         Put(A+25,B+57,Local?Local->Actor:Blue98::Stop(Site).Name,Ice,1.12f);
-        float Cursor=Flow(A+25,B+99,642,Local?Local->Text:Page98?Page98->Trace[Site]:Ambient[Site],Ink)+15;
+        const auto* Clue=Margin98::Inspect(Proof98,RillBase98+Site);
+        float Cursor=Flow(A+25,B+99,642,Local?Local->Text:Clue&&Clue->Note?Clue->Note:Page98?Page98->Trace[Site]:Ambient[Site],Ink)+15;
         if(Local&&Page98){
             for(int K=0;K<Local->Count;++K){
                 const auto* Caption=Page98->Choices[Local->Offset+K].Text;
@@ -4213,6 +4235,13 @@ void AGannetOverlay::DrawHUD()
             }else Put(A+25,B+546,Local->Count==1?TEXT("E   Continue      Tab   Leave"):
                 TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
+            if(Clue&&Clue->Options[0].Code){
+                Put(A+25,B+322,TEXT("IN THE MARGIN"),Gold,.90f);
+                for(int J=0;J<2;++J)if(Clue->Options[J].Code){
+                    Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
+                    Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
+                }
+            }
             if(Proof98.Done()&&Site==4)
                 Flow(A+25,Cursor,642,Page98->Trace[Proof98.NextSite()],Ice);
             Put(A+25,B+460,Proof98.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);
@@ -4250,7 +4279,8 @@ void AGannetOverlay::DrawHUD()
         Put(A+25,B+19,CallSheet97.Done()?Page97->Label:TEXT("SPINDLE SOUND    /    THE WAKE-UP CALL"),Gold);
         Put(A+25,B+57,Local?Local->Actor:Call97::Stop(Site).Name,Ice,1.12f);
         const auto* Return98=Proof98.ReturnVisit(Site);
-        float Cursor=Flow(A+25,B+99,637,Local?Local->Text:Return98?Return98:Page97?Page97->Trace[Site]:Ambient[Site],Ink)+15;
+        const auto* Clue=Margin98::Inspect(Proof98,SoundBase97+Site);
+        float Cursor=Flow(A+25,B+99,637,Local?Local->Text:Clue&&Clue->Note?Clue->Note:Return98?Return98:Page97?Page97->Trace[Site]:Ambient[Site],Ink)+15;
         if(Local&&Page97){
             for(int K=0;K<Local->Count;++K){
                 const auto* Caption=Page97->Choices[Local->Offset+K].Text;
@@ -4278,6 +4308,13 @@ void AGannetOverlay::DrawHUD()
                 Put(A+25,B+547,TEXT("1   Live     2   Quay copy     F   Sail     Tab   Leave"),Ice);
             }else Put(A+25,B+547,TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
+            if(Clue&&Clue->Options[0].Code){
+                Put(A+25,B+322,TEXT("IN THE MARGIN"),Gold,.90f);
+                for(int J=0;J<2;++J)if(Clue->Options[J].Code){
+                    Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
+                    Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
+                }
+            }
             if(Site==4&&Page97&&Page97->Cycle>=0)Put(A+25,B+418,V->Tower->Player97.Audible?TEXT("M   Mute"):TEXT("M   Replay"),Ice);
             Put(A+25,B+477,Pending98?TEXT("THE BLUE HOUR"):CallSheet97.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);
             Put(A+25,B+509,RouteName88(RouteLead89(Errand,SoundBase97+Site,Transit87.x)),Ice);

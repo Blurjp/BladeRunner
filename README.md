@@ -1,6 +1,6 @@
 # The Ebb Line | The Blue Hour · V98
 
-The optional browser case **In the Margin** begins after filing at Rill Baths. Follow the appointment with G. The new case uses your V98 save. See [Rill Baths](RILL_BATHS.md) for controls and platform coverage.
+The optional case **In the Margin** begins after filing at Rill Baths. Follow the appointment with G. The browser and Unreal editions each use their existing V98 saves. See [Rill Baths](RILL_BATHS.md) for controls and platform coverage.
 
 Two people are waiting at the baths. A night printer has time for one last impression.
 
