@@ -109,6 +109,9 @@ namespace
                 if(I==0||I==1){
                     assert(Line&&*Line);
                     Replies[I].insert(Line);
+                    const std::string Reply=Line;
+                    assert(Reply.find(P.Promise==1?"lock":I==0?"pilot house":"ferry token")!=std::string::npos);
+                    assert(std::string(P.Trace[5]).find(P.Promise==1?"lockers":"bridge")!=std::string::npos);
                 }else assert(!Line);
             }
             Results.insert(P.Decision);Promises.insert(P.Promise);Sides.insert(P.Side);

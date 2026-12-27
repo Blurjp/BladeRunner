@@ -19,6 +19,10 @@ Extract the entire checkout. Open [Open_Rill_Baths.html](Open_Rill_Baths.html) t
 | Adjust a dial and confirm | Left or right, then E | Left or right, then E |
 | Notes and weather | N and Z | N and Z |
 
+## After the filing
+
+On the after-hours-rill branch, return to the quay after your appointment is set. Both people respond to the destination you chose. Revisit the light table, gate, bath entrance and press for the other halves of their accounts. These details are reconstructed from the existing V98 log. They do not change the order of earlier choices or require a new save.
+
 ## What the checkout contains
 
 - [Open_Artwork.cmd](Open_Artwork.cmd) opens a local browser for 306 archived JPEGs in the art and art25 packs. Python 3.8+ is required. Run `py -3 -I -B browse_artwork.py --no-open` for a verification pass with no browser launch. The gallery uses local cache files. Keep local edits in your own asset tree.

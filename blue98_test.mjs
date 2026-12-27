@@ -176,7 +176,7 @@ function nativeCase(){
  const first=list(section('First[4][2][2][2]'))
  const pages=list(section('Pages[]').replace(/Words\[(\d+)\]/g,'$1'))
  const entry=[]
- const visits=list(section('BackAtSound[4][12][2]').replace(text,(_,s)=>entry.push(JSON.parse(s))-1))
+ const visits=list(section('BackAtSound[4][24][2]').replace(text,(_,s)=>entry.push(JSON.parse(s))-1))
  const header=read('Blue98.h')
  const labels=strings(header.split('Place Stops[]=')[1].split('};')[0])
  const taps=strings(header.split('All[3][3]=')[1].split('};')[0])
@@ -189,10 +189,15 @@ test('All return lines and both sets of control labels match their native orderi
  assert.deepEqual(taps,taps98.flat())
  assert.equal(back.length,outcomes98.length)
  outcomes98.forEach((decision,i)=>{
-  assert.equal(back[i].length,12)
-  for(const side of settings)for(const kept of flags)for(const west of flags){
-   const index=side*4+Number(west)*2+Number(kept)
-   const p={done:true,side,kept,west,decision}
+  assert.equal(back[i].length,24)
+  for(const promise of promises98)for(const side of settings)for(const kept of flags)for(const west of flags){
+   const index=12*promises98.indexOf(promise)+side*4+Number(west)*2+Number(kept)
+   const p={done:true,side,kept,west,decision,promise}
+   for(const site of [...contacts,'light98','lane98']){
+    const read=contacts.includes(site)?visit98:trace98
+    const a={...p,open:true}
+    assert.notEqual(read(a,site),read({...a,promise:promise==='locker'?'pilot':'locker'},site))
+   }
    assert.deepEqual(back[i][index],contacts.map(k=>visit98(p,k)))
    for(const k of contacts){
     assert.equal(visit98({...p,done:false},k),'')
@@ -294,7 +299,7 @@ test('Every V98 reply prefix, transition, clue, return and ending agrees with Bl
    assert.equal(log.at(-1),promises98[promise-1])
    assert.equal(log.at(-3),outcomes98[decision-1])
    assert.ok(decision!==4||side===2)
-   const order=side*4+Number(west)*2+Number(kept)
+   const order=12*(promise-1)+side*4+Number(west)*2+Number(kept)
    for(let k=0;k<contacts.length;k++){
     assert.equal(visit98(p,contacts[k]),back[decision-1][order][k])
    }

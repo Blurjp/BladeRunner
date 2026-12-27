@@ -60,7 +60,7 @@ namespace Blue98
         const TCHAR* ReturnVisit(int Site)const{
             if(!Done())return nullptr;
             if(Site!=0&&Site!=1)return nullptr;
-            return BackAtSound[Current().Decision-1][(Current().Kept?1:0)+(Current().West?2:0)+4*Current().Side][Site==0?0:1];
+            return BackAtSound[Current().Decision-1][(Current().Kept?1:0)+(Current().West?2:0)+4*Current().Side+12*(Current().Promise-1)][Site==0?0:1];
         }
         int NextSite()const{return !Ready()?0:Done()?(Current().West?1:0):Current().At[0].Site;}
         const Interview* At(int Site)const{
