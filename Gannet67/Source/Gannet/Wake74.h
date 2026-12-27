@@ -15,6 +15,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Call97.case"),TEXT("Call97.sample")},
         {TEXT("Answer96.case"),TEXT("Answer96.sample")},
         {TEXT("Place95.case"),TEXT("Place95.sample")},
         {TEXT("Reed94.case"),TEXT("Reed94.sample")},
@@ -164,7 +165,10 @@ namespace Wake74
         const bool Serving=Lane<Mark;
         const auto Court=Serving?S.find('.',Lane+1):std::string::npos;
         const bool VisitingCourt=Court<Mark;
-        if(VisitingCourt&&Court+1>=Mark)return false;
+        const auto Sound=VisitingCourt?S.find('.',Court+1):std::string::npos;
+        const bool VisitingSound=Sound<Mark;
+        if(VisitingSound&&Sound+1>=Mark)return false;
+        if(VisitingCourt&&Court+1>=(VisitingSound?Sound:Mark))return false;
         if(Serving&&Lane+1>=(VisitingCourt?Court:Mark))return false;
         if(Riding&&Ford+1>=(Serving?Lane:Mark))return false;
         if(Working&&Kiln+1>=(Riding?Ford:Mark))return false;
@@ -260,8 +264,11 @@ namespace Wake74
         const auto PlaceLog=Serving?S.substr(Lane+1,(VisitingCourt?Court:Mark)-Lane-1):std::string{};
         if(!Place95::Restore(R.Story.Reed,PlaceLog,R.Story.Place))return false;
         if(VisitingCourt&&!R.Story.Place.Done())return false;
-        const auto AnswerLog=VisitingCourt?S.substr(Court+1,Mark-Court-1):std::string{};
+        const auto AnswerLog=VisitingCourt?S.substr(Court+1,(VisitingSound?Sound:Mark)-Court-1):std::string{};
         if(!Answer96::Restore(R.Story.Place,AnswerLog,R.Story.Meridian))return false;
+        if(VisitingSound&&!R.Story.Meridian.Done())return false;
+        const auto CallLog=VisitingSound?S.substr(Sound+1,Mark-Sound-1):std::string{};
+        if(!Call97::Restore(R.Story.Meridian,CallLog,R.Story.Spindle))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -386,6 +393,7 @@ namespace Wake74
                 if(!R.Story.Sole.Done()||!R.Story.Spare.Ready()||R.Story.Sole.Log.empty())return {};
                 S+="."+R.Story.Spare.Log;
             }
+            if(!R.Story.Spindle.Log.empty()&&(!R.Story.Meridian.Done()||!R.Story.Spindle.Ready()||R.Story.Meridian.Log.empty()))return {};
             if(!R.Story.Meridian.Log.empty()&&(!R.Story.Place.Done()||!R.Story.Meridian.Ready()||R.Story.Place.Log.empty()))return {};
             if(!R.Story.Place.Log.empty()&&(!R.Story.Reed.Done()||!R.Story.Place.Ready()||R.Story.Reed.Log.empty()))return {};
             if(!R.Story.Reed.Log.empty()&&(!R.Story.Cot.Done()||!R.Story.Reed.Ready()||R.Story.Cot.Log.empty()))return {};
@@ -395,6 +403,7 @@ namespace Wake74
                 if(!R.Story.Reed.Log.empty())S+="."+R.Story.Reed.Log;
                 if(!R.Story.Place.Log.empty())S+="."+R.Story.Place.Log;
                 if(!R.Story.Meridian.Log.empty())S+="."+R.Story.Meridian.Log;
+                if(!R.Story.Spindle.Log.empty())S+="."+R.Story.Spindle.Log;
             }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
@@ -446,6 +455,8 @@ namespace Wake74
            (R.Story.Manifest.Ready()&&Back.Story.Manifest.Id!=R.Story.Manifest.Id)||
            Back.Story.Relief.Log!=R.Story.Relief.Log||
            (R.Story.Relief.Ready()&&Back.Story.Relief.Id!=R.Story.Relief.Id)||
+           Back.Story.Spindle.Log!=R.Story.Spindle.Log||
+           (R.Story.Spindle.Ready()&&Back.Story.Spindle.Id!=R.Story.Spindle.Id)||
            Back.Story.Meridian.Log!=R.Story.Meridian.Log||
            (R.Story.Meridian.Ready()&&Back.Story.Meridian.Id!=R.Story.Meridian.Id)||
            Back.Story.Place.Log!=R.Story.Place.Log||

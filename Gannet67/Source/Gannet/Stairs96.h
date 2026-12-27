@@ -28,6 +28,7 @@ namespace Stairs96
     // instanced batch per moving frame. This scene owns its own components.
     class Scene : private Causeway94::Scene
     {
+        friend class Waterline97::Scene;
         static constexpr Group Quay=Pier,Hall=Shed,Set=Exchange,City=Channel,Gloss=Buoys,Drum=Wander;
         static constexpr Group June=Hull,JuneEyes=Starboard,Omar=Leon,OmarEyes=LeonLid;
         static constexpr Group Ruth=Arthur,Steam=Churn,LockedDoor=Hydro1,Sealed=Hydro2;
@@ -60,8 +61,6 @@ namespace Stairs96
             Lane95::Scene::Rail(W,88300.,88750.,-151.);
             Lane95::Scene::Rail(W,95150.,95350.,-151.);
             Lane95::Scene::Rail(W,95650.,96100.,-151.);
-            W.Box(Lead,{96104.,0.,55.},{6.,298.,110.});
-            W.Box(Copper,{96104.,0.,112.},{8.,298.,7.});
             for(int I=0;I<78;++I){
                 const double X=88350.+I*100.;
                 W.Box(I%8?Tile:Lead,{X,0.,-3.7},{99.,289.,7.4});

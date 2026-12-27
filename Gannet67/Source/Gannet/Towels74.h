@@ -6,7 +6,7 @@
 #include "Undertow79.h"
 #include "Needle80.h"
 #include "Sounding81.h"
-#include "Answer96.h"
+#include "Call97.h"
 #include <string>
 
 namespace Towels74
@@ -67,6 +67,7 @@ namespace Towels74
         Reed94::Run Reed;
         Place95::Run Place;
         Answer96::Run Meridian;
+        Call97::Run Spindle;
         bool Started()const{return Id>=0;}
         bool Active()const{return Id>=0&&Pages[Id].Count>0;}
         bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
@@ -320,6 +321,16 @@ namespace Towels74
         if(!PlaceSample(Next)||
            !Place95::Restore(Next.Reed,"123111141",Next.Place)||!Next.Place.Done()||
            !Answer96::Restore(Next.Place,"",Next.Meridian)||!Next.Meridian.ActiveAt(0))return false;
+        Story=Next;
+        return true;
+    }
+
+    inline bool SoundSample(Run& Story)
+    {
+        Run Next=Story;
+        if(!MorningSample(Next)||
+           !Answer96::Restore(Next.Place,"111111111141",Next.Meridian)||!Next.Meridian.Done()||
+           !Call97::Restore(Next.Meridian,"",Next.Spindle)||!Next.Spindle.ActiveAt(0))return false;
         Story=Next;
         return true;
     }
