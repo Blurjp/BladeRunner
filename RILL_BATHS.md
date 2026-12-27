@@ -19,6 +19,14 @@ Extract the entire checkout. Open [Open_Rill_Baths.html](Open_Rill_Baths.html) t
 | Adjust a dial and confirm | Left or right, then E | Left or right, then E |
 | Notes and weather | N and Z | N and Z |
 
+## In the Margin
+
+The browser edition on in-the-margin adds an optional six-action investigation after the filing. At Mae’s table, press G to follow the appointment back to the quay. Accept the first offer there. Use G between actions or use L to choose your own order upstairs. At the press, P compares the photographs and Esc returns to the evidence. Choose a reading, decide whether to keep the recorder running and choose who takes custody. Return to the first witness and the press to see the result.
+
+Existing V98 browser saves open with this case untouched. New saves keep the six actions in marginLog. Keep a separate export when returning to an older edition. Earlier builds ignore this field. The optional case has no Unreal counterpart yet. The previous chapter and its native return lines remain available in both builds.
+
+Run node --test margin98_test.mjs to check both invitations, both search orders, each reading and all recording and custody choices. The city test also covers travel, mid-search reload, proof viewing and the return to the quay.
+
 ## After the filing
 
 On the after-hours-rill branch, return to the quay after your appointment is set. Both people respond to the destination you chose. Revisit the light table, gate, bath entrance and press for the other halves of their accounts. These details are reconstructed from the existing V98 log. They do not change the order of earlier choices or require a new save.

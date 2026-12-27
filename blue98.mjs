@@ -133,3 +133,50 @@ export function trace98(p,site){
  }
  return [p.west===undefined?'':p.west?'A week’s wages in the dish.':'A red mark on the stop bar.',p.west===undefined?'':p.west?'One point is torn.':'The crown lies open.',p.slot<0?'':ink[p.slot],['Rosa watches the ferry.','Rosa keeps a place beside the pump.','A warm towel hangs on the rail.'][p.side],p.decision?reports98[outcomes98.indexOf(p.decision)]:p.privateRun?'The names are safe.':'',p.cycle<0?'':film[p.cycle],p.decision?verdict[outcomes98.indexOf(p.decision)]:'',p.cycle<0?'':taps98[2][target98(p)]+'   /   both edges match'][i]||ambient98[i]
 }
+
+// A voluntary investigation after the filing. All progress is reconstructed
+// from a path of actions. Looking or travelling never spends an action.
+export function margin98(p,log=[],site=''){
+ if(!Array.isArray(log)||log.length>6)return null
+ if(!p?.done)return log.length?null:{active:false}
+ const pilot=p.promise==='pilot',lead=pilot?'omar97':'june97',other=pilot?'june97':'omar97'
+ const first=pilot?'light98':'lane98',last=pilot?'lane98':'light98'
+ const a=pilot?'negative':'wax',b=pilot?'token':'label'
+ const subject=pilot?'Omar':'June'
+ const step=log.length
+ const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal']]
+ if(log.some((key,i)=>!routes[i].includes(key))||Object.keys(log).length!==step)return null
+ const folded=log[3]==='turn',asked=log[4]==='press',lent=log[5]==='lend'
+ const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead][step]
+ const actions=[]
+ const action=(key,caption)=>actions.push([key,caption])
+ let note=''
+ if(!step&&site===lead){
+  action(routes[0][0],pilot?'Borrow the token. Check the bridge photograph':'Borrow both keys. Check the gate for wax')
+ }else if((step===1||step===2)&&(site===first||site===last)){
+  const id=site===first?a:b
+  if(!log.includes(id))action(id,{negative:'Trace the boy who moves when the glass turns',wax:'Lift the envelope imprint with the tooth of the key',token:'Fit the weight to the bitten edge',label:'Dust the two name slots with powdered lead'}[id])
+  else note='The tracing is in your pocket. The other half is still upstairs.'
+ }else if(step===3&&site===target){
+  note=pilot?'Both profiles fit the same cut in the lead. Viewed in the window, a bite on the left should appear on the right. Which way will you lay the tracing?':'The fibres run in opposite directions. A wax impression reverses the lettering. How do you lay the tracing on the second name slot?'
+  action('turn','Turn it face down. Match the reversed edges')
+  action('hold','Keep it face up. Follow the ink instead')
+ }else if(step===4&&site===target){
+  const proof=pilot?(folded?'The second boy is a reflection in a picture frame. Someone carried his portrait aboard.':'The ink makes a tiny cross over the boy’s ear. A printer used the portrait to register the two sheets.'):(folded?'The wax reads RETURN TO SENDER. The other locker was a letter box.':'In the ink you find a pay number under the child’s name. It belongs to June.')
+  note=proof+' '+(pilot?'Omar rubs the tooth mark against his lip. “I thought I could get through this bit.”':'June takes off her glasses. “I could lie to you so easily right now.”')
+  action('press','Ask who put your name there. Keep the recorder running')
+  action('wait','Switch it off. Let the silence stand')
+ }else if(step===5&&site===target){
+  note=pilot?(asked?'June plays the tape once. “He says he carried a portrait. Did you ask him what he carried it in?”':'“He sent me the frame to mend,” June says. “There was a little money inside. Exact fare for the crossing.”'):(asked?'Omar listens to June say her pay number. “She gave up her wage to keep a return address. Don’t give that office her voice too.”':'Omar hands you an unposted letter. “She wrote to you on paydays. I used to watch her decide against the stamp.”')
+  action('lend','Give the only tracing to the family. Keep no copy')
+  action('seal','Seal the tracing at the press. Keep it available to the inquiry')
+ }else if(step===6){
+  if(site===lead){
+   note=pilot?(asked?'Omar slips the recorder into your hand, holding it by the cord. “Next time you need a witness, send a letter.”':'Omar offers you his good ear. “Tell me what you remember about the boat. Start wherever you can.”'):(asked?'June addresses you as Mr. Eli. She has never done that before.':'June closes the distance between your chairs. “You can read the first one. I remember it by heart.”')
+   note+=lent?' Someone has folded the tracing into the lining of your coat.':' The receipt has a second signature. It is still wet.'
+  }else if(site==='proof98')note=lent?'An empty clip swings over a clean sheet. The family took the evidence home.':'Your sealed envelope is under the glass. One corner has been lifted with steam.'
+  else if(site===other)note=lent?'“I’ll keep it where the children can get at it. It belongs to them too.”':'“I want a receipt too. I’ve seen things go missing here.”'
+ }
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.']
+ return {active:true,target,note,actions,done:step===6,hint:clues[step],step}
+}

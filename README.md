@@ -1,5 +1,7 @@
 # The Ebb Line | The Blue Hour · V98
 
+The optional browser case **In the Margin** begins after filing at Rill Baths. Follow the appointment with G. The new case uses your V98 save. See [Rill Baths](RILL_BATHS.md) for controls and platform coverage.
+
 Two people are waiting at the baths. A night printer has time for one last impression.
 
 Extract the full source ZIP. Open [Open_Rill_Baths.html](Open_Rill_Baths.html) for a separate rehearsal or [The Blue Hour](play/The_Blue_Hour.html) for the campaign. G follows a lead, E inspects and P compares the two prints at the proof table. Use [Open_Artwork.cmd](Open_Artwork.cmd) to browse the 306 archived JPEGs on Windows with Python 3.

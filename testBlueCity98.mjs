@@ -2870,6 +2870,26 @@ function checkDirect98(){
   ok(!c.restore({...done,blueLog:[...done.blueLog,'pilot']}),'reject extra ending')
   reach87(i%2?'omar97':'june97')
   ok(els.copy.textContent.includes(['hook','blankets','cold box','wet shoes'][i]),'Spindle callback')
+  const oldFile=c.serialize()
+  delete oldFile.marginLog
+  ok(c.restore(oldFile)?.marginLog.length===0,'older files acquire an empty optional case')
+  ok(!c.restore({...oldFile,marginLog:['seal']}),'block forged margin')
+  key('1')
+  const first=i%2?'light98':'lane98',last=i%2?'lane98':'light98'
+  if(i<2)reach87(first)
+  else{c.go87(last);reach87(last,false)}
+  key('1');reload()
+  reach87(i<2?last:first)
+  key('1');reach87('proof98')
+  ok(c.serialize().marginLog.length===3,'tracings collected')
+  key(i<2?'1':'2');reach87(i%2?'omar97':'june97')
+  key(i%2?'1':'2');reach87(i%2?'june97':'omar97')
+  key(i<2?'1':'2');reload()
+  const home=i%2?'omar97':'june97'
+  c.go87(home);reach87(home,false)
+  ok(els.copy.textContent.includes(i<2?'lining':'receipt'),'custody carries through reload')
+  ok(c.serialize().marginLog.length===6,'all six side actions')
+  key('1')
  }
  const second=stage('#rill',saves)
  ok(second.ctl.case98().done&&second.ctl.case98().decision==='hand','resume separate Rill slot')
