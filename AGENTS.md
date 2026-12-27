@@ -2,6 +2,10 @@
 
 Open the directory containing this file and package.json in OpenCode. Read OPENCODE_START.md for the local handoff. Gannet67 is the primary Unreal Engine 5.4 C++ project, now V75 with The Third Weight, Two Towels and Quiet Hours. The separate offline browser edition also includes these cases. Read THIRD_WEIGHT.md before playtesting. Keep player-facing text, characters, voices and signage in English. Preserve existing story and save compatibility.
 
+## House Light story branch
+
+Read HOUSE_LIGHT_STORY.md and OpenCode_House_Light_Story.txt first when working on the cinema. The main game and its importer remain V75 here. This branch also has the complete new narrative and a standalone illustrated story. Keep existing local 3D work separate and inspect it before merging. Run the extra story tests before changing dialogue or replay ordering.
+
 ## Start on Windows
 
 Extract the source kit to a new folder such as E:\TheEbbLine\Source75. Leave existing releases and saves in place. Start native work with Gannet67/README.md, BuildEditor.bat and import_works75.py. The Windows scripts under Gannet67/Windows are legacy V70 packaging sources. Launch The_Ebb_Line_Third_Weight_V75.html directly to play offline from the kit. Source builds use Node.js 24 with npm. Install dependencies from the lockfile once in this folder. Use the following commands in PowerShell. Build_Game.cmd can install the dependencies and launch the rebuilt browser version.
