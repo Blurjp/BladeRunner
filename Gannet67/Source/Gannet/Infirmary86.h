@@ -923,7 +923,7 @@ namespace Infirmary86
         }
 
         void Update(double Seconds,bool Visible,double Height,int LiftLevel,double Door,
-                    bool Access,int Site,int Index,int Decision,bool Raining)
+                    bool Access,int Site,int Index,int Decision,bool Raining,bool OnDuty=true)
         {
             if(!Nodes[House])return;
             if(!Visible||!std::isfinite(Seconds)||!std::isfinite(Height)){
@@ -982,6 +982,7 @@ namespace Infirmary86
                 TeaLight->SetIntensity(End==4?293.f:0.f);
             }
             Attend(Seconds,Dt,Cut,Site,End,Mask);
+            if(!OnDuty)Mask&=~(Bit(Finch)|Bit(FinchHead)|Bit(FinchHand)|Bit(FinchLid));
             Show(Mask);
             Previous=End;Last=Seconds;
         }

@@ -1,3 +1,11 @@
+# The Ebb Line | The Second Signature · V88
+
+A diver brings up a letter from a post office that disappeared sixteen years ago. Two sisters have kept a telephone line open ever since. One wants you to sign for the letter.
+
+Download the raw [The_Second_Signature.html](play/The_Second_Signature.html) and open the saved file. Press B then U then G. In Unreal use Play In Editor and press X then M then G. Read the [controls and build guide](SECOND_SIGNATURE.md) or [OpenCode handoff](OpenCode_Second_Signature.txt).
+
+## Earlier releases
+
 # The Ebb Line | The Sixth Window · V87
 
 Mara Finch sends an empty bus to Lantern Hill. The fare box counts six people aboard. Ride out to Lantern Hill or take the covered footway. The promise you made on Ward Six goes with you.

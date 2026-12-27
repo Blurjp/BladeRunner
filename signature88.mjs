@@ -118,3 +118,37 @@ export function trace88(p,site){
  ][i]
  return changes[p.decision][i]+(i===5&&p.promise?(p.promise==='stairs'?' You promised to wait on the steps.':' You offered to answer the first call.'):'')
 }
+
+// A return to the old street still shows the original bus decision.
+// The new note is derived from the filed receipt and costs no reply.
+export const homeNotes88=[
+ [
+  "Mara left the fare clock wound for two shifts. The hand has almost caught up with the minute she left.",
+  "Edie is wrapping a book in waxed paper. “She reads out loud on the line. Thought we might give them a story that ends well.”",
+  "Leon leaves two lights on. “If she surfaces in the dark I want her to know which one is home.”",
+  "Under the dial a new number has been scratched in the paint. It connects to a breathing hose."
+ ],
+ [
+  "The relief sheet has a hole where Mara crossed her name out. The carbon underneath still has it.",
+  "Edie has set a third place. “They keep saying they have nothing to talk about. They’ve been saying it for an hour.”",
+  "Leon has taken his jacket off the hook beside the door. He asks if you know how to put a record on.",
+  "For the first time the public telephone is free. Someone has left a dry pair of gloves on the shelf."
+ ],
+ [
+  "A note by the clock reads BACK AFTER BREAKFAST. Three dates have been crossed out.",
+  "Edie packs two breakfasts in one tin. “If I send it over empty tomorrow, one of them will have to come and see me.”",
+  "Leon is setting the alarm. He turns the clock round so he cannot see the time.",
+  "A voice asks whether this is the post office. A second voice says, very quietly, “Please keep trying.”"
+ ],
+ [
+  "The spare driver’s badge has your name on it. Your shift starts before the first bus.",
+  "Edie writes your name on a bread bag. “Your first morning is on me. Tomorrow I’m charging you double.”",
+  "Leon passes you his thermos. A label under the lid says DON’T BRING IT BACK EMPTY.",
+  "Your relief worker has taped a list of callers to the wall. The first one has the same handwriting as the last."
+ ]
+]
+export function home88(p,site){
+ if(!p?.done)return ''
+ const j=['fare87','bread87','home87','box87'].indexOf(site)
+ return j<0?'':homeNotes88[outcomes88.indexOf(p.decision)][j]
+}

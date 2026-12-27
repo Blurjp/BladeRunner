@@ -1,3 +1,9 @@
+# The Ebb Line | The Second Signature · V88
+
+Start with [OpenCode_Second_Signature.txt](OpenCode_Second_Signature.txt) and the [V88 Windows build guide](SECOND_SIGNATURE.md). Use second-signature or compatible newer local work. Build and play the Unreal version first.
+
+## Earlier releases
+
 # The Ebb Line | The Sixth Window · V87
 
 Use [OpenCode_Sixth_Window.txt](OpenCode_Sixth_Window.txt) and [the Windows build guide](SIXTH_WINDOW.md). Start from sixth-window or compatible newer local work. Build and test the native GannetEditor target first.

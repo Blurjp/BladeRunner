@@ -1045,7 +1045,7 @@ namespace LastBus87
         }
 
         void Update(double Seconds,bool Visible,double Progress,double Door,double Speed,
-                    bool Wet,int Site,int Index,int Decision)
+                    bool Wet,int Site,int Index,int Decision,bool OnDuty=true)
         {
             if(!Nodes[Coach])return;
             if(!Visible||!std::isfinite(Seconds)||!std::isfinite(Progress)){
@@ -1088,6 +1088,7 @@ namespace LastBus87
             if(End==3)Mask|=Bit(Notice);
             if(End==4)Mask|=Bit(SecondCup)|Bit(Welcome);
             Perform(Seconds,Dt,Cut,Site,End,Mask);
+            if(!OnDuty)Mask&=~(Bit(Mara)|Bit(MaraHead)|Bit(MaraHand)|Bit(MaraLid));
             Show(Mask);
             if(Cut||Previous!=End){
                 Bread->SetIntensity(End==1?1860.f:0.f);

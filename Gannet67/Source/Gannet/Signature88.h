@@ -35,6 +35,36 @@ namespace Signature88
         {Berth,0,TEXT("Sorting hall   /   Witness counter")},
         {Berth,0,TEXT("Low Water Post   /   Parcel chute")}
     };
+    inline const TCHAR* HomeNote(int Decision,int StopId){
+        constexpr const TCHAR* Notes[4][4]={
+            {
+                TEXT("Mara left the fare clock wound for two shifts. The hand has almost caught up with the minute she left."),
+                TEXT("Edie is wrapping a book in waxed paper. “She reads out loud on the line. Thought we might give them a story that ends well.”"),
+                TEXT("Leon leaves two lights on. “If she surfaces in the dark I want her to know which one is home.”"),
+                TEXT("Under the dial a new number has been scratched in the paint. It connects to a breathing hose.")
+            },
+            {
+                TEXT("The relief sheet has a hole where Mara crossed her name out. The carbon underneath still has it."),
+                TEXT("Edie has set a third place. “They keep saying they have nothing to talk about. They’ve been saying it for an hour.”"),
+                TEXT("Leon has taken his jacket off the hook beside the door. He asks if you know how to put a record on."),
+                TEXT("For the first time the public telephone is free. Someone has left a dry pair of gloves on the shelf.")
+            },
+            {
+                TEXT("A note by the clock reads BACK AFTER BREAKFAST. Three dates have been crossed out."),
+                TEXT("Edie packs two breakfasts in one tin. “If I send it over empty tomorrow, one of them will have to come and see me.”"),
+                TEXT("Leon is setting the alarm. He turns the clock round so he cannot see the time."),
+                TEXT("A voice asks whether this is the post office. A second voice says, very quietly, “Please keep trying.”")
+            },
+            {
+                TEXT("The spare driver’s badge has your name on it. Your shift starts before the first bus."),
+                TEXT("Edie writes your name on a bread bag. “Your first morning is on me. Tomorrow I’m charging you double.”"),
+                TEXT("Leon passes you his thermos. A label under the lid says DON’T BRING IT BACK EMPTY."),
+                TEXT("Your relief worker has taped a list of callers to the wall. The first one has the same handwriting as the last.")
+            }
+        };
+        const int J=StopId==0?0:StopId>=3&&StopId<=5?StopId-2:-1;
+        return Decision>=1&&Decision<=4&&J>=0?Notes[Decision-1][J]:nullptr;
+    }
     inline const TCHAR* Cue(int Slot){
         constexpr const TCHAR* Lines[]={
             TEXT("TIDE   /   A line of salt crosses the stamp. Under the gum the paper is still dry. The stamp went on after the water fell."),

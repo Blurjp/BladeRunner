@@ -1,3 +1,9 @@
+# The Ebb Line | The Second Signature · V88
+
+Read [SECOND_SIGNATURE.md](SECOND_SIGNATURE.md) and [OpenCode_Second_Signature.txt](OpenCode_Second_Signature.txt). Continue Gannet67/Gannet.uproject and its browser counterpart. Preserve English content, reply indices, local assets and both save slots. Edit signature88.mjs, regenerate via node makeSignature88.mjs and keep callbacks aligned. Run test:signature, check:native-story, test:city, check:preview and the C++ tests. Check the flood, both crossings, Mara’s shift, callbacks, older lift routes and the bus in PIE.
+
+## Earlier releases
+
 # The Ebb Line | The Sixth Window · V87
 
 Read [SIXTH_WINDOW.md](SIXTH_WINDOW.md) and [OpenCode_Sixth_Window.txt](OpenCode_Sixth_Window.txt). Develop Gannet67/Gannet.uproject and keep the browser version in sync. Preserve English content, stable reply numbers, old saves, the sample and local work. Edit window87.mjs and regenerate the table with node makeWindow87.mjs. Run test:window87, check:native-story, test:city, check:preview and the standalone C++ tests. Verify actual travel, the shelter, the hospital transfer and both sets of tower lifts in PIE. Use older guides for earlier assets.

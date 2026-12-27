@@ -1,7 +1,7 @@
 // Keep the two legal inspection sites in one state. The save records the
 // resolved choice index across rows, never the last camera or selected impression.
 import {signature88,trace88,sites88,outcomes88,promises88} from './signature88.mjs'
-import {outcomes87,promises87} from './relief87.mjs'
+import {outcomes87,promises87} from './window87.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 const pack=list=>'{'+list.join(',')+'}'
 const quote=s=>'TEXT('+JSON.stringify(s)+')'

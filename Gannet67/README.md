@@ -1,3 +1,9 @@
+# The Ebb Line | The Second Signature · V88
+
+See [V88 build and play instructions](../SECOND_SIGNATURE.md). Run Route87_test.cpp, Window87_test.cpp and Signature88_test.cpp with assertions enabled. In Play In Editor press X then M then G. Check both walkways during a weather change and after a reload. Verify the post office, callbacks on Lantern Hill, Mara’s location, the hospital and tower lifts, and the way back across the viaduct.
+
+## Earlier releases
+
 # The Ebb Line | The Sixth Window · V87
 
 Use [the V87 play and build guide](../SIXTH_WINDOW.md). Run Route87_test.cpp and Window87_test.cpp with assertions enabled. In Play In Editor press X then L then G. Verify both ways across the viaduct, boarding and walking on a moving bus, a moving checkpoint, the hospital transfer and the return trip. Keep the earlier lift and ferry checks.
