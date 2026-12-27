@@ -1,3 +1,9 @@
+# The Ebb Line | A Place Laid Twice · V95
+
+Paste [OpenCode_First_Light.txt](OpenCode_First_Light.txt) into OpenCode. Use first-light or a compatible newer revision. Read [FIRST_LIGHT.md](FIRST_LIGHT.md) for the Windows tests and build steps.
+
+## Earlier releases
+
 # The Ebb Line | A Rest Between Stops · V94
 
 Paste [OpenCode_Reed_Island.txt](OpenCode_Reed_Island.txt) into OpenCode. Use reed-island or a newer compatible revision. Read the [Windows and Unreal guide](REED_ISLAND.md) and build GannetEditor first.

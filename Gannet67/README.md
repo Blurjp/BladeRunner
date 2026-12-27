@@ -1,3 +1,9 @@
+# The Ebb Line | A Place Laid Twice · V95
+
+Build [Gannet.uproject](Gannet.uproject) with Unreal Engine 5.4. Read [FIRST_LIGHT.md](../FIRST_LIGHT.md) before testing. X then J starts the shared sample, replacing its prior progress. G follows the appointment. Use X then E to resume and X then Tab to return to the main case. Keep both slots backed up. Validate the three shop thresholds, the rear passage, both witness orders, the courier and the new replies back on Route Four.
+
+## Earlier releases
+
 # The Ebb Line | A Rest Between Stops · V94
 
 Read the [V94 Windows and Unreal guide](../REED_ISLAND.md). Run the standalone tests through Reed94_test.cpp with assertions enabled. Back up Content and Saved. In Play In Editor focus the viewport and press X, B, G in order to start a sample. Test F5 during transit, both shores, the listening pipe, old saves and the two return visits.

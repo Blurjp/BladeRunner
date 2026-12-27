@@ -1,3 +1,13 @@
+# The Ebb Line | A Place Laid Twice · V95
+
+Grace sets a second place at an empty chair. The last bus has brought you to breakfast.
+
+After extracting the full checkout, open [Open_First_Light.html](Open_First_Light.html) for a direct start. This shortcut uses its own save. You can also download the raw [A_Place_Laid_Twice.html](play/A_Place_Laid_Twice.html) for local play. In the browser press B, N, G in order for a new shared sample. In Unreal Play In Editor use X, J, G. Back up the shared sample before replacing it.
+
+[Play and build instructions](FIRST_LIGHT.md) · [OpenCode brief](OpenCode_First_Light.txt) · [Unreal project](Gannet67/Gannet.uproject)
+
+## Earlier releases
+
 # The Ebb Line | A Rest Between Stops · V94
 
 The road to Reed Island is under water. Route Four is boarding.
