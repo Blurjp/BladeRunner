@@ -168,7 +168,9 @@ namespace Harbour81
             Add(Wharf,Pitch,{13321,-22,74},{123,9,43});
             Add(Wharf,Teal,{13321,-27,74},{115,2,35});
             Tag(Wharf,{13321,-29,74},TEXT("NO. 14"),13.f);
-            Rail({11871,1181,0},{13230,1181,0},8);
+            // Cab 119 opens a two metre gap in the wharf railing.
+            Rail({11871,1181,0},{12278,1181,0},3);
+            Rail({12502,1181,0},{13230,1181,0},5);
             for(int X:{12100,13070}){
                 Post(Wharf,Black,{double(X),1040,17},59,34);
                 Post(Wharf,Orange,{double(X),1040,40},40,37);
@@ -176,6 +178,7 @@ namespace Harbour81
             }
             for(int I=0;I<10;++I){
                 const double X=11936.+I*136.;
+                if(X>12120.&&X<12660.)continue;
                 Add(Wharf,Rubber,{X,1195,-107},{36,28,205});
                 Add(Wharf,Brass,{X,1208,-28},{37,4,11});
                 if(I%2==0)Post(Wharf,Pitch,{X,1102,-210},51,330);
@@ -303,7 +306,7 @@ namespace Harbour81
             Mast=Lamp(Hull,{37.,-6.,486.},Warm,510,205);
             Window=Lamp(Hull,{-41.,-139.,253.},Warm,917,289);
             Lamp(Hull,{149.,34.,337.},Cold,723,249);
-            ClusterRoot[Hull]->SetRelativeLocation({12900,1970,-209.5});
+            ClusterRoot[Hull]->SetRelativeLocation({14800,1970,-209.5});
             const TCHAR* FX[]={TEXT("FX_Keel"),TEXT("FX_Bell"),TEXT("FX_Tube")};
             for(int I=0;I<3;++I){
                 const FString Path=FString::Printf(TEXT("/Game/Ebb/Sounding81/Sound/%s.%s"),FX[I],FX[I]);
@@ -347,7 +350,7 @@ namespace Harbour81
             const double Bob=4.3*std::sin(1.61*Seconds)+1.8*std::sin(2.42*Seconds);
             const double Roll=1.35*std::sin(1.42*Seconds+.56);
             ClusterRoot[Hull]->SetRelativeLocationAndRotation(
-                FVector(12900.+16.*std::sin(.32*Seconds),Current+7.*std::sin(.94*Seconds),-209.5+Bob),
+                FVector(14800.+16.*std::sin(.32*Seconds),Current+7.*std::sin(.94*Seconds),-209.5+Bob),
                 FRotator(.59*std::sin(1.17*Seconds),.82*std::sin(.31*Seconds),Roll));
             ClusterRoot[Glints]->SetRelativeLocation(FVector(11.*std::sin(.3*Seconds),22.*std::sin(.77*Seconds),.53*Bob));
             const double Phase=std::fmod(Seconds,3.6);
