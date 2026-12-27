@@ -1418,6 +1418,11 @@ void AGannetVisitor::Aim()
                 Target=Print98::Origin()+FVector(Print98::Xs[6]+(Tower->NoticePage98?94.:-94.)+(bHide?0.:24.),-139.,75.);
                 At=Target+FVector(0.,98.,3.);
                 Fov=bHide?54.f:68.f;
+            }else if(Tower->Reading98==7&&Tower->Towels.Rill.Done()&&
+                    (Tower->Towels.Rill.Margin.size()==15||Tower->Towels.Rill.Margin.size()==17)){
+                Target=Print98::Origin()+FVector(Print98::Xs[7]-(bHide?101.:36.),-1080.,Print98::Rise+143.);
+                At=Target+FVector(0.,236.,12.);
+                Fov=bHide?62.f:82.f;
             }else Print98::Frame(Tower->Reading98,bHide,At,Target,Fov);
             Eye->SetFieldOfView(Fov);
             Eye->SetWorldLocationAndRotation(At,(Target-At).Rotation());
@@ -1944,7 +1949,10 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     Proof98.Done()&&Proof98.Margin.size()>=6?(Proof98.Margin[5]=='S'?2:1):0,
                     Proof98.Done()&&Proof98.Margin.size()>=14?(Proof98.Margin[13]=='T'?3:Proof98.Margin[11]=='E'?1:2):0,
                     Proof98.Done()&&Proof98.Margin.size()>=14?(Proof98.Margin[12]=='M'?1:2):0,
-                    Proof98.Done()&&Proof98.Margin.size()>=15?(Proof98.Margin[14]=='B'?1:2):0);
+                    Proof98.Done()&&Proof98.Margin.size()>=15?(Proof98.Margin[14]=='B'?1:2):0,
+                    Proof98.Done()&&Proof98.Margin.size()>=14?int(Proof98.Margin.size())-13:0,
+                    Proof98.Margin.size()>=16&&Proof98.Margin[15]=='R',
+                    Proof98.Margin.size()>=17&&Proof98.Margin[16]=='C');
             }else Tower->RillScene.Hide();
         }
         if(Tower->SoundBuilt){

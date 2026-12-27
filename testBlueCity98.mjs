@@ -2953,6 +2953,7 @@ function checkDirect98(){
   key(i<2?'1':'2');reload();reach87('rosa98')
   ok(els.copy.textContent.includes(i<2?'names is hers':'ten more'),'copy reaches Rosa')
   key(i%2?'1':'2');reload();reach87('case98')
+  ok(!root98().getObjectByName('Nell Shaw').visible,'Nell arrives after filing')
   ok(!root98().userData.filing&&!root98().userData.reply,'no filing before choice')
   ok(els.copy.textContent.includes(i%2?'own hand':'unsigned'),'hearing choice at street level')
   key(i<2?'1':'2');reload();c.go87('mae98');reach87('mae98',false)
@@ -3001,8 +3002,40 @@ function checkDirect98(){
    c.resume(c.restore(JSON.parse(history)));c.stats();c.go87('case98');reach87('case98',false)
   }
   key('1');reach87('rosa98')
+  function checkNell(site){
+   const actor=root98().getObjectByName('Nell Shaw')
+   ok(actor.visible&&actor.parent.userData.site===site,'Nell at correct station '+site)
+   let faces=0,valid=true
+   actor.traverse(o=>{
+    if(!o.isMesh)return
+    const geo=o.geometry
+    faces+=geo.index.count/3
+    valid=valid&&o.userData.site===site&&geo.attributes.position.array.every(Number.isFinite)&&geo.attributes.normal.array.every(Number.isFinite)
+   })
+   ok(faces>10000&&valid,'Nell mesh integrity '+faces)
+   const eyes=actor.getObjectByName('Nell Shaw / eyes'),arm=actor.getObjectByName('Nell Shaw / wrist -1')
+   ok(eyes&&arm,'articulated eyes and wrist')
+   for(const [w,h] of [[1440,810],[390,844]]){
+    els.road.clientWidth=w;els.road.clientHeight=h;frame()
+    const {camera,scene}=c.lens()
+    for(const name of site===3?['Nell Shaw','Rosa Ortiz']:['Nell Shaw']){
+     const head=root98().getObjectByName(name+' / head')
+     const mark=head.getWorldPosition(new c.V()),proj=mark.clone().project(camera)
+     ok(Math.abs(proj.x)<.93&&Math.abs(proj.y)<.91&&(w>h?proj.x<0:proj.y>.04),'bath portrait '+[name,w,proj.x,proj.y])
+     const delta=mark.clone().sub(camera.position),far=delta.length()+.18,ray=new c.Ray(camera.position,delta.normalize()),hits=[]
+     scene.traverseVisible(o=>{if(o.isMesh&&!o.material?.transparent)o.raycast({ray,near:camera.near,far,params:{Mesh:{}}},hits)})
+     hits.sort((a,b)=>a.distance-b.distance)
+     let obj=hits[0]?.object
+     while(obj&&obj!==head)obj=obj.parent
+     ok(obj===head,'bath occlusion '+[name,site,w,hits[0]?.object.parent.name])
+    }
+   }
+   els.road.clientWidth=1280;els.road.clientHeight=720;frame()
+  }
+  checkNell(3)
   ok(els.copy.textContent.includes('goggles'),'Nell at the counter')
   key(i%2?'1':'2');reload();reach87('lane98')
+  checkNell(7)
   const prop=root98().getObjectByName(i%2?'First hour / goggles':'First hour / wages')
   ok(prop.visible&&root98().userData.keepsake===(i%2?1:2),'gate object after restore')
   for(const [w,h] of [[1440,810],[390,844]]){
@@ -3013,8 +3046,11 @@ function checkDirect98(){
   els.road.clientWidth=1280;els.road.clientHeight=720;frame()
   ok(els.copy.textContent.includes(i%2?'strap':'wage packet'),'lane testimony')
   key(i<2?'1':'2');reload();reach87('rosa98')
+  checkNell(3)
   ok(els.copy.textContent.includes(i<2?'pocket':'float'),'two accounts downstairs')
   key(i%2?'2':'1');reload();reach87('lane98')
+  checkNell(7)
+  ok((root98().getObjectByName('Nell Shaw / head').rotation.x>.15)===!!(i%2),'Nell responds to last choice')
   ok(c.serialize().marginLog.length===17&&prop.visible,'family hearing restored')
   ok(els.copy.textContent.includes(['write your bit','crossed out','the catch','two voices'][i]),'who stayed to speak')
   key('1');c.go87('case98');reach87('case98',false);key('p');key('arrowright')

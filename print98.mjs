@@ -19,6 +19,12 @@ export function views98(i){
  const width=[1.024,1.083,1.681,1.162,1.104,1.717,1.526,1.795][i]
  return {target,eye,width,height:[.886,.937,1.081,.993,.94,1.117,1.166,1.133][i]}
 }
+export function nellView98(site,stage){
+ if(!stage||site!==(stage%2?3:7))return null
+ const [x,,z]=anchors98(site),lane=site===7,y=origin98[1]+(lane?4.4:0)+1.441
+ const dx=lane?-1.035:-.456
+ return {eye:[x+dx+.052,y+.173,z+1.659],target:[x+dx,y,z],width:lane?1.283:1.609,height:1.025}
+}
 export function filingView98(page){
  const [x,,z]=anchors98(6),dx=page===1?.486:-.486
  const target=[x+dx,origin98[1]+1.416,z+.235]
@@ -1248,7 +1254,7 @@ export function print98(plates=[]){
   warmReturn.visible=side===2
   steam.position.y=.146+.024*sin(t*3.267)
   steam.rotation.z=.159*cos(t*1.11)
-  staff.update(t,{site,decision,side})
+  staff.update(t,{site,decision,side,nell:id(p.nell,4),reading:p.reading===true,stayed:p.stayed===true})
   water.position.y=-1.12+(wet?.269:.033)+.122*sin(.849*t)
   glassLight.opacity=wet?.493:weather===1?.304:.14
   flute.opacity=wet?.39:.274
@@ -1402,25 +1408,25 @@ function staff98(marks){
  const loop=(p,m,c,f,r,n=26,k=5)=>tube(p,m,c,path(n,f),r,n,k)
 
  function character(site,station,x,z){
-  const mender=site===0,porter=site===1,attendant=site===3,compositor=site===4
-  const name=mender?'June Ford':porter?'Omar Bell':attendant?'Rosa Ortiz':'Mae Clarke'
+  const mechanic=site===7,mender=site===0,porter=site===1,attendant=site===3,compositor=site===4
+  const name=mechanic?'Nell Shaw':mender?'June Ford':porter?'Omar Bell':attendant?'Rosa Ortiz':'Mae Clarke'
   const root=group(station,name,x,0,z)
   root.scale.setScalar(.001)
-  root.userData.role=mender?'Mender':porter?'Night porter':attendant?'Pool attendant':'Compositor'
+  root.userData.role=mechanic?'Engine apprentice':mender?'Mender':porter?'Night porter':attendant?'Pool attendant':'Compositor'
   const chest=group(root,name+' / chest',0,attendant?995:porter?1007:953)
   const head=group(chest,name+' / head',0,attendant?624:porter?636:619,attendant?17:28)
   const gaze=group(head,name+' / eyes',0,-1,0)
   const brows=group(head,name+' / brows',0,14)
   const arms=[]
-  const colour=attendant?0xb4744f:porter?0x673720:mender?0xc78864:0x693828
-  const shade=attendant?0x642e24:porter?0x321b17:mender?0x7e3e30:0x32171a
-  const flush=attendant?0xb55944:porter?0x914a37:mender?0xc66c4e:0x964235
-  const tint=attendant?0xe7a980:porter?0xa56645:mender?0xf0b48c:0xc47c5c
-  const hairBase=attendant?0x20161c:porter?0x19141b:mender?0x837878:0x2d2425
-  const streak=attendant?0x644032:porter?0x554844:mender?0xddd7c8:0xbfb3a6
-  const jacket=attendant?0x99443c:porter?0x14273d:mender?0x782b42:0x252d50
-  const edge=attendant?teal:porter?0xad772c:mender?0xca9243:0xb27438,coat=cloth
-  const eyeshade=attendant?0x556444:porter?0x45211d:mender?0x647661:0x4d2b1d
+  const colour=mechanic?0xb97150:attendant?0xb4744f:porter?0x673720:mender?0xc78864:0x693828
+  const shade=mechanic?0x613324:attendant?0x642e24:porter?0x321b17:mender?0x7e3e30:0x32171a
+  const flush=mechanic?0xb65446:attendant?0xb55944:porter?0x914a37:mender?0xc66c4e:0x964235
+  const tint=mechanic?0xe4a077:attendant?0xe7a980:porter?0xa56645:mender?0xf0b48c:0xc47c5c
+  const hairBase=mechanic?0x321923:attendant?0x20161c:porter?0x19141b:mender?0x837878:0x2d2425
+  const streak=mechanic?0x99432a:attendant?0x644032:porter?0x554844:mender?0xddd7c8:0xbfb3a6
+  const jacket=mechanic?0x16454b:attendant?0x99443c:porter?0x14273d:mender?0x782b42:0x252d50
+  const edge=mechanic?0xda8734:attendant?teal:porter?0xad772c:mender?0xca9243:0xb27438,coat=cloth
+  const eyeshade=mechanic?0x55604c:attendant?0x556444:porter?0x45211d:mender?0x647661:0x4d2b1d
   // Each section is height, half breadth, front, temple and rear depth.
   const sections=porter?[
    [-124,1,48,41,33],[-117,24,79,18,0],[-106,45,98,9,-26],[-91,62,95,1,-46],
@@ -1438,6 +1444,10 @@ function staff98(marks){
    [20,72,92,-4,-105],[45,71,88,-6,-106],[64,64,80,-8,-99],
    [87,56,66,-8,-88],[107,39,44,-8,-66],[117,20,21,-9,-41],[121,1,-9,-10,-11]
   ]
+  if(mechanic)for(const row of sections){
+   row[1]*=1+.058*peak(row[0],-32,19)-.096*peak(row[0],-94,19)
+   row[2]+=3.1*peak(row[0],-21,15)-2.4*peak(row[0],-80,12)
+  }
   if(compositor)for(const row of sections){
    row[1]*=1+.112*peak(row[0],-51,42)
    row[2]-=3.9*peak(row[0],-42,16)
@@ -1453,14 +1463,14 @@ function staff98(marks){
  }
 
   function face(x,y){
-   const w=abs(x),k=compositor?1.417:attendant?1.087:porter?1.428:1.133,u=x/profile(y,1)
+   const w=abs(x),k=mechanic?1.256:compositor?1.417:attendant?1.087:porter?1.428:1.133,u=x/profile(y,1)
    const bridge=x+.84*sin(.085*y),corner=attendant?24:19
    return mix(profile(y,3),profile(y,2),max(0,1-u*u)**.429)
     +11.41*peak(w,42,16)*peak(y,-22,17)
     -(attendant?4.46:porter?4.817:6.633)*peak(w,43,17)*peak(y,-51,19)
     -8.52*peak(w,30,16)*peak(y,1,10)+5.68*peak(w,25,21)*peak(y,13,8)
     +2.7*peak(w,27,14)*peak(y,-11,4.9)
-    -(attendant?.91:2.4)*peak(w,30,15)*peak(y,-16,3.3)
+    -(mechanic?.51:attendant?.91:2.4)*peak(w,30,15)*peak(y,-16,3.3)
     +(compositor?17.39:attendant?24.2:porter?16.48:21.2)*peak(bridge,0,10*k)*peak(y,-22,26)
     +18*peak(bridge,0,11.3*k)*peak(y,-35,11)
     +12*peak(abs(bridge),12.7*k,6*k)*peak(y,-37-.038*x,7.3)
@@ -1557,7 +1567,28 @@ function staff98(marks){
     profile(y,3)+(abs(profile(y,cos(a)<0?4:2)-profile(y,3))+puff)*cos(a)]
   }
   grid(head,hair,39,14,(u,v)=>[...scalp(u,v),hairBase,.81+.32*random()])
-  if(mender){
+  if(mechanic){
+   // Cropped left temple, the longer twists held clear of machinery.
+   for(let j=0;j<94;j++){
+    const u=j/94,side=sin(TAU*(u-.5)),rise=.61+.26*random()
+    const twist=dye(hairBase,streak,.55*random()**2)
+    tube(head,hair,twist,path(10,t=>{
+     const [x,y,z]=scalp(u-.046*t,t*rise)
+     return [x-11*t*t,y+6*t+2*sin(t*17),z+3*cos(t*16)]
+    }),side<0?4.4:6.6,13,5)
+   }
+   for(let j=0;j<31;j++){
+    const t=j/30
+    ellipsoid(head,hair,dye(hairBase,streak,.6*random()),-63+113*t,84+38*sin(t*PI)+13*random(),38-12*t,17,18,20,.21,10,7)
+   }
+   tube(head,hair,streak,[[-51,82,63],[-60,63,74],[-67,34,61],[-61,22,63]],3.1,14,5)
+   loop(head,steel,brass,t=>[78,1+11*sin(TAU*t),-1+9*cos(TAU*t)],2.22,19)
+   ellipsoid(head,rubber,0x16292b,74,-6,5,8,13,10)
+   for(let j=0;j<14;j++){
+    const x=-35+random()*69,y=-14-random()*14
+    ellipsoid(head,skin,shade,x,y,face(x,y)+.63,.64+random()*.42,.71,.46,0,5,3)
+   }
+  }else if(mender){
    // Grey hair drawn into a plait, tortoise readers and needle case.
    for(let j=0;j<44;j++){
     const u=j/44
@@ -1646,7 +1677,21 @@ function staff98(marks){
   form(chest,coat,jacket,[[-173,1,1],[-169,191,141],[-148,198,143],[-12,190,138],[53,175,134],[149,151,126],[194,158,118],[235,155,127],[303,171,151,9],[330,171,153,9],[388,167,135],[428,178,107],[460,158,94],[489,82,79,-9],[490,55,54,-8]],.023,37)
 
   let pendant
-  if(attendant){
+  if(mechanic){
+   form(chest,cloth,0x263137,[[397,127,132,4],[446,119,116],[495,90,86],[526,77,75]],.019)
+   form(chest,coat,jacket,[[413,159,128],[457,112,115],[491,101,102],[508,97,98]],.026)
+   for(const s of signs){
+    tube(chest,cloth,edge,[[s*68,464,95],[s*86,406,128],[s*76,359,158],[s*92,334,150]],9)
+    tube(chest,cloth,cream,[[s*32,274,158],[s*87,273,149],[s*132,274,107]],3.4)
+    ellipsoid(chest,steel,brass,s*69,254,163,6,6,4)
+   }
+   tube(chest,steel,silver,[[-14,-139,151],[-14,91,139],[-14,174,136],[-16,317,168],[-13,398,144],[-11,486,113]],3.3,27)
+   pendant=group(chest,name+' / zipper',-11,398,148)
+   loop(pendant,steel,brass,t=>[9*cos(TAU*t),-12+13*sin(TAU*t),3],2.77,18)
+   for(let i=0;i<3;i++)tube(chest,cloth,edge,[[47,310+i*11,168],[86,316+i*11,154],[110,320+i*11,137]],3.15)
+   tube(chest,steel,brass,[[-107,268,131],[-113,307,139],[-113,338,139]],4)
+   for(const y of [49,68])form(chest,cloth,edge,[[y,181,144],[y+9,181,144]],.014)
+  }else if(attendant){
    form(chest,cloth,0xf7e3be,[[-161,198,147],[-41,193,143],[47,183,143],[164,164,139],
     [255,174,154],[341,179,164,9],[388,170,139],[429,167,121],[481,83,89,-6]],.024,34)
    form(chest,cloth,teal,[[426,105,112,7],[477,92,97],[489,73,78]],.029)
@@ -1723,12 +1768,26 @@ function staff98(marks){
   }
 
 
-  const phase=mender?2.391:attendant?1.484:porter?3.178:.613
+  const phase=mechanic?4.019:mender?2.391:attendant?1.484:porter?3.178:.613
   function pose(t,p){
-   const listening=p.site===site
+   const upstairs=p.nell===2||p.nell===4
+   const alongside=p.nell===1||p.nell===3
+   if(mechanic){
+    root.visible=!!p.nell
+    if(!root.visible)return
+    const mark=marks[upstairs?7:3]
+    if(root.parent!==mark){
+     mark.add(root)
+     root.traverse(o=>{if(o.isMesh)o.userData.site=mark.userData.site})
+    }
+    root.position.set(upstairs?-1.332:-.861,0,upstairs?-.017:-.134)
+    root.rotation.y=upstairs?.131:.292
+   }
+   const listening=p.site===(mechanic&&!upstairs?3:site)
    const breath=sin(t*1.52+phase),sway=sin(t*1.11+phase)
    const holding=p.side===1&&mender||p.side===2&&attendant
-   const gesture=listening?.64+.36*sin(t*1.872+phase):holding?.364:.07
+   const withdrawn=mechanic&&(p.nell===4&&!p.stayed||p.nell===3&&!p.reading)
+   const gesture=withdrawn?.116+.073*sin(t*1.3):listening?.64+.36*sin(t*1.872+phase):holding?.364:.07
    const nod=sin(t*3.52+phase)*gesture
    const settled=p.decision>0
    const blink=peak((t+phase)%4.19,1.8,.078)+.83*peak((t*.81+phase)%8.6,4.6,.094)
@@ -1746,18 +1805,29 @@ function staff98(marks){
    head.rotation.z=.044*breath+(settled?.034:-.017)
    head.rotation.x=.01+.049*nod+.039*breath+(listening?.01:.315)
    head.rotation.y=.061*sway-(listening?(porter?.055:attendant?-.103:.087):compositor?-.241:.428)
+   if(mechanic){
+    const exchange=.5+.5*Math.tanh(3*sin(.903*t+phase))
+    head.rotation.y=listening?(upstairs?(withdrawn?.29:.035):.015+.695*exchange):.254+.06*sway
+    head.rotation.x+=withdrawn?.28:upstairs?.013:.054
+    chest.rotation.x+=withdrawn?.093:-.019
+    chest.rotation.y+=upstairs?.083:.24
+    head.rotation.z+=p.reading?-.073:.037
+   }else if(attendant&&alongside&&listening){
+    head.rotation.y=-.313+.337*Math.tanh(2.81*sin(.903*t+4.019))
+   }
    if(pendant)pendant.rotation.z=.097*sway+.113*gesture
    for(const {arm,elbow,wrist,s} of arms){
     const point=s<0
     const show=gesture*(point?(compositor?.748:attendant?.53:porter?.31:.6):holding?.52:.24)
     arm.rotation.set(-.26-.174*show,.042*sway,s*(.072+.012*breath))
-    elbow.rotation.set(-1.216-.64*show+.028*breath,0,-s*(.356+.13*show))
+    elbow.rotation.set((withdrawn?-.627:-1.216)-.64*show+.028*breath,0,-s*(.356+.13*show))
     wrist.rotation.set(.256+.15*nod,s*(.206+.285*show),s*.21*show)
    }
   }
   return {root,pose}
  }
  const actors=[0,1,3,4].map(i=>character(i,marks[i],-.063,-.214))
+ actors.push(character(7,marks[7],-1.332,-.017))
  for(const map of batches.values())for(const row of map.values())build(row)
  batches.clear()
  rgbCache.clear()

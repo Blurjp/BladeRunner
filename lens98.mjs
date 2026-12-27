@@ -1,4 +1,4 @@
-import {print98,views98,portraits98,proofView98,filingView98} from './print98.mjs'
+import {print98,views98,portraits98,proofView98,filingView98,nellView98} from './print98.mjs'
 import {sites98,outcomes98,target98} from './blue98.mjs'
 import {plates98} from './plates98.mjs'
 import {waterline97,views97,portraits97,wageView98} from './waterline98.mjs'
@@ -720,7 +720,7 @@ export function createLens98(surface,game){
   if(works98.root.visible){
    const dial=site98>=0&&s.contact.groove87?s.contact.position87:
     site98===7&&target98(bath98)>=0?target98(bath98):site98===5&&bath98.cycle>=0?bath98.cycle:bath98.slot>=0?bath98.slot:1
-   works98.update(t,{keepsake:s.story.keepsake98,filing:s.story.filing98,reply:s.story.reply98,custody:s.story.custody98,site:site98,dial,weather:sky,prior:outcomes97.indexOf(shift97.decision)+1,side:bath98.side||0,
+   works98.update(t,{nell:s.story.nell98,reading:s.story.reading98,stayed:s.story.stayed98,keepsake:s.story.keepsake98,filing:s.story.filing98,reply:s.story.reply98,custody:s.story.custody98,site:site98,dial,weather:sky,prior:outcomes97.indexOf(shift97.decision)+1,side:bath98.side||0,
     decision:outcomes98.indexOf(bath98.decision)+1,x:bus?.x??0,z:bus?.z??0,level:bus?.rillLevel??0,height:bus?.rillHeight??0,gate:bus?.rillGate??1})
   }
   sound97.root.visible=site97>=0||site96<0&&site98<0&&x>1094
@@ -792,7 +792,7 @@ export function createLens98(surface,game){
    wet:sky===0,site:busSite,sky,decision:outcomes87.indexOf(claim87.decision)+1,
    index:busSite===2?s.contact.position87:claim87.slot>=0?claim87.slot:1
   })
-  const progress=ride?.progress??0,shot85=site98===6&&s.contact.filing98>=0?filingView98(s.contact.filing98):site98>=0?(s.contact.proof98>=0?proofView98(s.contact.proof98):portraits98(site98)||views98(site98)):site97===3&&s.contact.wage98?wageView98(launch97):site97>=0?(portraits97(site97,launch97)||views97(site97,launch97)):site96>=0?(portraits96(site96)||views96(site96)):site95>=0?(portraits95(site95)||views95(site95)):site94>=0?(portraits94(site94,reed)||views94(site94,reed)):site93>=0?(portraits93(site93)||views93(site93)):site92>=0?(portraits92(site92,boat92)||views92(site92,boat92)):site91>=0?(portraits91(site91)||views91(site91)):site90>=0?(portraits90(site90,rail90)||views90(site90,rail90)):bathSite>=0?(portraits89[bathSite]||views89(bathSite)):mailSite>=0?views88(mailSite):busSite>=0?views87(busSite,bus?.progress??0):hospitalSite>=0?views86[hospitalSite]:address85&&shots85[address85]
+  const progress=ride?.progress??0,shot85=site98>=0&&nellView98(site98,s.story.nell98)?nellView98(site98,s.story.nell98):site98===6&&s.contact.filing98>=0?filingView98(s.contact.filing98):site98>=0?(s.contact.proof98>=0?proofView98(s.contact.proof98):portraits98(site98)||views98(site98)):site97===3&&s.contact.wage98?wageView98(launch97):site97>=0?(portraits97(site97,launch97)||views97(site97,launch97)):site96>=0?(portraits96(site96)||views96(site96)):site95>=0?(portraits95(site95)||views95(site95)):site94>=0?(portraits94(site94,reed)||views94(site94,reed)):site93>=0?(portraits93(site93)||views93(site93)):site92>=0?(portraits92(site92,boat92)||views92(site92,boat92)):site91>=0?(portraits91(site91)||views91(site91)):site90>=0?(portraits90(site90,rail90)||views90(site90,rail90)):bathSite>=0?(portraits89[bathSite]||views89(bathSite)):mailSite>=0?views88(mailSite):busSite>=0?views87(busSite,bus?.progress??0):hospitalSite>=0?views86[hospitalSite]:address85&&shots85[address85]
   cab119.root.visible=!!ride||Math.abs(x-188)<146
   if(cab119.root.visible){
    const stage85={

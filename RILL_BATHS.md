@@ -37,7 +37,7 @@ After the payroll entry, the guide points to Mae in the type loft. You can still
 
 ## The First Hour
 
-After the street filing, visit Rosa on the ground floor. Follow Nell to the lane gate using the service lift, then return to the counter. You can still visit Mae, inspect both notices and go back to the Kite between conversations. After the last choice, visit the gate and the bath entrance separately to hear both responses.
+After the street filing, visit Rosa on the ground floor. Follow Nell to the lane gate using the service lift, then return to the counter. You can still visit Mae, inspect both notices and go back to the Kite between conversations. After the last choice, visit the gate and the bath entrance separately to hear both responses. Nell appears beside Rosa and at the lane gate according to the conversation stage. Her location updates at story transitions. She does not walk between floors. Her posture reflects who read the statement and whether Eli stayed.
 
 ## Save compatibility
 

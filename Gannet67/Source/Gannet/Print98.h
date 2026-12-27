@@ -740,11 +740,11 @@ namespace Print98
 
         // Rosa keeps her original proportions and embroidered heron.
         // Pupils move separately from the orbital planes and eyelids.
-        static void Face(Workshop& W,bool Print)
+        static void Face(Workshop& W,bool Print,bool Apprentice=false)
         {
             const Tone Skin=Print?Mahogany:Honey,Shade=Print?Chestnut:Buff;
             const Group Lids=Print?GraceLid:ArthurLid,Eye=Print?MaeEyes:RosaEyes;
-            const double Width=Print?16.43:15.85;
+            const double Width=Apprentice?15.18:Print?16.43:15.85;
             W.Orb(Skin,{0.,1.42,13.28},{Width,19.17,21.47},FRotator(0.,0.,-6.));
             W.Orb(Skin,{0.,5.12,7.22},{Width-(Print?1.82:2.12),10.94,11.91},FRotator(0.,0.,-14.));
             W.Orb(Skin,{0.,8.3,3.57},{Print?6.61:5.73,4.63,4.11});
@@ -793,7 +793,15 @@ namespace Print98
             W.Orb(Ebony,{0.,11.24,5.83},{4.96,.51,.29});
             W.Orb(Ebony,{0.,-2.44,14.63},{Width+1.46,15.,20.27});
             W.Orb(Ebony,{0.,-1.53,19.41},{Width+1.66,18.1,10.74});
-            if(Print){
+            if(Apprentice){
+                for(int J=0;J<28;++J){
+                    const double A=.224399475*J;
+                    W.Orb(J%5?Chestnut:Cedar,{7.16*std::cos(A),1.4+6.63*std::sin(A),21.6+1.68*std::cos(A)},
+                        {4.7,4.3,6.11},FRotator(14.,0.,-17.));
+                }
+                W.Orb(Indigo,{8.03,2.2,10.91},{2.41,2.69,3.14});
+                W.Coin(W.Base,Brass,{8.08,3.4,10.91},1.86,.43);
+            }else if(Print){
                 W.Rod(Brass,{-1.24,12.31,13.4},{1.24,12.31,13.4},.46);
                 for(int K=0;K<2;++K)for(int J=0;J<19;++J){
                     const double A=.3306939635*(J+.45*K);
@@ -808,9 +816,9 @@ namespace Print98
             }
         }
 
-        static void Clothes(Workshop& W,bool Print)
+        static void Clothes(Workshop& W,bool Print,bool Apprentice=false)
         {
-            const Tone Cloth=Print?Navy:Rose,Skin=Print?Mahogany:Honey;
+            const Tone Cloth=Apprentice?Sea:Print?Navy:Rose,Skin=Print?Mahogany:Honey;
             const double Hip=Print?88.:85.,Shoulder=Print?137.:133.,Elbow=Print?110.:107.;
             for(double S:{-1.,1.}){
                 const double X=S*9.1,Y=S*(Print?3.71:-2.12);
@@ -831,6 +839,16 @@ namespace Print98
             W.Orb(Cloth,{0.,2.3,Shoulder-10.},{44.,29.7,36.});
             W.Orb(Cloth,{0.,2.53,Shoulder-.7},{46.,25.1,18.});
             W.Orb(Skin,{0.,3.53,Shoulder+8.3},{12.8,13.61,19.9});
+            if(Apprentice){
+                W.Orb(Sea,{0.,4.,136.},{24.,25.,16.});
+                W.Rod(Silver,{0.,14.,87.},{0.,18.,135.},.82);
+                W.Coin(W.Base,Brass,{0.,18.,132.},2.18,.7);
+                W.Box(Orange,{0.,0.,98.},{39.,29.,2.});
+                W.Box(Sea,{8.,17.2,119.},{14.,2.,8.});
+                W.Label(W.Base,{8.,18.4,119.},TEXT("SHAW"),2.48f,90.);
+                for(int I=0;I<3;++I)W.Box(Orange,{-9.,17.,126.+1.37*I},{7.,1.5,.82});
+                return;
+            }
             const Tone Bib=Print?Ochre:Cream,Edge=Print?Walnut:Jade;
             W.Orb(Bib,{0.,10.4,96.3},{42.,19.43,69.8});
             W.Box(Bib,{0.,15.3,107.4},{31.,7.3,46.2});
@@ -856,13 +874,13 @@ namespace Print98
             W.Label(W.Base,{7.9,20.92,118.},Print?TEXT("CLARKE"):TEXT("ORTIZ"),2.23f,90.);
         }
 
-        static void HandsAtWork(Workshop& W,bool Print)
+        static void HandsAtWork(Workshop& W,bool Print,bool Apprentice=false)
         {
             const Tone Skin=Print?Mahogany:Honey;
             for(double S:{-1.,1.}){
                 const double H=2.9*S;
-                W.Limb(Print?Navy:Rose,{22.9*S,0.,0.},{19.4*S,17.,H},12.1,12.7,11.);
-                W.Orb(Print?Ochre:Cream,{19.*S,16.7,H},{12.,9.7,12.5});
+                W.Limb(Apprentice?Sea:Print?Navy:Rose,{22.9*S,0.,0.},{19.4*S,17.,H},12.1,12.7,11.);
+                W.Orb(Apprentice?Orange:Print?Ochre:Cream,{19.*S,16.7,H},{12.,9.7,12.5});
                 W.Limb(Skin,{18.8*S,18.,H},{15.31*S,26.,H+1.48},8.31,6.58,4.19);
                 for(int J=0;J<4;++J){
                     const double X=15.66*S+1.78*(J-1.5);
@@ -988,6 +1006,28 @@ namespace Print98
             }
         }
 
+        USceneComponent *NellBody=nullptr,*NellHead=nullptr,*NellEyes=nullptr,*NellLids=nullptr,*NellArms=nullptr;
+        void ApprenticePose(double Time,int Stage,bool ReadAloud,bool Stayed,int Site,int Floor)
+        {
+            const bool Upper=Stage==2||Stage==4;
+            const int Stop=Upper?7:3;
+            const bool Active=Site==Stop;
+            const bool Visible=Stage>=1&&Stage<=4&&(Active||Floor==Floors[Stop]);
+            if(NellBody->IsVisible()!=Visible)NellBody->SetVisibility(Visible,true);
+            if(!Visible)return;
+            const bool Quiet=(Stage==4&&!Stayed)||(Stage==3&&!ReadAloud);
+            const double Breath=std::sin(Time*1.52+4.019),Shift=std::sin(Time*.91);
+            NellBody->SetRelativeLocationAndRotation(
+                {Xs[Stop]-(Upper?138.:61.),Upper?-1090.:-1104.,Upper?Rise:0.},
+                FRotator(0.,Upper?-7.:-15.,0.));
+            NellHead->SetRelativeRotation(FRotator(Breath*2.,Active?(Upper?-4.:-12.-18.*Shift):13.,
+                (Quiet?16.:1.)+2.1*Breath));
+            NellArms->SetRelativeRotation(FRotator(1.2*Breath,2.6*Shift,Quiet?14.:-9.+6.*Shift));
+            const bool Blink=std::fmod(Time+.74,4.12)<.124;
+            if(NellEyes->IsVisible()==Blink)NellEyes->SetVisibility(!Blink,true);
+            if(NellLids->IsVisible()!=Blink)NellLids->SetVisibility(Blink,true);
+        }
+
     public:
         bool Build(APawn* Owner)
         {
@@ -1013,18 +1053,32 @@ namespace Print98
             Quayside(W);Facade(W);Interior(W);Baths(W);Lift(W);Notice(W);
             for(int I=0;I<8;++I)if(I!=6)Counter(W,I);
             Lockers(W);Press(W);Viewer(W);LaneGate(W);People(W);
+            // A local batch table keeps the independent rig out of the shared 64-bit scene mask.
+            USceneComponent* Rig[GroupCount]{};
+            NellBody=Rig[Arthur]=NewFrame(Anchor,FVector::ZeroVector);
+            NellHead=Rig[ArthurHead]=NewFrame(NellBody,{0.,3.49,139.5});
+            NellEyes=Rig[RosaEyes]=NewFrame(NellHead,FVector::ZeroVector);
+            NellLids=Rig[ArthurLid]=NewFrame(NellHead,FVector::ZeroVector);
+            NellArms=Rig[ArthurHand]=NewFrame(NellBody,{0.,4.,107.});
+            TUniquePtr<Workshop> CastShop(new Workshop{Owner,Rig,{Cube,Column,Globe}});
+            CastShop->Base=Arthur;Clothes(*CastShop,false,true);
+            CastShop->Base=ArthurHead;Face(*CastShop,false,true);
+            CastShop->Base=ArthurHand;HandsAtWork(*CastShop,false,true);
+            NellBody->SetVisibility(false,true);
             for(auto* Node:Nodes)Node->SetVisibility(false,true);
             return true;
         }
 
         void Hide()
         {
+            if(NellBody&&NellBody->IsVisible())NellBody->SetVisibility(false,true);
             if(Shown)Show(0);
             Last=-1.;
         }
 
         void Update(double Time,int Site,int Dial,bool Wet,int Level,double Height,
-                    double Gate,int Decision,int Side,int Previous,int Custody=0,int Docket=0,int Letter=0,int Keepsake=0)
+                    double Gate,int Decision,int Side,int Previous,int Custody=0,int Docket=0,int Letter=0,int Keepsake=0,
+                    int NellStage=0,bool ReadAloud=false,bool Stayed=false)
         {
             if(!Nodes[Quay]||!std::isfinite(Time)||!std::isfinite(Height)||!std::isfinite(Gate)){
                 Hide();return;
@@ -1064,6 +1118,7 @@ namespace Print98
             MoveCar(Height,Gate,Mask);
             Performers(Time,Cut?1.:1.-std::exp(-Dt*4.83),Site,Floor,Side,Mask);
             Devices(Time,Dt,Cut?1.:1.-std::exp(-Dt*13.7),Site,Dial,Floor,Side,Mask);
+            ApprenticePose(Time,NellStage,ReadAloud,Stayed,Site,Floor);
             Show(Mask);
             Last=Time;
         }
