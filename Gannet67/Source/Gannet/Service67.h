@@ -51,13 +51,26 @@ namespace GannetService
         return Y>=-2430&&Y<=-2373&&(std::abs(X+10100)<=117||
                std::abs(X+9700)<=120||std::abs(X+9300)<=135);
     }
-    inline bool Walkable(double X,double Y,const Drive69::State& Car=Drive69::State{})
+    // Positive D points inwards from the south kerb. Plan in the same
+    // 22 cm visitor envelope as the Lift Works. The last row has two
+    // side aisles and space behind the counters, including Miles's mark.
+    inline bool CinemaFloor(double X,double Y)
+    {
+        const double U=std::abs(X+9700.),D=-2500.-Y;
+        if(D< -70||D>652||U>651)return false;
+        if(D> -22&&D<47&&U>113)return false;
+        if(D>348&&U>595)return false;
+        if(D>383&&D<537&&(U<162||std::abs(U-400)<162))return false;
+        if(std::abs(D-575)<46&&U<46)return false;
+        return true;
+    }
+    inline bool Walkable(double X,double Y,const Drive69::State& Car=Drive69::State{},bool Cinema=false)
     {
         const bool Arcade=X>=-454 && X<=454 && Y>=-3055 && Y<=559;
         const bool Steps=X>6400&&X<7800&&Y>=-80&&Y<=700;
         const bool Lobby=X>=-3125&&X<=-2875&&std::abs(Y+1250.)>=1180&&std::abs(Y+1250.)<=1815;
-        if(!Lobby&&!Steps&&!Arcade&&!LiftWorks(X,Y)&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
-        if(ScreeningCase(X,Y)||Drive69::Blocks(Car,X,Y,30))return false;
+        if(!Lobby&&!Steps&&!Arcade&&!LiftWorks(X,Y)&&!(Cinema&&CinemaFloor(X,Y))&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
+        if((!Cinema&&ScreeningCase(X,Y))||Drive69::Blocks(Car,X,Y,30))return false;
         if(X>6928&&X<7072&&Y>-200&&Y<-100)return false;
         if(X>-8079&&X<-7921&&Y>-2408&&Y<-2291)return false;
         if(!Steps&&(X<-510||X>510))return true;

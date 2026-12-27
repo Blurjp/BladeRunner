@@ -19,7 +19,7 @@ def surface(x, y, tri):
     return -100
 
 
-def check_street(triangles, rooms=None, works=False, depot=None):
+def check_street(triangles, rooms=None, works=False, depot=None, cinema=False):
     # Include all walkable floors, both shafts and lobby canopies. Also
     # preserve the three existing ground-floor entries at Gannet and Steps.
     zones = [
@@ -31,15 +31,20 @@ def check_street(triangles, rooms=None, works=False, depot=None):
     ]
     if works:
         zones.append(('West Pier Lift Works', -90,-76, -7,1.9, 6.24))
+    if cinema:
+        zones.append(('Low Tide Cinema',-104.,-90.,23.25,32.,6.24))
     edges = [[-999,999],[-999,999]]
     ground = []
     pavement = []
+    cinema_ground = []
     count = 0
     for tri in triangles:
         count += 1
         x,y,z = zip(*tri)
         left,right,near,far = min(x),max(x),min(y),max(y)
         if max(z) <= .01:
+            if cinema and right >= -98.25 and left <= -95.75 and max(z) >= -.16:
+                cinema_ground.append((left,right,near,far,tri))
             if works and right >= -84.25 and left <= -81.75 and max(z) >= -.16:
                 pavement.append((left,right,-far,-near,[(a,-b,c) for a,b,c in reversed(tri)]))
             if right >= -31.5 and left <= -28.5 and max(z) >= -.16:
@@ -82,7 +87,21 @@ def check_street(triangles, rooms=None, works=False, depot=None):
         check_lobbies(ground, rooms)
     if works:
         check_works(pavement, depot)
+    if cinema:
+        check_cinema_floor(cinema_ground)
     return count
+
+
+def check_cinema_floor(ground):
+    # South pavement ends at y=25. Tile seams rest on a 1 cm mortar bed.
+    for col in range(-10,11):
+        x = -97+col*.1
+        below = [(a,b,t) for l,r,a,b,t in ground if l-1e-5 <= x <= r+1e-5]
+        for n in range(73):
+            y = 25-n*.05
+            h = max((surface(x,y,t) for a,b,t in below if a-1e-5 <= y <= b+1e-5), default=-100)
+            assert -.012 < h < .035, ('cinema threshold',x,y,h)
+    print('Low Tide Cinema | 1,533 pavement samples and a clear 14 m bay')
 
 
 def check_works(pavement, depot):

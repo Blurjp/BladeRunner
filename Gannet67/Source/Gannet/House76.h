@@ -16,10 +16,10 @@ namespace House76
     #include "House76.inl"
     // The V75 native street hosts an outdoor screening beside the shutter.
     // Keep the story's indoor coordinates intact for the full cinema build.
-    inline Sunday73::Place Stop(int Site)
+    inline Sunday73::Place Stop(int Site,bool Cinema=false)
     {
         auto Visit=Places[Site];
-        if(Site<3){
+        if(Site<3&&!Cinema){
             Visit.Feet.Y=-2270.;
             static const TCHAR* const Labels[]={
                 TEXT("Low Tide   /   Miles on the intercom"),
@@ -30,11 +30,11 @@ namespace House76
         }
         return Visit;
     }
-    inline int Near(const Sunday73::Point& P,int Level,bool Riding,bool Driving)
+    inline int Near(const Sunday73::Point& P,int Level,bool Riding,bool Driving,bool Cinema=false)
     {
         if(Level||Riding||Driving)return -1;
         for(int I=0;I<4;I++){
-            const auto Q=Stop(I).Feet;
+            const auto Q=Stop(I,Cinema).Feet;
             if(std::hypot(P.X-Q.X,P.Y-Q.Y)<81.)return I;
         }
         return -1;
@@ -56,6 +56,12 @@ namespace House76
             if(Editing())return Wheel+1;
             return Current().Decision?Current().Decision:Current().Track;
         }
+        // Rows 5 and 6 are reserved for the optional trip across the street.
+        // Each position is a validated one-based reply, never user flags.
+        std::size_t SignatureIndex()const{return Log.size()>=4&&Log[3]=='1'?6:4;}
+        bool Credited()const{return Log.size()>SignatureIndex()&&Log[SignatureIndex()]=='1';}
+        bool HasTicket()const{return Log.size()>SignatureIndex()+2;}
+        bool Stayed()const{return HasTicket()&&Log[SignatureIndex()+2]=='1';}
         bool Choose(int Key)
         {
             if(!Ready()||Key<1||Key>Current().Count)return false;

@@ -26,11 +26,14 @@ from PIL import Image, ImageDraw, ImageFont
 base = Path(sys.argv[sys.argv.index('--') + 1]).resolve()
 open_towers = '--towers' in sys.argv
 open_works = '--works' in sys.argv
+open_cinema = '--cinema' in sys.argv
+if open_cinema and not open_works:
+    raise ValueError('Low Tide requires --steps --towers --works --cinema')
 if open_works and not open_towers:
     raise ValueError('Use --steps --towers with --works to preserve the earlier entrances')
 if open_towers and '--steps' not in sys.argv:
     raise ValueError('Use --steps with --towers to keep the repair shop accessible')
-out = base / 'Boulevard'
+out = (base / 'CinemaRoad' if open_cinema else base) / 'Boulevard'
 out.mkdir(parents=True, exist_ok=True)
 origin = [27, .155, 12.5]
 name = 'SM_Bell_Road'
@@ -135,6 +138,17 @@ def textures():
     img.save(out / materials[windows]['texture'])
 
     fonts = Path(os.getenv('BELL_FONTS', '/usr/share/fonts/truetype/dejavu'))
+    def face(family, size):
+        candidates = [fonts / ('DejaVu' + family + '.ttf')]
+        if os.name == 'nt':
+            alt = {'SansMono-Bold':'consolab.ttf','SansCondensed-Bold':'arialbd.ttf',
+                   'Serif-Bold':'timesbd.ttf','Sans-BoldOblique':'arialbi.ttf'}
+            candidates.append(Path(os.getenv('WINDIR', 'C:/Windows')) / 'Fonts' /
+                              alt.get(family, 'arialbd.ttf'))
+        for path in candidates:
+            if path.is_file():
+                return ImageFont.truetype(str(path), size)
+        raise FileNotFoundError('Set BELL_FONTS to a DejaVu font directory')
     book = Image.new('RGB', (2048, 3072), '#08131b')
     for i, (title, sub) in enumerate(shops):
         panel = Image.new('RGB', (512, 256), '#10252d' if i % 4 else '#271820')
@@ -143,11 +157,11 @@ def textures():
         d.rounded_rectangle((10, 10, 502, 245), radius=14, outline=c, width=3)
         d.line((32, 165, 480, 165), fill=c, width=2)
         family = ['SansCondensed-Bold', 'Sans-BoldOblique', 'Serif-Bold', 'Sans-Bold'][i % 4] if i < 40 else 'SansCondensed-Bold'
-        f = ImageFont.truetype(str(fonts / ('DejaVu' + family + '.ttf')), 88)
+        f = face(family, 88)
         strip = Image.new('RGB', (int(f.getlength(title)) + 18, 114), panel.getpixel((1, 1)))
         ImageDraw.Draw(strip).text((strip.width / 2, 56), title, font=f, fill=c, anchor='mm')
         panel.paste(strip.resize((451, 117), Image.Resampling.LANCZOS), (30, 29))
-        small = ImageFont.truetype(str(fonts / 'DejaVuSansMono-Bold.ttf'), 23)
+        small = face('SansMono-Bold', 23)
         d.text((256, 203), sub, font=small, fill='#ffe5bd', anchor='mm')
         for _ in range(1122):
             x, y = int(rand() * 502), int(rand() * 246)
@@ -164,10 +178,10 @@ def rgb(value):
 def quad(key, c, pts, uv=(0, 0, 1, 1)):
     # Consume the same seeded shop variations as V70, even on the
     # replaced lots. Narrow the neighbours around their fixed outer seams.
-    if fit_lot in (-30, -80):
+    if fit_lot in (-30, -80, -100):
         return
     if fit_lot is not None:
-        edge, scale = lot_adjustments[fit_lot]
+        edge, scale = (-85, .478) if fit_lot == 'cinema' else lot_adjustments[fit_lot]
         pts = [(edge+(x-edge)*scale, y, z) for x, y, z in pts]
     obj = parts.setdefault((section, key), ([], [], [], []))
     verts, indices, coords, colors = obj
@@ -775,6 +789,44 @@ def works_opening():
     tower(x, -5.39, 11.34, 13.26, 9.61, 26.7, 2, True)
 
 
+def cinema_opening():
+    """A former cable house tucked under the western train span."""
+    global section
+    section = 'Arcade'
+    x = -97.
+    for s in both:
+        # Keep the whole 14 m shell free, including the sign and valance.
+        u = x+s*7.086
+        box(masonry, '30383f', u, 29, 5.75, .16, 8.1, 11.7)
+        for k in range(3):
+            box(metal, brass if k == 1 else steel, u, 24.948-.048*k, 5.71,
+                .143-.029*k, .111, 11.38)
+            box(lamp, amber, u, 24.751, .52+k*1.508, .071, .026, 1.26)
+    box(masonry, '3d3331', x, 29.265, 8.887, 14.01, 8.33, 5.22)
+    for j in range(2):
+        z = 7.496 + j*2.55
+        for i in range(10):
+            u = x+(i-4.5)*1.36
+            box(metal, dark, u, 25.041, z, 1.32, .263, 2.189)
+            panel(windows, ('df9f64','657a85','899fa2','935f5c')[(i+j*2)%4],
+                  u, 24.89, z, 1.187, 1.91, 0, -1,
+                  (.03+.05*i,.18+j*.31,.079+.05*i,.279+j*.31))
+            for k in both:
+                box(metal, steel, u+k*.606, 24.828, z, .074, .164, 2.2)
+            for k in range(2 if i%3 else 9):
+                box(metal, iron, u, 24.816, z-.861+.211*k, 1.224, .145, .082)
+            if (i+3*j)%5 == 0:
+                box(lamp, amber, u, 24.798, z+.81, 1.14, .041, .06)
+        box(metal, brass, x, 24.936, z-1.146, 14.014, .792, .147)
+        box(lamp, ice if j else amber, x, 24.524, z-1.204, 13.96, .045, .036)
+    # A continuous screened stair and street-facing maintenance landing.
+    box(metal, dark, x, 24.629, 11.414, 14.227, 1.24, .201)
+    for i in range(32):
+        box(metal, steel, x+(i-15.5)*.446, 24.021, 11.974, .039, .047, 1.041)
+    box(metal, brass, x, 24.021, 12.499, 14.211, .069, .056)
+    tower(x, 30.22, 11.497, 13.383, 9.82, 35.041, 5, True)
+
+
 def assemble():
     global fit_lot
     textures()
@@ -792,6 +844,8 @@ def assemble():
         fit_lot = x if open_towers and x in (-40,-30,-20) else None
         if open_works and d == -1 and x in (-90,-80,-70):
             fit_lot = x
+        if open_cinema and d == 1 and x in (-100,-90):
+            fit_lot = -100 if x == -100 else 'cinema'
         shop(x,d,i)
         fit_lot = None
     if '--steps' in sys.argv:
@@ -801,6 +855,8 @@ def assemble():
     viaduct()
     if open_works:
         works_opening()
+    if open_cinema:
+        cinema_opening()
     for meta in materials.values():
         meta['colors_srgb'] = sorted(meta['colors_srgb'])
 
@@ -908,7 +964,7 @@ def check_geometry(extension):
                 for face in obj.data.polygons:
                     yield [points[i] for i in face.vertices]
         check = run_path(str(Path(__file__).with_name('road72_test.py')))['check_street']
-        check(world_triangles(), works=open_works)
+        check(world_triangles(), works=open_works, cinema=open_cinema)
     print(name, 'ROUND TRIP', extension, count, 'triangles', len(materials), 'slots', bounds(objects))
 
 
@@ -982,6 +1038,8 @@ report = {name: dict(dimensions_m=dims, bounds_m=bbox, triangles=triangles, mate
 if open_works:
     report[name]['works_ue_cm'] = [-8300, 0, 0]
     report[name]['fbx_sha256'] = hashlib.sha256(path.with_suffix('.fbx').read_bytes()).hexdigest()
+if open_cinema:
+    report[name]['cinema_ue_cm'] = [-9700,-2500,0]
 (out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
 
 if '--preview' in sys.argv:
@@ -990,7 +1048,7 @@ if '--preview' in sys.argv:
     render_preview({key: bpy.data.objects[title] for key, title in names.items()})
 
 
-if open_works:
+if open_works and not open_cinema:
     # One independent leaf, duplicated and driven by the proximity sensor
     # in Works75.h. A thin sheet keeps the view through the glass legible.
     scene = reset()

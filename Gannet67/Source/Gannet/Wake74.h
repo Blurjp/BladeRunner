@@ -45,14 +45,16 @@ namespace Wake74
         std::memcpy(&Value,&K,sizeof Value);
         return true;
     }
-    inline bool Read(const std::string& S,Record& Result,bool NellPresent,bool EarlierStreet=false)
+    inline bool Read(const std::string& S,Record& Result,bool NellPresent,bool EarlierStreet=false,bool CinemaOpen=false)
     {
-        if(S.size()>650||S.size()<16||S.compare(0,5,"EL74/")!=0)return false;
+        const bool InsideEdition=S.compare(0,5,"EL77/")==0;
+        if(S.size()>650||S.size()<16||(!InsideEdition&&S.compare(0,5,"EL74/")!=0))return false;
         const auto Last=S.size()-8;
         if(S[Last-1]!='/'||S.substr(Last)!=Footer(S.substr(0,Last)))return false;
         const auto Cut=S.find('/',5);
         if(Cut==std::string::npos||Cut>=Last)return false;
         Record R;
+        R.Lift.CinemaOpen=CinemaOpen;
         R.History=S.substr(5,Cut-5);
         if(!GannetService::Restore(R.History,int(R.History.size()),R.Index))return false;
         if(Cut+1==Last){Result=R;return true;}
@@ -90,9 +92,15 @@ namespace Wake74
         if(R.Driving){
             if(Floor||R.Feet.X!=0||R.Feet.Y!=0)return false;
         }else{
-            // Only legacy pedestrians can have stood under the new carts.
-            if(EarlierStreet&&Floor==0&&GannetService::ScreeningCase(R.Feet.X,R.Feet.Y))
-                R.Feet.Y=-2369.;
+            // A valid inside checkpoint can move to a machine without
+            // the cinema exports. Only relocate a point that the indoor
+            // collision map accepts. Keep choices and projection intact.
+            if(!CinemaOpen&&Floor==0){
+                if(InsideEdition&&R.Feet.Y< -2430.&&GannetService::CinemaFloor(R.Feet.X,R.Feet.Y))
+                    R.Feet={-9700.,-2270.};
+                else if((EarlierStreet||InsideEdition)&&GannetService::ScreeningCase(R.Feet.X,R.Feet.Y))
+                    R.Feet.Y=-2369.;
+            }
             if(!Lift72::Restore(R.Lift,Floor,R.Feet,R.Car))return false;
         }
         Result=R;
@@ -100,7 +108,7 @@ namespace Wake74
     }
     inline std::string Write(const Record& R)
     {
-        std::string S="EL74/"+R.History+"/";
+        std::string S=(R.Lift.CinemaOpen?"EL77/":"EL74/")+R.History+"/";
         if(R.Story.Started()){
             if(R.Lift.Riding||R.Trim<0||R.Trim>2)return {};
             const auto Car=Transit74::Encode(R.Car,R.Driving);
@@ -120,7 +128,7 @@ namespace Wake74
         }
         S+=Footer(S);
         Record Back;
-        if(!Read(S,Back,R.Lift.NellPresent)||Back.Index!=R.Index||Back.Story.Id!=R.Story.Id||Back.Story.Late.Log!=R.Story.Late.Log||
+        if(!Read(S,Back,R.Lift.NellPresent,false,R.Lift.CinemaOpen)||Back.Index!=R.Index||Back.Story.Id!=R.Story.Id||Back.Story.Late.Log!=R.Story.Late.Log||
            Back.Story.Register.Log!=R.Story.Register.Log||
            (R.Story.Register.Ready()&&Back.Story.Register.Id!=R.Story.Register.Id)||
            Back.Story.Film.Log!=R.Story.Film.Log||Back.Story.Film.Wheel!=R.Story.Film.Wheel||

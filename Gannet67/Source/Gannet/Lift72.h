@@ -24,6 +24,7 @@ namespace Lift72
         int Level=0,Riding=0;
         Cabin Cabs[2];
         bool NellPresent=true;
+        bool CinemaOpen=false;
     };
     inline bool IsFloor(int F){return F>=0&&F<=3;}
     inline const Cabin& Cab(const State& S,int Side){return S.Cabs[Side>0];}
@@ -173,7 +174,7 @@ namespace Lift72
         if(S.Riding||!IsFloor(S.Level)||!std::isfinite(P.X)||!std::isfinite(P.Y))return false;
         const double X=P.X+3000,Y=P.Y+1250;
         if(S.Level==0){
-            if(!Detail::Terminal(P))return GannetService::Walkable(P.X,P.Y,D);
+            if(!Detail::Terminal(P))return GannetService::Walkable(P.X,P.Y,D,S.CinemaOpen);
             return Open(S,Bank(P))&&std::abs(Y)<=CabRearLimit&&std::abs(X)<=(std::abs(Y)<1883?66:CabWidthLimit);
         }
         return std::abs(X)<=616&&std::abs(Y)<=CabRearLimit&&!Detail::Obstacles(S,[&](Detail::Wall W){
@@ -219,7 +220,7 @@ namespace Lift72
         if(!IsFloor(Level))return false;
         State Saved{};
         Saved.Level=Level;
-        Saved.NellPresent=S.NellPresent;
+        Saved.NellPresent=S.NellPresent;Saved.CinemaOpen=S.CinemaOpen;
         Cabin& C=Saved.Cabs[Bank(P)>0];
         C.Floor=C.Target=Level;
         C.Z=Floors[Level];
@@ -241,7 +242,7 @@ namespace Lift72
                 Path.push_back(P);
             }
             const bool EndCab=Terminal(Q);
-            const auto Main=GannetService::Guide68(P,EndCab?Axis(Bank(Q),1704):Q,D);
+            const auto Main=GannetService::Guide68(P,EndCab?Axis(Bank(Q),1704):Q,D,S.CinemaOpen);
             if(Main.empty())return {};
             Path.insert(Path.end(),Main.begin(),Main.end());
             if(EndCab){
@@ -311,7 +312,7 @@ namespace Lift72
     {
         R=Route{};
         State Arrival;
-        Arrival.NellPresent=S.NellPresent;
+        Arrival.NellPresent=S.NellPresent;Arrival.CinemaOpen=S.CinemaOpen;
         if(!Valid(S,Start,D)||!Restore(Arrival,Level,Goal,D))return false;
         int Floor=S.Riding?Cab(S,S.Riding).Target:S.Level;
         const int End=Bank(Goal);
