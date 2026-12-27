@@ -67,8 +67,9 @@ class TestBellRoad(unittest.TestCase):
         info = road.read_manifest(folder)
         slots = [SimpleNamespace(get_editor_property=lambda key, label=k: label.lower())
                  for k in reversed(info["materials"])]
-        box = SimpleNamespace(min=SimpleNamespace(x=-18482.448, y=-8864.912, z=-140),
-                              max=SimpleNamespace(x=18465.306, y=6039.068, z=17950.304))
+        lo, hi = info["bounds_m"]
+        box = SimpleNamespace(min=SimpleNamespace(x=lo[0]*100, y=-hi[1]*100, z=lo[2]*100),
+                              max=SimpleNamespace(x=hi[0]*100, y=-lo[1]*100, z=hi[2]*100))
         obj = SimpleNamespace(get_editor_property=lambda key: slots, get_name=lambda: road.MODEL,
                               get_bounding_box=lambda: box)
         self.assertEqual(adapter.match_slots(obj, info), list(reversed(info["materials"])))

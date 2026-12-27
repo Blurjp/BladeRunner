@@ -46,6 +46,7 @@ namespace GannetService
             const int Trip=Lines[Id].Trip;
             if(Trip>=0&&Trip<=2)Bay=Trip;
             if(Trip==11||Trip==12)Bay=Trip-10;
+            if(Trip>=20)Bay=1;
             Id=Pick(Id,int(Choices[I])-48);
         }
         return Bay;

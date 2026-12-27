@@ -2,7 +2,7 @@
  "FileVersion": 3,
  "EngineAssociation": "5.4",
  "Category": "Games",
- "Description": "The Ebb Line | One More Green",
+ "Description": "The Ebb Line | The Quiet Tenant",
  "Modules": [
   {"Name":"Gannet","Type":"Runtime","LoadingPhase":"Default"}
  ],

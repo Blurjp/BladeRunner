@@ -24,7 +24,7 @@ IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, Gannet, "Gannet");
 
 namespace
 {
-    FString CasePath() { return FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Night69.case")); }
+    FString CasePath() { return FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Tenant70.case")); }
     UStaticMesh* FindMesh(const TCHAR* Name)
     {
         const FString Ref=FString::Printf(TEXT("/Game/Ebb/Gannet67/%s.%s"),Name,Name);
@@ -69,11 +69,16 @@ AGannetVisitor::AGannetVisitor()
         W->SetCanEverAffectNavigation(false);
         Wheels.Add(W);
     }
-    for(auto* Part:{Road.Get(),Signals.Get(),Shop.Get(),Baker.Get(),Street.Get(),Driver.Get(),Car.Get()}){
+    Repair=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("EastSteps"));
+    Grace=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("GracePalmer"));
+    Anna=CreateDefaultSubobject<UStaticMeshComponent>(TEXT("AnnaPalmer"));
+    for(auto* Part:{Repair.Get(),Grace.Get(),Anna.Get(),Road.Get(),Signals.Get(),Shop.Get(),Baker.Get(),Street.Get(),Driver.Get(),Car.Get()}){
         Part->SetupAttachment(GetRootComponent());
         Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Part->SetCanEverAffectNavigation(false);
     }
+    Grace->SetRelativeLocationAndRotation(FVector(7120,513,0),FRotator(0,189,0));
+    Anna->SetRelativeLocationAndRotation(FVector(7315,502,0),FRotator(0,167,0));
     Driver->SetRelativeLocation(FVector(243,-2925,0));
     Car->SetRelativeLocation(FVector(130,-665,-14));
     Baker->SetRelativeLocation(FVector(254,430,0));
@@ -90,6 +95,19 @@ void AGannetVisitor::BeginPlay()
     Baker->SetStaticMesh(FindMesh(TEXT("SM_Inez_Ward")));
     Street->SetStaticMesh(FindMesh(TEXT("SM_Pearl_Crossing")));
     Driver->SetStaticMesh(FindMesh(TEXT("SM_June_Blake")));
+    auto East=[](const TCHAR* Name){
+        const FString Path=FString::Printf(TEXT("/Game/Ebb/Steps70/%s.%s"),Name,Name);
+        return LoadObject<UStaticMesh>(nullptr,*Path,nullptr,LOAD_NoWarn|LOAD_Quiet);
+    };
+    Repair->SetStaticMesh(East(TEXT("SM_East_Steps")));
+    Grace->SetStaticMesh(East(TEXT("SM_Grace_Palmer")));
+    Anna->SetStaticMesh(East(TEXT("SM_Anna_Palmer")));
+    for(const TCHAR* Speaker:{TEXT("Grace"),TEXT("Anna")}){
+        for(int I=1;I<=4;++I){
+            const auto Path=FString::Printf(TEXT("/Game/Ebb/Steps70/SC_%s%d.SC_%s%d"),Speaker,I,Speaker,I);
+            Voices.Add(LoadObject<USoundWave>(nullptr,*Path,nullptr,LOAD_NoWarn|LOAD_Quiet));
+        }
+    }
     Road->SetStaticMesh(FindMesh(TEXT("SM_Bell_Road")));
     Signals->SetStaticMesh(FindMesh(TEXT("SM_Bell_Signals")));
     for(const TCHAR* Trim:{TEXT("Cinder"),TEXT("Meridian"),TEXT("Patrol")}){
@@ -98,7 +116,8 @@ void AGannetVisitor::BeginPlay()
             if(auto* Asset=LoadObject<UStaticMesh>(nullptr,*Ref,nullptr,LOAD_NoWarn|LOAD_Quiet))Fleet.Add(Asset);
         }
     }
-    bReady=Shop->GetStaticMesh()&&Baker->GetStaticMesh()&&Driver->GetStaticMesh()&&
+    bReady=Repair->GetStaticMesh()&&Grace->GetStaticMesh()&&Anna->GetStaticMesh()&&
+        Shop->GetStaticMesh()&&Baker->GetStaticMesh()&&Driver->GetStaticMesh()&&
         Street->GetStaticMesh()&&Road->GetStaticMesh()&&Signals->GetStaticMesh()&&Fleet.Num()==15;
     Index=GannetService::Start;
     auto Light=[this](FVector Where,FLinearColor Colour,float Power,float Radius,bool Shadows)
@@ -137,6 +156,12 @@ void AGannetVisitor::BeginPlay()
     }
     Light(FVector(6920,-245,215),FLinearColor(.8f,.94f,.78f),1500,361,false);
     Light(FVector(-8090,-2228,208),FLinearColor(1,.51f,.17f),1600,350,false);
+    Light(FVector(7151,365,233),FLinearColor(1,.72f,.42f),1650,343,true);
+    Light(FVector(7354,393,224),FLinearColor(1,.73f,.49f),1480,336,true);
+    Light(FVector(7190,604,242),FLinearColor(.2f,.74f,.87f),1520,384,false);
+    Light(FVector(6890,387,178),FLinearColor(1,.76f,.44f),560,158,false);
+    Light(FVector(6641,399,187),FLinearColor(1,.58f,.33f),690,187,false);
+    Light(FVector(6755,115,226),FLinearColor(.38f,.81f,.75f),1720,355,false);
     if(bReady)SelectCar();
     ResumeCase();
     ChangeLight();
@@ -171,9 +196,11 @@ void AGannetVisitor::RestoreFooting()
 {
     bDriving=bFront=bToDoor=false;
     const auto& Line=GannetService::Lines[Index];
-    const int Last=GannetService::LastBay(History,History.Len());
+    const int Last=Line.Trip>=20?1:GannetService::LastBay(History,History.Len());
     GannetService::Berth(Hire,Last);
-    if(Line.Trip>=0){
+    if(Line.Trip>=20){
+        Feet=FVector(6740,-245,0);Heading=90;
+    }else if(Line.Trip>=0){
         Feet=FVector(Hire.X,Last==2?-2200:-255,0);Heading=Last==2?90:-90;
     }else{
         Feet=Line.bPearl?FVector(0,-2235,0):FVector(0,-255,0);Heading=Line.bPearl?-90:90;
@@ -206,8 +233,13 @@ void AGannetVisitor::Door()
 void AGannetVisitor::ResumeCase()
 {
     FString File;
-    const bool Legacy=!FPaths::FileExists(CasePath());
-    const FString Path=Legacy?FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Crossing68.case")):CasePath();
+    FString Path=CasePath(),Prefix=TEXT("EL70/");
+    if(!FPaths::FileExists(Path)){
+        Path=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Night69.case"));Prefix=TEXT("EL69/");
+        if(!FPaths::FileExists(Path)){
+            Path=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Crossing68.case"));Prefix=TEXT("EL68/");
+        }
+    }
     if(!FFileHelper::LoadFileToString(File,*Path)){
         if(FPaths::FileExists(Path)){
             bProtect=true;Hold=8;
@@ -216,7 +248,7 @@ void AGannetVisitor::ResumeCase()
         return;
     }
     int Recovered=0;
-    if(!File.RemoveFromStart(Legacy?TEXT("EL68/"):TEXT("EL69/")) || !GannetService::Restore(File,File.Len(),Recovered)){
+    if(!File.RemoveFromStart(Prefix) || !GannetService::Restore(File,File.Len(),Recovered)){
         bProtect=true;
         Message=TEXT("Unknown save. Progress will remain in memory until you start over.");
         Hold=8;
@@ -232,7 +264,7 @@ void AGannetVisitor::ResumeCase()
 void AGannetVisitor::WriteCase()
 {
     if(bProtect)return;
-    const FString Contents=FString(TEXT("EL69/"))+History;
+    const FString Contents=FString(TEXT("EL70/"))+History;
     if(!FFileHelper::SaveStringToFile(Contents,*CasePath(),FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM)){
         Message=TEXT("Could not write to Saved. Progress is in memory.");
         Hold=6;
@@ -243,7 +275,14 @@ void AGannetVisitor::Speak(bool Replay)
 {
     Tape->Stop();
     const auto& L=GannetService::Lines[Index];
-    if(!bOpen||!L.bPearl||L.Y!=-464)return;
+    if(!bOpen)return;
+    if(L.Voice>0){
+        auto* Clip=Voices.IsValidIndex(L.Voice-1)?Voices[L.Voice-1].Get():nullptr;
+        if(Clip){Tape->SetSound(Clip);Tape->Play();}
+        else{Message=TEXT("Voice missing. The complete transcript is on screen.");Hold=3;}
+        return;
+    }
+    if(!L.bPearl||L.Y!=-464)return;
     const FString Who(L.Speaker);
     USoundWave* Take=Who==TEXT("Perry / On board")?Coach.Get():
         Who==TEXT("Pupil channel")?Pupil.Get():nullptr;
@@ -282,7 +321,23 @@ void AGannetVisitor::Aim()
     }
     if(bOpen && Line.Count){
         // The local version receives off-site interviews over the shop line.
-        if(Line.Y==-2780 || Line.Y==-2790){
+        if(Line.Trip>=20){
+            if(Line.Trip==22){
+                At=FVector(6932,359,148);
+                Look=(FVector(6906,440,111)-At).Rotation();
+            }else if(Line.Trip==23){
+                At=FVector(6632,437,143);
+                Look=(FVector(6555,430,131)-At).Rotation();
+            }else{
+                const bool Daughter=Line.Trip==21;
+                const double Y=Daughter?502.:513., EyeLevel=Daughter?158.5:149.7;
+                At=FVector(Line.X+(Daughter?-28:22),Y-147,EyeLevel+2);
+                Look=(FVector(Line.X-35,Y,EyeLevel-10)-At).Rotation();
+            }
+            Eye->SetFieldOfView(Line.Trip==23?67:52);
+            Eye->SetWorldLocationAndRotation(At,Look);
+            return;
+        }else if(Line.Y==-2780 || Line.Y==-2790){
             At=Line.Y==-2780?FVector(-221,-2750,177):FVector(-207,-2843,178);
             Look=(FVector(-192,-2990,183)-At).Rotation();
         }else if(Line.Y==-2800){
@@ -391,7 +446,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     if(!bConfirm&&Press(EKeys::H)){bHide=!bHide;return;}
     if(bConfirm){
         if(Press(EKeys::Y)){
-            History=bNight?FString(GannetService::NightPreset):bSkip?FString(GannetService::PearlPreset):FString();
+            History=bSteps?FString(GannetService::StepsPreset):bNight?FString(GannetService::NightPreset):bSkip?FString(GannetService::PearlPreset):FString();
             Index=GannetService::Start;
             GannetService::Restore(History,History.Len(),Index);
             bConfirm=bOpen=bProtect=false;
@@ -400,8 +455,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         }else if(Press(EKeys::N)||Press(EKeys::R))bConfirm=false;
         return;
     }
-    if(Press(EKeys::R)||Press(EKeys::J)||Press(EKeys::K)){
-        Tape->Stop();Route.Reset();bSkip=Press(EKeys::J);bNight=Press(EKeys::K);bHide=false;bConfirm=true;return;
+    if(Press(EKeys::R)||Press(EKeys::J)||Press(EKeys::K)||Press(EKeys::L)){
+        Tape->Stop();Route.Reset();bSkip=Press(EKeys::J);bNight=Press(EKeys::K);bSteps=Press(EKeys::L);bHide=false;bConfirm=true;return;
     }
     if(!bOpen&&Press(EKeys::V)&&Hire.Target<0&&FMath::Abs(Hire.Speed)<1){
         Variant=(Variant+1)%3;
@@ -548,17 +603,17 @@ void AGannetOverlay::DrawHUD()
     };
     Panel(32,26,398,78);
     Put(50,38,TEXT("THE EBB LINE     /     RAIN MARKET"),Gold);
-    Put(50,66,GannetService::Lines[V->Index].Trip>=0?TEXT("One More Green"):GannetService::Lines[V->Index].bPearl?TEXT("Borrowed Sleeves"):TEXT("The Thirteenth Place"),Ink,1.33f);
+    Put(50,66,GannetService::Lines[V->Index].Trip>=20?TEXT("The Quiet Tenant"):GannetService::Lines[V->Index].Trip>=0?TEXT("One More Green"):GannetService::Lines[V->Index].bPearl?TEXT("Borrowed Sleeves"):TEXT("The Thirteenth Place"),Ink,1.33f);
     if(!V->bReady){
         Panel(32,137,760,102);
-        Put(48,154,TEXT("Missing assets. Run import_boulevard69.py in Unreal Editor."),Gold);
+        Put(48,154,TEXT("Missing assets. Run import_tenant70.py in Unreal Editor."),Gold);
         Put(48,190,TEXT("Check the mesh imports and start Play again."),Ink);
         return;
     }
     const auto& L=GannetService::Lines[V->Index];
     if(V->bConfirm){
         Panel(W/2-310,H/2-60,620,120);
-        Put(W/2-283,H/2-34,V->bNight?TEXT("Replace case with the night hire preset?"):V->bSkip?TEXT("Replace case with the Pearl preset?"):TEXT("Replace your case and begin again?"),Gold,1.2f);
+        Put(W/2-283,H/2-34,V->bSteps?TEXT("Replace case with the repair shop preset?"):V->bNight?TEXT("Replace case with the night hire preset?"):V->bSkip?TEXT("Replace case with the Pearl preset?"):TEXT("Replace your case and begin again?"),Gold,1.2f);
         Put(W/2-283,H/2+8,TEXT("Y    Confirm           N    Keep my case"),Ink);
     }else if(V->bOpen){
         const float X=W-665,Y=H-532;
@@ -568,7 +623,7 @@ void AGannetOverlay::DrawHUD()
         for(int32 I=0;I<L.Count;I++){
             Cursor=Flow(X+24,Cursor,588,FString::Printf(TEXT("%d    %s"),I+1,L.Replies[I].Label),Ice)+8;
         }
-        Put(X+24,Y+465,L.Count?(L.Y==-464?TEXT("TAB   Step away     /     M   Replay recording"):TEXT("TAB   Step away")):TEXT("TAB   Explore     /     R   New case"),Gold);
+        Put(X+24,Y+465,L.Count?(L.Y==-464||L.Voice?TEXT("TAB   Step away     /     M   Replay recording"):TEXT("TAB   Step away")):TEXT("TAB   Explore     /     R   New case"),Gold);
     }else{
         const auto& D=V->Hire;
         const GannetService::FStep68 P{V->Feet.X,V->Feet.Y};
@@ -591,7 +646,7 @@ void AGannetOverlay::DrawHUD()
         if(V->bDriving){
             Put(52,H-64,TEXT("WASD Drive   Space Brake   F Door   C View   G Assist   1 Gannet   2 East   3 Pier   T Recover"),Ice,.89f);
             Put(670,H-113,FString::Printf(TEXT("%.0f km/h"),FMath::Abs(D.Speed)*.036),Gold,1.15f);
-        }else Put(52,H-64,TEXT("G Guide   E Use   F Car   V Trim   Z Light   H HUD   B Test   R Reset   J Pearl   K Hire"),Ice,.89f);
+        }else Put(52,H-64,TEXT("G Guide   E Use   F Car   V Trim   Z Light   H HUD   B Test   R Reset   J Pearl   K Hire   L Shop"),Ice,.89f);
     }
     if(V->Hold>0)Put(51,117,V->Message,Ice);
 }

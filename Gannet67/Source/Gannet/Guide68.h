@@ -24,7 +24,7 @@ namespace GannetService
         if(!Walkable(P.X,P.Y,D)||!Walkable(Goal.X,Goal.Y,D))return {};
         if(Segment68(P,Goal,D))return {Goal};
         // 10 cm sample spacing near furniture, 40 cm along the open road.
-        constexpr int Width=595,Height=361;
+        constexpr int Width=595,Height=376;
         auto Point=[](int Id)->FStep68{
             const int U=Id%Width-297;
             return {U<-50?-500.+40*(U+50):U>50?500.+40*(U-50):10.*U,10.*(Id/Width)-3050};

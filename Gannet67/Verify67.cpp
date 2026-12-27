@@ -56,7 +56,7 @@ int main()
     assert(Floor(-665)==-14 && Floor(-2800)==0 && Floor(73)==0);
     for(int y=-2500;y<0;y++)assert(Walkable(-248,y)||y>-120||y<-2320);
     long long total=Walk(Start,"");
-    assert(total==TotalPaths && stations.size()==13);
+    assert(total==TotalPaths && stations.size()==17);
     int routes=0;
     stations.insert({0,-255});
     stations.insert({0,-2235});

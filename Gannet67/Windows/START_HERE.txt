@@ -1,0 +1,55 @@
+THE EBB LINE     /     THE QUIET TENANT                                      V70
+
+1   EXTRACT THE WHOLE ZIP
+    Use a fresh folder at E:\TheEbbLine\V70. You should see this file and
+    Gannet67 side by side. Keep old versions and saves in separate folders.
+    Do not launch from inside the ZIP. No administrator access is needed.
+
+2   PLAY THE FULL BROWSER CHAPTER
+    Double-click Start_Ebb_Line.cmd or open The_Ebb_Line_Quiet_Tenant_V70.html
+    directly in a WebGL 2 browser. No download, game engine or server is needed
+    once the package is extracted. If PowerShell is unavailable, use the HTML.
+    The launcher may stage a copy on E: if you start it from another local
+    folder. It never merges an installation with an existing folder.
+
+    N opens the journal. To move a V69 save, export JSON in that version
+    and import it here. Export before moving files or changing browsers.
+    B followed by 9 REPLACES current progress with the East Steps preset.
+    M turns on voices. U toggles Ultra. G follows the next lead.
+    WASD moves, drag to look, E interacts, number keys select a reply.
+    Walk in from the street. Listen to both women before you file.
+
+3   CHECK THE WINDOWS PC
+    Double-click Check_PC.cmd to verify the files and check E: free space,
+    NVIDIA GPU, driver, video memory and build tools. The hardware report
+    stays in %LOCALAPPDATA%\TheEbbLine\V70. This check does not run a
+    benchmark or install any software. A missing tool can mean a custom path.
+
+4   BUILD THE UNREAL ENGINE SLICE
+    Use Unreal Engine 5.4 and Visual Studio 2022 with Game development with
+    C++, compatible MSVC tools and the Windows SDK. Close other copies.
+    Double-click Open_UE54.cmd. For a custom engine location open Terminal
+    at the root of this package and run
+        .\Start_Ebb_Line.cmd Build "E:\Epic Games\UE_5.4"
+    If Windows policy blocks scripts, leave it unchanged and run
+        .\Gannet67\BuildEditor.bat "E:\Epic Games\UE_5.4"
+    The empty entry map is intentional. In the editor choose Tools >
+    Execute Python Script and select Gannet67\import_tenant70.py.
+    Wait for import and shader compilation. Check for 27 meshes, save all,
+    then press Play and click the viewport. L followed by Y replaces the
+    native save with the East Steps preset. G follows the lead.
+
+    This is a C++ project with source assets, not a prebuilt executable.
+    The street slice spans 210 m and three shops. Native character poses
+    are static. Use the browser for the larger district, animated faces,
+    aircraft and working elevators. The two versions save separately.
+
+5   MEASURE PERFORMANCE
+    After import and Save All, close the editor and run Gannet67\Run1440.bat.
+    Start on foot with the car parked at Gannet. Wait for shaders and press B
+    once for three 30-second passes. In Gannet67 run py -3 report67.py with
+    Python 3.10 or newer to see tick times. See Gannet67\README.md for details.
+
+    The build scripts do not change Windows policies or GPU settings. The
+    editor and browser may use their usual cache and profile directories.
+    This kit has been checked on Linux. Test the UE build and GPU on Windows.

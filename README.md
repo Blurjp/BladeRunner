@@ -2,6 +2,12 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V70 · The Quiet Tenant
+
+[**Quiet_Tenant.html**](play/Quiet_Tenant.html) opens a new investigation at East Steps Shoe Repair. Import a V69 case with **N** or export first before using **B → 9** for a preset. **M** enables voices and **G** follows the next lead. [Scene and assembly notes](QUIET_TENANT.md) cover the workshop, English performances and the separate Unreal project.
+
+The Windows kit contains a longer offline edition and a separate UE 5.4 C++ street slice with 27 meshes. Extract it to a fresh `E:\TheEbbLine\V70`. [Start here](Gannet67/Windows/START_HERE.txt) for the PC check and launcher. [Unreal setup](Gannet67/README.md) describes import and the three 1440p camera runs. The Git checkout omits the exported binaries. After building the assets and both HTML editions, use `python -B packageWindows70.py Studio70 Ebb_Line_Windows_V70.zip` on a build host with g++ and Python 3.10+.
+
 ## V69 · One More Green
 
 [**One_More_Green.html**](play/One_More_Green.html) follows a night hire from Gannet to East Steps and West Pier. Download the raw file to play. Import a saved case with **N** or export your existing progress before choosing **B → 8** for a preset. **F** boards, **G** follows the lead and **E** takes a call. Drive with **WASD**, brake with **Space**. [Studio and assembly notes](ONE_MORE_GREEN.md) cover the separate UE 5.4 project, three running cars, two interiors and Bell Road.

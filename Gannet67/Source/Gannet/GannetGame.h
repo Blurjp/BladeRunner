@@ -50,6 +50,11 @@ private:
     UPROPERTY() TArray<TObjectPtr<UStaticMeshComponent>> Wheels;
     UPROPERTY() TObjectPtr<UPointLightComponent> Beam;
     UPROPERTY() TObjectPtr<UPointLightComponent> BrakeLight;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Repair;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Grace;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Anna;
+    UPROPERTY() TArray<TObjectPtr<USoundWave>> Voices;
+    bool bSteps=false;
     Drive69::State Hire;
     bool bDriving=false,bFront=false,bToDoor=false,bNight=false;
     void SelectCar();

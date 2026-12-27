@@ -14,10 +14,10 @@ namespace GannetService
         int Count;
         FReply Replies[5];
         bool bPearl;
-        int Trip;
+        int Trip,Voice;
     };
     struct FWall { int L,R,A,B; };
-    #include "Menu69.inl"
+    #include "Menu70.inl"
 
     inline double Floor(double Y)
     {
@@ -29,11 +29,14 @@ namespace GannetService
     inline bool Walkable(double X,double Y,const Drive69::State& Car=Drive69::State{})
     {
         const bool Arcade=X>=-454 && X<=454 && Y>=-3055 && Y<=559;
-        if(!Arcade&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
+        const bool Steps=X>6400&&X<7800&&Y>=-80&&Y<=700;
+        if(!Steps&&!Arcade&&!(X>=-10380&&X<=10380&&Y>=-2430&&Y<=-70))return false;
         if(Drive69::Blocks(Car,X,Y,30))return false;
         if(X>6928&&X<7072&&Y>-200&&Y<-100)return false;
         if(X>-8079&&X<-7921&&Y>-2408&&Y<-2291)return false;
-        if(X<-510||X>510)return true;
+        if(!Steps&&(X<-510||X>510))return true;
+        if(Steps&&((X-7120)*(X-7120)+(Y-513)*(Y-513)<46*46||
+            (X-7315)*(X-7315)+(Y-502)*(Y-502)<46*46))return false;
         if((X-254)*(X-254)+(Y-430)*(Y-430)<48*48)return false;
         if((X-243)*(X-243)+(Y+2925)*(Y+2925)<46*46)return false;
         for(const auto& W:Walls)

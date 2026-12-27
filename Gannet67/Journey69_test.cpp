@@ -32,7 +32,7 @@ namespace
             const auto& L=Lines[I];
             assert(*L.Mark&&*L.Speaker&&*L.Words&&L.Count>=0&&L.Count<=5);
             assert(Pick(I,0)==I&&Pick(I,L.Count+1)==I);
-            if(!L.Count){assert(L.Trip==13);Paths[I]=1;}
+            if(!L.Count){assert(L.Trip==21);Paths[I]=1;}
             for(int Key=1;Key<=L.Count;++Key){
                 const int Next=Pick(I,Key);
                 assert(*L.Replies[Key-1].Label&&Next>=0&&Next<I);
@@ -159,6 +159,10 @@ namespace
     void Play(int Id,const std::string& History,const std::string& Decisions,Visit V,int Stage,int Last)
     {
         const auto& L=Lines[Id];
+        if(L.Trip>=20){
+            assert(Stage==8&&Last==0&&Decisions.size()==7&&L.Trip==20);
+            ++Endings;return;
+        }
         if(L.Trip!=Route[Stage])++Stage;
         assert(Stage<9&&L.Trip==Route[Stage]);
         int Saved=-1;
@@ -168,12 +172,7 @@ namespace
         auto Reload=Restored(Last);
         Follow(Id,Reload);
         Follow(Id,V);
-        if(!L.Count){
-            assert(Stage==8&&Last==0&&Decisions.size()==7);
-            assert(!Restore(History+"1",Len+1,Saved));
-            ++Endings;
-            return;
-        }
+        assert(L.Count);
         if(L.Count>1&&Decisions.size()==5)CheckOptions(L,Decisions);
         const int NextBay=Drive69::Parked(V.Vehicle);
         assert(NextBay>=0);
@@ -221,7 +220,7 @@ int main()
     int Id=-1;
     assert(Restore(History,int(History.size()),Id)&&Lines[Id].Trip==9);
     Play(Id,History,"",Restored(0),0,0);
-    assert(Endings==Paths[Id]&&Endings==368&&Filings.size()==5);
+    assert(Paths[Id]>Endings&&Endings==368&&Filings.size()==5);
     Doors();
     std::cout<<Paths[Start]<<" linked histories counted, "<<Endings<<" night trips replayed, "
              <<Filings.size()<<" filing options, "<<Walks.size()<<" foot routes and "

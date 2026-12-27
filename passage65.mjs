@@ -13,18 +13,19 @@ export function stepTransit(tr,dt){
  if(a.phase==='open'){tr.level=a.floor;tr.riding=0}
 }
 export const inCab=(h,side)=>h&&Math.abs(h.x-17)<=.97&&h.z*side>=18.92&&h.z*side<=21.01
-export function makeMaps65(road,rooms,quay){
+export function makeMaps65(road,rooms,quay,repair=null){
  const cache=new Map()
  return tr=>{
   const l=tr.level,key=l*4+2*here(tr,1)+Number(here(tr,-1))
   if(cache.has(key))return cache.get(key)
-  const boxes=l?[...rooms[l]]:[...road,...quay]
+  const boxes=l?[...rooms[l]]:[...road,...quay,...(repair||[])]
   boxes.contains65=l?(x,z)=>x>=10.84&&x<=23.16&&Math.abs(z)<=21.01&&(Math.abs(z)>=12.29||l===2&&Math.abs(x-17)<=1.5):
    (x,z)=>x>=-103.1&&x<=231&&Math.abs(z)<=23.74
   for(const side of [-1,1]){
    function bound(a,b,u,v){boxes.push([a,b,side>0?u:-v,side>0?v:-u])}
    if(!l){
-    for(const [a,b] of [[-106,-31.91],[31.91,144],[218,234]])bound(a,b,12.01,25)
+    const east=side>0&&repair?[[31.91,91],[105,144]]:[[31.91,144]]
+    for(const [a,b] of [[-106,-31.91],...east,[218,234]])bound(a,b,12.01,25)
     bound(144,218,23.95,25)
    }else{
     for(const [a,b] of (l===2?[[9,15.5],[18.5,25]]:[[9,25]]))bound(a,b,0,12.29)

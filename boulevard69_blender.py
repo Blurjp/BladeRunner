@@ -623,6 +623,27 @@ def viaduct():
                 box(metal,iron,x,12.5+d*12.472,z-3.921,1.338,1.362,5.948)
 
 
+def arcade_opening():
+    # Make contiguous space for the real 14 m repair shop on the lower
+    # three lots. The door line is X 66.25 to 68.55 relative to Gannet.
+    global section
+    section = 'Arcade'
+    for x, width in ((59.35, 8.70), (81.65, 6.70)):
+        box(masonry, '34434a', x, -4.59, 3.79, width, 8.58, 7.65)
+        for j in range(3):
+            p=x+(j-1)*width/3.2
+            box(metal, ink, p, -.242, 2.45, width*.28, .17, 4.86)
+            for n in range(19):
+                box(ceramic, '435464', p, -.133, .28+n*.176, width*.268, .088, .146)
+            box(lamp, mint, p, -.114, 4.26, width*.25, .08, .07)
+            sign(6 if j==1 else 45, p, -.05, 3.764, width*.24, .364, 0, 1)
+    box(masonry, '35414e', 70, -4.65, 8.74, 29.9, 9, 5.52)
+    for j in range(15):
+        box(lamp, ice if j%5 else amber, 56+2*j, -.08, 8, 1.66, .083, 1.21)
+    box(metal, steel, 70, -.1, 6.12, 29.88, .4, .253)
+    sign(40, 70, .18, 6.84, 5.68, 1.03, 0, 1)
+    tower(70,-6.8,11.31,17.4,9.66,38,1,True)
+
 def assemble():
     textures()
     for s in both:
@@ -634,7 +655,11 @@ def assemble():
         a, b = lots.index(loc), labels.index(slot)
         labels[a], labels[b] = labels[b], labels[a]
     for (x,d), i in zip(lots, labels):
+        if '--steps' in sys.argv and d==-1 and x in (60,70,80):
+            continue
         shop(x,d,i)
+    if '--steps' in sys.argv:
+        arcade_opening()
     viaduct()
     for meta in materials.values():
         meta['colors_srgb'] = sorted(meta['colors_srgb'])
@@ -796,7 +821,7 @@ check_geometry('fbx')
 check_geometry('glb')
 report = {name: dict(dimensions_m=dims, bounds_m=bbox, triangles=triangles, materials=materials,
                      three_origin_xyz=origin, floor_z_m=0, axis='Blender XYZ = game X, -Z, Y relative to origin',
-                     sources=dict(stats), stops={'East Steps':[70,-1.78,0], 'West Pier':[-80,-22.9,0]},
+                     sources=dict(stats), east_steps_open='--steps' in sys.argv, stops={'East Steps':[70,-1.78,0], 'West Pier':[-80,-22.9,0]},
                      versions=dict(blender=bpy.app.version_string))}
 (out / 'manifest.json').write_text(json.dumps(report, indent=2) + '\n')
 
