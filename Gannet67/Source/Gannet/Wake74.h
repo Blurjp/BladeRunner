@@ -71,15 +71,23 @@ namespace Wake74
         const auto Edit=New?S.find('.',Extra+1):std::string::npos;
         const bool Projecting=Edit<Mark;
         if(New&&Extra+1>=(Projecting?Edit:Mark))return false;
-        if(Projecting&&(Edit+2>=Mark||S[Edit+1]<'0'||S[Edit+1]>'2'))return false;
+        // A fourth dot requires a nonempty return slip and a finished film.
+        // Earlier saves unlock the opening without inferring any replies.
+        const auto Slip=Projecting?S.find('.',Edit+1):std::string::npos;
+        const bool Returned=Slip<Mark;
+        if(Returned&&Slip+1>=Mark)return false;
+        if(Projecting&&(Edit+2>=(Returned?Slip:Mark)||S[Edit+1]<'0'||S[Edit+1]>'2'))return false;
         const auto Path=S.substr(Cut+1,Dot-Cut-1),After=S.substr(Dot+1,(New?Extra:Mark)-Dot-1);
         if(Path.empty()||!Towels74::Replay(D,Path,S[Mark+1]-'0',R.Story))return false;
         if((!After.empty()&&!R.Story.Closed())||!Quiet74::Restore(D,After,R.Story.Late))return false;
         const auto RegisterLog=New?S.substr(Extra+1,(Projecting?Edit:Mark)-Extra-1):std::string{};
         if(!Register75::Restore(R.Story.Late,RegisterLog,R.Story.Register))return false;
-        const auto FilmLog=Projecting?S.substr(Edit+2,Mark-Edit-2):std::string{};
+        const auto FilmLog=Projecting?S.substr(Edit+2,(Returned?Slip:Mark)-Edit-2):std::string{};
         const int Wheel=Projecting?S[Edit+1]-'0':0;
         if(!House76::Restore(R.Story.Register,FilmLog,Wheel,R.Story.Film))return false;
+        const auto EchoLog=Returned?S.substr(Slip+1,Mark-Slip-1):std::string{};
+        if(Returned&&!R.Story.Film.Done())return false;
+        if(!Echo77::Restore(R.Story.Film,EchoLog,R.Story.Echo))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -119,6 +127,10 @@ namespace Wake74
                 if(!R.Story.Register.Done()||R.Story.Film.Wheel<0||R.Story.Film.Wheel>2)return {};
                 S+='.';S+=char('0'+R.Story.Film.Wheel);S+=R.Story.Film.Log;
             }
+            if(!R.Story.Echo.Log.empty()){
+                if(!R.Story.Film.Done()||!R.Story.Echo.Ready())return {};
+                S+="."+R.Story.Echo.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -132,7 +144,9 @@ namespace Wake74
            Back.Story.Register.Log!=R.Story.Register.Log||
            (R.Story.Register.Ready()&&Back.Story.Register.Id!=R.Story.Register.Id)||
            Back.Story.Film.Log!=R.Story.Film.Log||Back.Story.Film.Wheel!=R.Story.Film.Wheel||
-           (R.Story.Film.Ready()&&Back.Story.Film.Id!=R.Story.Film.Id))return {};
+           (R.Story.Film.Ready()&&Back.Story.Film.Id!=R.Story.Film.Id)||
+           Back.Story.Echo.Log!=R.Story.Echo.Log||
+           (R.Story.Echo.Ready()&&Back.Story.Echo.Id!=R.Story.Echo.Id))return {};
         return S;
     }
 }
