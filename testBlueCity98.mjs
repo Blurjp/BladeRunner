@@ -2889,6 +2889,10 @@ function checkDirect98(){
   c.go87(home);reach87(home,false)
   ok(els.copy.textContent.includes(i<2?'lining':'receipt'),'custody carries through reload')
   ok(c.serialize().marginLog.length===6,'all six side actions')
+  key('1');c.go87('proof98');reach87('proof98',false);frame()
+  const exhibit=root98().getObjectByName(i<2?'Released carbon':'Witness envelope')
+  ok(exhibit.visible&&root98().userData.custody===(i<2?1:2),'evidence restored')
+  ok(els.copy.textContent.includes(i<2?'clean sheet':'sealed envelope'),'matching proof table text')
   key('1')
  }
  const second=stage('#rill',saves)

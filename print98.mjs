@@ -917,6 +917,37 @@ export function print98(plates=[]){
   box(silver,0,.078,0,.216,.006,.011,metal)
   choice(2,j,x,1.018,.291)
  }
+ // The clip has a real pivot at the cross rail. Once loaded it stays still.
+ const clip98=group('Witness clip',0,1.79,.244,marks[2])
+ parent=clip98
+ ball(brass,0,0,0,.064,.064,.042,metal)
+ for(const s of B){
+  line(silver,.009,s*.012,0,0,s*.054,-.115,0)
+  box(brass,s*.047,-.145,0,.018,.069,.04,metal)
+ }
+ box(steel,0,-.174,0,.147,.042,.044,metal)
+ box(gold,0,-.186,.024,.149,.005,.003,metal)
+ const family98=group('Released carbon',0,1.448,.226,marks[2])
+ parent=family98
+ box(cream,0,0,0,.42,.302,.009,canvas)
+ for(const s of B)for(let j=0;j<5;j++)
+  box(ochre,.196*s,.12-.06*j,.006,.011,.014,.004,cotton)
+ const office98=group('Witness envelope',0,1.449,.226,marks[2])
+ parent=office98
+ box(0x9c602b,0,0,0,.43,.292,.014,canvas)
+ box(0xe6b772,0,0,.009,.418,.28,.007,canvas)
+ for(const s of B){
+  line(walnut,.006,.206*s,.132,.015,0,-.018,.017,canvas,true)
+  line(ochre,.005,.206*s,-.137,.016,.028*s,-.006,.016,canvas,true)
+ }
+ // Lift one corner away from the adhesive and split the red seal.
+ box(cream,.17,.097,.036,.08,.069,.005,canvas,-.49,.28,.06)
+ ball(0x95251c,0,-.021,.023,.079,.074,.019,enamel)
+ ball(0xbd3924,-.003,-.018,.033,.057,.054,.009,enamel)
+ line(ink,.005,-.016,.014,.04,.006,-.025,.04,metal)
+ line(ink,.004,.006,-.025,.04,-.003,-.056,.04,metal)
+ box(cream,-.139,-.095,.017,.098,.047,.004,canvas)
+ for(let i=0;i<4;i++)box(ink,-.173+.021*i,-.096,.021,.009,.029,.003,metal)
  const brayer=group('Proof carriage',0,1.721,.097,marks[2])
  parent=brayer
  drum(0,0,0,.426,.09,brass)
@@ -1134,6 +1165,12 @@ export function print98(plates=[]){
   pointer.position.x=(right-1)*.543
   glassBar.position.x=(mid-1)*.492
   brayer.position.set((left-1)*.496,1.736-.113*pulse,.132)
+  const custody=p.custody===1||p.custody===2?p.custody:0
+  family98.visible=custody===1
+  office98.visible=custody===2
+  clip98.visible=custody!==0
+  clip98.rotation.z=custody===1?.093*sin(t*6.08+.27*sin(t*1.4)):0
+  root.userData.custody=custody
   seal.visible=decision===1
   bill.visible=decision!==3&&decision!==4
   for(let j=0;j<5;j++){

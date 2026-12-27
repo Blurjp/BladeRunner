@@ -24,6 +24,7 @@ namespace Print98
 
     class Scene : private Causeway94::Scene
     {
+        static constexpr Group Clip=Wander,BlankPaper=Repairs,Envelope=Twin;
         static constexpr Group June=Hull,Omar=Leon,Rosa=Arthur,Mae=Grace;
         static constexpr Group Quay=Pier,Hall=Shed,Pool=Exchange,City=Channel,Gloss=Buoys;
         static constexpr Group Steam=Churn,Clock=RoofFan,Car=Hydro0,LandingLight=HydroPointer;
@@ -621,6 +622,26 @@ namespace Print98
                     W.Add(Group(PressChoice+J),Pigment,{0.,6.+7.*M,135.91},{87.-8.*M,3.,.64});
             }
             W.Offset=FVector::ZeroVector;
+            // Shallow display tray in front of the cylinders. Local clip
+            // coordinates keep the jaws swinging about the upper rivet.
+            W.Parts[Clip]->SetRelativeLocation({Xs[2],-1031.,138.});
+            W.Add(Clip,Brass,{0.,0.,0.},{5.,3.,5.});
+            W.Add(Clip,Lead,{0.,0.,-7.},{2.,2.,13.});
+            W.Add(Clip,Gold,{0.,0.,-14.},{16.,4.,4.});
+            W.Offset={Xs[2],-1035.,106.};
+            W.Add(BlankPaper,Cream,{0.,0.,0.},{58.,1.,38.});
+            W.Add(Envelope,Oak,{0.,0.,0.},{58.,2.,38.});
+            W.Add(Envelope,Tan,{0.,1.2,0.},{56.,1.,36.});
+            for(double Sign:{-1.,1.}){
+                W.Add(Envelope,Walnut,{14.*Sign,2.,8.},{33.,.6,.8},FRotator(Sign*34.,0.,0.));
+                for(int J=0;J<5;++J)
+                    W.Add(BlankPaper,Oak,{27.*Sign,1.,12.-6.*J},{1.5,.5,2.});
+            }
+            W.Add(Envelope,Cream,{22.,4.,13.},{10.,1.,9.},FRotator(0.,-22.,28.));
+            W.Add(Envelope,Claret,{0.,3.,-2.},{11.,3.,10.},FRotator::ZeroRotator,Ball);
+            W.Add(Envelope,Red,{0.,4.5,-2.},{8.,1.,7.},FRotator::ZeroRotator,Ball);
+            W.Add(Envelope,Ink,{0.,5.1,-2.},{.6,.3,9.},FRotator(27.,0.,0.));
+            W.Offset=FVector::ZeroVector;
             W.Coin(PressRoll,Lead,{0.,0.,0.},33.,143.,true);
             W.Coin(PressRoll,Ink,{0.,0.,0.},34.,116.,true);
             W.Add(PressRoll,Blue,{0.,-17.,0.},{107.,1.4,3.});
@@ -979,7 +1000,7 @@ namespace Print98
         }
 
         void Update(double Time,int Site,int Dial,bool Wet,int Level,double Height,
-                    double Gate,int Decision,int Side,int Previous)
+                    double Gate,int Decision,int Side,int Previous,int Custody=0)
         {
             if(!Nodes[Quay]||!std::isfinite(Time)||!std::isfinite(Height)||!std::isfinite(Gate)){
                 Hide();return;
@@ -999,6 +1020,10 @@ namespace Print98
                 const TCHAR* Status[]={TEXT("PENDING"),TEXT("SIGNED"),TEXT("BLANK"),TEXT("RECALLED"),TEXT("HAND DELIVERY")};
                 Receipt->SetText(FText::FromString(Status[Order]));
                 LastOrder=Order;
+            }
+            if((Custody==1||Custody==2)&&(Floor==0||Site==2)){
+                Mask|=Bit(Clip)|Bit(Custody==1?BlankPaper:Envelope);
+                Nodes[Clip]->SetRelativeRotation(FRotator(Custody==1?5.33*std::sin(Time*6.08+.27*std::sin(Time*1.4)):0.,0.,0.));
             }
             if(Order==1||Order==2)Mask|=Bit(Slip);
             if(Wet){

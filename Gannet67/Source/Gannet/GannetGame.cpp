@@ -1931,7 +1931,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                 else if(P98&&Site98==7&&P98->Target>=0&&!Proof98.ActiveAt(7))Dial98=P98->Target;
                 Tower->RillScene.Update(Elapsed,Site98,Dial98,!bMorning,Transit87.rillLevel,
                     Transit87.rillHeight,Transit87.rillGate,P98?P98->Decision:0,P98?P98->Side:0,
-                    CallSheet97.Ready()?CallSheet97.Current().Decision:0);
+                    CallSheet97.Ready()?CallSheet97.Current().Decision:0,
+                    Proof98.Done()&&Proof98.Margin.size()==6?(Proof98.Margin.back()=='S'?2:1):0);
             }else Tower->RillScene.Hide();
         }
         if(Tower->SoundBuilt){

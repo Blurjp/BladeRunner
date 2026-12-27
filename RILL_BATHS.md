@@ -2,6 +2,8 @@
 
 Rill Street is a short walk east of the sail loft. The baths and a night printer share a service lift. Two people are waiting for you, and the boatyard is about to close its books.
 
+After resolving the quay case, revisit the proof table. The exhibit and what Eli remembers depend on how you read the tracing, handled the recorder and entrusted the evidence. Your save preserves all three decisions.
+
 Extract the entire checkout. Open [Open_Rill_Baths.html](Open_Rill_Baths.html) to enter the dedicated rehearsal at the printing counter. [The Blue Hour](play/The_Blue_Hour.html) starts the campaign without the rehearsal suffix. Resume a V97 export to continue after The Wake-Up Call. Both entrances, both floors and the notice case are open for exploration regardless of case progress. Use G to switch between the first two leads before committing. Listen to Rosa and follow up in person if you offer to help.
 
 | Action | Browser | Unreal |

@@ -173,8 +173,12 @@ export function margin98(p,log=[],site=''){
  }else if(step===6){
   if(site===lead){
    note=pilot?(asked?'Omar slips the recorder into your hand, holding it by the cord. “Next time you need a witness, send a letter.”':'Omar offers you his good ear. “Tell me what you remember about the boat. Start wherever you can.”'):(asked?'June addresses you as Mr. Eli. She has never done that before.':'June closes the distance between your chairs. “You can read the first one. I remember it by heart.”')
-   note+=lent?' Someone has folded the tracing into the lining of your coat.':' The receipt has a second signature. It is still wet.'
-  }else if(site==='proof98')note=lent?'An empty clip swings over a clean sheet. The family took the evidence home.':'Your sealed envelope is under the glass. One corner has been lifted with steam.'
+   note+=lent?' Your fingers find the tear in your coat lining where you used to hide the tracing.':' The receipt has a second signature. It is still wet.'
+  }else if(site==='proof98'){
+   const trace=pilot?(folded?'a rectangle the size of the frame':'a cross where the boy’s ear would be'):(folded?'the last three letters of SENDER, backwards':'the first two digits of June’s pay number')
+   note=lent?'The clip swings over a clean sheet. In the dented wood below it you can feel '+trace+'.':'One corner of your sealed envelope has curled up. On the flap someone has pencilled '+trace+'.'
+   note+=asked?' On the tape, just before your question, '+subject+' takes a breath. You hear yourself talk over it.':' You remember the sound of the room after you switched off the tape. A spoon going round and round an empty cup.'
+  }
   else if(site===other)note=lent?'“I’ll keep it where the children can get at it. It belongs to them too.”':'“I want a receipt too. I’ve seen things go missing here.”'
  }
  const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.']

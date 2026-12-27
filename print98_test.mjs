@@ -204,3 +204,23 @@ test('Both physical prints fill the inspection cameras and stay visible across f
  }
  f.dispose()
 })
+
+test('Only the released sheet swings and resetting removes both exhibits',()=>{
+ const {f,r,step,get}=sample()
+ const place=(t,custody)=>step(t,{site:2,x:1175,z:-9.65,level:0,custody})
+ const clip=get('Witness clip'),paper=get('Released carbon'),packet=get('Witness envelope')
+ place(1,1)
+ assert.ok(clip.visible&&paper.visible&&!packet.visible)
+ const angle=clip.rotation.z
+ place(1.4,1)
+ assert.notEqual(clip.rotation.z,angle)
+ place(2,2)
+ assert.ok(clip.visible&&!paper.visible&&packet.visible)
+ assert.equal(clip.rotation.z,0)
+ for(const value of [undefined,3,'1',0]){
+  place(3,value)
+  assert.equal(r.userData.custody,0)
+  assert.ok(!clip.visible&&!paper.visible&&!packet.visible)
+ }
+ f.dispose()
+})
