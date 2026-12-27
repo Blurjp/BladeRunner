@@ -20027,12 +20027,32 @@ function visit98(p,site){
  const june=site==='june97'
  const first=(p.west===june?(p.kept?'“Right on time.” ':june?'“I thought you owed someone a crown.” ':'“I thought you had a date at the press.” '):p.kept?'“You were where you said you’d be.” ':'“I waited an hour.” ')
  const job=june?['June is teaching a girl the stop bar.','June is tracing a line of salt on the hem.','June is sewing the sixth loop on a safety line.'][p.side]:['Omar has put the crown away.','Omar wrings the towel out over the tide.','Omar dries Rosa’s pump handle with his cuff.'][p.side]
- return first+job+' '+reports98[outcomes98.indexOf(p.decision)]
+ const next=p.promise==='pilot'
+  ?june?'“Omar always takes the stairs to the pilot house. Gives him time to decide what he’ll say.” She slips a strip of carbon into your pocket. “Put that under the log.”'
+       :'“Before we go up, look at the back sheet under the lamp. There’s a child on the bridge who can’t possibly be there.” He shows you a ferry token, bitten flat on one side.'
+  :june?'“They gave me two keys for the night lockers. One was in my pay envelope.” She fits the teeth together. “Look under the lane gate before we leave.”'
+       :'“I used to mend those locks. Tell June that when a key sticks, you push the door in a little.” He tries it on the air. His hand shakes.'
+ return first+job+' '+reports98[outcomes98.indexOf(p.decision)]+' '+next
 }
 function trace98(p,site){
  const i=sites98.indexOf(site)
  if(!p?.open||i<0)return ''
  if(p.done&&(i===4||i===(p.west?1:0)))return p.promise==='locker'?'Meet June at the night lockers.':'Join Omar at the pilot house.'
+ if(p.done){
+  if(i===3)return [
+   p.privateRun?'Rosa has cut the name tapes from six collars. “They’ve got Mae’s name. They’ll have to ask her for the rest.”':'An envelope from the inspector is waiting under Rosa’s door. “I didn’t put my address on the boat form, Eli.”',
+   'Rosa has divided her coat between the two children on the tiles. One of them is awake. “If I give my number back, can my brother have another go?”',
+   'Rosa is on the hospital line. “I know the driver went home. I’m asking if you’ll let me bring the box on my bicycle.”',
+   'Rosa sends a message from the boat. You hear six voices count the pump strokes with you. At thirty, one starts again at one.'
+  ][outcomes98.indexOf(p.decision)]
+  if(i===5)return p.promise==='pilot'
+   ?'The child on the bridge has a boat token between his teeth. In the window behind him, the same boy sits inside the pilot house. Turn the negative over. Only one boy changes sides.'
+   :'The lamp warms two rectangles on the negative. They are the size of the name slots on the lockers. One is still tacky.'
+  if(i===7)return p.promise==='locker'
+   ?'Under the lane gate you find a brass shaving caught in a flake of wax. Someone made a key here. Pressed into the wax is the weave of June’s pay envelope.'
+   :'Under the gate is a half-circle of lead. It fits the bite in Omar’s token. Someone used it to weight the corner of a photograph.'
+  if(i===2)return p.recording?'Play the last second of the wax beside the press. The click between strokes is the shutter of a camera.':'The contact sheet ends six minutes before the boat left. On the shaved copy, that much time could hide a whole roll of film.'
+ }
  return [p.west===undefined?'':p.west?'A week’s wages in the dish.':'A red mark on the stop bar.',p.west===undefined?'':p.west?'One point is torn.':'The crown lies open.',p.slot<0?'':ink[p.slot],['Rosa watches the ferry.','Rosa keeps a place beside the pump.','A warm towel hangs on the rail.'][p.side],p.decision?reports98[outcomes98.indexOf(p.decision)]:p.privateRun?'The names are safe.':'',p.cycle<0?'':film[p.cycle],p.decision?verdict[outcomes98.indexOf(p.decision)]:'',p.cycle<0?'':taps98[2][target98(p)]+'   /   both edges match'][i]||ambient98[i]
 }
 
