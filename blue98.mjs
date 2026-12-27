@@ -137,17 +137,17 @@ export function trace98(p,site){
 // A voluntary investigation after the filing. All progress is reconstructed
 // from a path of actions. Looking or travelling never spends an action.
 export function margin98(p,log=[],site='',wet=false){
- if(!Array.isArray(log)||log.length>24)return null
+ if(!Array.isArray(log)||log.length>29)return null
  if(!p?.done)return log.length?null:{active:false}
  const pilot=p.promise==='pilot',lead=pilot?'omar97':'june97',other=pilot?'june97':'omar97'
  const first=pilot?'light98':'lane98',last=pilot?'lane98':'light98'
  const a=pilot?'negative':'wax',b=pilot?'token':'label'
  const subject=pilot?'Omar':'June'
  const step=log.length
- const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial'],['child','pay'],['read','listen'],['chair','outside'],['wind'],['tell','blind'],['arrival','departure'],['post','pocket'],['hands','mittens'],['carry'],['breakfast','practice']]
+ const routes=[[pilot?'fare':'keys'],[a,b],[log[1]===a?b:a],['turn','hold'],['press','wait'],['lend','seal'],['own','borrow'],['share','private'],['runoff','raking','askKit'],['spare','name'],['correct','leave'],['carbon','initials'],['invite','quiet'],['hearing','trial'],['child','pay'],['read','listen'],['chair','outside'],['wind'],['tell','blind'],['arrival','departure'],['post','pocket'],['hands','mittens'],['carry'],['breakfast','practice'],['receipt'],['paid','gift'],['repair','sample'],['initial','blank'],['link','local']]
  if(log.some((key,i)=>!routes[i].includes(key))||Object.keys(log).length!==step)return null
  const folded=log[3]==='turn',asked=log[4]==='press',lent=log[5]==='lend'
- const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','rosa98','lane98','rosa98','lane98',pilot?'omar98':'june98','clock97',pilot?'june98':'omar98',pilot?'omar98':'june98',pilot?'omar98':'june98',pilot?'june98':'omar98','lane98'][step]
+ const target=[lead,first,log[1]===a?last:first,'proof98',lead,other,lead,other,'kit97','elsie97','wire97','mae98','rosa98','case98','rosa98','lane98','rosa98','lane98',pilot?'omar98':'june98','clock97',pilot?'june98':'omar98',pilot?'omar98':'june98',pilot?'omar98':'june98',pilot?'june98':'omar98','lane98','grace95','ward95','june96','omar96','grace95'][step]
  const actions=[]
  const action=(key,caption)=>actions.push([key,caption])
  let note=''
@@ -352,6 +352,44 @@ export function margin98(p,log=[],site='',wet=false){
    note+=log[19]==='arrival'?' The inbound bell goes. Nobody gets up.':' The first boat leaves without anyone at the gate checking the time.'
   }
  }
- const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Mae has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Eleven Minutes   /   Check the clock at the lane gate.','Take the luggage stub to '+(pilot?'Omar at Rill Baths.':'June at the night press.'),'Check the shift clock on the west quay.','Bring the result to '+(pilot?'June at the night press.':'Omar at Rill Baths.'),'Revisit '+(pilot?'Omar at the baths.':'June at the press.'),'Stay with '+subject+' for the answer.','Take the cup to '+(pilot?'June at the press.':'Omar at the baths.'),'Visit the lane gate upstairs before the next shift.']
- return {active:true,target,note,actions,done:step===24,hint:clues[step],step}
+ if(step===24&&site==='lane98')action('receipt','Lift the saucer. Read the folded receipt')
+ if(step>=25){
+  const meal=log[23]==='breakfast',signed=log[20]==='post',paid=log[25]==='paid',fixed=log[26]==='repair',named=log[27]==='initial',linked=log[28]==='link'
+  if(site==='lane98')note=(meal?'Three cups are drying on the rail.':'A small towel hangs over the rim of the blue cup.')+' The receipt reads FIRST LIGHT • ONE PLACE • 365 MORNINGS. Each date is punched twice.'
+  if(site==='grace95'){
+   if(step===25){
+    note=(meal?'Grace brings you the heel of a loaf on a chipped plate.':'Grace counts out six rolls for Nell’s early class.')+' “You paid for one breakfast, Eli. Somebody paid for the next year.” She puts a piano key on the receipt. “It used to move when a room upstairs wanted a tray. Twice meant come in and sit with me.”'
+    action('paid','“Show me the wage book. Who had to make those visits?”')
+    action('gift','“Keep the names. Show me what you took upstairs.”')
+   }else if(step<29)note=paid?'A column marked COMPANY has been scraped thin. “Ten minutes a day. I never paid for those.”':'Two spoons, an orange cut into eight pieces. “Half the time we ate on the stairs.”'
+   else{
+    note=linked?(fixed?'The key goes down twice. Grace catches herself reaching for the tray.':'The copy ticks twice against its new stop. Grace waits for the second knock to fade.'):'A woman at the counter presses the loose key twice. Grace pulls up a chair beside her.'
+    note+=paid?' The clock above the till rolls forward ten paid minutes.':' Grace divides an orange and puts half in your hand.'
+    note+=named?(linked?' On the rota, June’s initials have been rubbed out and written back in her own hand.':' June has crossed her name off the rota. She is still here, eating.'):(linked?' Two volunteers arrive at once. Neither wants to be the one who leaves.':' “I used to dread that sound,” Grace says. “I missed it every morning.”')
+   }
+  }
+  if(site==='ward95'&&step>=26){
+   if(step===26){
+    note=(paid?'Leon opens his wage book at the Sundays. “Someone’s written my hours in June’s column.”':'Leon sets two spoons on the piano lid. “She always brought the short one back clean.”')+' Under the ivory is a thumbprint in soft wax. “I can free the original, but the wax has to come off. Or I can cut a harder key. You’ll feel it through the wall.”'
+    action('repair','Let him scrape off the wax and free the old key')
+    action('sample','Keep the print. Fit the louder replacement')
+   }else note=fixed?'A curl of wax sticks to Leon’s cuff. He tries to smooth it back into a thumbprint.':'Leon has tucked the original into a felt sleeve. “You can hear the new one downstairs.”'
+  }
+  if(site==='june96'&&step>=27){
+   if(step===27){
+    note=(fixed?'June feels for the hollow where her thumb used to fit.':'The new key taps against June’s scissors. She puts a towel under both.')+' “I was sixteen. They put my name down for a year because I came once.” '+(signed?'She has your signed correction folded into a cuff.':'She leaves your envelope sealed.')+' “This time I can give you Thursdays. Just Thursdays.”'
+    action('initial','Let June initial the Thursday square herself')
+    action('blank','Keep the rota blank. She can decide each morning')
+   }else note=named?'June unpicks a stitch shaped like a J. “I’ll need the first Thursday off.”':'“If I’m late, don’t send anyone up.” June lays a second spoon by her machine.'
+  }
+  if(site==='omar96'&&step>=28){
+   if(step===28){
+    note=(named?'Omar studies the single initial. “Who covers the other six days?”':'Omar runs a finger down the blank week. “How will I know if anyone’s coming?”')+' He rests his palm against the bed rail. '+(fixed?'A faint tremor reaches his wrist.':'The latch rattles in the next flat.')+' “I was the one who paid. The first time I rang twice, it was for me.”'
+    action('link','Connect the bedside switch. Only call people on duty')
+    action('local','Leave the key at First Light. Anyone there can ask for company')
+   }else note=linked?'“I can reach it lying down.” He rests his hand there without pressing.':'Omar sets an alarm for the first lift. “Save me the chair by the door.”'
+  }
+ }
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Mae has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Eleven Minutes   /   Check the clock at the lane gate.','Take the luggage stub to '+(pilot?'Omar at Rill Baths.':'June at the night press.'),'Check the shift clock on the west quay.','Bring the result to '+(pilot?'June at the night press.':'Omar at Rill Baths.'),'Revisit '+(pilot?'Omar at the baths.':'June at the press.'),'Stay with '+subject+' for the answer.','Take the cup to '+(pilot?'June at the press.':'Omar at the baths.'),'Check the saucer at the upstairs lane gate.','Take the receipt to Grace at First Light.','Find Leon in the piano shop next door.','Bring the key to June on floor 1 of Meridian Court.','Visit Omar upstairs in Flat 2B.','Return to Grace at First Light before opening.']
+ return {active:true,target,note,actions,done:step===29,hint:clues[step],step}
 }

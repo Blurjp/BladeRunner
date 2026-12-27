@@ -3141,7 +3141,26 @@ function checkDirect98(){
  key('l','arrowleft','8')
  midway(b=>b.rillRising()&&b.rillInside()&&b.y>1,91)
  reach87('lane98',false)
- ok(bus87().rillLevel===1&&c.serialize().marginLog.length===24,'return to pool keeps story')
+ ok(bus87().rillLevel===1&&c.serialize().marginLog.length===25,'return to pool keeps story')
+ ok(els.copy.textContent.includes('365 MORNINGS'),'receipt remains at pool')
+ key('1');reload();reach87('grace95')
+ const receiptSave=JSON.stringify(c.serialize())
+ for(let route=0;route<4;++route){
+  if(route){c.resume(c.restore(JSON.parse(receiptSave)));c.stats();reach87('grace95')}
+  const paid=route<2,repair=route%2===0,initial=route===0||route===3,link=route<2
+  ok(els.copy.textContent.includes('piano key'),'Grace shows the receipt')
+  key(paid?'1':'2');reload();reach87('ward95')
+  ok(els.copy.textContent.includes(paid?'wage book':'two spoons'),'Leon remembers what was asked')
+  key(repair?'1':'2');reload();reach87('june96')
+  ok(bus87().towerLevel===1&&els.copy.textContent.includes(repair?'hollow':'scissors'),'June inspects key')
+  key(initial?'1':'2');reload();reach87('omar96')
+  ok(bus87().towerLevel===2&&els.copy.textContent.includes(initial?'single initial':'blank week'),'Omar sees rota')
+  key(link?'1':'2');reload();reach87('grace95')
+  ok(c.serialize().marginLog.length===29&&els.copy.textContent.includes(link?'twice':'loose key'),'choice at First Light')
+  key('1');c.go87('lane98');reach87('lane98',false)
+  ok(root98().getObjectByName('The other handle').visible&&els.copy.textContent.includes('365 MORNINGS'),'pool prop persists')
+  key('1')
+ }
  const second=stage('#rill',saves)
  ok(second.ctl.case98().done&&second.ctl.case98().decision==='hand','resume separate Rill slot')
  console.log(checks,'Rill checks')

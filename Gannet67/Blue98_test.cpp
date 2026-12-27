@@ -118,6 +118,10 @@ namespace
         assert(Run.Margin==Input.Story.Rill.Margin);
         const auto* Stage=Margin98::Read(Run);
         assert(Stage&&Stage->Hint&&Stage->At(Stage->Target));
+        if(Run.Margin.size()==25){
+            static std::set<std::string> Tested;
+            if(!Tested.insert(Run.Margin.substr(20,1)+Run.Margin.substr(23)).second)return;
+        }
         auto Bad=Run;
         assert(!Margin98::Choose(Bad,-1,1)&&!Margin98::Choose(Bad,Stage->Target,3));
         assert(Bad.Margin==Run.Margin);
@@ -146,9 +150,10 @@ namespace
             assert(!Margin98::Read(Fake.Story.Rill));
         }
         if(!MarginEnds&&Run.Margin.size()>=15&&Run.Margin.size()<=17)SharedRide98(R);
-        if(Run.Margin.size()==24){
+        if(Run.Margin.size()==24)++MarginEnds;
+        if(Run.Margin.size()==29){
             assert(!Count&&Stage->At(Stage->Target)->Note&&Margin98::Inspect(Run,86)->Note);
-            ++MarginEnds;
+            assert(Margin98::Inspect(Run,91)->Note&&!Margin98::Choose(Bad,91,1));
         }else assert(Count>0&&Stage->At(Stage->Target)->Options[0].Code);
     }
 

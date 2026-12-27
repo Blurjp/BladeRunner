@@ -430,7 +430,7 @@ namespace
         const auto& BathCase=Story.Towel;
         if(Story.Rill.Ready()&&!Story.Rill.Done())return RillBase98+Story.Rill.NextSite();
         if(const auto* Trail=Margin98::Read(Story.Rill)){
-            if(Story.Rill.Margin.size()<24||Trail->Target!=Here)return Trail->Target;
+            if(Story.Rill.Margin.size()<29||Trail->Target!=Here)return Trail->Target;
         }
         if(Here==RillBase98+4&&Story.Rill.Done())
             return SoundBase97+(Story.Rill.Current().Promise==2?1:0);
@@ -1958,7 +1958,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
                     Proof98.Done()&&Proof98.Margin.size()>=14?FMath::Min(4,int(Proof98.Margin.size())-13):0,
                     Proof98.Margin.size()>=16&&Proof98.Margin[15]=='R',
                     Proof98.Margin.size()>=17&&Proof98.Margin[16]=='C',Transit87.escortPose98(),
-                    Proof98.Margin.size()==24?(Proof98.Margin[23]=='B'?1:2):0);
+                    Proof98.Margin.size()>=24?(Proof98.Margin[23]=='B'?1:2):0);
             }else Tower->RillScene.Hide();
         }
         if(Tower->SoundBuilt){
@@ -2649,6 +2649,14 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             }
             if(bHide)return;
             if(!Local){
+                if(Proof98.Done()&&Proof98.Margin.size()>=25){
+                    const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
+                    if(Pick&&Margin98::Choose(Proof98,CourtBase96+Site,Pick)){
+                        Tower->Reading96=-1;bOpen=false;
+                        if(const auto* Trail=Margin98::Read(Proof98)){Message=Trail->Hint;Hold=4.;}
+                        BusScene();WriteCase();Aim();return;
+                    }
+                }
                 if(Press(EKeys::G))Guide87(RouteLead89(Errand,CourtBase96+Site,Transit87.x));
                 return;
             }
@@ -2681,6 +2689,14 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             }
             if(bHide)return;
             if(!Local){
+                if(Proof98.Done()&&Proof98.Margin.size()>=25){
+                    const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
+                    if(Pick&&Margin98::Choose(Proof98,LaneBase95+Site,Pick)){
+                        Tower->Reading95=-1;bOpen=false;
+                        if(const auto* Trail=Margin98::Read(Proof98)){Message=Trail->Hint;Hold=4.;}
+                        BusScene();WriteCase();Aim();return;
+                    }
+                }
                 if(Press(EKeys::G))Guide87(RouteLead89(Errand,LaneBase95+Site,Transit87.x));
                 return;
             }
@@ -4324,7 +4340,7 @@ void AGannetOverlay::DrawHUD()
                 TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
             if(Clue&&Clue->Options[0].Code){
-                Put(A+25,B+322,Proof98.Margin.size()>=21?TEXT("THE OTHER HANDLE"):Proof98.Margin.size()>=17?TEXT("ELEVEN MINUTES"):Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
+                Put(A+25,B+322,Proof98.Margin.size()>=24?TEXT("THE QUIET KEY"):Proof98.Margin.size()>=21?TEXT("THE OTHER HANDLE"):Proof98.Margin.size()>=17?TEXT("ELEVEN MINUTES"):Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
                 for(int J=0;J<2;++J)if(Clue->Options[J].Code){
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
@@ -4417,7 +4433,7 @@ void AGannetOverlay::DrawHUD()
             }else Put(A+25,B+547,TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
             if(Clue&&Clue->Options[0].Code){
-                Put(A+25,B+322,Proof98.Margin.size()>=21?TEXT("THE OTHER HANDLE"):Proof98.Margin.size()>=17?TEXT("ELEVEN MINUTES"):Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
+                Put(A+25,B+322,Proof98.Margin.size()>=24?TEXT("THE QUIET KEY"):Proof98.Margin.size()>=21?TEXT("THE OTHER HANDLE"):Proof98.Margin.size()>=17?TEXT("ELEVEN MINUTES"):Proof98.Margin.size()>=14?TEXT("THE FIRST HOUR"):Proof98.Margin.size()>=11?TEXT("ELEVEN SUNDAYS"):Proof98.Margin.size()>=8?TEXT("A SEAT KEPT WARM"):TEXT("IN THE MARGIN"),Gold,.90f);
                 for(int J=0;J<2;++J)if(Clue->Options[J].Code){
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
@@ -4460,7 +4476,8 @@ void AGannetOverlay::DrawHUD()
         Panel(A,B,698,603);
         Put(A+25,B+19,Morning96.Done()?Page96->Label:TEXT("MERIDIAN COURT    /    THE MORNING ANSWER"),Gold);
         Put(A+25,B+57,Local?Local->Actor:Answer96::Stop(Site).Name,Ice,1.12f);
-        float Cursor=Flow(A+25,B+99,637,Local?Local->Text:CallSheet97.ReturnVisit(Site)?CallSheet97.ReturnVisit(Site):Page96?Page96->Trace[Site]:Ambient[Site],Ink)+15;
+        const auto* Key98=Margin98::Inspect(Proof98,CourtBase96+Site);
+        float Cursor=Flow(A+25,B+99,637,Local?Local->Text:Key98&&Key98->Note?Key98->Note:CallSheet97.ReturnVisit(Site)?CallSheet97.ReturnVisit(Site):Page96?Page96->Trace[Site]:Ambient[Site],Ink)+15;
         if(Local&&Page96){
             for(int K=0;K<Local->Count;++K){
                 const auto* Caption=Page96->Choices[Local->Offset+K].Text;
@@ -4486,6 +4503,13 @@ void AGannetOverlay::DrawHUD()
                 Put(A+25,B+547,TEXT("Arrows   Turn      E   Confirm      Tab   Leave"),Ice);
             }else Put(A+25,B+547,TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
+            if(Key98&&Key98->Options[0].Code){
+                Put(A+25,B+316,TEXT("THE QUIET KEY"),Gold,.9f);
+                for(int J=0;J<2;++J)if(Key98->Options[J].Code){
+                    Put(A+25,B+350+54*J,J?TEXT("2"):TEXT("1"),Gold);
+                    Flow(A+58,B+350+54*J,599,Key98->Options[J].Label,Ice);
+                }
+            }
             Put(A+25,B+477,Morning96.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);
             Put(A+25,B+509,RouteName88(RouteLead89(Errand,CourtBase96+Site,Transit87.x)),Ice);
         }
@@ -4519,7 +4543,8 @@ void AGannetOverlay::DrawHUD()
         Panel(A,B,698,603);
         Put(A+25,B+19,Dawn95.Done()?Page95->Label:TEXT("FIRST LIGHT    /    HARBOUR WALK"),Gold);
         Put(A+25,B+57,Local?Local->Actor:Place95::Stop(Site).Name,Ice,1.12f);
-        float Cursor=Flow(A+25,B+99,637,Local?Local->Text:Morning96.ReturnVisit(Site)?Morning96.ReturnVisit(Site):Page95?Page95->Trace[Site]:Ambient[Site],Ink)+15;
+        const auto* Key98=Margin98::Inspect(Proof98,LaneBase95+Site);
+        float Cursor=Flow(A+25,B+99,637,Local?Local->Text:Key98&&Key98->Note?Key98->Note:Morning96.ReturnVisit(Site)?Morning96.ReturnVisit(Site):Page95?Page95->Trace[Site]:Ambient[Site],Ink)+15;
         if(Local&&Page95){
             for(int K=0;K<Local->Count;++K){
                 const auto* Caption=Page95->Choices[Local->Offset+K].Text;
@@ -4544,6 +4569,13 @@ void AGannetOverlay::DrawHUD()
                 Put(A+25,B+547,TEXT("Arrows   Turn      E   Confirm      Tab   Leave"),Ice);
             }else Put(A+25,B+547,TEXT("Number   Reply      Tab   Leave"),Ice);
         }else{
+            if(Key98&&Key98->Options[0].Code){
+                Put(A+25,B+316,TEXT("THE QUIET KEY"),Gold,.9f);
+                for(int J=0;J<2;++J)if(Key98->Options[J].Code){
+                    Put(A+25,B+350+54*J,J?TEXT("2"):TEXT("1"),Gold);
+                    Flow(A+58,B+350+54*J,599,Key98->Options[J].Label,Ice);
+                }
+            }
             Put(A+25,B+477,Dawn95.Done()?TEXT("REVISIT"):TEXT("NEXT STOP"),Gold);
             Put(A+25,B+509,RouteName88(RouteLead89(Errand,LaneBase95+Site,Transit87.x)),Ice);
         }

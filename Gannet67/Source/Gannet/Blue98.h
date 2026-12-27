@@ -139,7 +139,7 @@ namespace Margin98
         return It==Bucket.end()?nullptr:It->second;
     }
     inline const State* Read(const Blue98::Run& Run,bool Wet=false){
-        if(!Run.Done()||Run.Margin.size()>24||Run.Margin.find_first_of("#~@!%")!=std::string::npos)return nullptr;
+        if(!Run.Done()||Run.Margin.size()>29||Run.Margin.find_first_of("#~@!%^")!=std::string::npos)return nullptr;
         const int Promise=Run.Current().Promise;
         const auto* Base=Find(Promise,Run.Margin.substr(0,8));
         if(!Base||Run.Margin.size()<8)return Base;
@@ -149,13 +149,19 @@ namespace Margin98
         if(!Mill||Run.Margin.size()<14)return Mill;
         const auto* Hour=Find(0,"!"+Run.Margin.substr(11,6));
         if(!Hour||Run.Margin.size()<18)return Hour;
-        return Find(Promise,"%"+Run.Margin.substr(6,2)+Run.Margin.substr(17));
+        const auto* Memory=Find(Promise,"%"+Run.Margin.substr(6,2)+Run.Margin.substr(17,7));
+        if(!Memory||Run.Margin.size()<25)return Memory;
+        return Find(0,"^"+Run.Margin.substr(20,1)+Run.Margin.substr(23));
     }
     inline const Panel* Inspect(const Blue98::Run& Run,int Site,bool Wet=false){
         const auto* StateNow=Read(Run,Wet);
         if(!StateNow)return nullptr;
         if(const auto* Row=StateNow->At(Site))return Row;
         if(Run.Margin.size()<8)return nullptr;
+        if(Run.Margin.size()>=25){
+            const auto* Memory=Find(Run.Current().Promise,"%"+Run.Margin.substr(6,2)+Run.Margin.substr(17,7));
+            if(const auto* Row=Memory->At(Site))return Row;
+        }
         if(Run.Margin.size()>=18){
             const auto* Hour=Find(0,"!"+Run.Margin.substr(11,6));
             if(const auto* Row=Hour->At(Site))return Row;

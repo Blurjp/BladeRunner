@@ -101,7 +101,7 @@ test('In the Margin allows either search order and preserves privacy and custody
             assert.equal(margin98(p,visit).target,other)
             for(const plan of ['practice','breakfast']){
              const result=[...visit,plan],meal=margin98(p,result,'lane98')
-             assert.ok(meal.done&&meal.target==='lane98'&&!meal.actions.length)
+             assert.ok(!meal.done&&meal.target==='lane98'&&meal.actions[0][0]==='receipt')
              assert.ok(meal.note.includes(dial==='arrival'?'inbound bell':'first boat'))
              assert.ok(meal.note.includes(plan==='breakfast'?(question==='hands'?'loaf':'butter'):(question==='hands'?'seven':'towel')))
              assert.equal(margin98(p,[...result,plan]),null)
@@ -118,4 +118,35 @@ test('In the Margin allows either search order and preserves privacy and custody
    }
  }
  assert.equal(count,98304)
+})
+
+test('The Quiet Key keeps both household decisions and every service choice',()=>{
+ const p={promise:'locker',done:true}
+ let count=0
+ for(const signed of ['post','pocket'])for(const meal of ['breakfast','practice']){
+  const start=['keys','wax','label','turn','wait','lend','own','share','runoff','spare','correct','carbon','invite','trial','child','read','chair','wind','blind','arrival',signed,'hands','carry',meal,'receipt']
+  assert.equal(margin98(p,start).target,'grace95')
+  assert.ok(margin98(p,start,'grace95').note.includes(meal==='breakfast'?'loaf':'rolls'))
+  assert.equal(margin98(p,[...start,'sample']),null)
+  for(const ask of ['paid','gift'])for(const tool of ['repair','sample'])for(const rota of ['initial','blank'])for(const line of ['link','local']){
+   const path=[...start,ask,tool,rota,line]
+   for(const [i,site] of ['grace95','ward95','june96','omar96','grace95'].entries()){
+    const row=margin98(p,JSON.parse(JSON.stringify(path.slice(0,25+i))),site)
+    assert.equal(row.target,site)
+    assert.equal(row.actions.length,i===4?0:2)
+    if(i<4)assert.ok(row.actions.some(([key])=>key===path[25+i]))
+    if(i===2)assert.ok(row.note.includes(signed==='post'?'signed correction':'sealed'))
+   }
+   const last=margin98(p,path,'grace95')
+   assert.ok(last.done&&last.note.includes(ask==='paid'?'paid minutes':'orange'))
+   assert.ok(last.note.includes(line==='local'?'loose key':tool==='repair'?'goes down':'ticks'))
+   assert.ok(margin98(p,path,'june96').note.includes(rota==='initial'?'Thursday':'spoon'))
+   assert.ok(margin98(p,path,'ward95').note.includes(tool==='repair'?'wax':'felt'))
+   assert.ok(margin98(p,path,'omar96').note.includes(line==='link'?'reach':'chair'))
+   assert.equal(margin98(p,path,'lane98').actions.length,0)
+   assert.equal(margin98(p,[...path,'receipt']),null)
+   count++
+  }
+ }
+ assert.equal(count,64)
 })
