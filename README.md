@@ -2,6 +2,12 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## The House Light · Story edition
+
+[Play the standalone episode](play/House_Light_Story.html) · [Controls and case transfer](HOUSE_LIGHT_STORY.md)
+
+Save the linked HTML and open it locally. Bring a completed V75 browser case or choose a sample ruling. This branch adds a standalone illustrated case with an interactive projector. The full 3D city remains at V75.
+
 ## V75 · The Third Weight
 
 [Play and test guide](THIRD_WEIGHT.md) · [OpenCode handoff](OPENCODE_START.md) · [Unreal project](Gannet67/README.md) · [Browser game](play/Third_Weight.html)

@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10191a">
+<title>The Ebb Line | The House Light · Story edition</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1519;--ink:#f6ebd3;--paper:#e7dab4;--teal:#76d7cd;--gold:#eeb96c;--rule:1px solid #95b6ab42}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:var(--ink);font:16px/1.53 system-ui,sans-serif;background:radial-gradient(ellipse 80% 70% at 25% 30%,#21404580,transparent),var(--bg)}
+main{max-width:1360px;margin:auto;padding:clamp(14px,3.2vw,50px)}
+p{margin:.55rem 0 1rem}
+small,.mono,summary,.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+header,.band,.sub,.settings,.line{display:flex;gap:.75rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:var(--rule);padding-bottom:16px}
+header strong{display:inline-block;letter-spacing:.22em;font:600 13px/1.3 ui-monospace,monospace;color:var(--gold);margin-right:1.1rem}
+h1,h2{font:normal clamp(36px,4.8vw,67px)/1 Georgia,serif;margin:22px 0 13px;letter-spacing:-.035em}
+h2{font-size:clamp(27px,2.7vw,41px);line-height:1.04;margin:14px 0 18px}
+button,select,.file{background:#101d20;border:var(--rule);border-radius:4px;color:var(--ink);cursor:pointer;text-align:left;min-height:41px;padding:.63rem .88rem;font:500 15px/1.3 system-ui,sans-serif}
+button:hover,button:focus-visible,select:focus-visible,.file:hover{border-color:var(--teal);background:#214146}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.43;cursor:default}
+#frame{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(340px,1fr);gap:clamp(23px,4.5vw,75px);margin:32px 0 12px;align-items:start}
+figure{margin:0;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#110d0d,#4c2120 30%,#44171d 70%,#0c0b0e);border:1px solid #d8ad6c5c;border-radius:45% 45% 2px 2px / 9% 9% 2px 2px;padding:9% 8% 10%;box-shadow:0 10px 45px #01060770}
+figure:before{position:absolute;content:"";inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0,#ec625536 8px,#13060c90 24px,transparent 33px)}
+#view{display:block;width:100%;background:#e2ddbe;box-shadow:0 0 3px 7px #171311,0 0 0 9px #ae8858,0 0 62px #fff0b456;color:#163234;filter:sepia(.2);transition:filter .25s}
+[data-look="blank"] #view{background:#162727;color:#c8b882;filter:none;box-shadow:0 0 3px 7px #171311,0 0 0 8px #665442}
+#train,#leader,#closeup{display:none}
+[data-look="wide"] #train,[data-look="crop"] #closeup,[data-look="blank"] #leader{display:inline}
+#car6{animation:ride 11s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes ride{0%,28%{transform:translateY(46px)}83%,100%{transform:translateY(-46px)}}
+#linkage{animation:slide 5s ease-in-out infinite alternate}
+@keyframes slide{30%{transform:translateX(-12px)}100%{transform:translateX(59px)}}
+#tick{animation:spool 10s steps(40) infinite;transform-origin:320px 188px}
+@keyframes spool{to{transform:rotate(360deg)}}
+figure.paused *{animation-play-state:paused!important}
+#seats{position:absolute;bottom:-11%;left:0;right:0;height:21%;display:flex;align-items:center;gap:2%;justify-content:center}
+#seats i{width:28%;height:100%;display:block;border-radius:25px 25px 4px 4px;background:linear-gradient(#612421,#1a0f13 60%);box-shadow:inset 0 3px #c4874b,inset 0 7px #2c1314,0 -6px 30px #15090993;transition:transform .6s}
+[data-seat="saved"] i:nth-child(2){transform:translateY(27%)}
+.band{color:#e6c98c;margin:15px 0;font:600 12px ui-monospace,monospace;letter-spacing:.07em}
+.band button{padding:.25rem .55rem;font-size:13px;min-height:34px}
+#paper{background:#142126ab;border-top:2px solid #d79755;padding:clamp(16px,2vw,30px);box-shadow:0 10px 45px #0106073b}
+#words{white-space:pre-line;font:normal clamp(19px,1.6vw,23px)/1.5 Georgia,serif;color:#f5ebdc}
+#choices{display:grid;gap:9px;margin-top:1.3rem}
+#choices button{width:100%;padding:12px 13px;display:flex;align-items:baseline;gap:12px;line-height:1.4}
+kbd{color:var(--gold);font:600 14px ui-monospace,monospace}
+#dial{background:#e9deb8;color:#152427;border-radius:3px;padding:14px 15px 13px;margin:12px 0}
+#dial label{color:#182929}
+#dial button{min-height:32px;padding:4px 13px;font-size:19px}
+#dial input{width:100%;margin:15px 0 9px;accent-color:#97452a;cursor:pointer}
+#dial p{font-size:15px;margin:4px 0}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+nav button{color:#aec3bb;font-size:14px}
+nav button.active{border-color:#e3ba77;color:#fff0ca;background:#47332987}
+#return{width:100%;text-align:center;margin:8px 0;color:#ebc894}
+#slip{letter-spacing:.05em;font:600 12px ui-monospace,monospace;display:block;width:100%;padding:11px 14px;margin:11px 0;background:linear-gradient(100deg,#99d6d8,#c0dedb);color:#122e36;border-inline:3px dotted #132326}
+#status{color:#c9ba9f;font-size:14px;min-height:22px;margin:8px 0 0}
+details{border-top:var(--rule);padding-top:14px;margin-top:19px}
+summary{cursor:pointer}
+details p,footer{font-size:14px;color:#9eb7b4;max-width:75ch}
+.settings{justify-content:flex-start}
+footer{padding-top:21px}
+[hidden]{display:none!important}
+@media(max-width:810px){
+#frame{grid-template-columns:100%;margin-top:13px;gap:10px}
+#screening{display:contents}
+figure{grid-row:1;width:min(100%,490px);justify-self:center;padding:5% 7% 7%}
+#paper{grid-row:2}
+.band{grid-row:3;margin:0}
+#slip{margin:1px 0}
+h1{font-size:38px;margin:15px 0 7px}
+.sub small{font-size:10px}
+header{padding-bottom:7px;gap:5px}
+#words{font-size:18px}
+#choices button{padding:10px 12px}
+#choices{margin-top:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<header><div><strong>THE EBB LINE</strong><small>WEST PIER &nbsp; / &nbsp; 06</small></div><small>STORY EDITION &nbsp; · &nbsp; 76</small></header>
+<div class="sub"><h1>The House Light</h1><small id="progress"></small></div>
+<div id="frame">
+<div id="screening">
+<figure id="theatre" data-look="wide" aria-label="Low Tide Cinema projection">
+<svg viewBox="0 0 640 384" id="view" role="img" aria-label="Film of a lift practical">
+<defs>
+<pattern id="dust" width="3" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#362f2c" opacity=".11"/></pattern>
+<pattern id="teeth" width="19" height="16" patternUnits="userSpaceOnUse"><rect x="2" y="4" width="12" height="7" fill="currentColor"/></pattern>
+<g id="worker" fill="currentColor"><circle cx="0" cy="0" r="13"/><path d="M-17 0h34l-4-9h-26zM-9 15h19l3 37H-12zM-12 48L-22 85h10L1 59l12 26h11L10 48z"/><path d="M6 20L25 35 39 23" fill="none" stroke="currentColor" stroke-width="7"/></g>
+<g id="boots" fill="currentColor"><path d="M0 0v68l16 3c7 0 11 17-3 17h-61l6-88zM40 0l-3 84h66v-13L85 63 82 0z"/></g>
+</defs>
+<rect x="9" y="9" width="622" height="366" fill="none" stroke="currentColor" stroke-width="3"/>
+<g font-family="monospace" font-size="16" font-weight="bold" fill="currentColor" letter-spacing="1">
+<text x="32" y="39">LOW TIDE   /   PRACTICAL 06</text><text x="610" y="39" text-anchor="end">35 MM</text>
+<path d="M30 51H610M30 334H610" stroke="currentColor"/>
+<g id="train">
+<g stroke="currentColor" fill="none" stroke-width="3"><path d="M163 67V314M179 67V314M465 67V314M481 67V314M57 104H163M57 190H163M57 276H163M481 104H583M481 190H583M481 276H583"/>
+<path d="M284 69V174M356 69V174"/><circle cx="320" cy="88" r="21"/><path d="M321 67V109M299 88H341"/></g>
+<text x="63" y="96">03</text><text x="63" y="182">02</text><text x="63" y="268">01</text>
+<g id="car6"><rect x="202" y="125" width="236" height="134" fill="#d5d1b4" stroke="currentColor" stroke-width="7"/>
+<use href="#worker" transform="translate(258 169)"/><use href="#worker" transform="translate(377 169) scale(-1 1)"/>
+<rect x="295" y="148" width="46" height="22" fill="none" stroke="currentColor" transform="rotate(-13 316 158)"/></g>
+<text x="320" y="360" text-anchor="middle">HOLD THE DOOR FOR ME</text>
+</g>
+<g id="closeup">
+<rect x="33" y="79" width="574" height="161" fill="#b2bfac"/>
+<use href="#boots" transform="translate(184 99) scale(1.5)"/>
+<use href="#boots" transform="translate(469 99) scale(-1.5 1.5)"/>
+<path d="M35 249H605M35 290H605" stroke="currentColor" stroke-width="8"/>
+<g id="linkage" stroke="#975336" stroke-width="10" fill="#ccb987"><path d="M115 262h360"/><circle cx="115" cy="262" r="14"/><circle cx="475" cy="262" r="14"/></g>
+<text x="320" y="360" text-anchor="middle">FLOOR PLATE   /   CAR SIX</text>
+</g>
+<g id="leader">
+<circle cx="320" cy="188" r="103" fill="none" stroke="currentColor" stroke-dasharray="1 10" stroke-width="6"/>
+<circle cx="320" cy="188" r="75" fill="none" stroke="currentColor"/>
+<path id="tick" d="M320 188V96" stroke="currentColor" stroke-width="4"/>
+<text x="320" y="218" text-anchor="middle" font-size="23">04:00</text>
+<text x="320" y="360" text-anchor="middle">CLEAR LEADER   /   TIME TRACK</text>
+</g>
+</g>
+<rect width="640" height="384" fill="url(#dust)"/>
+</svg><div id="seats" aria-hidden="true"><i></i><i></i><i></i></div></figure>
+<div class="band"><span id="board"></span><button id="pause">Pause image</button></div>
+<nav aria-label="Visit a station" id="stations"></nav>
+<button id="return" hidden>Follow the ticket</button>
+<div id="slip"></div>
+</div>
+<section id="paper">
+<div class="tag" id="location"></div>
+<div aria-live="polite"><h2 id="actor"></h2><p id="words"></p></div>
+<div id="dial" hidden>
+<div class="line"><button id="left" aria-label="Previous film section">−</button><label class="mono" id="cutTitle" for="wheel"></label><button id="right" aria-label="Next film section">+</button></div>
+<input type="range" min="0" max="2" step="1" value="0" id="wheel">
+<p id="detail"></p>
+</div>
+<div id="choices"></div>
+<p id="status" role="status"></p>
+</section>
+</div>
+<details id="settings">
+<summary>Case files and replay</summary>
+<p>Start with a sample ruling or load an exported V75 case after The Third Weight. The file stays on this device. This edition keeps its own checkpoint. Export before replacing a visit.</p>
+<div class="settings">
+<select id="prior" aria-label="Sample from The Third Weight"><option value="name">Witness</option><option value="delay">Seven days</option><option value="erase">Withdrawn</option><option value="share">Two voices</option></select>
+<button id="start">Start sample</button>
+<button id="export">Export visit</button>
+<label class="file">Load a case<input id="load" hidden type="file" accept=".json,application/json"></label>
+</div>
+</details>
+<footer>Standalone story edition · English text and silent illustrations. Choose a reply by number, use ← and → at the wheel and press G to return to the next lead. Includes the four stations of this episode. The 3D city runs in the separate game build.</footer>
+</main>
+<script>
+'use strict'
+;(function(){
+// Chapter input is a transcript of actions. A site, ruling or consent flag
+// cannot be inserted directly into a case. The native graph comes from here.
+const stops75={
+ desk75:['West Pier Lift Works · Alma Price',-56,15.75,0],
+ scale75:['Lift Works · Test weights',-60,15.75,0],
+ clock75:['Lift Works · Punch clock',-52,15.75,0]
+}
+const sites75=Object.keys(stops75)
+const calls75=['quieter','shift','ring','letter','meeting']
+const endings75=['name','delay','erase','share']
+const arrival={
+ quieter:"They've taken the wire off at Salt Terrace. That's a kindness. If I ask for Iris, don't fetch her. She asked for a morning of her own.",
+ shift:"Iris rang to put her six ten back on the rota. I found the first one. Listen to the date. A year ago this morning.",
+ ring:"One ring out, one back. We used to do that through the shaft wall. Means I'm still here. I heard the answer all the way out on the pier.",
+ letter:"The desk sent a private letter for Iris in the parts bag. I left it sealed. I wish they'd done that with her wage slip.",
+ meeting:"Two breakfasts, table four. Iris rang to ask if I still had her good coat. I've been keeping it on my chair for eleven months."
+}
+const verdict={
+ name:['WITNESS',"Alma puts her full name in the passenger box. Iris gets the year back. The clerk takes Alma's inspector key before the ink dries.",
+  "A paper loop marked EXHIBIT goes through the handle. Alma has drawn a tiny boot on it so nobody carries it upside down.",
+  "A year's service appears on Iris's card. Under it, a fresh blank where her supervisor used to sign."],
+ delay:['SEVEN DAYS',"The clerk grants a week. The next paid place goes to the reserve. Alma opens a tin of holiday money and counts out seven bus fares.",
+  "The block wears a HOLD seal. Someone has circled the last day to contest it, twice.",
+  "Iris has a week to come in. Four minutes of overtime have been added to Alma's shift for the first time."],
+ erase:['WITHDRAWN',"Alma withdraws the appeal. Her key still works. She crosses out the word trainee on the spare coat and folds it with the name inside.",
+  "A red strip reads VOID. The iron will go back to the foundry. You can still feel the shape of a heel in the paint.",
+  "A machine has cut the year out in one neat rectangle. Iris can start again at the bottom rate."],
+ share:['TWO VOICES',"Iris sends back a second statement. They'll both face the panel. The clerk gives them one chair. Alma goes out and brings in another.",
+  "A tracing of the boot mark is clipped to two separate statements. On one, a small arrow points the other way.",
+  "Two signatures, two accounts. The clerk has put the paid place on hold until both women have been heard."]
+}
+const weathered=[
+ "An inspector rubs a groove in a brass key with her thumb. A red tag keeps Car Six out of service. The appeal book is shut.",
+ "Two iron blocks sit in three outlines. The dial has a second needle you can move by hand.",
+ "A folded time card sticks out of the clock. The minute hand jumps ahead and the second hand catches up."
+]
+function imprint75(s,site){
+ const n=sites75.indexOf(site)
+ if(n<0)return ''
+ if(s?.decision)return verdict[s.decision][1+n]
+ if(!s?.open)return weathered[n]
+ if(n===1&&s.weight)return s.weight==='hold'?"The needle is still pinned at 112. The edges of a rubber heel show in the paint.":"The needle sits at zero. Two blocks. Fifty kilos. A wet ring where a third ought to be."
+ if(n===2&&s.card)return s.card==='back'?"06:14. A. Price. The last stroke of the P runs into the hole for the cord.":"06:10. I. Bell. Under the stamp, a deduction for one pair of boots."
+ return n===0&&s.place!=='desk75'?"Alma keeps her thumb on the page. The next ferry will bring the appeals clerk.":weathered[n]
+}
+function* hearing(s){
+ const desk=(text,...choices)=>({place:'desk75',actor:'Alma Price',text,choices})
+ yield desk(arrival[s.outcome],
+  ['appeal','Ask what she needs before the ferry comes'])
+ const route=yield desk("A witness. They docked Iris a whole year as a fitter for losing a test weight. One paid place left on the next crew. Car Six stays locked for a fresh test either way.",
+  ['iron','Check the iron on the scales first'],['hours','Start with the time card'])
+ s.ironFirst=route==='iron'
+ for(const scale of [s.ironFirst,!s.ironFirst]){
+  if(scale){
+   s.weight=yield {place:'scale75',actor:'The register scale',
+    text:s.card==='back'?"Someone pressed a boot into the primer. The heel is worn down at the same corner as Alma's. Two blocks, 25 kilos each. The memory needle reads 112.":
+     "Two blocks stamped 25. The bill says three pieces, 112 kilos. Under the clear coat, half a boot print in the yellow paint.",
+    choices:[['hold','Pin the memory needle. Keep the reading as evidence'],['release','Release the catch. Check that the scale returns to zero']]}
+  }else{
+   s.card=yield {place:'clock75',actor:'The punch clock',
+    text:s.weight==='release'?"The scale ran back clean. Through the card slot you can see two stamps, four minutes apart. Only one side will fit under the clerk's carbon.":
+     "06:10. I. Bell. The top corner has two holes where the clock usually cuts one. There's room on the appeal for a rubbing of one side.",
+    choices:[['front','Copy the first stamp. Establish who began the test'],['back','Turn it over. Take the late stamp instead']]}
+  }
+ }
+ const late=s.card==='back',kept=s.weight==='hold'
+ yield desk(late?(s.ironFirst?
+  "Fourteen past. That's my stamp. When the clock got round to it I'd been in the car four minutes. That's why you couldn't find the third weight.":
+  "You looked at the back first. Just like Iris. She saw me standing on the mat and said, Alma, if we put you down as iron they can't charge us for the ride."):
+  "Iris clocked in at ten past. They gave her one pair of boots in a size seven. That's a five on the mat. Mine. Sixty-two kilos, then.",
+  ['why',kept?'Why did you ride in a car under test?':'The scale was sound. What happened in the car?'])
+ const response=yield desk("My first trip after the fall. I got in and sat down. Couldn't stand up. Iris sat down too. For four minutes she let me be the one being looked after.",
+  ['conduct','Ask who entered the extra weight'],['care','Let her take her hand off the key'])
+ if(response==='conduct')yield desk("I did. My licence was up for review. In the inquiry I watched them empty her locker. I even helped carry the box.",
+  ['stay','Stay while she opens the appeal book'])
+ else yield desk("She put my key through the lace of my boot so I could find it without looking down. The entry was mine. She lost a year for it.",
+  ['stay','Slide the appeal book within reach'])
+ const options=[['name',"Witness Alma's admission. Restore the year at the cost of her key"],
+  ['erase','Withdraw the appeal. Iris loses the year and can start again']]
+ if(kept||late)options.splice(1,0,['delay','Lodge the evidence for seven days. Give up this paid place'])
+ const channel=['shift','ring','meeting'].includes(s.outcome)
+ if(channel&&(late||kept)&&response==='care')options.push(['share','Request separate statements. Both examinations stay open'])
+ let line=!channel?"I won't ask the desk to call her in. She can choose when to come back.":
+  response==='care'?"Iris left a way to reach her. She said if I tell my part, she'll tell hers. I don't know if they match.":
+  "If I ring her now I'll just tell her what to say. Let me do this much myself."
+ if(!kept&&!late)line+=" Without the reading or my stamp they won't hold a place for review."
+ s.decision=yield desk(line,...options)
+ return s.decision
+}
+function works75(late,log=[]){
+ if(!Array.isArray(log)||log.length>8)return null
+ const open=late?.done===true&&calls75.includes(late.outcome)
+ if(!open)return log.length?null:{open:false,done:false,row:null,place:null}
+ const s={open:true,done:false,outcome:late.outcome},it=hearing(s)
+ let a=it.next()
+ for(const key of log){
+  if(a.done||!a.value.choices.some(([id])=>key===id))return null
+  a=it.next(key)
+ }
+ s.done=a.done
+ s.place=a.done?'desk75':a.value.place
+ s.row=a.done?null:a.value
+ s.label=a.done?verdict[s.decision][0]:stops75[s.place][0]
+ return s
+}
+
+
+// A private 35 mm print at the south end of the pier. The original ruling
+// is a prerequisite, never a decision the new episode can rewrite.
+const stops76={
+ booth76:['Low Tide Cinema · Miles Vega',-70,-15.75,0],
+ reel76:['Low Tide · Projector',-74,-15.75,0],
+ screen76:['Low Tide · Front row',-66,-15.75,0]
+}
+const sites76=[...Object.keys(stops76),'desk75']
+const places76={...stops76,desk75:stops75.desk75}
+const cuts76=[
+ ['wide','01   /   FULL GATE','Two figures reflected in the inspection mirror. A third hand holds a slate.'],
+ ['crop','02   /   APERTURE','Only the floor and the brake linkage. Count the pairs of boots.'],
+ ['blank','03   /   LEADER','No image. A row of short scratches in the sound strip, then four minutes of ticks.']
+]
+const rulings76=['show','mask','quiet']
+const rota={
+ name:['IN REVIEW',"Iris got her year. They took Alma off the rota. Now there's nobody left to sign off my hours. You can keep that ticket. You're the first person who's come in today.",
+ "Miles has swapped a shift for a lesson at another depot. The instructor wants to see the missing months in his own hand."],
+ delay:['COVER',"I got the week. I've not told my dad it's only a week. He put my first shift on the fridge under a magnet from a town we've never been to.",
+ "The rota still says seven days. In the margin Miles has written the number of the bus home after his last shift."],
+ erase:['ON DUTY',"I've got the job. I went to let my trousers down this morning. There was a paper in the hem with Iris Bell's measurements on it.",
+ "Miles keeps the job. A second pair of overalls is hanging next to his, still in the dry cleaner's bag."],
+ share:['HELD',"They've asked Iris and Alma in separately. My start date's a blank square. I used to hate working here. Funny what you'll forgive a place that pays you on Fridays.",
+ "The two hearings are still separate. The clerk has pencilled Miles in as a witness, on his own time."]
+}
+const leave=[
+ "A stub of blue card under the grille offers a free matinee for anyone working the night shift.",
+ "The take-up reel turns twice and stops. A length of clear film protects the first frame.",
+ "Three seats. The leather is dark and soft where the two end seats have worn through.",
+ "Alma has a complimentary ticket from the cinema. It admits the bearer and one guest."
+]
+const traces={
+ show:['HOUSE FULL',"For the first time in a year the trainees see two women do the job. Halfway through, a man in the back row gets up and goes to fetch his partner.",
+ "The print goes back in its tin. One screening in pencil. Miles rubs the word repeat off the lid.",
+ "Two people in the mirror, one at the gate. The first trainee rewinds the moment the third hand enters.",
+ "Alma kept her end of the bargain. Nobody took the print away. Inside her ticket, five names for the next joint lesson."],
+ mask:['HALF LIGHT',"At the end a trainee asks if he can have someone in the car with him the first time. Nobody can tell him who did it first.",
+ "An oval of black card leans against the gate. Miles has kept the part he cut out.",
+ "The floor fills the screen. Four heels touch the paint. Somebody in the front row has pencilled in a fifth, where the viewer stands.",
+ "Alma has made the same mask out of a cereal box. She'd like to know which way the black side goes."],
+ quiet:['SOUND ONLY',"The light stays down. Four minutes is long enough for every person in the room to hear somebody else breathing. The school keeps its old solo lesson.",
+ "A loop of clear leader now lives in its own small tin. On the lid, a line drawn through the word silence.",
+ "The screen is dark. The timer turns the seats into a room of people waiting for a lift.",
+ "Alma's free ticket has come back folded round the missing four minutes. It will fit under the mat in the car."]
+}
+function imprint76(page,key){
+ const i=sites76.indexOf(key)
+ if(i<0)return ''
+ if(!page?.open)return leave[i]
+ if(page.done){
+  const end=traces[page.decision]
+  const seat=page.stayed?"Two ticket halves, punched together. Miles has left the seat next to him down.":"The second seat has sprung back. Miles has saved the unpunched half for his father."
+  return end[1+i]+(i===0?'\n\n'+rota[page.prior][2]:i===2?' '+seat:i===3&&page.asked?' A second stub has her initials on it.':'')
+ }
+ if(i===0)return rota[page.prior][0]+" / M. VEGA. The second half of your ticket is still in his hand."
+ if(i===1&&page.track)return cuts76.find(a=>a[0]===page.track)[2]
+ if(i===2&&page.track)return page.track==='blank'?"An empty square of light. The clock on the wall has stopped.":"The loop returns to the same pair of boots every eleven seconds."
+ if(i===3&&page.asked)return "Alma has made two small pencil crosses, one for herself and one for Iris. One screening. No copies."
+ return leave[i]
+}
+function* screen(s){
+ const say=(text,...choices)=>({place:'booth76',actor:'Miles Vega',text,choices})
+ const front=(text,...choices)=>({place:'screen76',actor:'Front row',text,choices})
+ const price=(text,...choices)=>({place:'desk75',actor:'Alma Price',text,choices})
+ const start=yield say(rota[s.prior][1],
+  ['work','Ask what the job means to him'],['stub','Read the small print on the ticket'])
+ s.personal=start==='work'
+ yield say(s.personal?
+  "My dad used to fit lifts. He's losing his sight. Every morning he asks what I've done with my hands. I want to give him an answer he hasn't heard before.":
+  "Free admission to Practical Test Six. The depot used to send the apprentices here. I still get their prints. Last night the one they meant to destroy came through.",
+  ['thread','Offer to check the print with him'])
+ const pick=yield {place:'reel76',actor:'The projection gate',editor:true,
+  text:"One test print. Three ways to run it. Turn the wheel to inspect the strip before you decide what to thread.",
+  choices:cuts76.map(([id,title])=>[id,title])}
+ s.track=pick
+ const find=pick==='wide'?"On the inspection mirror, under the grease, an apprentice has written HOLD THE DOOR FOR ME. Miles's hand comes in with the slate. He was there.":
+  pick==='crop'?"One pair of boots keeps the brake down. Another pair slides into the picture, toes first. Off the edge of the frame someone says, Stay for the whole ride.":
+  "A tiny click every second. Between two clicks a voice says, Stay for the whole ride. Miles takes a breath in exactly the same place."
+ const route=yield front(find,['visit','Take the print number across the road to Alma'],['stay','Keep the print here. Hear Miles out first'])
+ s.asked=route==='visit'
+ if(s.asked){
+  yield price(s.prior==='name'?"I haven't got my key. Still got my eyes. Read me the number on the can.":
+   s.prior==='share'?"The clerk said we mustn't compare statements. A lesson for the next intake is a different matter. Let me see the number.":
+   "Six ten. I always wondered where that bit went. On the school print I get in alone and I get out alone.",
+   ['read','Read out the number. Ask about a private screening'])
+  yield price("Iris and I signed the back of the slate. One room of trainees, once. No copies. Tell Miles he can have his hand in the picture. He kept us company.",
+   ['return','Carry their conditions back to Low Tide'])
+ }
+ const stand=yield say(s.asked?
+  "They signed it? I spent a year telling myself I was the only one who'd been cut out. I held the slate. When I saw Alma sit down I put the camera on the floor.":
+  "I was the boy with the slate. They paid me to cut out the wait. In the school version the whole ride lasts nine seconds. The first time I tried it alone I was sick all over my shoes.",
+  ['credit','Ask Miles to put his own name on the edit'],['father','Ask what his father would hear in it'])
+ s.credit=stand==='credit'
+ const line=s.credit?
+  "All right. If I put my name on it they'll know who made the first cut too. Will you stay until the lights come up?":
+  (s.personal?"He'd know my voice.":"Dad can't see the screen any more.")+" He'd say the lift sounds wrong. It's the only one he ever rode where nobody asked him which floor."
+ const choices=[]
+ if(s.asked&&pick==='wide')choices.push(['show','Run the signed print once for the class. Keep everyone in view'])
+ if(pick!=='blank')choices.push(['mask','Mask the mirror. Show only the work, without names'])
+ choices.push(['quiet','Play the empty stretch. Let the class hear how long it takes'])
+ s.decision=yield say(line,...choices)
+ s.stayed=(yield front(traces[s.decision][1],['sit','Stay beside Miles through the last frame'],['save','Leave the other ticket for his father']))==='sit'
+ yield say(s.stayed?(s.credit?
+  s.decision==='quiet'?"I said my name out loud at the end. It sounded just like Dad answering the telephone.":
+  "There. My name's the last thing on the screen. Hold on a minute. I'm trying to learn what it looks like.":
+  "That's the first time anybody's stayed for the leader. Dad always said you can tell who's in a hurry by the sound of the seats going up."):
+  (s.personal?"I'll bring Dad tomorrow. I'll tell him what I did with my hands.":"I'll keep it for Dad. He likes to be the one to tear the tickets.")+" I can describe it to him on the way here.",
+  ['file','Return the ticket punch to the counter'])
+}
+function house76(previous,log=[],wheel=0){
+ if(!Array.isArray(log)||log.length>10||!Number.isInteger(wheel)||wheel<0||wheel>2)return null
+ if(!previous?.done||!endings75.includes(previous.decision))
+  return log.length||wheel?null:{open:false,done:false,row:null,place:null}
+ const s={open:true,prior:previous.decision},it=screen(s)
+ let step=it.next()
+ for(const key of log){
+  if(step.done||!step.value.choices.some(([id])=>id===key))return null
+  step=it.next(key)
+ }
+ s.done=step.done;s.row=step.value??null
+ if(!s.row?.editor&&wheel!==0)return null
+ s.wheel=wheel
+ s.place=s.done?'booth76':s.row.place
+ s.label=s.done?traces[s.decision][0]:places76[s.place][0]
+ s.preview=s.row?.editor?cuts76[wheel][0]:s.track
+ return s
+}
+
+// Mirrors Quiet74::Call. Store only the reply IDs, never a caller's name,
+// an eligibility flag or a claimed outcome supplied by a save file.
+const receipt={
+ quieter:['LINE OFF','"Let me sleep tomorrow," Ruth says. The wire ends in a brown envelope. Ruth has written the date on it and left the flap open.'],
+ shift:['TEST 06:10','"Tell her I\'ll be up." The test is back on the rota. It used to last ten seconds. Someone has allowed it a whole minute.'],
+ ring:['ONE RING','One key moves. After a pause, the key beside it moves once. Both women keep their hands exactly where they are.'],
+ letter:['HOLD / DESK',"At the foot of the pad is a pencil rubbing of the latch on the letterbox. Beside it, a time in Iris's hand."],
+ meeting:['TABLE 04','A chit for table four is tucked under the brass weight. On the back Ruth has drawn two routes to the same chair.']
+}
+function* call(d,away){
+ const ruth=(text,...choices)=>({actor:'Ruth Bell',text,choices})
+ const iris=(text,...choices)=>({actor:'Iris Bell',text,choices})
+ yield ruth(d.decision==='back'?
+  "They took the bell away. That key's still moving. That's the one I meant. Could you get it for me?":
+  d.want==='no'?"You left my address out. Thank you. There's one more person I'd like you to do that for. Would you take the far left key?":
+  "The test call's early. Usually I have time to finish my tea. Take the far left key, would you?",
+  ['lift','Lift the felt. Hold the key down'])
+ const caller=yield {actor:'Service Six',text:'Can you put the lady back on? I only need to know she got to the kettle.',choices:[
+  ['ask','Ask what the test is supposed to measure'],
+  ['reassure','Tell the caller Ruth is here. Keep the room number private']
+ ]}
+ const asked=caller==='ask'
+ if(asked)yield iris("The lift used to stick on three. I used to fix it. Then she told me to get out, and the next morning she rang the depot to ask if I'd got home.",
+  ['wait','Wait. Let her finish'])
+ const consent=yield iris(asked?
+  "I've been doing a line test at ten past six ever since. I don't work for the depot any more. Does she know it's me?":
+  "Sorry. Iris Bell. I'm her daughter. I can hear the spoons hit the side of the cup. It's how I know she's all right.",
+  ['name','Ask Iris if you can tell Ruth her name'],
+  ['private','Keep her name out of it. Ask Ruth if she wants the test to stop'])
+ const identified=consent==='name'
+ yield iris(identified?
+  "Yes. Tell her it's Iris. Would you mind not calling it a test when you do?":
+  "All right. If she says stop, take the wire out at her end. Otherwise I'll just sit here looking at the button.",
+  ['switch','Switch back to the upright'])
+ const answer=ruth(identified?
+  "I know. That little pause halfway through. She's waiting for me to tell her she's done a good job. I ought to have told her that when she was twelve.":
+  "I know who's calling. If I say her name she'll have to tell me why she left. I'd like us to get through breakfast first.",
+  ['test',"Ask Ruth whether she wants tomorrow's test"],
+  ['desk','Offer to leave a message with the desk'])
+ if(asked&&(d.proof==='tap'||d.choice==='pair'||d.want==='no'))
+  answer.choices.push(['ring','Show Ruth how to answer with one key. No address, no conversation'])
+ const plan=yield answer
+ if(plan==='ring')return 'ring'
+ if(plan==='test')return identified?'shift':'quieter'
+ const pass=ruth(identified?
+  (away?"Nell's gone out. Good. I want a table where nobody knows either of us. Or I could just write.":
+  "Do they still have that little table behind the door? The one you can't see from the till? I could do that. Or write."):
+  "A note, yes. I don't think I can say it if she's listening. Give me something hard to write on.",
+  ['letter','Take down a private letter for Iris'])
+ if(identified)pass.choices.push(['meeting','Ask both women if they want table four at the Exchange'])
+ return yield pass
+}
+function quiet74(status,log=[]){
+ if(!Array.isArray(log)||log.length>8)return null
+ if(!log.length)return {open:false,done:false,row:null,label:'AFTER HOURS',trace:'',outcome:null}
+ if(!status?.sunday73||!status.done||!status.duty73||log[0]!=='take')return null
+ const it=call(status.duty73,status.after73==='lane')
+ let next=it.next()
+ for(let i=1;i<log.length;i++){
+  const key=log[i]
+  if(next.done||!next.value.choices.some(([id])=>key===id))return null
+  next=it.next(key)
+ }
+ if(!next.done)return {open:true,done:false,row:next.value,label:'SERVICE 6',trace:'',outcome:null}
+ const outcome=next.value,[label,trace]=receipt[outcome]
+ return {open:false,done:true,row:null,label,trace,outcome}
+}
+
+function quietPulse74(outcome,time){
+ if(outcome==='quieter'||outcome==='letter'||outcome==='meeting')return 0
+ const s=time%4.8
+ const a=s<.41?Math.sin(s*7.66):0
+ const b=outcome==='ring'&&s>1.27&&s<1.68?Math.sin((s-1.27)*7.66):0
+ return a*a+b*b
+}
+
+const id=k=>document.getElementById(k)
+const slot='ebb.house.story.76'
+const fresh=prior=>({format:slot,prior,film:[],wheel:0,site:'booth76'})
+const stationNames=['Ticket window','Projector','Front row','Lift Works']
+let state=fresh('name'),paused=false
+function pageOf(s){
+ if(s?.format!==slot||!sites76.includes(s.site)||!endings75.includes(s.prior)||
+    !Array.isArray(s.film)||!Number.isInteger(s.wheel))return null
+ return house76({done:true,decision:s.prior},s.film,s.wheel)
+}
+function readVisit(data){
+ if(data?.format==='ebb.market.75'){
+  if(!Array.isArray(data.work)||!Array.isArray(data.quiet))return null
+  const call=quiet74({done:true,sunday73:true,duty73:{proof:'tap'}},data.quiet)
+  const case75=call?.done&&works75(call,data.work)
+  return case75?.done?fresh(case75.decision):null
+ }
+ return pageOf(data)?{format:slot,prior:data.prior,film:data.film.slice(),wheel:data.wheel,site:data.site}:null
+}
+function status(message){id('status').textContent=message}
+function persist(){
+ try{localStorage.setItem(slot,JSON.stringify(state));status('Checkpoint saved on this device.')}
+ catch{status('Use Export visit to keep your choices.')}
+}
+function button(root,label,fn,number=0){
+ const b=document.createElement('button')
+ if(number){const k=document.createElement('kbd');k.textContent=number;b.append(k)}
+ b.append(document.createTextNode(label))
+ b.onclick=fn;root.append(b);return b
+}
+function visit(site){
+ if(!sites76.includes(site))return
+ state={...state,site};persist();draw()
+}
+function choose(key){
+ const page=pageOf(state)
+ if(!page.row||state.site!==page.place)return
+ if(page.row.editor&&cuts76[state.wheel][0]!==key)return
+ const next={...state,film:[...state.film,key],wheel:0}
+ const after=pageOf(next)
+ if(!after)return
+ state={...next,site:after.place};persist();draw()
+}
+function wind(next){
+ const page=pageOf(state)
+ if(!page.row?.editor||state.site!=='reel76'||!Number.isInteger(next)||next<0||next>2)return
+ state={...state,wheel:next};persist();updateWheel(pageOf(state))
+}
+function updateWheel(page){
+ id('theatre').dataset.look=({show:'wide',mask:'crop',quiet:'blank'})[page.decision]||page.preview||'wide'
+ id('theatre').dataset.seat=page.stayed===false?'saved':'down'
+ const cut=cuts76[state.wheel]
+ id('cutTitle').textContent=cut[1]
+ id('detail').textContent=cut[2]
+ id('wheel').value=String(state.wheel)
+ id('wheel').setAttribute('aria-valuetext',cut[1])
+ id('left').disabled=state.wheel===0;id('right').disabled=state.wheel===2
+}
+function draw(){
+ const p=pageOf(state),site=state.site
+ const row=site===p.place?p.row:null
+ id('progress').textContent=p.done?'Filed  /  '+p.label:'Ticket '+String(state.film.length+1).padStart(2,'0')+'  /  West Pier'
+ id('prior').value=state.prior
+ id('board').textContent='M. VEGA    /    '+rota[state.prior][0]
+ id('location').textContent=places76[site][0]
+ id('actor').textContent=row?.actor||(p.done&&site==='booth76'?p.label:stationNames[sites76.indexOf(site)])
+ id('words').textContent=row?.text||imprint76(p,site)
+ id('slip').textContent=p.stayed===false?'ADMIT ONE     /     ONE STUB HELD':p.stayed===true?'ADMIT TWO     /     BOTH CLAIMED':'ADMIT TWO     /     STAFF MATINEE     ·     06:10'
+ id('dial').hidden=!row?.editor
+ updateWheel(p)
+ const path=id('stations'),choices=id('choices')
+ path.replaceChildren();choices.replaceChildren()
+ for(const [index,key] of sites76.entries()){
+  const b=button(path,stationNames[index]+(!p.done&&p.place===key?'  •':''),()=>visit(key))
+  if(site===key){b.className='active';b.setAttribute('aria-current','location')}
+ }
+ id('return').hidden=p.done||site===p.place
+ if(row?.editor)button(choices,'Thread this section',()=>choose(cuts76[state.wheel][0]),1)
+ else if(row)row.choices.forEach(([key,label],i)=>button(choices,label,()=>choose(key),i+1))
+ else if(!p.done)button(choices,'Follow the ticket to '+stationNames[sites76.indexOf(p.place)],()=>visit(p.place),1)
+ else{
+  const next=(sites76.indexOf(site)+1)%sites76.length
+  button(choices,'Revisit '+stationNames[next],()=>visit(sites76[next]),1)
+  button(choices,'Save this visit',()=>id('export').click(),2)
+ }
+}
+id('pause').onclick=()=>{
+ paused=!paused;id('theatre').classList.toggle('paused',paused)
+ id('pause').textContent=paused?'Resume image':'Pause image'
+}
+id('left').onclick=()=>wind(state.wheel-1)
+id('right').onclick=()=>wind(state.wheel+1)
+id('wheel').oninput=e=>wind(Number(e.target.value))
+id('return').onclick=()=>visit(pageOf(state).place)
+function replaceVisit(candidate){
+ if(!candidate||!pageOf(candidate))return status('Choose a finished V75 case or an exported visit from this edition.')
+ if(state.film.length&&!confirm('Replace this story checkpoint? Your original game save stays intact.'))return
+ state=candidate;id('settings').open=false;persist();draw()
+}
+id('start').onclick=()=>replaceVisit(fresh(id('prior').value))
+id('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify(state)],{type:'application/json'})
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob)
+ a.download='House-Light-Visit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+}
+id('load').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{
+  if(file.size>1500000)throw Error('Size')
+  replaceVisit(readVisit(JSON.parse(await file.text())))
+ }catch{status('Unable to open this case. Current visit preserved.')}
+ e.target.value=''
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.target.closest?.('details'))return
+ const k=e.key.toLowerCase()
+ if(k==='g'){e.preventDefault();visit(pageOf(state).place)}
+ else if(/^[123]$/.test(k)){e.preventDefault();id('choices').children[Number(k)-1]?.click()}
+ else if(!id('dial').hidden&&(k==='arrowleft'||k==='arrowright')){
+  e.preventDefault();wind(state.wheel+(k==='arrowright'?1:-1))
+ }
+})
+try{state=readVisit(JSON.parse(localStorage.getItem(slot)))||state}catch{status('Use Export visit to keep your choices.')}
+draw()
+})()
+
+</script>
+</html>
