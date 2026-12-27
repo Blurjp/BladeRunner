@@ -1,3 +1,13 @@
+# The Ebb Line | The Other Foot · V91
+
+Two left shoes, three sizes apart. Both collection tickets are in Eli’s handwriting. Take the early shift beneath the fish market or find Ruth before the ice goes.
+
+Download the raw [The_Other_Foot.html](play/The_Other_Foot.html) and open it locally in a WebGL 2 browser. Press B, R, G in order. For Unreal start Play In Editor in Gannet67/Gannet.uproject and press X, O, G. These shortcuts replace the shared sample slot. Back it up first.
+
+[Play and build guide](OTHER_FOOT.md) · [OpenCode handoff](OpenCode_Other_Foot.txt) · [Previous investigation](BACK_ROW.md)
+
+## Earlier releases
+
 # The Ebb Line | The Back Row · V90
 
 The first tram out of Argent Baths has twelve seats facing backwards. You can ride with Tomas or walk the seawall with Dora. Both routes lead to a seven-second strip of film and the projectionist who kept it.

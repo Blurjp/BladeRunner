@@ -15,6 +15,7 @@ namespace Wake74
     // Only the newest pair is writable. An interrupted save in a newer
     // edition wins over a complete file from an older one.
     inline constexpr const TCHAR* Slots[][2]={
+        {TEXT("Sole91.case"),TEXT("Sole91.sample")},
         {TEXT("Reel90.case"),TEXT("Reel90.sample")},
         {TEXT("Towel89.case"),TEXT("Towel89.sample")},
         {TEXT("Signature88.case"),TEXT("Signature88.sample")},
@@ -144,7 +145,10 @@ namespace Wake74
         const bool Entered=Wash<Mark;
         const auto Screen=Entered?S.find('.',Wash+1):std::string::npos;
         const bool Watching=Screen<Mark;
-        if(Watching&&Screen+1>=Mark)return false;
+        const auto Shoe=Watching?S.find('.',Screen+1):std::string::npos;
+        const bool Repairing=Shoe<Mark;
+        if(Repairing&&Shoe+1>=Mark)return false;
+        if(Watching&&Screen+1>=(Repairing?Shoe:Mark))return false;
         if(Entered&&Wash+1>=(Watching?Screen:Mark))return false;
         if(Witnessed&&Receipt+1>=(Entered?Wash:Mark))return false;
         if(RidingBus&&Fare+1>=(Witnessed?Receipt:Mark))return false;
@@ -216,8 +220,11 @@ namespace Wake74
         const auto TowelLog=Entered?S.substr(Wash+1,(Watching?Screen:Mark)-Wash-1):std::string{};
         if(!Towel89::Restore(R.Story.Signature,TowelLog,R.Story.Towel))return false;
         if(Watching&&!R.Story.Towel.Done())return false;
-        const auto ReelLog=Watching?S.substr(Screen+1,Mark-Screen-1):std::string{};
+        const auto ReelLog=Watching?S.substr(Screen+1,(Repairing?Shoe:Mark)-Screen-1):std::string{};
         if(!Reel90::Restore(R.Story.Towel,ReelLog,R.Story.Reel))return false;
+        if(Repairing&&!R.Story.Reel.Done())return false;
+        const auto SoleLog=Repairing?S.substr(Shoe+1,Mark-Shoe-1):std::string{};
+        if(!Sole91::Restore(R.Story.Reel,SoleLog,R.Story.Sole))return false;
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
            (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
@@ -333,6 +340,10 @@ namespace Wake74
                 if(!R.Story.Towel.Done()||!R.Story.Reel.Ready()||R.Story.Towel.Log.empty())return {};
                 S+="."+R.Story.Reel.Log;
             }
+            if(!R.Story.Sole.Log.empty()){
+                if(!R.Story.Reel.Done()||!R.Story.Sole.Ready()||R.Story.Reel.Log.empty())return {};
+                S+="."+R.Story.Sole.Log;
+            }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
             S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
@@ -383,6 +394,8 @@ namespace Wake74
            (R.Story.Manifest.Ready()&&Back.Story.Manifest.Id!=R.Story.Manifest.Id)||
            Back.Story.Relief.Log!=R.Story.Relief.Log||
            (R.Story.Relief.Ready()&&Back.Story.Relief.Id!=R.Story.Relief.Id)||
+           Back.Story.Sole.Log!=R.Story.Sole.Log||
+           (R.Story.Sole.Ready()&&Back.Story.Sole.Id!=R.Story.Sole.Id)||
            Back.Story.Reel.Log!=R.Story.Reel.Log||
            (R.Story.Reel.Ready()&&Back.Story.Reel.Id!=R.Story.Reel.Id)||
            Back.Story.Towel.Log!=R.Story.Towel.Log||

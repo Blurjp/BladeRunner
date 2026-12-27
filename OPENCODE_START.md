@@ -1,3 +1,9 @@
+# The Ebb Line | The Other Foot · V91
+
+Paste [OpenCode_Other_Foot.txt](OpenCode_Other_Foot.txt) into OpenCode on Windows. Use other-foot or compatible newer work. Read the [Windows and Unreal guide](OTHER_FOOT.md) and build GannetEditor first.
+
+## Earlier releases
+
 # The Ebb Line | The Back Row · V90
 
 Paste [OpenCode_Back_Row.txt](OpenCode_Back_Row.txt) into OpenCode on Windows. Work from back-row or a compatible newer checkout. Read the [Windows and Unreal guide](BACK_ROW.md) and build GannetEditor first.

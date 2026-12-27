@@ -1,3 +1,9 @@
+# The Ebb Line | The Other Foot · V91
+
+See [OTHER_FOOT.md](OTHER_FOOT.md) and [OpenCode_Other_Foot.txt](OpenCode_Other_Foot.txt). Continue the English-language Unreal game Gannet67/Gannet.uproject and browser companion. Preserve edited Content, both saves, old stop IDs and reply order. Edit sole91.mjs and regenerate with node makeSole91.mjs. Test wet and dry evidence, freight lift and ramp restores, earlier districts and return conversations. Run test:sole91, check:native-story, test:city, check:preview and standalone C++ tests. Verify in Unreal when available. The sections below are historical.
+
+## Earlier releases
+
 # The Ebb Line | The Back Row · V90
 
 Use [BACK_ROW.md](BACK_ROW.md) and [OpenCode_Back_Row.txt](OpenCode_Back_Row.txt). Continue the existing English-language Unreal game Gannet67/Gannet.uproject and offline companion. Preserve local Content, both saves, stable reply order and old route IDs. Edit reel90.mjs and regenerate using node makeReel90.mjs. Test moving inspections, return visits and old saves. Run test:reel90, check:native-story, test:city, check:preview and standalone C++ tests. Build in Unreal and verify on hardware when available. Earlier sections describe the historical releases.
