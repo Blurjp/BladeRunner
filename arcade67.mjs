@@ -1,5 +1,5 @@
 /**
- * Run node arcade67.mjs <build-directory> [--inez] from the game source.
+ * Run node arcade67.mjs <build-directory> [--inez | --june] from the game source.
  * Chromium paints the exact canvas labels used by the game. No WebGL renderer,
  * remote page, network service or prior save is involved in the conversion.
  */
@@ -11,12 +11,15 @@ import {mkdir,rm,writeFile} from 'node:fs/promises'
 
 const here=dirname(fileURLToPath(import.meta.url))
 if(!process.argv[2])throw Error('Specify an output directory, e.g. node arcade67.mjs /tmp/Arcade67')
-const inez=process.argv.includes('--inez')
-const dest=resolve(process.argv[2]),stage=join(dest,inez?'Inez':'Stage')
+const inez=process.argv.includes('--inez'),june=process.argv.includes('--june')
+if(inez&&june)throw Error('Choose one character per export')
+const actor=inez?{name:'Inez Ward',id:6,group:'Inez',prefix:'IW_',maps:5,slots:7}:
+ june?{name:'June Blake',id:7,group:'June',prefix:'JB_',maps:3,slots:5}:null
+const dest=resolve(process.argv[2]),stage=join(dest,actor?.group??'Stage')
 await mkdir(stage,{recursive:true})
 
-function exportStage(T,makeShops64,makeBakehouse67,makeActors65,inez){
- const origin=inez?[0,0,0]:[27,.155,12.5]
+function exportStage(T,makeShops64,makeBakehouse67,makeActors65,actor){
+ const origin=actor?[0,0,0]:[27,.155,12.5]
  // Bake the game transform into metre coordinates with Blender Z up.
  const basis=new T.Matrix4().makeRotationX(Math.PI/2).multiply(new T.Matrix4().makeTranslation(...origin.map(n=>-n)))
  const rows=new Map(),mats={},images={},texIds=new Map(),materialIds=new Map(),stats={}
@@ -26,7 +29,7 @@ function exportStage(T,makeShops64,makeBakehouse67,makeActors65,inez){
  function image(texture){
   if(!texture)return null
   if(!texIds.has(texture)){
-   const key=(inez?'T_Inez_':'T_Gannet_')+digits(texIds.size+1)+'.png'
+   const key=('T_'+(actor?.group??'Gannet')+'_')+digits(texIds.size+1)+'.png'
    let canvas=texture.image
    if(texture.isDataTexture){
     // Convert untagged linear masks into sRGB for a single loader path.
@@ -56,10 +59,10 @@ function exportStage(T,makeShops64,makeBakehouse67,makeActors65,inez){
   const family=opacity<1?'Glass':texture?(light?'Sign':'Print'):light?'Lamp':m.metalness>.4?'Metal':'Finish'
   const actorFamily=m.bumpMap?'Coils':m.emissiveMap?'Iris':m.metalness>.4?'Brass':!m.map?'Skin':
    m.side===T.DoubleSide?'Apron':m.map.image.width===96?'Tweed':'Face'
-  const id=(inez?'IW_'+actorFamily:'GA_'+family)+'_'+digits(materialIds.size+1)
+  const id=(actor?actor.prefix+actorFamily:'GA_'+family)+'_'+digits(materialIds.size+1)
   materialIds.set(m,id)
   mats[id]={rough:round(m.roughness??.52),metal:round(m.metalness??0),clear:round(m.clearcoat??0),
-   light,power:light?(inez?m.emissiveIntensity:texture?1.38:2.45):0,texture,opacity,double_sided:m.side===T.DoubleSide,
+   light,power:light?(actor?m.emissiveIntensity:texture?1.38:2.45):0,texture,opacity,double_sided:m.side===T.DoubleSide,
    alpha,vertex_color:true,colors_srgb:new Set()}
   return id
  }
@@ -129,11 +132,11 @@ function exportStage(T,makeShops64,makeBakehouse67,makeActors65,inez){
    }
   })
  }
- if(inez){
+ if(actor){
   const cast=makeActors65()
-  cast.update(1.47,6,false)
-  invariant(cast.root.children[0].name==='Inez Ward','Wrong character profile')
-  visit(cast.root,'Inez')
+  cast.update(1.47,actor.id,false)
+  invariant(cast.root.children[0].name===actor.name,'Wrong character profile')
+  visit(cast.root,actor.group)
  }else{
   const shell=makeShops64({seed:1,upper:true,bakery:true})
   shell.root.position.set(0,.138,12.5)
@@ -171,8 +174,8 @@ function exportStage(T,makeShops64,makeBakehouse67,makeActors65,inez){
   s.colors_srgb=[...s.colors_srgb].sort()
   invariant(s.colors_srgb.length,'Empty material '+id)
  }
- if(inez){
-  invariant(stats.Inez>=25&&texIds.size===5&&materialIds.size===7,'Incomplete character')
+ if(actor){
+  invariant(stats[actor.group]>=25&&texIds.size===actor.maps&&materialIds.size===actor.slots,'Incomplete character')
  }else{
   const text=pieces.find(r=>r.name.startsWith('Lettering'))
   invariant(text?.tri.length===30&&mats[text.mat].texture,'Expected 5 complete arcade signs')
@@ -186,10 +189,10 @@ const entry=[
  "import {makeShops64} from './shops64.mjs'",
  "import {makeBakehouse67} from './bakehouse67.mjs'",
  "import {makeActors65} from './actors65.mjs'",
- 'window.exportStage=()=>('+exportStage.toString()+')(T,makeShops64,makeBakehouse67,makeActors65,'+inez+')'
+ 'window.exportStage=()=>('+exportStage.toString()+')(T,makeShops64,makeBakehouse67,makeActors65,'+JSON.stringify(actor)+')'
 ].join('\n')
 const bundle=await build({stdin:{contents:entry,resolveDir:here},bundle:true,write:false,minify:true,platform:'browser'})
-const script=join(dest,inez?'captureInez67.js':'captureStage67.js')
+const script=join(dest,'capture'+(actor?.group??'Stage')+'67.js')
 await writeFile(script,bundle.outputFiles[0].contents)
 const run=spawnSync(process.env.PYTHON||'python', ['-c',String.raw`
 import json,sys,os,base64

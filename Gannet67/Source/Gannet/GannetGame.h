@@ -5,8 +5,11 @@
 #include "GameFramework/Pawn.h"
 #include "GannetGame.generated.h"
 
+class UAudioComponent;
+class USoundWave;
 class UCameraComponent;
 class UPointLightComponent;
+class UStaticMesh;
 class UStaticMeshComponent;
 
 UCLASS()
@@ -29,14 +32,25 @@ public:
 private:
     friend class AGannetOverlay;
     UPROPERTY() TObjectPtr<UCameraComponent> Eye;
+    UPROPERTY() TObjectPtr<UAudioComponent> Tape;
+    UPROPERTY() TObjectPtr<USoundWave> Coach;
+    UPROPERTY() TObjectPtr<USoundWave> Pupil;
+    void Speak(bool Replay=false);
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Shop;
     UPROPERTY() TObjectPtr<UStaticMeshComponent> Baker;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Street;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Driver;
+    UPROPERTY() TObjectPtr<UStaticMeshComponent> Car;
+    UPROPERTY() TArray<TObjectPtr<UStaticMesh>> Fleet;
     UPROPERTY() TObjectPtr<UPointLightComponent> Fire;
     UPROPERTY() TObjectPtr<UPointLightComponent> Window;
     FVector Feet=FVector(0,-255,0);
+    TArray<FVector2D> Route;
+    int32 Stop=0;
     FString History;
     FString Message;
-    int32 Index=0;
+    int32 Index=0,Variant=0;
+    bool bSkip=false;
     float Heading=90,Pitch=1,Elapsed=0,Bob=0,Hold=0;
     bool bOpen=false,bReady=false,bMorning=false,bHide=false,bConfirm=false,bProtect=false;
     void ResumeCase();

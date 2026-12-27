@@ -10,13 +10,14 @@ const cast=[
  {name:'Perry Blake',height:1.79,width:1.029,brown:0xb47858,mahogany:0x864834,high:0xd39a75,iris:0x634126,hair:0x231c20,coat:0x41679b,trim:0x82a0be,leg:0x2b3346},
  {name:'Frances Locke',height:1.69,width:1.012,brown:0x8d523b,mahogany:0x633627,high:0xb77457,iris:0x6c4228,hair:0x9fa1a8,coat:0x27476d,trim:0xd9ba86,leg:0x222d41},
  {name:'Ivan West',height:1.81,width:1.018,brown:0xe4a782,mahogany:0xb47255,high:0xf2be91,iris:0x507073,hair:0x2e211e,coat:0x774834,trim:0x9e6f48,leg:0x283646},
- {name:'Inez Ward',height:1.716,width:1.006,brown:0x804732,mahogany:0x542c26,high:0xb47655,iris:0x724425,hair:0x160f13,coat:0xe2d2ae,trim:0x345257,leg:0x28323d}
+ {name:'Inez Ward',height:1.716,width:1.006,brown:0x804732,mahogany:0x542c26,high:0xb47655,iris:0x724425,hair:0x160f13,coat:0xe2d2ae,trim:0x345257,leg:0x28323d},
+ {name:'June Blake',height:1.708,width:.975,brown:0xd79976,mahogany:0x99574a,high:0xe9bba1,iris:0x5f8074,hair:0x25191b,coat:0x742f27,trim:0xeb9a50,leg:0x363948}
 ]
 
 function rig(index){
  const person=cast[index],{name,coat,trim,leg,brown,mahogany}=person
- const [tess,leon,nora,perry,frances,ivan,inez]=cast.map((_,i)=>i===index)
- const woman=tess||nora||frances||inez,older=frances||leon||perry||inez
+ const [tess,leon,nora,perry,frances,ivan,inez,june]=cast.map((_,i)=>i===index)
+ const woman=tess||nora||frances||inez||june,older=frances||leon||perry||inez||june
  const {PI,sin,cos,sqrt,abs,exp,pow,min,max,atan2,hypot}=Math,tau=PI*2,S=[-1,1],V=T.Vector3
  const sat=(v,l=0,h=1)=>max(l,min(h,v)),mix=(x,y,t)=>x+(y-x)*t
  const ramp=(v,a,b)=>{v=sat((v-a)/(b-a));return v*v*(3-2*v)}
@@ -105,7 +106,7 @@ function rig(index){
 
 
  const root=node(null,name)
- const hairLift=inez?42:tess?39:nora?14:frances?19:ivan?21:perry?12:5
+ const hairLift=june?24:inez?42:tess?39:nora?14:frances?19:ivan?21:perry?12:5
  const eyeY=1800-133-hairLift
  root.scale.set(person.width*.001,person.height/1800,person.width*.001)
  const tweed=new Uint8Array(96*96*4)
@@ -191,7 +192,7 @@ function rig(index){
  pores.generateMipmaps=true;pores.minFilter=T.LinearMipmapLinearFilter;pores.magFilter=T.LinearFilter
  pores.needsUpdate=true
 
- const F=inez?116:92,Ht=inez?94:76,skinUv=[]
+ const F=inez||june?116:92,Ht=inez||june?94:76,skinUv=[]
  const face=sheet(head,portrait,F,Ht,(u,v)=>{
   // Pack most of the angular samples around the nose and eyelids.
   const angle=(u-.5)*tau,a=angle-.57*sin(angle),y=-117+241*v
@@ -262,8 +263,9 @@ function rig(index){
    const x=s*(8+random()*48),y=-13-random()*26,r=.16+random()**2*.81
    bulb(head,skin,hue(0x321a16,brown,random()*.59),x,y,faceZ(x,y)+.17,r,r*.83,.26,.21,6,3)
   }
+  if(woman)continue
   const beard=make(head,wool)
-  for(let j=0;j<(woman?0:perry?408:217);j++){
+  for(let j=0;j<(perry?408:217);j++){
    const x=s*(1+49*random()),y=-42-72*random()
    if(abs(x)>cross(y,1)-4||abs(x)<32&&abs(y+62)<13.63)continue
    const z=faceZ(x,y),c=hue(0x211717,0xae9683,random()**6)
@@ -406,7 +408,7 @@ function rig(index){
   return [x+sn*r*t,y+r*(.073+v),z+c*r*t]
  }
 
- const base=person.hair,ash=frances?0xe2dccd:leon?0x70706a:0x976d53
+ const base=person.hair,ash=june?0xc8bab0:frances?0xe2dccd:leon?0x70706a:0x976d53
  sheet(hair,coils,76,23,(u,v)=>{
   const a=(u-.5)*tau,grey=abs(sin(a))*max(0,1-v*1.32)
   return [...scalp(a,v),hue(base,ash,(inez?.06:older?.24:.047)*random()*grey),.72+random()*.29]
@@ -519,6 +521,37 @@ function rig(index){
    }),j?.95:1.97,27,6)
    bulb(g,metal,0xe5b353,4*s,-36,2,4.9,6.44,3.81,.1,11,8)
   }
+ }else if(june){
+  // Damp side part with silver at the temples, ends cut just below the ears.
+  for(const s of S)for(let j=0;j<47;j++){
+   const q=j/46,a=1.04+q*2.11,r=4.2+random()*3.7,short=j<5?9:0
+   const col=hue(base,ash,j===4||j===5?.74:random()**4*.47)
+   strand(hair,col,trail(24,t=>[
+    s*((84+12*sin(t*2.56))*sin(a)+6*t+3*sin(t*7+2*q)),
+    69-(183+19*q-short+7*cos(a*8)+random()*2.6)*t,
+    -12+111*cos(a)+9*t+13*sin(t*5+q)+19*t*t
+   ]),r,24)
+  }
+  for(let j=0;j<38;j++){
+   const y=j*.79,d=j*.32
+   strand(hair,hue(base,ash,random()**3*.43),trail(19,t=>[
+    39-122*t+y*.36,93+y-26*t-58*t**4+6*sin(4*t),
+    40+28*sin(t*3.24)+14*t-35*t**5-d*1.6
+   ]),3.88,19)
+  }
+  const copper=0xc58356
+  for(const s of S){
+   // Frame is swept away from the eyes towards the temples.
+   seam(head,metal,copper,trail(32,t=>{
+    const x=s*(34+26*cos(t*tau)),y=-4+19*sin(t*tau)
+    return [x,y,108-.25*abs(x)]
+   }),1.48,32,6)
+   seam(head,metal,0x9a643e,[[59*s,0,93],[73*s,4,80],[80*s,4,22],[83*s,-3,6]],1.73,9)
+   bulb(head,metal,0xd9bf8b,76*s,-27,22,4.5,4,5)
+   for(let k=0;k<3;k++)stroke(creases,hue(mahogany,brown,.41),trail(10,t=>[s*(42+t*16),-8-k*3-3.2*t]),.24,.34)
+  }
+  seam(head,metal,copper,[[-9,1,106],[-5,5,111],[5,5,111],[9,1,106]],1.51,11)
+  for(let k=0;k<2;k++)seam(hair,metal,k?copper:0xedc16d,[[64,63+k*7,56],[73,57+k*7,47],[82,49+k*7,33]],2.31,7)
  }else if(tess){
   bulb(hair,wool,base,-11,94,-82,66,63,61,-.19,23,16)
   for(let j=0;j<42;j++){
@@ -833,6 +866,21 @@ function rig(index){
    for(let j=0;j<3;j++)solid(front,metal,trim,s*(119+11*j),432-j*3,32,6,12,69,0,0,-s*.256)
   }
   for(let j=0;j<4;j++)panel(metal,[trim,0xb04831,0x638888,trim][j],66+16*j,302,14,16,11)
+ }else if(june){
+  const sea=0x264343
+  spindle(front,wool,sea,[[391,88,98,5],[443,98,106,1],[482,78,81,6],[501,82,79,6],[505,57,55,4]],.025)
+  for(let i=0;i<5;i++)spindle(front,wool,hue(sea,0x809993,.26),[[468+i*7,86-i,89-i*2,5],[471+i*7,86-i,89-i*2,5]],.01)
+  for(const s of S){
+   trace(front,wool,shadow,trail(16,t=>[s*(165-114*t),399+43*t]),9,12)
+   for(let j=0;j<4;j++)trace(front,wool,hue(coat,thread,.31),trail(15,t=>[s*(29+t*114),161+j*31-23*t]),1.46,13)
+   panel(wool,trim,s*111,352,90,10,11,-20*s)
+   panel(wool,0xead1ac,s*111,341,90,5,12,-20*s)
+  }
+  panel(wool,coal,-88,277,89,56,19,5)
+  panel(wool,0x265e64,-88,277,81,49,22,5)
+  for(let j=0;j<3;j++)panel(wool,0xeed5b4,-79,287-9*j,42-j*7,3,27,2)
+  panel(metal,trim,-113,276,13,25,27)
+  for(let j=0;j<6;j++)bulb(front,metal,brass,23,63+j*46,chestZ(23,63+j*46)+26,5,5,3)
  }else if(nora||perry){
   for(const s of S)trace(front,wool,nora?0x284238:navy,trail(22,t=>[s*(73-59*t),418-206*t]),5.93,21)
   solid(front,metal,0xaeada3,0,205,169,26,25,7)

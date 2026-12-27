@@ -1,0 +1,64 @@
+#pragma once
+#include "Service67.h"
+#include <cmath>
+#include <vector>
+
+namespace GannetService
+{
+    struct FStep68 { double X,Y; };
+    inline bool Segment68(FStep68 P,FStep68 Q)
+    {
+        const double X=Q.X-P.X,Y=Q.Y-P.Y;
+        const int Steps=1+int(std::sqrt(X*X+Y*Y)*.5);
+        for(int I=1;I<=Steps;++I){
+            const double K=double(I)/Steps;
+            if(!Walkable(P.X+K*X,P.Y+K*Y))return false;
+        }
+        return true;
+    }
+
+    // Requested only on G. The same padded shop, car, furniture and actor
+    // bounds also constrain free walking. Both ends can be off the grid.
+    inline std::vector<FStep68> Guide68(FStep68 P,FStep68 Goal)
+    {
+        if(!Walkable(P.X,P.Y)||!Walkable(Goal.X,Goal.Y))return {};
+        if(Segment68(P,Goal))return {Goal};
+        constexpr int Width=91,Height=361;
+        auto Point=[](int Id)->FStep68{return {10.*(Id%Width)-450,10.*(Id/Width)-3050};};
+        auto Sq=[](FStep68 A,FStep68 B){const double X=A.X-B.X,Y=A.Y-B.Y;return X*X+Y*Y;};
+        std::vector<int> Prev(Width*Height,-1),Open;
+        Open.reserve(Width*Height);
+        for(int Id=0;Id<Width*Height;++Id){
+            const auto C=Point(Id);
+            if(Sq(C,P)>24*24||!Segment68(P,C))continue;
+            Prev[Id]=Id;Open.push_back(Id);
+        }
+        int Last=-1;
+        for(int Head=0;Head<int(Open.size());Head++){
+            const int Id=Open[Head];
+            const FStep68 C=Point(Id);
+            if(Sq(C,Goal)<20*20&&Segment68(C,Goal)){Last=Id;break;}
+            for(const int J:{Id-1,Id+1,Id-Width,Id+Width}){
+                if(J<0||J>=Width*Height||Prev[J]>=0)continue;
+                const auto Next=Point(J);
+                if(Sq(C,Next)>101||!Walkable(Next.X,Next.Y)||!Segment68(C,Next))continue;
+                Prev[J]=Id;Open.push_back(J);
+            }
+        }
+        if(Last<0)return {};
+        std::vector<FStep68> Back{Goal},Route;
+        for(;;){
+            Back.push_back(Point(Last));
+            if(Prev[Last]==Last)break;
+            Last=Prev[Last];
+        }
+        // Shorten straight stretches before testing diagonals so a long
+        // pavement stays cheap even when its end is around a corner.
+        for(int I=int(Back.size())-1;I>=0;){
+            int To=I;
+            while(To>0&&Segment68(P,Back[To-1]))--To;
+            P=Back[To];Route.push_back(P);I=To-1;
+        }
+        return Route;
+    }
+}

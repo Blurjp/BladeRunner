@@ -14,6 +14,8 @@ const profiles={
 export function cue66(row,st){
  const text=row.text||'',id=row.actor,words=text.match(/[\w’]+[.!?,…]?/g)||[]
  let name='listen'
+ if(id==='June Blake')name='guarded'
+ if(id==='June')name=st.play68==null?'listen':st.play68?'regret':'request'
  if(id==='Inez Ward')name=st.proof67||st.verdict67?'regret':'listen'
  if(id==='Inez')name=row.choices.length>1?'request':st.method67?'guarded':'check'
  if(id==='Ivan West')name=st.reply?'guarded':'check'

@@ -2,6 +2,10 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V68 · Borrowed Sleeves
+
+[**Borrowed_Sleeves.html**](play/Borrowed_Sleeves.html) starts on the waterfront. For Pearl Laundry, export any active case with **N** before **B → 7**. Follow **G** to the coat, the fleet car and the two sides of the story. Play the recorded channels from the dialogue or notebook. See the [chapter guide](BORROWED_SLEEVES.md), [seven-model asset build](CROSSING_STUDIO.md) and [Unreal crossing](Gannet67/README.md).
+
 ## V67 · The Thirteenth Place
 
 [**Thirteenth_Place.html**](play/Thirteenth_Place.html) opens on the market. At Gannet Bakery a night order is one meal out. Import your last case with **N** or export before **B → 6** to start at the bakery with a sample history. Press **G** for the first lead. See the [chapter and controls](THIRTEENTH_PLACE.md), [Blender assets](ARCADE_STUDIO.md) and [native Unreal scene with a 90-second camera test](Gannet67/README.md).

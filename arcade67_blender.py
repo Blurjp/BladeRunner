@@ -11,8 +11,13 @@ from mathutils import Vector
 
 base = Path(sys.argv[sys.argv.index('--') + 1]).resolve()
 inez = '--inez' in sys.argv
-out = base / ('Inez' if inez else 'Stage')
-name = 'SM_Inez_Ward' if inez else 'SM_Gannet_Bakery'
+june = '--june' in sys.argv
+if june and inez:
+    raise ValueError('Choose one character per export')
+actor = 'June Blake' if june else 'Inez Ward' if inez else None
+label_name = actor.split()[0] if actor else 'Gannet'
+out = base / (label_name if actor else 'Stage')
+name = 'SM_' + (actor or 'Gannet Bakery').replace(' ', '_')
 src = json.loads((base / (out.name + '.json')).read_text())
 path = out / name
 origin = src['origin']
@@ -136,14 +141,14 @@ def studio():
     scene.render.resolution_x, scene.render.resolution_y = 1600, 900
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = 'PNG'
-    scene.render.filepath = '//Inez_Still.png' if inez else '//Gannet_Still.png'
+    scene.render.filepath = f'//{label_name}_Still.png'
     scene.view_settings.view_transform = 'AgX'
-    if inez:
+    if actor:
         area('Bread oven', (.85, 2.1, 1.2), (0, 1.48, .08), .6, 53, (1, .68, .46))
         area('From the door', (-1.4, 1.6, .79), (0, 1.22, 0), 1.2, 39, (.29, .61, 1))
         area('Rim', (-.64, 1.89, -.76), (0, 1.43, .05), .5, 43, (1, .72, .46))
         cameras = {
-            'Portrait': camera('01 • Inez Ward', (.17, 1.58, 1.14), (0, 1.51, .01), 50),
+            'Portrait': camera('01 • ' + actor, (.17, 1.58, 1.14), (0, 1.51, .01), 50),
             'Uniform': camera('02 • Work clothes', (.54, 1.14, 4.8), (0, .87, 0), 52),
         }
     else:
@@ -188,7 +193,7 @@ def render_preview(cameras):
     folder = base / 'Preview'
     folder.mkdir(exist_ok=True)
     scene.render.resolution_percentage = 72
-    scene.cycles.samples = 18 if inez else 24
+    scene.cycles.samples = 18 if actor else 24
     # A small bilateral filter uses the unlit colour pass to preserve
     # type outlines. This also works on CPU builds without OIDN.
     scene.use_nodes = True
@@ -206,7 +211,7 @@ def render_preview(cameras):
     tree.links.new(denoise.outputs['Image'], output.inputs['Image'])
     for label, cam in cameras.items():
         scene.camera = cam
-        scene.render.filepath = str(folder / (('Inez_' if inez else 'Gannet_') + label + '.png'))
+        scene.render.filepath = str(folder / f'{label_name}_{label}.png')
         bpy.ops.render.render(write_still=True)
 
 
@@ -234,7 +239,7 @@ cameras = studio()
 bpy.context.view_layer.update()
 bbox = bounds(objects)
 dims = [round(b - a, 4) for a, b in zip(*bbox)]
-if inez:
+if actor:
     assert .59 < dims[0] < .8 and .34 < dims[1] < .52 and 1.68 < dims[2] < 1.79 and bbox[0][2] == 0, bbox
 else:
     assert 9.98 <= dims[0] <= 10.02 and 9.45 <= dims[1] <= 9.6 and 9 < dims[2] < 9.5, bbox
