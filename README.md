@@ -1,3 +1,13 @@
+# The Ebb Line | The Back Row · V90
+
+The first tram out of Argent Baths has twelve seats facing backwards. You can ride with Tomas or walk the seawall with Dora. Both routes lead to a seven-second strip of film and the projectionist who kept it.
+
+Download the raw [The_Back_Row.html](play/The_Back_Row.html) and open the saved file in a WebGL 2 browser. Press B, C, G in order. The Unreal game lives in Gannet67/Gannet.uproject. In Play In Editor press X, W, G. These shortcuts start a new sample in the shared sample slot. Back up that slot first.
+
+[Play and build guide](BACK_ROW.md) · [OpenCode handoff](OpenCode_Back_Row.txt) · [Previous chapter](LAST_TOWEL.md)
+
+## Earlier releases
+
 # The Ebb Line | The Last Towel · V89
 
 Sixteen people have come off the night tram. One boiler is still hot. There’s a waxed pocket inside a child’s coat, and whoever rang you at the post office doesn’t want you to open it.

@@ -237,8 +237,7 @@ namespace Baths89
                         W.Add(LampLine,Mist,{X,S*136.,82.},{37.,3.,7.});
                 }
             }
-            W.Box(Sea,{25800.,0.,56.},{8.,290.,112.});
-            W.Box(Brass,{25795.,0.,105.},{3.,284.,7.});
+            // The east gate opens onto the tram platform.
             for(double X:{21337.,21859.,22847.,23499.,24211.,24931.,25617.}){
                 W.Post(Indigo,{X,141.,142.},12.,321.);
                 W.Post(Copper,{X,141.,90.},16.,52.);
