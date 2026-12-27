@@ -1,0 +1,130 @@
+#pragma once
+#include "Pier74.h"
+#include "Quiet74.h"
+#include <string>
+
+namespace Towels74
+{
+    struct Option {const TCHAR* Label;const TCHAR* Id;int To;};
+    struct Page
+    {
+        Pier74::Site At;
+        const TCHAR* Speaker;
+        const TCHAR* Words;
+        bool Strip;
+        int Count;
+        Option Options[4];
+        const TCHAR* Caption;
+        const TCHAR* Memo;
+        const TCHAR* Message;
+        const TCHAR* Favour;
+    };
+    struct Band {const TCHAR* Time;const TCHAR* Label;const TCHAR* Hint;};
+    #include "Towels74.inl"
+
+    inline int Opening(const Sunday73::Duty& D)
+    {
+        using Pick=Sunday73::Pick;
+        if(!D.Active||!D.Filed||D.Decision<Pick::Cover||D.Decision>Pick::Loan)return -1;
+        const bool Pair=D.Kit==Pick::Pair;
+        const bool Wire=Pair||D.Decision==Pick::Loan||(D.Proof==Pick::Tap&&D.Ruth==Pick::Yes);
+        const int Group=8*(int(D.Decision)-int(Pick::Cover))+4*int(Pair)+2*int(Wire)+int(D.Last==Pick::Sit);
+        return Entry[Group];
+    }
+
+    // A brief independent suffix keeps old case files intact. The third
+    // strip action is stored as a distinct receipt with its required notch.
+    struct Run
+    {
+        int Id=-1,Tick=0,Stamp=0;
+        std::string Path;
+        Quiet74::Call Late;
+        bool Started()const{return Id>=0;}
+        bool Active()const{return Id>=0&&Pages[Id].Count>0;}
+        bool Closed()const{return Id>=0&&Pages[Id].Count==0;}
+        const Page& Current()const{return Pages[Id];}
+        bool OnStrip()const{return Active()&&Current().Strip;}
+        bool Leaving()const{return Closed()&&std::basic_string<TCHAR>(Current().Favour)==TEXT("lane");}
+        bool Begin(const Sunday73::Duty& D)
+        {
+            if(Started())return false;
+            const int First=Opening(D);
+            if(First<0)return false;
+            Id=First;Path="T";Tick=Stamp=0;
+            return true;
+        }
+        bool Slide(int To)
+        {
+            if(!OnStrip()||To<0||To>4)return false;
+            Tick=To;
+            return true;
+        }
+        bool Allows(int Key)const
+        {
+            return Active()&&Key>0&&Key<=4&&Key<=Current().Count&&(!OnStrip()||Key!=3||Tick==3);
+        }
+        bool Answer(int Key)
+        {
+            if(!Allows(Key))return false;
+            if(OnStrip()){
+                Stamp=Key;
+                Path+=char('a'+Tick);
+            }
+            Path+=char('0'+Key);
+            Id=Current().Options[Key-1].To;
+            return true;
+        }
+        const TCHAR* Note(int Room)const
+        {
+            if(!Closed())return TEXT("");
+            if(Room==0)return Current().Memo;
+            if(Room==1)return Current().Message;
+            return TEXT("");
+        }
+    };
+
+    inline bool Replay(const Sunday73::Duty& D,const std::string& Log,int Notch,Run& Out)
+    {
+        Run Next;
+        if(Log.empty()){
+            if(Notch!=0)return false;
+            Out=Next;
+            return true;
+        }
+        if(Log[0]!='T'||Log.size()>36||!Next.Begin(D))return false;
+        for(std::size_t I=1;I<Log.size();I++){
+            if(Next.OnStrip()){
+                if(!Next.Slide(int(Log[I])-'a')||++I>=Log.size())return false;
+            }
+            if(!Next.Answer(int(Log[I])-'0'))return false;
+        }
+        if(Next.OnStrip()){
+            if(!Next.Slide(Notch))return false;
+        }else if(Next.Tick!=Notch)return false;
+        Out=Next;
+        return true;
+    }
+
+    inline std::string Preset()
+    {
+        using Pick=Sunday73::Pick;
+        const std::basic_string<TCHAR> Start(GannetService::SundayPreset);
+        std::string H;
+        for(const auto C:Start)H+=char(C);
+        int Id=0;
+        if(!GannetService::Restore(H,int(H.size()),Id))return {};
+        for(int Step=0;Step<40;Step++){
+            const auto& L=GannetService::Lines[Id];
+            if(L.Count==0)return H;
+            int Key=1;
+            for(int N=1;N<=L.Count;N++){
+                const auto Tag=Pick(GannetService::SundayChoice(Id,N));
+                if(Tag==Pick::Ask||Tag==Pick::Piano||Tag==Pick::Pair||Tag==Pick::Tap||
+                   Tag==Pick::Yes||Tag==Pick::Share||Tag==Pick::Sit)Key=N;
+            }
+            H+=char('0'+Key);
+            Id=GannetService::Pick(Id,Key);
+        }
+        return {};
+    }
+}

@@ -4,6 +4,8 @@
 #include "Recorder72.h"
 #include "Sunday73.h"
 #include "CaseJournal73.h"
+#include "Wake74.h"
+#include "Counter74.h"
 #include "Components/TextRenderComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "UObject/ConstructorHelpers.h"
@@ -36,6 +38,12 @@ struct FBeaconRuntime
     Recorder72::Clock TapeTime;
     Sunday73::Duty Duty;
     Sunday73::Tour Review;
+    Towels74::Run Towels;
+    Counter74::Machine Counter;
+    UStaticMeshComponent* Nell=nullptr;
+    bool ReplaceShift=false;
+    double NextSave=0;
+    bool Touring()const{return Duty.Filed&&!Towels.Active();}
     // Pointer lifetimes are retained by the pawn's TowerParts array.
     UStaticMeshComponent* Flag[3]{};
     UStaticMeshComponent* Seal[2]{};
@@ -54,7 +62,7 @@ namespace
 {
     // Device centres are in UE centimetres at the hatch, cot and upright.
     const FVector Plates[]={{-3335,121,1541},{-3244,-2672,1003},{-3273,-2593,1928}};
-    FString CasePath() { return FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Beacon72.case")); }
+    FString CasePath() { return FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("WestPier74.case")); }
     FString LastCasePath() { return CasePath()+TEXT(".previous"); }
 
     struct FCaseFiles
@@ -239,6 +247,7 @@ void AGannetVisitor::BeginPlay()
     if(bReady){
         SelectCar();
         BuildRelays();
+        Tower->Counter.Build(this);
         if(Tower->HasNell){
             Light(FVector(-2728,436,1547),FLinearColor(1,.68f,.38f),525,185,false);
             Light(FVector(-2588,526,1560),FLinearColor(.27f,.74f,1),340,132,false);
@@ -280,7 +289,7 @@ bool AGannetVisitor::BuildTowers()
     Make(Marnie,FVector(-3330,513,1820),180);
     if(auto* Nell=LoadObject<UStaticMesh>(nullptr,TEXT("/Game/Ebb/Sunday73/SM_Nell_Archer.SM_Nell_Archer"),
                                          nullptr,LOAD_NoWarn|LOAD_Quiet)){
-        Make(Nell,FVector(-2665,513,1365),180);
+        Tower->Nell=Make(Nell,FVector(-2665,513,1365),180);
         Tower->HasNell=true;
     }else{
         UE_LOG(LogTemp,Warning,TEXT("Nell Archer missing. Using intercom staging. Run import_sunday73.py and restart Play."));
@@ -360,17 +369,26 @@ void AGannetVisitor::RefreshRelays()
 {
     auto& D=Tower->Duty;
     if(!Sunday73::Restore(History,History.Len(),D))D={};
+    const auto& Errand=Tower->Towels;
+    const bool Away=Errand.Leaving();
+    if(Tower->Nell)Tower->Nell->SetVisibility(!Away);
+    Tower->Lift.NellPresent=Tower->HasNell&&!Away;
     for(int I=0;I<3;++I){
         const bool Off=(I==0&&D.Frozen())||D.Closed()||(I==1&&D.Decision==Sunday73::Pick::Cover);
         const bool Paid=D.Decision==Sunday73::Pick::Share||(I==0&&D.Decision==Sunday73::Pick::Private);
         const auto Tint=Off?FColor(255,99,61):Paid?FColor(102,255,168):
             D.Active?FColor(255,211,116):FColor(95,160,170);
-        RelayLabels[I]->SetText(FText::FromString(Sunday73::Label(D,I)));
+        const auto& Late=Errand.Late;
+        const auto* Label=I==2&&Errand.Closed()?Late.Label():
+            I==0&&Late.Ended==Quiet74::Outcome::Meeting?Late.Label():
+            I==0&&Errand.Closed()?Errand.Current().Caption:Sunday73::Label(D,I);
+        RelayLabels[I]->SetText(FText::FromString(Label));
         RelayLabels[I]->SetTextRenderColor(Tint);
         RelayLights[I]->SetLightColor(FLinearColor::FromSRGBColor(Tint));
     }
     for(auto* Item:Tower->Seal)if(Item)Item->SetVisibility(D.Closed());
-    for(auto* Item:Tower->Place)if(Item)Item->SetVisibility(D.ExtraPlace());
+    for(auto* Item:Tower->Place)if(Item)Item->SetVisibility(D.ExtraPlace()||
+        Errand.Late.Ended==Quiet74::Outcome::Meeting);
     SignalRelays();
 }
 
@@ -378,7 +396,10 @@ void AGannetVisitor::SignalRelays()
 {
     const auto& D=Tower->Duty;
     for(int I=0;I<3;++I){
-        const double Pulse=Sunday73::Signal(D,I,Elapsed);
+        const auto& Late=Tower->Towels.Late;
+        const bool Reply=I==1&&Late.Ended==Quiet74::Outcome::Ring;
+        const double Pulse=I==2&&Tower->Towels.Closed()?Late.Pulse(Elapsed):
+            Reply?Late.Pulse(Elapsed+.4):Sunday73::Signal(D,I,Elapsed);
         const float Power=D.Active?float(82+168*Pulse):8.f;
         RelayLights[I]->SetIntensity(Power);
         if(auto* Flag=Tower->Flag[I]){
@@ -485,6 +506,7 @@ void AGannetVisitor::RestoreFooting()
 
 void AGannetVisitor::Door()
 {
+    const bool WasDriving=bDriving;
     Tower->Guide={};
     if(bDriving){
         double X=0,Y=0;
@@ -500,6 +522,7 @@ void AGannetVisitor::Door()
         bToDoor=Lift72::Plan(Tower->Guide,Tower->Lift,{Feet.X,Feet.Y},{P.X,P.Y},0,Hire);
         if(!bToDoor){Message=TEXT("Move clear and try again.");Hold=2;}
     }
+    if(WasDriving!=bDriving&&Tower->Towels.Started())WriteCase();
     Aim();
 }
 
@@ -508,6 +531,12 @@ void AGannetVisitor::ResumeCase()
     FString File;
     FCaseFiles Files;
     FString Path=CaseJournal73::ReadPath(Files,CasePath(),LastCasePath()),Prefix=TEXT("EL72/");
+    const bool Current=Files.Exists(Path);
+    if(!Current){
+        const FString Beacon=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Beacon72.case"));
+        const FString Backup=Beacon+TEXT(".previous");
+        Path=CaseJournal73::ReadPath(Files,Beacon,Backup);
+    }
     if(!FPaths::FileExists(Path)){
         Path=FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Tenant70.case"));Prefix=TEXT("EL70/");
     }
@@ -525,7 +554,18 @@ void AGannetVisitor::ResumeCase()
         return;
     }
     int Recovered=0;
-    if(!File.RemoveFromStart(Prefix) || !GannetService::Restore(File,File.Len(),Recovered)){
+    Wake74::Record Record;
+    if(Current){
+        const std::string Raw(TCHAR_TO_UTF8(*File));
+        if(Raw.size()!=std::size_t(File.Len())||!Wake74::Read(Raw,Record,Tower->HasNell)){
+            bProtect=true;Hold=8;
+            Message=TEXT("Damaged West Pier save. Kept on disk. New choices stay in memory.");
+            return;
+        }
+        File=FString(UTF8_TO_TCHAR(Record.History.c_str()));
+        Recovered=Record.Index;
+        Tower->Towels=Record.Story;
+    }else if(!File.RemoveFromStart(Prefix)||!GannetService::Restore(File,File.Len(),Recovered)){
         bProtect=true;
         Message=TEXT("Unknown save. Progress will remain in memory until you start over.");
         Hold=8;
@@ -534,20 +574,41 @@ void AGannetVisitor::ResumeCase()
     Index=Recovered;
     History=File;
     RestoreFooting();
+    if(Record.Story.Started()){
+        Tower->Lift=Record.Lift;
+        Hire=Record.Car;bDriving=Record.Driving;Variant=Record.Trim;
+        bMorning=Record.Morning;bFront=Record.Front;Heading=float(Record.Heading);
+        Feet=FVector(Record.Feet.X,Record.Feet.Y,Lift72::Height(Tower->Lift));
+        SelectCar();MoveTowers();RefreshRelays();
+    }
     Message=Path==LastCasePath()?TEXT("Recovered the previous decision from backup."):TEXT("Resumed your last decision");
     Hold=4;
 }
 
-void AGannetVisitor::WriteCase()
+bool AGannetVisitor::WriteCase()
 {
-    if(bProtect)return;
-    const FString Contents=FString(TEXT("EL72/"))+History;
+    if(bProtect){
+        Message=TEXT("Existing save protected. Progress is in memory.");Hold=5;return false;
+    }
+    Wake74::Record R;
+    R.History=TCHAR_TO_UTF8(*History);R.Index=Index;R.Story=Tower->Towels;
+    R.Car=Hire;R.Driving=bDriving;R.Trim=Variant;R.Front=bFront;R.Morning=bMorning;
+    R.Lift=Tower->Lift;R.Feet={Feet.X,Feet.Y};R.Heading=Heading;
+    const auto Raw=Wake74::Write(R);
+    if(Raw.empty()){
+        Message=TEXT("Checkpoint unavailable. Previous save retained. Try F5 at a landing.");Hold=4;
+        return false;
+    }
+    const FString Contents(UTF8_TO_TCHAR(Raw.c_str()));
     FCaseFiles Files;
     const FString Pending=CasePath()+TEXT(".")+FGuid::NewGuid().ToString(EGuidFormats::Digits)+TEXT(".stage");
     if(!CaseJournal73::Commit(Files,CasePath(),LastCasePath(),Pending,Contents)){
         Message=TEXT("Could not write to Saved. Progress is in memory.");
         Hold=6;
+        return false;
     }
+    Tower->NextSave=Elapsed+3.0;
+    return true;
 }
 
 void AGannetVisitor::Speak(bool Replay)
@@ -601,6 +662,15 @@ void AGannetVisitor::Aim()
         if(FVector::Dist2D(At,Centre)<356)At.Z+=490;
         Eye->SetFieldOfView(bOpen?54.f:73.f);
         Eye->SetWorldLocationAndRotation(At,(AimPoint-At).Rotation());
+        return;
+    }
+    if(bOpen&&Tower->Towels.Active()){
+        const auto Site=Tower->Towels.Current().At;
+        const auto& View=Site==Pier74::Site::Pier?Counter74::View:
+            Sunday73::Shots[Site==Pier74::Site::Phone?1:Site==Pier74::Site::Nell&&Tower->HasNell?3:0];
+        At=FVector(View.X,View.Y,View.Z);
+        Eye->SetFieldOfView(float(View.Fov));
+        Eye->SetWorldLocationAndRotation(At,(FVector(View.A,View.B,View.C)-At).Rotation());
         return;
     }
     if(bOpen&&(Tower->Review.Reading>=0||(Line.Count&&Line.Trip>=36&&Line.Trip<=38))){
@@ -739,6 +809,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     auto& Lift=Tower->Lift;
     auto& Route=Tower->Guide;
     auto& Clock=Tower->TapeTime;
+    auto& Errand=Tower->Towels;
+    Tower->Counter.Update(bOpen&&Errand.OnStrip(),Errand.Tick,Errand.Stamp,Elapsed);
     Lift72::Tick(Lift,Dt);
     MoveTowers();
     if(Tower->Duty.Active)SignalRelays();
@@ -762,19 +834,27 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         return;
     }
     if(Press(EKeys::Z)){bMorning=!bMorning;ChangeLight();}
+    if(Errand.Started()&&!bConfirm&&Press(EKeys::F5)){
+        if(Lift.Riding){Message=TEXT("Wait until the doors open to save.");Hold=2;}
+        else if(WriteCase()){Message=TEXT("Checkpoint saved.");Hold=2;}
+        return;
+    }
     if(!bConfirm&&Press(EKeys::H)){bHide=!bHide;return;}
     if(bConfirm){
         if(Press(EKeys::Y)){
-            History=bSunday?FString(GannetService::SundayPreset):bBeacon?FString(GannetService::BeaconPreset):bSteps?FString(GannetService::StepsPreset):bNight?FString(GannetService::NightPreset):bSkip?FString(GannetService::PearlPreset):FString();
+            Errand={};
+            History=Tower->ReplaceShift?FString(UTF8_TO_TCHAR(Towels74::Preset().c_str())):bSunday?FString(GannetService::SundayPreset):bBeacon?FString(GannetService::BeaconPreset):bSteps?FString(GannetService::StepsPreset):bNight?FString(GannetService::NightPreset):bSkip?FString(GannetService::PearlPreset):FString();
             Index=GannetService::Start;
             GannetService::Restore(History,History.Len(),Index);
             bConfirm=bOpen=bProtect=false;
             RestoreFooting();Hold=0;
+            if(Tower->ReplaceShift)Errand.Begin(Tower->Duty);
             WriteCase();Aim();
         }else if(Press(EKeys::N)||Press(EKeys::R))bConfirm=false;
         return;
     }
-    if(Press(EKeys::R)||Press(EKeys::J)||Press(EKeys::K)||Press(EKeys::L)||Press(EKeys::O)||Press(EKeys::I)){
+    if(Press(EKeys::R)||Press(EKeys::J)||Press(EKeys::K)||Press(EKeys::L)||Press(EKeys::O)||Press(EKeys::I)||Press(EKeys::U)){
+        Tower->ReplaceShift=Press(EKeys::U);
         Tape->Stop();Clock.Playing=false;Tower->Guide={};bBeacon=Press(EKeys::O);bSunday=Press(EKeys::I);bSkip=Press(EKeys::J);bNight=Press(EKeys::K);bSteps=Press(EKeys::L);bHide=false;bConfirm=true;return;
     }
     if(!bOpen&&Press(EKeys::V)&&Hire.Target<0&&FMath::Abs(Hire.Speed)<1){
@@ -785,11 +865,46 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     }
     const auto& Line=GannetService::Lines[Index];
     if(bOpen){
+        const bool MusicRoom=Tower->Review.Reading==2&&Errand.Closed();
+        auto& Call=Errand.Late;
+        if(!bHide&&MusicRoom&&!Call.Done()&&!Press(EKeys::Tab)){
+            const int Button=Press(EKeys::One)?1:Press(EKeys::Two)?2:Press(EKeys::Three)?3:
+                Call.Open()&&Press(EKeys::E)&&Call.Show(Tower->Duty,Errand.Leaving()).Count==1?1:0;
+            if(Button&&Call.Choose(Tower->Duty,Button)){
+                RefreshRelays();WriteCase();Aim();return;
+            }
+            if(Call.Open())return;
+        }
         if(Press(EKeys::Tab)||(Tower->Review.Reading>=0&&Press(EKeys::E))){
             Tower->Review.Leave();
             bOpen=false;Tape->Stop();Aim();return;
         }
         if(Tower->Review.Reading>=0)return;
+        if(!bHide&&Tower->Duty.Filed&&!Errand.Started()&&Press(EKeys::One)){
+            if(Errand.Begin(Tower->Duty)){
+                Tower->Guide={};bOpen=false;Tower->Review={};
+                WriteCase();Aim();
+            }
+            return;
+        }
+        if(!bHide&&Errand.Active()){
+            if(Errand.OnStrip()&&(Press(EKeys::Left)||Press(EKeys::Right))){
+                if(Errand.Slide(Errand.Tick+(Press(EKeys::Left)?-1:1)))Hold=0;
+                Tower->Counter.Update(true,Errand.Tick,Errand.Stamp,Elapsed);
+                return;
+            }
+            const int Reply=Press(EKeys::One)?1:Press(EKeys::Two)?2:Press(EKeys::Three)?3:
+                Press(EKeys::Four)?4:Errand.Current().Count==1&&Press(EKeys::E)?1:0;
+            const auto From=Errand.Current().At;
+            if(Errand.Answer(Reply)){
+                bOpen=Errand.Closed()||From==Errand.Current().At;
+                Tower->Counter.Update(bOpen&&Errand.OnStrip(),Errand.Tick,Errand.Stamp,Elapsed);
+                RefreshRelays();WriteCase();Aim();
+            }else if(Errand.OnStrip()&&Reply==3){
+                Message=TEXT("Slide the strip until the brass holes line up.");Hold=3;
+            }
+            return;
+        }
         if(Press(EKeys::M)){Speak(true);return;}
         if(bHide)return;
         if(Line.Voice<0){
@@ -816,11 +931,16 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     if(Press(EKeys::T)){
         Tower->Guide={};GannetService::Berth(Hire,0);PoseCar();
         if(!bDriving&&!Lift.Level&&!Lift.Riding&&Drive69::Blocks(Hire,Feet.X,Feet.Y))Feet=FVector(130,-255,0);
-        Message=TEXT("Car returned to Gannet. Case retained.");Hold=3;Aim();return;
+        Message=TEXT("Car returned to Gannet. Case retained.");Hold=3;
+        if(Errand.Started())WriteCase();
+        Aim();return;
     }
     const GannetService::FStep68 P{Feet.X,Feet.Y};
-    const bool Ready=!Lift.Riding&&GannetService::CanSpeak(Index,Hire,bDriving,P,Lift.Level);
-    const int Dest=GannetService::Destination(Line,Hire);
+    const bool Follow=Errand.Active();
+    const auto Here74=Follow?Errand.Current().At:Pier74::Site::Nell;
+    const bool Ready=Follow?Pier74::Near(Here74,P,Lift.Level,Lift.Riding!=0,bDriving):
+        !Lift.Riding&&GannetService::CanSpeak(Index,Hire,bDriving,P,Lift.Level);
+    const int Dest=Follow?Pier74::Destination(Here74,Hire):GannetService::Destination(Line,Hire);
     const bool Guide=Press(EKeys::G);
     if(Press(EKeys::F)){Door();return;}
     if(Guide&&Route.Active){Tower->Guide={};return;}
@@ -831,17 +951,17 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             if(!Lift72::Request(Lift,P,Requested)){Message=TEXT("Already here.");Hold=1;}
             return;
         }
-        if(Press(EKeys::E)&&(!Ready||!Line.Count)&&!Lift72::Inside(P)&&!Lift72::Open(Lift,Lift72::Near(P))){
+        if(Press(EKeys::E)&&(!Ready||(!Line.Count&&!Follow))&&!Lift72::Inside(P)&&!Lift72::Open(Lift,Lift72::Near(P))){
             Route={};
             if(Lift72::Request(Lift,P,Lift.Level)){Message=TEXT("Lift called.");Hold=2;}
             return;
         }
     }
-    const bool Review=Tower->Duty.Filed;
+    const bool Review=Tower->Touring();
     const int Local=Review?Sunday73::Near(P,Lift.Level,Lift.Riding!=0,bDriving):-1;
     if(Local>=0&&Press(EKeys::E)){InspectSunday(Local);return;}
     if(((Press(EKeys::E)||Guide)&&!Review&&Ready)||
-       (Review&&(Press(EKeys::N)||Press(EKeys::E))&&!Lift.Riding)){
+       (Review&&!bDriving&&(Press(EKeys::N)||Press(EKeys::E))&&!Lift.Riding)){
         Tower->Guide={};bOpen=true;bHide=false;Aim();Speak();return;
     }
     if(bDriving){
@@ -861,15 +981,20 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             Hold=2;
             Message=Event==1?TEXT("Kerb contact"):Event==2?TEXT("Parked"):TEXT("Manual control");
         }
+        if(Errand.Started()&&!bProtect&&(Event==2||Event==3||
+           (Elapsed>=Tower->NextSave&&(Hire.Target>=0||FMath::Abs(Hire.Speed)>1)))){
+            Tower->NextSave=Elapsed+3.;
+            WriteCase();
+        }
         PoseCar(Brake||FMath::Abs(Hire.Speed)<FMath::Abs(Before));
         Aim();return;
     }
     if(Down(EKeys::W)||Down(EKeys::S)||Down(EKeys::A)||Down(EKeys::D))Tower->Guide={};
-    if(Guide&&(Line.Count||Review)){
+    if(Guide&&(Follow||Line.Count||Review)){
         if(Dest>=0){Door();return;}
         const auto& Visit=Sunday73::Stops[Tower->Review.Next];
-        const auto Goal=Review?Visit.Feet:GannetService::Waypoint(Index,Hire,false,P);
-        const int Floor=Review?Visit.Level:GannetService::Deck(Line.Trip);
+        const auto Goal=Review?Visit.Feet:Follow?Pier74::Stop(Here74).Feet:GannetService::Waypoint(Index,Hire,false,P);
+        const int Floor=Review?Visit.Level:Follow?Pier74::Stop(Here74).Level:GannetService::Deck(Line.Trip);
         bToDoor=false;
         if(!Lift72::Plan(Route,Lift,P,Goal,Floor,Hire)){
             Message=TEXT("Step into the aisle and try again.");Hold=3;
@@ -893,7 +1018,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             if(Review){
                 const int Visit=Sunday73::Near(Here,Lift.Level,Lift.Riding!=0,false);
                 if(Visit==Tower->Review.Next)InspectSunday(Visit);
-            }else if(GannetService::CanSpeak(Index,Hire,false,Here,Lift.Level)){
+            }else if(Follow?Pier74::Near(Here74,Here,Lift.Level,Lift.Riding!=0,false):
+                           GannetService::CanSpeak(Index,Hire,false,Here,Lift.Level)){
                 bOpen=true;bHide=false;Speak();
             }
         }
@@ -953,7 +1079,9 @@ void AGannetOverlay::DrawHUD()
     };
     Panel(32,26,398,78);
     Put(50,38,TEXT("THE EBB LINE     /     RAIN MARKET"),Gold);
-    Put(50,66,GannetService::Lines[V->Index].Trip>=36?TEXT("Half a Sunday"):GannetService::Lines[V->Index].Trip>=30?TEXT("The Window Seat"):GannetService::Lines[V->Index].Trip>=20?TEXT("The Quiet Tenant"):GannetService::Lines[V->Index].Trip>=0?TEXT("One More Green"):GannetService::Lines[V->Index].bPearl?TEXT("Borrowed Sleeves"):TEXT("The Thirteenth Place"),Ink,1.33f);
+    if(!V->Tower)return;
+    const auto& Errand=V->Tower->Towels;
+    Put(50,66,Errand.Started()?TEXT("Two Towels"):GannetService::Lines[V->Index].Trip>=36?TEXT("Half a Sunday"):GannetService::Lines[V->Index].Trip>=30?TEXT("The Window Seat"):GannetService::Lines[V->Index].Trip>=20?TEXT("The Quiet Tenant"):GannetService::Lines[V->Index].Trip>=0?TEXT("One More Green"):GannetService::Lines[V->Index].bPearl?TEXT("Borrowed Sleeves"):TEXT("The Thirteenth Place"),Ink,1.33f);
     if(!V->bReady){
         Panel(32,137,760,102);
         Put(48,154,TEXT("Missing assets. Run import_sunday73.py in Unreal Editor."),Gold);
@@ -964,20 +1092,68 @@ void AGannetOverlay::DrawHUD()
     const auto& Lift=V->Tower->Lift;
     if(V->bConfirm){
         Panel(W/2-310,H/2-60,620,120);
-        Put(W/2-283,H/2-34,V->bSunday?TEXT("Replace case with the lunch hall preset?"):V->bBeacon?TEXT("Replace case with the Beacon Radio preset?"):V->bSteps?TEXT("Replace case with the repair shop preset?"):V->bNight?TEXT("Replace case with the night hire preset?"):V->bSkip?TEXT("Replace case with the Pearl preset?"):TEXT("Replace your case and begin again?"),Gold,1.2f);
+        Put(W/2-283,H/2-34,V->Tower->ReplaceShift?TEXT("Replace your case with the Two Towels preset?"):V->bSunday?TEXT("Replace case with the lunch hall preset?"):V->bBeacon?TEXT("Replace case with the Beacon Radio preset?"):V->bSteps?TEXT("Replace case with the repair shop preset?"):V->bNight?TEXT("Replace case with the night hire preset?"):V->bSkip?TEXT("Replace case with the Pearl preset?"):TEXT("Replace your case and begin again?"),Gold,1.2f);
         Put(W/2-283,H/2+8,TEXT("Y    Confirm           N    Keep my case"),Ink);
     }else if(V->bOpen&&V->Tower->Review.Reading>=0){
         const int Room=V->Tower->Review.Reading;
         const auto& Duty=V->Tower->Duty;
         const auto& Trace=Sunday73::Observation(Duty,Room);
+        const auto& Call=Errand.Late;
+        if(Room==2&&Errand.Closed()&&Call.Open()){
+            const auto Page=Call.Show(Duty,Errand.Leaving());
+            const float A=W-620,B=H-484;
+            Panel(A,B,588,456);
+            Put(A+23,B+20,TEXT("QUIET HOURS    /    SALT TERRACE    /    S3"),Gold);
+            Put(A+23,B+60,Page.Name,Ice,1.23f);
+            float Cursor=Flow(A+23,B+100,532,Page.Words,Ink)+15;
+            for(int K=0;K<Page.Count;K++){
+                Cursor=Flow(A+23,Cursor,527,FString::Printf(TEXT("%d    %s"),K+1,Page.Replies[K]),Ice)+9;
+            }
+            Put(A+23,B+415,TEXT("Tab   Put down the receiver     /     F5   Save"),Gold);
+            return;
+        }
         const float X=W-600,Y=H-389;
         Panel(X,Y,568,361);
         Put(X+25,Y+21,Sunday73::Stops[Room].Name,Gold);
         Put(X+25,Y+58,Trace.Readout,Ice,1.25f);
         const float End=Flow(X+25,Y+108,507,Trace.Detail,Ink);
-        if(Room==0&&Duty.ExtraPlace())Flow(X+25,End+14,507,
+        if(Room==2&&Errand.Closed()){
+            if(Call.Done())Flow(X+25,End+14,507,Call.Trace(),Ice);
+            else Flow(X+25,End+14,507,TEXT("1    Quiet Hours   /   Take the call on the far left key"),Ice);
+        }else if(Room==0&&Call.Ended==Quiet74::Outcome::Meeting)
+            Flow(X+25,End+14,507,TEXT("Two place settings at table four. Both cups have been moved to the same side of the table."),Ice);
+        else if(Errand.Closed()&&Room!=2)Flow(X+25,End+14,507,Errand.Note(Room),Ice);
+        else if(Room==0&&Duty.ExtraPlace())Flow(X+25,End+14,507,
             TEXT("An extra saucer has appeared by the two plates. Nobody has asked you to move it."),Ice);
         Put(X+25,Y+315,TEXT("E   Step away     /     G   Guide after leaving"),Gold);
+    }else if(V->bOpen&&Errand.Started()){
+        const auto& Page=Errand.Current();
+        const float X=W-651,Y=H-552;
+        Panel(X,Y,619,520);
+        Put(X+25,Y+22,Page.Speaker,Gold,1.22f);
+        float Cursor=Flow(X+25,Y+64,565,Page.Words,Ink)+16;
+        if(Errand.Closed()){
+            Put(X+25,Cursor,Page.Caption,Gold);
+            Flow(X+25,Cursor+34,565,Page.Memo,Ice);
+        }else if(Page.Strip){
+            const auto& Band=Towels74::Bands[Errand.Tick];
+            const bool Match=Errand.Tick==3;
+            Put(X+25,Cursor,FString::Printf(TEXT("%s     /     %s"),Band.Time,Band.Label),Match?Ice:Gold,1.12f);
+            Cursor+=40;
+            DrawRect(Gold,(X+35)*U,Cursor*U,525*U,2*U);
+            for(int J=0;J<5;J++){
+                const float DX=X+35+131.25f*J;
+                DrawRect(J==3?Ice:Gold,(DX-3)*U,(Cursor-4)*U,6*U,10*U);
+                if(J==Errand.Tick)DrawRect(Match?Ice:Ink,(DX-9)*U,(Cursor-8)*U,18*U,18*U);
+            }
+            Cursor=Flow(X+25,Cursor+22,562,Band.Hint,Match?Ice:Ink)+12;
+        }
+        for(int I=1;I<=Page.Count;I++)if(Errand.Allows(I)){
+            Cursor=Flow(X+25,Cursor,564,FString::Printf(TEXT("%d    %s"),I,Page.Options[I-1].Label),Ice)+9;
+        }
+        Put(X+25,Y+479,Errand.Closed()?TEXT("Tab   Return to the city     /     G   Revisit rooms"):
+            Page.Strip?TEXT("Left / Right   Slide ticket     /     Tab   Step away"):
+            Page.Count==1?TEXT("E   Continue     /     Tab   Step away"):TEXT("Number   Reply     /     Tab   Step away"),Gold);
     }else if(V->bOpen){
         if(L.Voice<0){
             const auto& Clock=V->Tower->TapeTime;
@@ -1002,21 +1178,25 @@ void AGannetOverlay::DrawHUD()
         for(int32 I=0;I<L.Count;I++){
             Cursor=Flow(X+24,Cursor,588,FString::Printf(TEXT("%d    %s"),I+1,L.Replies[I].Label),Ice)+8;
         }
+        if(V->Tower->Duty.Filed)Put(X+24,Y+424,TEXT("1    Answer Nell's call   /   Two Towels"),Ice,1.14f);
         Put(X+24,Y+465,L.Count?(L.Y==-464||L.Voice?TEXT("TAB   Step away     /     M   Replay recording"):TEXT("TAB   Step away")):TEXT("TAB   Explore     /     R   New case"),Gold);
     }else{
         const auto& D=V->Hire;
         const GannetService::FStep68 P{V->Feet.X,V->Feet.Y};
-        const auto Point=GannetService::Waypoint(V->Index,D,V->bDriving,P);
+        const bool Follow=Errand.Active(),Review=V->Tower->Touring();
+        const auto Site=Follow?Errand.Current().At:Pier74::Site::Nell;
+        const auto Visit=Review?Sunday73::Stops[V->Tower->Review.Next]:Pier74::Stop(Site);
+        const auto Point=Review?Visit.Feet:Follow?Pier74::Waypoint(Site,D,V->bDriving,P):
+            GannetService::Waypoint(V->Index,D,V->bDriving,P);
         const double X=Point.X-(V->bDriving?D.X:P.X),Y=Point.Y-(V->bDriving?D.Y:P.Y);
-        const double Z=Lift72::Floors[GannetService::Deck(L.Trip)]-Lift72::Height(Lift);
+        const double Z=Lift72::Floors[Follow||Review?Visit.Level:GannetService::Deck(L.Trip)]-Lift72::Height(Lift);
         const float Distance=float(FMath::Sqrt(X*X+Y*Y+Z*Z)*.01);
         const double Turn=FMath::UnwindDegrees(FMath::RadiansToDegrees(FMath::Atan2(Y,X))-(V->bDriving?D.Yaw:double(V->Heading)));
         const TCHAR* Dir=FMath::Abs(Turn)<16?TEXT("Ahead"):Turn>0?TEXT("Right"):TEXT("Left");
-        const int Dest=GannetService::Destination(L,D);
+        const int Dest=Follow?Pier74::Destination(Site,D):GannetService::Destination(L,D);
         Panel(32,H-134,826,104);
-        const bool Review=V->Tower->Duty.Filed;
         const int Local=Review?Sunday73::Near(P,Lift.Level,Lift.Riding!=0,V->bDriving):-1;
-        Put(52,H-120,Review?Sunday73::Stops[V->Tower->Review.Next].Name:L.Mark,Ink,1.12f);
+        Put(52,H-120,Review||Follow?Visit.Name:L.Mark,Ink,1.12f);
         if(!V->bDriving&&(Lift.Level||Lift.Riding||FMath::Abs(P.X+3000)<780)){
             const int Bank=Lift72::Near(P);
             const int Side=Lift.Riding?Lift.Riding:Bank?Bank:Lift72::Bank(P);
@@ -1036,18 +1216,22 @@ void AGannetOverlay::DrawHUD()
         }
         const FString Prompt=V->Tower->Guide.Active?TEXT("Walking   /   G or WASD to stop"):
             Local>=0?TEXT("E   Inspect here      G   Next room      N   Notes"):
+            Review&&!V->bDriving&&Errand.Closed()&&!Errand.Late.Done()?TEXT("G   Visit rooms     /     Quiet Hours at the S3 upright"):
             Review&&!V->bDriving?TEXT("G   Visit this room      N   Notes"):
-            !L.Count?TEXT("E   Read your notes"):
-            !Lift.Riding&&GannetService::CanSpeak(V->Index,D,V->bDriving,P,Lift.Level)?TEXT("E   Interact"):
+            !L.Count&&!Follow&&!V->bDriving?TEXT("E   Read your notes"):
+            (Follow?Pier74::Near(Site,P,Lift.Level,Lift.Riding!=0,V->bDriving):
+                !Lift.Riding&&GannetService::CanSpeak(V->Index,D,V->bDriving,P,Lift.Level))?TEXT("E   Interact"):
             D.Target>=0?TEXT("Following the lane   /   G to take over"):
             V->bDriving&&Dest<0?TEXT("F   Step out"):
             !V->bDriving&&Dest>=0?TEXT("F   Return to the car"):
             FString::Printf(TEXT("%s   /   %.1f m"),Dir,Distance);
         Put(52,H-92,Prompt,Gold);
         if(V->bDriving){
+            if(Errand.Started())Put(690,H-89,TEXT("F5   Save"),Ice,.91f);
             Put(52,H-64,TEXT("WASD Drive   Space Brake   F Door   C View   G Assist   1 Gannet   2 East   3 Pier   T Recover"),Ice,.89f);
             Put(670,H-113,FString::Printf(TEXT("%.0f km/h"),FMath::Abs(D.Speed)*.036),Gold,1.15f);
-        }else Put(52,H-64,TEXT("G Guide   E Use   F Car   V Trim   Z Light   H HUD   B Test   R Reset   J K L O I Cases"),Ice,.89f);
+        }else Put(52,H-64,Errand.Started()?TEXT("G Guide   E Use   F Car   V Trim   Z Light   H HUD   F5 Save   R Reset   U Preset"):
+            TEXT("G Guide   E Use   F Car   V Trim   Z Light   H HUD   B Test   R Reset   J K L O I U Cases"),Ice,.89f);
     }
     if(V->Hold>0)Put(51,117,V->Message,Ice);
 }

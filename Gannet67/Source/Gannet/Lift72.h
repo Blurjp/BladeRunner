@@ -187,6 +187,7 @@ namespace Lift72
     {
         if(!Free(S,P,D)||!Free(S,Q,D))return false;
         if(!S.Level){
+            if(!GannetService::ClearsCar68(P,Q,D))return false;
             const int Count=1+int(Detail::Distance(P,Q)*.5);
             for(int I=1;I<Count;++I){
                 const double K=double(I)/Count;

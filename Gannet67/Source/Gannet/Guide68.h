@@ -6,8 +6,28 @@
 namespace GannetService
 {
     struct FStep68 { double X,Y; };
+    // Clip the full line against the same padded, oriented rectangle that
+    // Walkable uses for a parked car. Even a sub-centimetre corner crossing
+    // can pass a long route's samples and fail at a different frame rate.
+    inline bool ClearsCar68(FStep68 P,FStep68 Q,const Drive69::State& D)
+    {
+        const double C=std::cos(D.Yaw*Drive69::Rad),S=std::sin(D.Yaw*Drive69::Rad);
+        const double X=P.X-D.X,Y=P.Y-D.Y,U=Q.X-D.X,V=Q.Y-D.Y;
+        double First=0,Last=1;
+        const auto Overlaps=[&](double A,double B,double Radius){
+            if(A==B)return std::abs(A)<=Radius;
+            const double Extent=A<B?Radius:-Radius;
+            const double Enter=(-Extent-A)/(B-A),Leave=(Extent-A)/(B-A);
+            if(Enter>First)First=Enter;
+            if(Leave<Last)Last=Leave;
+            return First<=Last;
+        };
+        return !Overlaps(C*X+S*Y,C*U+S*V,Drive69::HalfLength+30)||
+               !Overlaps(-S*X+C*Y,-S*U+C*V,Drive69::HalfWidth+30);
+    }
     inline bool Segment68(FStep68 P,FStep68 Q,const Drive69::State& D=Drive69::State{})
     {
+        if(!ClearsCar68(P,Q,D))return false;
         const double X=Q.X-P.X,Y=Q.Y-P.Y;
         const int Steps=1+int(std::sqrt(X*X+Y*Y)*.5);
         for(int I=1;I<=Steps;++I){

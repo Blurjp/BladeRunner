@@ -2,6 +2,12 @@
 
 An original English-language investigation in a city that runs through the night. Pilot a medical VTOL along the flood line, leave the vehicle at the curb and ask the people at the bus stop what the city did with their front doors.
 
+## V74 · Quiet Hours
+
+[Play and test guide](QUIET_HOURS.md) · [OpenCode handoff](OPENCODE_START.md) · [Native project](Gannet67/README.md) · [Offline browser game](play/Quiet_Hours.html)
+
+The last service call of the night comes through a piano in Salt Terrace. Both editions have Two Towels and the optional Quiet Hours scene. In the browser, export your case with N before sampling B then Q. In the native build, U then Y starts Two Towels on a disposable save. These presets replace progress. The complete ZIP includes the exported assets. A Windows Unreal build and editor import are required. Notes below refer to previous versions.
+
 ## V73 · Half a Sunday
 
 Open [the latest browser build](play/Half_a_Sunday.html) locally or use the extended HTML in the source ZIP. [Play and test guide](HALF_A_SUNDAY.md) · [OpenCode prompt](OPENCODE_START.md) · [Developer map](AGENTS.md) · [Unreal project](Gannet67/README.md).

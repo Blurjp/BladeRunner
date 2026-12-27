@@ -86,7 +86,7 @@ private:
     float Heading=90,Pitch=1,Elapsed=0,Bob=0,Hold=0;
     bool bOpen=false,bReady=false,bMorning=false,bHide=false,bConfirm=false,bProtect=false;
     void ResumeCase();
-    void WriteCase();
+    bool WriteCase();
     void ChangeLight();
     void Aim();
     int32 Trial=-1;

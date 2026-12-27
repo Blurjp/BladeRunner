@@ -7,12 +7,12 @@ if not exist "node_modules\esbuild\package.json" call npm.cmd ci --include=optio
 if errorlevel 1 goto fail
 call npm.cmd run build
 if errorlevel 1 goto fail
-echo Built The_Ebb_Line_Half_a_Sunday_V73.html
-start "" "%~dp0The_Ebb_Line_Half_a_Sunday_V73.html"
+echo Built The_Ebb_Line_Quiet_Hours_V74.html
+start "" "%~dp0The_Ebb_Line_Quiet_Hours_V74.html"
 popd
 exit /b 0
 :tools
-echo This build needs Node.js 24 with npm. You can open The_Ebb_Line_Half_a_Sunday_V73.html directly.
+echo This build needs Node.js 24 with npm. You can open The_Ebb_Line_Quiet_Hours_V74.html directly.
 :fail
 popd
 pause

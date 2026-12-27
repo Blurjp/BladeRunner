@@ -1,0 +1,102 @@
+#pragma once
+#include "Towels74.h"
+#include "Transit74.h"
+#include "Lift72.h"
+
+// The base investigation is always kept in its own field, so no new action
+// can alias an older numbered reply. Position data belongs to the new shift.
+namespace Wake74
+{
+    struct Record
+    {
+        std::string History;
+        int Index=GannetService::Start;
+        Towels74::Run Story;
+        Drive69::State Car;
+        bool Driving=false,Morning=false,Front=false;
+        int Trim=0;
+        Lift72::State Lift;
+        Sunday73::Point Feet{};
+        double Heading=90;
+    };
+
+    inline std::string Footer(const std::string& S)
+    {
+        std::uint32_t V=0xffffffffu;
+        for(unsigned char C:S){
+            V^=C;
+            for(int I=0;I<8;I++)V=(V>>1)^((V&1)?0xedb88320u:0u);
+        }
+        std::string Result;
+        Transit74::Detail::Append(Result,~V,8);
+        return Result;
+    }
+    inline bool ReadNumber(const std::string& S,std::size_t At,double& Value)
+    {
+        if(At+16>S.size())return false;
+        std::uint64_t K=0;
+        for(std::size_t I=At;I<At+16;I++){
+            const char C=S[I];
+            if(C>='0'&&C<='9')K=16*K+std::uint64_t(C-'0');
+            else if(C>='a'&&C<='f')K=16*K+std::uint64_t(10+C-'a');
+            else return false;
+        }
+        if(!Transit74::Detail::Finite(K))return false;
+        std::memcpy(&Value,&K,sizeof Value);
+        return true;
+    }
+    inline bool Read(const std::string& S,Record& Result,bool NellPresent)
+    {
+        if(S.size()>650||S.size()<16||S.compare(0,5,"EL74/")!=0)return false;
+        const auto Last=S.size()-8;
+        if(S[Last-1]!='/'||S.substr(Last)!=Footer(S.substr(0,Last)))return false;
+        const auto Cut=S.find('/',5);
+        if(Cut==std::string::npos||Cut>=Last)return false;
+        Record R;
+        R.History=S.substr(5,Cut-5);
+        if(!GannetService::Restore(R.History,int(R.History.size()),R.Index))return false;
+        if(Cut+1==Last){Result=R;return true;}
+        const auto Mark=S.find('/',Cut+1);
+        if(Mark==std::string::npos||Mark+56>=Last)return false;
+        Sunday73::Duty D;
+        if(!Sunday73::Restore(R.History,int(R.History.size()),D))return false;
+        const auto Dot=S.find('.',Cut+1);
+        if(Dot==std::string::npos||Dot>=Mark)return false;
+        const auto Path=S.substr(Cut+1,Dot-Cut-1),After=S.substr(Dot+1,Mark-Dot-1);
+        if(Path.empty()||!Towels74::Replay(D,Path,S[Mark+1]-'0',R.Story))return false;
+        if((!After.empty()&&!R.Story.Closed())||!Quiet74::Restore(D,After,R.Story.Late))return false;
+        R.Trim=S[Mark+2]-'0';
+        if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
+           (S[Mark+4]!='0'&&S[Mark+4]!='1'))return false;
+        R.Morning=S[Mark+3]=='1';R.Front=S[Mark+4]=='1';
+        const int Floor=S[Mark+5]-'0';
+        if(!ReadNumber(S,Mark+6,R.Feet.X)||!ReadNumber(S,Mark+22,R.Feet.Y)||
+           !ReadNumber(S,Mark+38,R.Heading)||std::abs(R.Heading)>361||
+           S[Mark+54]!='/'||!Transit74::Decode(S.substr(Mark+55,Last-Mark-56),R.Car,R.Driving))return false;
+        R.Lift.NellPresent=NellPresent&&!R.Story.Leaving();
+        if(R.Driving){
+            if(Floor||R.Feet.X!=0||R.Feet.Y!=0)return false;
+        }else if(!Lift72::Restore(R.Lift,Floor,R.Feet,R.Car))return false;
+        Result=R;
+        return true;
+    }
+    inline std::string Write(const Record& R)
+    {
+        std::string S="EL74/"+R.History+"/";
+        if(R.Story.Started()){
+            if(R.Lift.Riding||R.Trim<0||R.Trim>2)return {};
+            const auto Car=Transit74::Encode(R.Car,R.Driving);
+            if(Car.empty())return {};
+            S+=R.Story.Path+"."+R.Story.Late.Log+"/";
+            S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
+            S+=char('0'+int(R.Morning));S+=char('0'+int(R.Front));S+=char('0'+R.Lift.Level);
+            for(double V:{R.Driving?0.:R.Feet.X,R.Driving?0.:R.Feet.Y,std::remainder(R.Heading,360.)})
+                Transit74::Detail::Append(S,Transit74::Detail::Bits(V),16);
+            S+="/"+Car+"/";
+        }
+        S+=Footer(S);
+        Record Back;
+        if(!Read(S,Back,R.Lift.NellPresent)||Back.Index!=R.Index||Back.Story.Id!=R.Story.Id||Back.Story.Late.Log!=R.Story.Late.Log)return {};
+        return S;
+    }
+}

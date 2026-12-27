@@ -24,7 +24,7 @@ const handoff={
  loan:'Six o’clock. Your borrowed call sign has just gone dark. Nell takes the receiver from you with both hands.'
 }
 const more=[['go','Continue']]
-function* towels(s){
+export function* towels(s){
  const d=s.duty73
  const at=(site,actor,text,choices=more)=>{
   s.place=site
