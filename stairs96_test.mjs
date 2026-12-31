@@ -118,7 +118,7 @@ test('Eight active stations and four faces are framed on both sides of the trans
    }
    clear(b)
    if(face){
-    const head=get(['Grace Ford','Ruth Ward',null,'June Ford',null,'Omar Bell'][site]+' / head')
+    const head=get(['Grace Ford','Enid Ward',null,'June Ford',null,'Omar Bell'][site]+' / head')
     const where=head.getWorldPosition(new T.Vector3())
     clear(where)
     assert(head.getObjectById(cast(a,where)?.object.id),head.name)

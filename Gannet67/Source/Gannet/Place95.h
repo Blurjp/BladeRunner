@@ -30,9 +30,9 @@ namespace Place95
     inline constexpr Sunday73::Place Stops[]={
         {Berth,0,TEXT("First Light / Grace Ford")},
         {Berth,0,TEXT("First Light / Warming drawers")},
-        {Berth,0,TEXT("Ward Pianos / Leon Ward")},
+        {Berth,0,TEXT("Ward Pianos / Hugh Ward")},
         {Berth,0,TEXT("Ward Pianos / Open action")},
-        {Berth,0,TEXT("Field Office / Ruth Ward")},
+        {Berth,0,TEXT("Field Office / Enid Ward")},
         {Berth,0,TEXT("Field Office / Tracing glass")},
         {Berth,0,TEXT("First Light / Courier stand")},
         {Berth,0,TEXT("Night gate / Harbour walk")}

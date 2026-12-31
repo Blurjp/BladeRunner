@@ -57,7 +57,7 @@ test('Both aspects keep eight clue centres and the three people in frame',()=>{
    }
    const portrait=portraits94(site,reed)
    if(site===1||site===3||site===6){
-    const head=get((site===1?'Arthur Pike':site===3?'Leon Ward':'Grace Ford')+' / head')
+    const head=get((site===1?'Arthur Pike':site===3?'Hugh Ward':'Grace Ford')+' / head')
     const aimed=lookup(portrait,aspect,head.getWorldPosition(new T.Vector3()))
     assert(aimed.parent===head,aimed.name)
     assert.equal(lookup(portrait,aspect,new T.Vector3(...view.target)).userData.site,site)

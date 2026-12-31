@@ -35,7 +35,7 @@ namespace Blue98
         {Berth,0,TEXT("Rill Baths / Omar Bell")},
         {Berth,0,TEXT("Print works / Proof table")},
         {Berth,0,TEXT("Bath entrance / Rosa Ortiz")},
-        {Berth,0,TEXT("Type loft / Mae Clarke")},
+        {Berth,0,TEXT("Type loft / Agnes Clarke")},
         {Berth,0,TEXT("Type loft / Light table")},
         {Berth,0,TEXT("Rill Street / Notice case")},
         {Berth,0,TEXT("Rill Baths / Lane gate")}

@@ -29,7 +29,7 @@ namespace Answer96
     inline constexpr Sunday73::Point Berth{13758.,-183.};
     inline constexpr Sunday73::Place Stops[]={
         {Berth,0,TEXT("Meridian Court / Grace on the steps")},
-        {Berth,0,TEXT("Ground / Ruth and the parcel")},
+        {Berth,0,TEXT("Ground / Enid and the parcel")},
         {Berth,0,TEXT("Ground / Pneumatic carousel")},
         {Berth,0,TEXT("Floor 1 / June Ford")},
         {Berth,0,TEXT("Floor 1 / Sewing machine")},

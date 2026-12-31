@@ -654,7 +654,7 @@ export function stairs96(){
  table(899,.985,-10.865,2.837,walnut)
  table(928,.916,-10.811,1.746,slate)
 
- const marks=stops.map((x,i)=>target(['West steps','Ruth at the counter','Parcel carousel',
+ const marks=stops.map((x,i)=>target(['West steps','Enid at the counter','Parcel carousel',
   'June at the form','Sewing machine','Apartment 202','Light table','Public address'][i],
   i,floors[levels[i]],x,0,outdoor(i)?-1.68:-10.69))
  // Postal wax, fibre cord and hand-ruled paper are repeated at both
@@ -1130,7 +1130,7 @@ export function staff97(marks,port=false){
  function character(site,station,x,z){
   const pilot=port&&site===3,operator=port&&site===5
   const keeper=!port&&site===0,mender=site===(port?0:3),porter=pilot||site===(port?1:5),surveyor=operator||!port&&site===1
-  const name=pilot?'Kit West':operator?'Elsie Shaw':keeper?'Grace Ford':porter?'Omar Bell':mender?'June Ford':'Ruth Ward'
+  const name=pilot?'Kit West':operator?'Elsie Shaw':keeper?'Grace Ford':porter?'Omar Bell':mender?'June Ford':'Enid Ward'
   const root=group(station,name,x,keeper?.106:0,z)
   root.scale.setScalar(.001)
   root.userData.role=pilot?'Launch pilot':operator?'Exchange operator':keeper?'Crossing keeper':porter?'Night porter':mender?'Mender':'Architectural surveyor'

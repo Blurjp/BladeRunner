@@ -406,8 +406,8 @@ export function lane95(){
   type(shops[i],lit,0,0,0,.17,light)
  }
 
- const marks=stops.map((x,i)=>target(['Grace at the hatch','Steam cooker','Leon at the counter',
-  'Check action','Ruth at the desk','Optical register','Cycle dispatch','Night gate'][i],
+ const marks=stops.map((x,i)=>target(['Grace at the hatch','Steam cooker','Hugh at the counter',
+  'Check action','Enid at the desk','Optical register','Cycle dispatch','Night gate'][i],
   i,i<6?rooms[i>>1]:street,x,0,i<6?-10.71:-1.68))
  const switches=[],labels=['I','II','III'],directions=['LEFT','CENTER','RIGHT']
  function key(i,j,x,y,z,size,title){
@@ -847,7 +847,7 @@ function staff95(marks){
 
  function character(site,station,x,z){
   const keeper=site===0,tuner=site===2,surveyor=site===4
-  const name=keeper?'Grace Ford':tuner?'Leon Ward':'Ruth Ward'
+  const name=keeper?'Grace Ford':tuner?'Hugh Ward':'Enid Ward'
   const root=group(station,name,x,0,z)
   root.scale.setScalar(.001)
   root.userData.role=keeper?'Crossing keeper':tuner?'Piano tuner':'Architectural surveyor'

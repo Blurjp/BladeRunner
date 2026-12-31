@@ -52,7 +52,7 @@ function* play(p){
   'Lionel finishes the gesture with his own hand. “Again.” He was asking for another take. May turned the seats so the children could watch him sign through the rear window.'
  ][p.slot]
  const line=p.boarded?'Tomas stops chewing.':'Dora takes the stone out of her shoe. It is a tooth from a comb.'
- p.listen=(yield one(5,'Lionel Finch · The retake',reveal+' '+line+' Lionel spells his daughter’s name, slowly, one letter at a time. R U T H. “She was on that car. For sixteen years she thought I was waving goodbye.”',
+ p.listen=(yield one(5,'Lionel Finch · The retake',reveal+' '+line+' Lionel spells his daughter’s name, slowly, one letter at a time. R U T H. “She was on that car. For thirty years she thought I was waving goodbye.”',
   [['pause','Wait for him to finish signing'],['name','Ask if Ruth has agreed to be seen']]))==='pause'
  const answer=p.listen?'“I kept doing it until she smiled. That’s the part they cut.” He rubs his thumb over the splice.':'“She wrote one line. Leave my face out of my father’s films.” He has kept the envelope.'
  const cost=p.lit?'The fish stalls are dark. Someone bangs on the shutters.':'Through the thin wall you can hear a fishmonger counting change.'
@@ -68,7 +68,7 @@ function* play(p){
   show:'When the house lights come on, a clerk is copying down faces. A woman folds up her chair and carries it into the street. “That seat was mine. You could have asked.”',
   dark:'Lionel slides the spool into a cake tin. Evelyn reads the notice twice. Then she takes the little brass punch out of her pocket and clips a hole straight through the word CANCELLED.',
   still:p.slot===2?'The clerk turns the still over. “Undated.” She taps the empty space for a witness. You give her your own name.':'The union takes the photograph. A boy wants to know why all the heads are missing. You lend him the pencil to draw them back.',
-  live:'The youngest passenger is thirty now. He can’t get his knees under his chin. For a moment the only sound in the house is somebody trying not to laugh. Then he starts it.'
+  live:'The youngest passenger is nearly forty now. He can’t get his knees under his chin. For a moment the only sound in the house is somebody trying not to laugh. Then he starts it.'
  }[p.decision]
  const debt=p.kept?(p.boarded?'Tomas saves you the other apple.':'Dora is waiting at the end of the line.'):p.boarded?'Dora has gone on without you.':'Tomas leaves an apple on the windowsill. He does not come in.'
  p.promise=yield one(6,'Farthing Market · A double bill',change+' '+debt+' A runner brings two left shoes from a repair shop under the fish market. A collection slip is tucked into each. Both are in your handwriting.',
@@ -109,7 +109,7 @@ export function trace90(p,site){
 }
 
 const visitors90=[
- ['Dora has pinned a sheet across the changing room window. “It’s a funny thing. They were happy enough to let the children be invisible for sixteen years.”','There’s a queue at the pump. Tomas is letting people wash the ink off the backs of their hands. A clerk marked them as they came out.'],
+ ['Dora has pinned a sheet across the changing room window. “It’s a funny thing. They were happy enough to let the children be invisible for thirty years.”','There’s a queue at the pump. Tomas is letting people wash the ink off the backs of their hands. A clerk marked them as they came out.'],
  ['Dora has taken a loaf of bread out of the oven. She cuts the heel off while it’s hot. “May always liked the end bit. One less thing she’ll have to ask for.”','Tomas has put a saucer by the gauge. Two tram fares in it so far. The next person through the door puts in four.'],
  ['Dora has drawn the missing faces on a scrap of towel wrapper. She folds it into her apron before you can see them.','Tomas has found the name of the shop that printed the tickets. He writes it inside his shirt cuff so he can’t throw it away by mistake.'],
  ['Dora is hemming the sleeves of a borrowed uniform. “I get to play myself. I asked for a speaking part.”','Tomas asks to borrow your comb. “I’m up second. The last time I sat in that seat I had a fringe.”']

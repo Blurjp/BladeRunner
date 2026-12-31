@@ -672,7 +672,7 @@ export function airwaves92(){
  }
  const onAirGlow=shine('Tally glow',.42)
  onAirGlow.map=shade.map;onAirGlow.blending=T.AdditiveBlending
- const copy=station(1,'June at the lectern')
+ const copy=station(1,'Harriet at the lectern')
  parent=copy
  plinth(.902,sea,true)
  corner(oak,-.073,.077,-.047,.647,.446,.087,.027,wood)
@@ -1068,7 +1068,7 @@ function staff92(studio,launch){
  const loop=(p,m,c,f,r,n=26,k=5)=>tube(p,m,c,path(n,f),r,n,k)
 
  function character(pilot,station,x,z){
-  const name=pilot?'Milo Finch':'June Ellis'
+  const name=pilot?'Milo Finch':'Harriet Ellis'
   const root=group(station,name,x,0,z)
   root.scale.setScalar(.001)
   root.userData.role=pilot?'Mechanic':'Radio reader'

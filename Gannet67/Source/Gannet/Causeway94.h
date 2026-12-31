@@ -461,7 +461,7 @@ namespace Causeway94
             W.Box(Tan,{41.,-11.,113.},{91.,49.,3.});
             W.Box(Oak,{41.,10.,131.},{96.,11.,54.},FRotator(0.,0.,-4.));
             W.Box(Claret,{41.,4.,132.},{89.,6.,47.},FRotator(0.,0.,-4.));
-            W.Label(Hull,{42.,-1.,144.},TEXT("L. WARD"),9.7f);
+            W.Label(Hull,{42.,-1.,144.},TEXT("H. WARD"),9.7f);
             for(double D:{-1.,1.}){
                 W.Box(Copper,{41.+D*31.,-38.,109.},{8.,3.,11.});
                 W.Box(Brass,{41.+D*31.,-39.,110.},{4.,2.,4.});

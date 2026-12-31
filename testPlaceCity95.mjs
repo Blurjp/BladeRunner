@@ -1783,7 +1783,7 @@ function first(t){
   const {camera,scene}=c.lens(),r=root92()
   for(const [w,h] of [[1440,810],[390,844]]){
    els.road.clientWidth=w;els.road.clientHeight=h;frame()
-   const who=i===1?'June Ellis':i===3?'Milo Finch':null
+   const who=i===1?'Harriet Ellis':i===3?'Milo Finch':null
    const street=i===0||i===5,boat=bus87().ferry
    const targets=[new c.V(232+[424,429,439,boat-4,boat+4,517,524,537][i],.155+(street?1.28:1.18),10.34+(street?-1.685:i===3||i===4?6.15:-10.79))]
    if(who)targets.push(r.getObjectByName(who+' / head').getWorldPosition(new c.V()))
@@ -2093,7 +2093,7 @@ function first(t){
   const {camera,scene}=c.lens(),r=root94()
   for(const [w,h] of [[1440,810],[390,844]]){
    els.road.clientWidth=w;els.road.clientHeight=h;frame()
-   const who=i===1?'Arthur Pike':i===3?'Leon Ward':i===6?'Grace Ford':null
+   const who=i===1?'Arthur Pike':i===3?'Hugh Ward':i===6?'Grace Ford':null
    const seat=i===3||i===4,street=i===0||i===5
    const targets=[new c.V(232+[625,638,650,bus87().reed-4,bus87().reed+4,755,766,782][i],.155+(street?1.28:1.18),10.34+(seat?6.15:street?-1.685:-10.79))]
    if(who)targets.push(r.getObjectByName(who+' / head').getWorldPosition(new c.V()))
@@ -2237,7 +2237,7 @@ function first(t){
  const root95=()=>c.lens().scene.getObjectByName('First Light')
  const sight95=i=>{
   const {camera,scene}=c.lens(),r=root95()
-  const who=['Grace Ford',null,'Leon Ward',null,'Ruth Ward'][i]
+  const who=['Grace Ford',null,'Hugh Ward',null,'Enid Ward'][i]
   const x=[802,814,830,842,858,870,822,878][i],y=[1.371,1.21,1.414,1.073,1.371,1.29,1.19,1.333][i]
   for(const [w,h] of [[1440,810],[390,844]]){
    els.road.clientWidth=w;els.road.clientHeight=h;frame()

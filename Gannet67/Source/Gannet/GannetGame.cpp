@@ -4305,7 +4305,7 @@ void AGannetOverlay::DrawHUD()
                 TEXT("We drew lots for the first turn on the pump. Rosa won. She made me go second so I could watch where she put her hands."),
                 TEXT("Rosa returned the register wrapped in a towel. We sat on the floor and pulled wet paper out of the seams."),
                 TEXT("I asked them to wait outside the bay. I could hear ten pairs of shoes moving every time I moved."),
-                TEXT("Mae lent me her shoes. They’re a size too big. I put the ticket in the toe of the left one and my application in the right.")};
+                TEXT("Agnes lent me her shoes. They’re a size too big. I put the ticket in the toe of the left one and my application in the right.")};
             const bool TestSlot=Proof98.Margin[13]=='T',Alone=Proof98.Margin[11]=='J',Closed=Proof98.Margin[12]=='Q';
             PaperText=NoticeIndex?Replies[4*int(TestSlot)+2*int(Alone)+int(Closed)]:Official[TestSlot?2:int(Alone)];
         }
@@ -4451,7 +4451,7 @@ void AGannetOverlay::DrawHUD()
         Panel(A,B,621,552);
         Put(A+25,B+19,TEXT("MERIDIAN COURT    /    THE MORNING ANSWER"),Gold);
         Put(A+25,B+56,Morning96.Ready()?Morning96.Current().Label:TEXT("Public directory"),Ice,1.05f);
-        Put(A+25,B+101,TEXT("Street     Grace, Ruth and the parcel carousel"),Ink);
+        Put(A+25,B+101,TEXT("Street     Grace, Enid and the parcel carousel"),Ink);
         Put(A+25,B+132,TEXT("Floor 1    June Ford and the sewing machine"),Ink);
         Put(A+25,B+163,TEXT("Floor 2    Omar Bell and the cloth viewer"),Ink);
         if(Morning96.Ready()){
@@ -4585,7 +4585,7 @@ void AGannetOverlay::DrawHUD()
         Put(A+25,B+19,TEXT("ROUTE FOUR    /    THE DROWNED ROAD"),Gold);
         Put(A+25,B+56,Island94.Ready()?Island94.Current().Label:TEXT("Public directory"),Ice,1.05f);
         Put(A+25,B+101,TEXT("West    Arthur Pike and the turning shed"),Ink);
-        Put(A+25,B+132,TEXT("Bus      Leon Ward and the listening pipe"),Ink);
+        Put(A+25,B+132,TEXT("Bus      Hugh Ward and the listening pipe"),Ink);
         Put(A+25,B+163,TEXT("East     Bird hide and tidal exchange"),Ink);
         if(Island94.Ready()){
             const auto& P=Island94.Current();
@@ -4618,7 +4618,7 @@ void AGannetOverlay::DrawHUD()
                 const bool Selected=Local->Dial&&(Site==7?(K==0&&Island94.Matches(Index94)):K==Index94);
                 Cursor=Flow(A+25,Cursor,637,FString::Printf(TEXT("%d    %s"),K+1,Caption),Selected?Gold:Ice)+7;
             }
-            if(P->Rooms==2)Flow(A+25,Cursor,637,Site==1?TEXT("G    Walk to Leon on Route Four instead"):TEXT("G    Meet Arthur at the shed instead"),Gold);
+            if(P->Rooms==2)Flow(A+25,Cursor,637,Site==1?TEXT("G    Walk to Hugh on Route Four instead"):TEXT("G    Meet Arthur at the shed instead"),Gold);
             if(Local->Dial){
                 if(Site==7)Flow(A+25,Cursor,637,FString::Printf(TEXT("%d cuts + %d beats    /    %s    /    %s"),
                     P->Slot+1,P->Cycle+1,Reed94::Tap(Site,Index94),Island94.Matches(Index94)?TEXT("E to send"):TEXT("After three, count from one")),Gold);

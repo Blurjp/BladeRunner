@@ -505,7 +505,7 @@ namespace Print98
             const bool Print=Site==0||Site==2||Site==4;
             const Tone Brand=Print?Walnut:Pine,Face=Print?Cedar:Jade;
             const TCHAR* Labels[]={TEXT("JUNE FORD    /    PROOFS"),TEXT("OMAR BELL    /    KEYS"),
-                TEXT("INK TEST"),TEXT("ROSA ORTIZ    /    BATHS"),TEXT("MAE CLARKE    /    TYPE"),
+                TEXT("INK TEST"),TEXT("ROSA ORTIZ    /    BATHS"),TEXT("AGNES CLARKE    /    TYPE"),
                 TEXT("ULTRAVIOLET"),TEXT(""),TEXT("LANE DEPTH")};
             W.Box(Brand,{0.,36.,43.},{237.,54.,86.});
             W.Box(Brass,{0.,64.,29.},{238.,4.,6.});

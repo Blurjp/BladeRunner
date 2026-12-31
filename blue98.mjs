@@ -3,7 +3,7 @@
 import {outcomes97,promises97} from './call97.mjs'
 export const title98='The Blue Hour'
 export const sites98=['june98','omar98','proof98','rosa98','mae98','light98','case98','lane98']
-export const stops98=Object.fromEntries(['Night press · June Ford','Rill Baths · Omar Bell','Print works · Proof table','Bath entrance · Rosa Ortiz','Type loft · Mae Clarke','Type loft · Light table','Rill Street · Notice case','Rill Baths · Lane gate'].map((n,i)=>[sites98[i],[n,231,10.34,0]]))
+export const stops98=Object.fromEntries(['Night press · June Ford','Rill Baths · Omar Bell','Print works · Proof table','Bath entrance · Rosa Ortiz','Type loft · Agnes Clarke','Type loft · Light table','Rill Street · Notice case','Rill Baths · Lane gate'].map((n,i)=>[sites98[i],[n,231,10.34,0]]))
 export const outcomes98=['signed','blank','recall','hand']
 export const promises98=['locker','pilot']
 const verdict=['SIGNED CORRECTION','BLANK LIST','BOAT RECALLED','HAND TO HAND']
@@ -46,8 +46,8 @@ function* play(p){
  const take=(yield [line(3,'Rosa Ortiz · Six missing seats',ink[p.slot]+' Rosa has brought the pump from the island school. “They took six children off the assisted boat. See that tick? It tells the skipper they can swim.” She’s rubbing a towel between her hands. “It’s my son’s. Will you take it upstairs to the woman who signed?”',
   [['towel','Carry the damp towel upstairs for Rosa'],['list','Ask for the roster. Let Rosa keep the towel']])])==='towel'
  if(take)p.side=1
- const face=take?'Mae recognizes a crooked blue hem. “He won’t put his face in the water unless I go first.”':'Mae puts a piece of type in your hand. A little square of lead with a tick on it.'
- const way=yield [line(4,'Mae Clarke · The blue hour',face+' “We lost the roof. I kept the night class on stools till they mended it. I put a tick for every child who showed up.” She sits on her hands. “It was the only hot room on the island.”',
+ const face=take?'Agnes recognizes a crooked blue hem. “He won’t put his face in the water unless I go first.”':'Agnes puts a piece of type in your hand. A little square of lead with a tick on it.'
+ const way=yield [line(4,'Agnes Clarke · The blue hour',face+' “We lost the roof. I kept the night class on stools till they mended it. I put a tick for every child who showed up.” She sits on her hands. “It was the only hot room on the island.”',
   take?[['warm','Steam out the transfer. Bring the warm towel back to Rosa'],['keep','Keep the ink damp. Preserve the original transfer for the hearing']]:
        [['cover','Protect the families. Fold the names under'],['copy','Keep the names on the roster as evidence']])]
  p.privateRun=way==='warm'||way==='cover'
@@ -56,7 +56,7 @@ function* play(p){
    [['return','Give the towel back. Copy the six pump hands onto your cuff']])]
   p.side=2
  }
- const cost=['Mae has given you her teacher’s copy.','The wet hem bears the skipper’s stamp. Rosa is waiting downstairs.','The transfer is gone. Six pump hands have put their names beside yours.'][p.side]
+ const cost=['Agnes has given you her teacher’s copy.','The wet hem bears the skipper’s stamp. Rosa is waiting downstairs.','The transfer is gone. Six pump hands have put their names beside yours.'][p.side]
  p.cycle=['front','middle','back'].indexOf(yield [line(5,'Light table · The other half',cost+' The two photographs overlap. Beneath the emulsion are three separate sheets. Pick one to lay over the fold. A pinhole in each sheet marks a different point on the tiled floor.',
   [['front','Read the train windows'],['middle','Follow the lightning'],['back','Turn the invoice over']],true)])
  const i=target98(p)
@@ -64,14 +64,14 @@ function* play(p){
  yield [line(7,'Lane gate · The dry end',film[p.cycle]+' Below the starting blocks, the torn half of a swimming card is wedged under a latch. Start at '+depth+'. Move right '+p.cycle+' place'+(p.cycle===1?'':'s')+', wrapping around. Match both edges.',
   [['lift'+i,'Lift the latch. Recover the other half']],true)]
  const held=p.privateRun?'You kept the children’s names out of the file. A signed correction would expose the teacher alone.':(p.side?'The transfer on the towel includes a home address.':'The roster is still legible.')+' A signed correction would put that evidence in the office file.'
- const actions=[['signed','File Mae’s correction under her name. Restore the six seats'],
+ const actions=[['signed','File Agnes’s correction under her name. Restore the six seats'],
   ['blank','Post a blank list. Make both queues draw lots for seats'],
   ['recall','Recall the boat for a second run. Break the hospital connection']]
  if(p.side===2)actions.push(['hand','Take the pump shift. Let the six volunteers escort the children'])
- p.decision=yield [line(6,'Rill Street · What a tick buys','The halves read PRESENT and SWIMS UNAIDED. Same square. Two offices. The second form went to the boatyard before Mae ever saw it. '+held+' The skipper wants an order in writing.',
+ p.decision=yield [line(6,'Rill Street · What a tick buys','The halves read PRESENT and SWIMS UNAIDED. Same square. Two offices. The second form went to the boatyard before Agnes ever saw it. '+held+' The skipper wants an order in writing.',
   actions)]
  const result={
- signed:p.privateRun?'All six board. Mae slides her key under the office door. Her name is the only one the inspector reads.':'All six board. The inspector is making a second copy of your evidence. Mae clears her locker.',
+ signed:p.privateRun?'All six board. Agnes slides her key under the office door. Her name is the only one the inspector reads.':'All six board. The inspector is making a second copy of your evidence. Agnes clears her locker.',
  blank:'Four children draw blue. Two families unfold blankets on the tiles. A woman offers them her place. The clerk says the draw is binding.',
  recall:'The boat comes back. Six school bags go under the seats. At the hospital a refrigerated case is wheeled back inside.',
  hand:'Six pairs walk aboard. At the pump your sleeve goes under on the first stroke. The names on your cuff begin to run.'
@@ -80,8 +80,8 @@ function* play(p){
  const end=p.west?debt+'Omar fits the crown on his wrist. June has sewn the point back on. “She made it for me. I was the one afraid of the water.”':debt+'June lets Omar rinse her palm. “My father taught me to stop the press. Never did tell me how to let go.”'
  yield [line(p.west?1:0,p.west?'Omar Bell · A good fit':'June Ford · The stop bar',result+' '+end,
   [['look','Ask who checked the very first card']])]
- const residue=['A name is missing from Mae’s class book.','The damp towel has printed a second date on your coat.','Rosa has pinned a clean towel over the square where a name was cut out.'][p.side]
- p.promise=yield [line(4,'Mae Clarke · Before the lesson',residue+' A thumb-sized hole in the first card fits the window of an old left-luggage ticket. Through it you can read the name ELI. Mae looks at you. “There were two of you on the steps. Only one of you raised a hand.”',
+ const residue=['A name is missing from Agnes’s class book.','The damp towel has printed a second date on your coat.','Rosa has pinned a clean towel over the square where a name was cut out.'][p.side]
+ p.promise=yield [line(4,'Agnes Clarke · Before the lesson',residue+' A thumb-sized hole in the first card fits the window of an old left-luggage ticket. Through it you can read the name ELI. Agnes looks at you. “There were two of you on the steps. Only one of you raised a hand.”',
   [['locker','Take June to the night lockers. Find the coat that stayed behind'],['pilot','Meet Omar at the pilot house. Ask who was allowed aboard']])]
 }
 export function blue98(before,log=[]){
@@ -99,7 +99,7 @@ export function blue98(before,log=[]){
  p.label=p.done?verdict[outcomes98.indexOf(p.decision)]:stops98[p.place][0]
  return p
 }
-export const reports98=['Mae’s hook is empty.','Two folded blankets lie on the tiles.','The cold box has gone back to the ward.','Six pairs of wet shoes stand in a row.']
+export const reports98=['Agnes’s hook is empty.','Two folded blankets lie on the tiles.','The cold box has gone back to the ward.','Six pairs of wet shoes stand in a row.']
 export function visit98(p,site){
  if(!p?.done||!['june97','omar97'].includes(site))return ''
  const june=site==='june97'
@@ -118,7 +118,7 @@ export function trace98(p,site){
  if(p.done&&(i===4||i===(p.west?1:0)))return p.promise==='locker'?'Meet June at the night lockers.':'Join Omar at the pilot house.'
  if(p.done){
   if(i===3)return [
-   p.privateRun?'Rosa has cut the name tapes from six collars. “They’ve got Mae’s name. They’ll have to ask her for the rest.”':'An envelope from the inspector is waiting under Rosa’s door. “I didn’t put my address on the boat form, Eli.”',
+   p.privateRun?'Rosa has cut the name tapes from six collars. “They’ve got Agnes’s name. They’ll have to ask her for the rest.”':'An envelope from the inspector is waiting under Rosa’s door. “I didn’t put my address on the boat form, Eli.”',
    'Rosa has divided her coat between the two children on the tiles. One of them is awake. “If I give my number back, can my brother have another go?”',
    'Rosa is on the hospital line. “I know the driver went home. I’m asking if you’ll let me bring the box on my bicycle.”',
    'Rosa sends a message from the boat. You hear six voices count the pump strokes with you. At thirty, one starts again at one.'
@@ -231,16 +231,16 @@ export function margin98(p,log=[],site='',wet=false){
  }
  if(step>=11){
   const paid=log[10]==='correct',named=log[9]==='name',signed=log[11]==='carbon',room=log[12]==='invite',publicClaim=log[13]==='hearing'
-  const match=log[8]==='runoff'?'Mae slips blotting paper under your cuff. The second surname comes up SHAW.':log[8]==='raking'?'Mae marks out the distance between the screw holes as you describe it. The holes fit a brass apprentice plate.':'Mae remembers the step Kit fetched. “My dad made it. I stood on it too.”'
+  const match=log[8]==='runoff'?'Agnes slips blotting paper under your cuff. The second surname comes up SHAW.':log[8]==='raking'?'Agnes marks out the distance between the screw holes as you describe it. The holes fit a brass apprentice plate.':'Agnes remembers the step Kit fetched. “My dad made it. I stood on it too.”'
   if(site==='mae98'){
    if(step===11){
-    note=match+' '+(paid?'Nell has been paid for one hour.':'Nell is down for a return fare.')+' On the back of the night register are eleven Sundays of engine work. Mae touches a column of names. “I used to take attendance to prove they were safe. Look what I’ve made.”'
+    note=match+' '+(paid?'Nell has been paid for one hour.':'Nell is down for a return fare.')+' On the back of the night register are eleven Sundays of engine work. Agnes touches a column of names. “I used to take attendance to prove they were safe. Look what I’ve made.”'
     action('carbon','Take a certified copy with all eleven crew signatures')
     action('initials','Trace only Nell’s hours. Leave the other names here')
-   }else if(step===12)note=signed?'Mae wraps the copy in a clean apron. “Give them a chance to see it before anybody else does.”':'Mae puts the register back under the short leg of the press. It stops rocking.'
-   else if(step===13)note=room?'The type is set. There is a space before the first line where Nell will sign.':'Mae leaves you the key to the notice case. “Give it back to Nell. She knows how stiff it gets.”'
+   }else if(step===12)note=signed?'Agnes wraps the copy in a clean apron. “Give them a chance to see it before anybody else does.”':'Agnes puts the register back under the short leg of the press. It stops rocking.'
+   else if(step===13)note=room?'The type is set. There is a space before the first line where Nell will sign.':'Agnes leaves you the key to the notice case. “Give it back to Nell. She knows how stiff it gets.”'
    else{
-    note=publicClaim?(signed?'Eleven summonses lie on the press. The clerk has misspelt ten names.':'The clerk accepts Nell’s claim as a single disputed shift. Mae is already pulling the register out again.'):(room?'A queue runs down the stairs. Nell has chalked “ONE AT A TIME” on the first step.':'Nell is practising on a dead pump. She has borrowed Mae’s good shoes for the interview.')
+    note=publicClaim?(signed?'Eleven summonses lie on the press. The clerk has misspelt ten names.':'The clerk accepts Nell’s claim as a single disputed shift. Agnes is already pulling the register out again.'):(room?'A queue runs down the stairs. Nell has chalked “ONE AT A TIME” on the first step.':'Nell is practising on a dead pump. She has borrowed Agnes’s good shoes for the interview.')
     note+=room?(publicClaim?' Nell reads the first question herself. “How old were you when you stopped calling this a favour?”':' She gives her place to a woman twice her age. “I know how long she’s waited.”'):(publicClaim?' “They asked for my story,” Nell says. “You got to tell it first.”':' “Next time I want to be in the room when you say yes.”')
    }
   }else if(site==='rosa98'&&step>=12){
@@ -370,10 +370,10 @@ export function margin98(p,log=[],site='',wet=false){
   }
   if(site==='ward95'&&step>=26){
    if(step===26){
-    note=(paid?'Leon opens his wage book at the Sundays. “Someone’s written my hours in June’s column.”':'Leon sets two spoons on the piano lid. “She always brought the short one back clean.”')+' Under the ivory is a thumbprint in soft wax. “I can free the original, but the wax has to come off. Or I can cut a harder key. You’ll feel it through the wall.”'
+    note=(paid?'Hugh opens his wage book at the Sundays. “Someone’s written my hours in June’s column.”':'Hugh sets two spoons on the piano lid. “She always brought the short one back clean.”')+' Under the ivory is a thumbprint in soft wax. “I can free the original, but the wax has to come off. Or I can cut a harder key. You’ll feel it through the wall.”'
     action('repair','Let him scrape off the wax and free the old key')
     action('sample','Keep the print. Fit the louder replacement')
-   }else note=fixed?'A curl of wax sticks to Leon’s cuff. He tries to smooth it back into a thumbprint.':'Leon has tucked the original into a felt sleeve. “You can hear the new one downstairs.”'
+   }else note=fixed?'A curl of wax sticks to Hugh’s cuff. He tries to smooth it back into a thumbprint.':'Hugh has tucked the original into a felt sleeve. “You can hear the new one downstairs.”'
   }
   if(site==='june96'&&step>=27){
    if(step===27){
@@ -390,6 +390,6 @@ export function margin98(p,log=[],site='',wet=false){
    }else note=linked?'“I can reach it lying down.” He rests his hand there without pressing.':'Omar sets an alarm for the first lift. “Save me the chair by the door.”'
   }
  }
- const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Mae in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Mae has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Eleven Minutes   /   Check the clock at the lane gate.','Take the luggage stub to '+(pilot?'Omar at Rill Baths.':'June at the night press.'),'Check the shift clock on the west quay.','Bring the result to '+(pilot?'June at the night press.':'Omar at Rill Baths.'),'Revisit '+(pilot?'Omar at the baths.':'June at the press.'),'Stay with '+subject+' for the answer.','Take the cup to '+(pilot?'June at the press.':'Omar at the baths.'),'Check the saucer at the upstairs lane gate.','Take the receipt to Grace at First Light.','Find Leon in the piano shop next door.','Bring the key to June on floor 1 of Meridian Court.','Visit Omar upstairs in Flat 2B.','Return to Grace at First Light before opening.']
+ const clues=['Ask '+subject+' about the items from the quay.','Collect both tracings upstairs, in either order.',target===first?'Take the remaining impression.':'Find the other half upstairs.','Compare the tracings at the proof table.','Return to '+subject+' at Spindle Sound.','Speak to '+(pilot?'June':'Omar')+' at the quay.','Filed. Return to '+subject+' to hear what changed.','Read your account to '+(pilot?'June':'Omar')+' at the quay.','A Seat Kept Warm   /   Meet Kit aboard the Kite.','Take the Kite to Elsie at the floating exchange.','Put Nell through at the exchange patch panel.','Eleven Sundays   /   Visit Agnes in the type loft. Kit has a slip aboard the Kite.','Meet Rosa at the bath entrance.','Find the notice case outside on Rill Street.','The First Hour   /   Find Rosa at the baths. Agnes has news upstairs.','Meet Nell by the lane gate upstairs.','Return to Rosa downstairs with Nell.','Eleven Minutes   /   Check the clock at the lane gate.','Take the luggage stub to '+(pilot?'Omar at Rill Baths.':'June at the night press.'),'Check the shift clock on the west quay.','Bring the result to '+(pilot?'June at the night press.':'Omar at Rill Baths.'),'Revisit '+(pilot?'Omar at the baths.':'June at the press.'),'Stay with '+subject+' for the answer.','Take the cup to '+(pilot?'June at the press.':'Omar at the baths.'),'Check the saucer at the upstairs lane gate.','Take the receipt to Grace at First Light.','Find Hugh in the piano shop next door.','Bring the key to June on floor 1 of Meridian Court.','Visit Omar upstairs in Flat 2B.','Return to Grace at First Light before opening.']
  return {active:true,target,note,actions,done:step===29,hint:clues[step],step}
 }

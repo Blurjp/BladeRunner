@@ -1239,7 +1239,7 @@ function staff94(shed,bus,exchange){
 
  function character(site,station,x,z){
   const glazier=site===1,tuner=site===3,keeper=site===6
-  const name=glazier?'Arthur Pike':tuner?'Leon Ward':'Grace Ford'
+  const name=glazier?'Arthur Pike':tuner?'Hugh Ward':'Grace Ford'
   const root=group(station,name,x,0,z)
   root.scale.setScalar(.001)
   root.userData.role=glazier?'Glazier':tuner?'Piano tuner':'Crossing keeper'

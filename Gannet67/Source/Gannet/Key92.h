@@ -29,7 +29,7 @@ namespace Key92
     inline constexpr Sunday73::Point Berth{13758.,-183.};
     inline constexpr Sunday73::Place Stops[]={
         {Berth,0,TEXT("Mariner Pier   /   Public phone")},
-        {Berth,0,TEXT("Mariner Radio   /   June Ellis")},
+        {Berth,0,TEXT("Mariner Radio   /   Harriet Ellis")},
         {Berth,0,TEXT("Mariner Radio   /   Announcer switch")},
         {Berth,0,TEXT("The Linnet   /   Milo Finch")},
         {Berth,0,TEXT("The Linnet   /   Deck receiver")},
@@ -41,7 +41,7 @@ namespace Key92
         constexpr const TCHAR* Lines[]={
             TEXT("PILOT   /   The pilot keeps a written log. Get an independent time for the last reply from Flat 6."),
             TEXT("KITCHEN   /   The induction loop reaches the boat between the two channel buoys. Listen for the sound behind the voice."),
-            TEXT("PUBLIC   /   The programme repeats every minute. Check which words June left out of the printed notice.")
+            TEXT("PUBLIC   /   The programme repeats every minute. Check which words Harriet left out of the printed notice.")
         };
         return Lines[Slot>=0&&Slot<3?Slot:1];
     }

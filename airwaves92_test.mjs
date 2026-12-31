@@ -53,7 +53,7 @@ test('Both aspects keep eight clue centres and the two workers in frame',()=>{
    assert(hit.userData.site===site,hit.name+' at '+site)
    const portrait=portraits92(site,ferry)
    if(site===1||site===3){
-    const head=get((site===1?'June Ellis':'Milo Finch')+' / head')
+    const head=get((site===1?'Harriet Ellis':'Milo Finch')+' / head')
     const aimed=lookup(portrait,aspect,head.getWorldPosition(new T.Vector3()))
     assert(aimed.parent===head,aimed.name)
     assert.equal(lookup(portrait,aspect,new T.Vector3(...view.target)).userData.site,site)

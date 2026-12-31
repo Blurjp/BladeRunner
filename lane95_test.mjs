@@ -83,7 +83,7 @@ test('Eight active stations and three faces are framed on both sides of the tran
    }
    clear(b)
    if(face){
-    const head=get(['Grace Ford','Leon Ward','Ruth Ward'][site>>1]+' / head')
+    const head=get(['Grace Ford','Hugh Ward','Enid Ward'][site>>1]+' / head')
     const where=head.getWorldPosition(new T.Vector3())
     clear(where)
     assert(cast(a,where)?.object.parent===head,head.name)
@@ -108,7 +108,7 @@ test('Service signs, tide, dispatch loads and the three physical selectors track
  const fares=['ON CALL','SCHOOL RUN','STAFF ONLY','WORKS VAN','EXTRA TRIP']
  const cargo=['Waiting','Hot box','Returned']
  const dry=get('High water').position.y
- const twist=get('Ruth Ward / spring rule').rotation.z
+ const twist=get('Enid Ward / spring rule').rotation.z
  for(let n=0;n<5;n++){
   const dial=n%3
   step(n+1,{site:5,dial,side:dial,wet:true,served:n>1,decision:n,service:4-n})
@@ -127,7 +127,7 @@ test('Service signs, tide, dispatch loads and the three physical selectors track
    if(i===1)assert(get('Pressure '+dial).rotation.z<0)
   }
  }
- assert(get('Ruth Ward / spring rule').rotation.z!==twist)
+ assert(get('Enid Ward / spring rule').rotation.z!==twist)
  step(NaN,{site:8,dial:-1,side:4,decision:99})
  assert.equal(r.userData.site,-1)
  assert.equal(r.userData.dial,1)

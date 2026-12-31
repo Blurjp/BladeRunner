@@ -1001,7 +1001,7 @@ export function print98(plates=[]){
  parent=steam
  for(let i=0;i<4;i++)ball(cold,-.113+.07*i,.078*i,0,.068,.226,.081,bloom,0,0,sin(i)*.198)
  parent=marks[4]
- // Jobbing type in individual compartments. Mae's pencil sits across a
+ // Jobbing type in individual compartments. Agnes's pencil sits across a
  // composing stick, its letters facing her, while the proof faces Eli.
  box(walnut,.283,.985,.171,.42,.057,.283,wood)
  for(let j=0;j<=6;j++)box(ochre,.086+j*.064,1.023,.178,.009,.046,.257,wood)
@@ -1427,7 +1427,7 @@ function staff98(marks){
 
  function character(site,station,x,z){
   const mechanic=site===7,mender=site===0,porter=site===1,attendant=site===3,compositor=site===4
-  const name=mechanic?'Nell Shaw':mender?'June Ford':porter?'Omar Bell':attendant?'Rosa Ortiz':'Mae Clarke'
+  const name=mechanic?'Nell Shaw':mender?'June Ford':porter?'Omar Bell':attendant?'Rosa Ortiz':'Agnes Clarke'
   const root=group(station,name,x,0,z)
   root.scale.setScalar(.001)
   root.userData.role=mechanic?'Engine apprentice':mender?'Mender':porter?'Night porter':attendant?'Pool attendant':'Compositor'

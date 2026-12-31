@@ -3,7 +3,7 @@
 import {outcomes94,promises94} from './reed94.mjs'
 export const title95='A Place Laid Twice'
 export const sites95=['grace95','range95','ward95','keys95','ruth95','glass95','box95','gate95']
-export const stops95=Object.fromEntries(['First Light · Grace Ford','First Light · Warming drawers','Ward Pianos · Leon Ward','Ward Pianos · The open action','Field Office · Ruth Ward','Field Office · Tracing glass','First Light · Courier stand','Night gate · Harbour walk'].map((name,i)=>[sites95[i],[name,231,10.34,0]]))
+export const stops95=Object.fromEntries(['First Light · Grace Ford','First Light · Warming drawers','Ward Pianos · Hugh Ward','Ward Pianos · The open action','Field Office · Enid Ward','Field Office · Tracing glass','First Light · Courier stand','Night gate · Harbour walk'].map((name,i)=>[sites95[i],[name,231,10.34,0]]))
 export const outcomes95=['walk','night','seal','watch']
 export const promises95=['stairs','parcel']
 const name=['PUBLIC WALK','NIGHT KEY','ROOMS SEALED','SHARED WATCH']
@@ -33,10 +33,10 @@ export function cue95(p,site,i){
 }
 const line=(i,actor,text,choices,dial=false)=>({place:sites95[i],actor,text,choices,dial})
 function* play(p){
- const first=prior[p.prior]+' '+(p.last==='lesson'?'You told Leon you would be here when Ruth got off work.':'You told Grace you would be here before she opened.')
+ const first=prior[p.prior]+' '+(p.last==='lesson'?'You told Hugh you would be here when Enid got off work.':'You told Grace you would be here before she opened.')
  const kitchen=line(0,'Grace Ford · The spare chair',first+' Grace beckons from the dark window. “I’ve got a man asking for his breakfast twice. I’d like you to meet him.” She sets a saucer down in front of an empty chair.',
- [['apron','Take the apron. Let Leon open the shop alone']])
- const shop=line(2,'Leon Ward · By appointment',first+' Leon is eating an egg with a tuning wrench. He has laid a clean towel on the piano bench for you. “There’s a trick to opening up. Hold the door till the bell stops or she thinks it’s the phone.”',
+ [['apron','Take the apron. Let Hugh open the shop alone']])
+ const shop=line(2,'Hugh Ward · By appointment',first+' Hugh is eating an egg with a tuning wrench. He has laid a clean towel on the piano bench for you. “There’s a trick to opening up. Hold the door till the bell stops or she thinks it’s the phone.”',
  [['towel','Take the other end of the piano. Let Grace open without you']])
  p.west=(yield p.last==='kitchen'?[kitchen,shop]:[shop,kitchen])==='apron'
  p.kept=p.west===(p.last==='kitchen')
@@ -47,14 +47,14 @@ function* play(p){
     [['toast','I · Wrap toast'],['egg','II · Set a soft egg in its cup'],['broth','III · Fill the flask with broth']],true)])
    p.served=true
   }else{
-   const wait=!j?'Leon folds the towel under your knee.':p.kept?'Leon is peeling a second egg for you.':'The towel is back on its hook. “You can stop apologizing. It was Ruth you kept waiting.”'
+   const wait=!j?'Hugh folds the towel under your knee.':p.kept?'Hugh is peeling a second egg for you.':'The towel is back on its hook. “You can stop apologizing. It was Enid you kept waiting.”'
    p.cycle=['low','mid','high'].indexOf(yield [line(3,'Ward Pianos · Three silent keys',wait+' The first three keys have no strings. Each has a pin and a fine steel cable. “My daughter measured this room when she was nine. She kept coming up a room short.” Depress one key with the action exposed.',
     [['low','I · Hold the left key'],['mid','II · Hold the center key'],['high','III · Hold the right key']],true)])
   }
  }
  const call=line(6,'One delivery · Paid on return',waiting[p.prior]+' The courier gets paid when the tin comes back. Her bicycle is locked to the rack until then. There’s a warm patch on the saddle. The field office is about to close.',
   [['carry','Carry the tin through the back lane. Get a receipt at the night gate']])
- const meet=line(4,'Ruth Ward · Overtime','A '+shape[p.slot]+' on the drawer. A pin on the '+positions[p.cycle]+'. Ruth is pulling down the shutter. The bicycle courier is still waiting by First Light. “If you want me to stay you’re going to have to help me roll this.”',
+ const meet=line(4,'Enid Ward · Overtime','A '+shape[p.slot]+' on the drawer. A pin on the '+positions[p.cycle]+'. Enid is pulling down the shutter. The bicycle courier is still waiting by First Light. “If you want me to stay you’re going to have to help me roll this.”',
   [['stay','Hold the shutter. Let the courier finish on her own']])
  const errand=(yield [call,meet])==='carry'
  if(errand){
@@ -62,28 +62,28 @@ function* play(p){
   p.side=(yield [line(7,'The night hatch · One warm hand','A hand reaches through the hatch. You feel the weight go out of the tin. For a moment neither of you lets go. “Leave it, will you? My hands don’t stop shaking until nine.” The return reader blinks.',
    [['wait','Sit down on the step. Wait for the empty tin and scan it'],['leave','Leave the tin to keep their hands warm. Cover the courier’s fee yourself']])])==='wait'?2:1
  }
- const pay=['Ruth shuts the office behind you. The click of the bicycle lock comes much later.','“I saw you pay the rider.” Ruth lays a second hand warmer by the hatch.','The courier wheels her bicycle through the office. “You owe me a bell,” she says to Ruth. They kiss without stopping.'][p.side]
+ const pay=['Enid shuts the office behind you. The click of the bicycle lock comes much later.','“I saw you pay the rider.” Enid lays a second hand warmer by the hatch.','The courier wheels her bicycle through the office. “You owe me a bell,” she says to Enid. They kiss without stopping.'][p.side]
  const father=p.kept?'“Dad says you turn up.”':'“Dad said you’d get here eventually.”'
- p.privateRun=(yield [line(4,'Ruth Ward · Architectural surveyor',pay+' '+father+' “I need the covered walk certified before winter. Dad keeps my drawings. He thinks they’re for him.” She offers one sheet. “The others show where people sleep. This one only shows what they can reach.”',
-  [['wall','Accept the drawing. Record only the fixtures'],['witness','Ask Ruth to sign the survey and risk her license']])])==='wall'
- const print=p.privateRun?'She cuts the title block off with her thumbnail.':'Ruth signs in pencil. “I’m still on probation. Press hard.”'
+ p.privateRun=(yield [line(4,'Enid Ward · Architectural surveyor',pay+' '+father+' “I need the covered walk certified before winter. Dad keeps my drawings. He thinks they’re for him.” She offers one sheet. “The others show where people sleep. This one only shows what they can reach.”',
+  [['wall','Accept the drawing. Record only the fixtures'],['witness','Ask Enid to sign the survey and risk her license']])])==='wall'
+ const print=p.privateRun?'She cuts the title block off with her thumbnail.':'Enid signs in pencil. “I’m still on probation. Press hard.”'
  yield [line(5,'Field Office · The missing width',print+' Set the drawing over the plan. Start at the drawer mark. Slide the upper sheet toward the hammer pin. If they share a column, leave it centered. Watch the broken ends of the rail.',
   [['trace','Make a rubbing of the joined rail']],true)]
  const back=['The courier has paid the late fee out of her tip.','A warm tin wedges the hatch open.','The courier offers to ride the length of the lane and time it.'][p.side]
- const proof='Ruth asks Leon to hold the '+positions[p.cycle]+' key. The drawer with the '+shape[p.slot]+' opens on this side. Through the hatch you see a man divide his breakfast between two beds. He hands back one plate.'
+ const proof='Enid asks Hugh to hold the '+positions[p.cycle]+' key. The drawer with the '+shape[p.slot]+' opens on this side. Through the hatch you see a man divide his breakfast between two beds. He hands back one plate.'
  const choices=[]
  if(!p.privateRun||p.side===2)choices.push(['walk','File a public right of way. Inspectors will walk it at dawn'])
  choices.push(['night','Leave a night key with Grace. Day workers take the long way'],['seal','Seal both hatches pending an inspection. Move the sleepers tonight'])
  if(p.kept&&p.side&&p.privateRun)choices.push(['watch','Take the first watch yourself. Staff the walk without filing the rooms'])
- p.decision=yield [line(7,'Harbour walk · The return plate',proof+' '+back+' Ruth rests her palm on the latch. “If we open it, who can come in?”',choices)]
+ p.decision=yield [line(7,'Harbour walk · The return plate',proof+' '+back+' Enid rests her palm on the latch. “If we open it, who can come in?”',choices)]
  const turn={
   walk:'Before the paint dries a boy walks in, asks the time and walks out. Grace puts a curtain up in the back.',
   night:'Grace wears the key on a cord inside her blouse. At seven a man in overalls takes the long way round.',
-  seal:'Ruth makes you carry the first mattress. It is warm in the middle and frightfully heavy at one end.',
-  watch:'Ruth brings you a folding chair. She takes the other one. “My shift starts at nine.” It is only half past seven.'
+  seal:'Enid makes you carry the first mattress. It is warm in the middle and frightfully heavy at one end.',
+  watch:'Enid brings you a folding chair. She takes the other one. “My shift starts at nine.” It is only half past seven.'
  }[p.decision]
  p.promise=yield [line(0,'Grace Ford · Thin places',turn+' Grace holds the drawing up to the light. On the back of your chair, the coat. The tear you made in it yesterday has been sewn up in red. “That stitch,” she says. “My sister did that for people on the stair. I can show you where.”',
-  [['stairs','Take the stairs with Grace after the breakfast rush'],['parcel','Stay for the parcel with the red thread. Ask Ruth to keep it sealed']])]
+  [['stairs','Take the stairs with Grace after the breakfast rush'],['parcel','Stay for the parcel with the red thread. Ask Enid to keep it sealed']])]
 }
 export function place95(before,log=[]){
  if(!Array.isArray(log)||log.length>9)return null
@@ -102,10 +102,10 @@ export function place95(before,log=[]){
 }
 export const ambient95=['A chair faces the wall.','Three handles in a row.','A folded towel.','Three keys have no strings.','A roll of tracing paper.','A crack in the glass.','A bicycle waits at the stand.','The night hatch is shut.']
 const echoes=[
- ['Grace has moved her father’s bed behind the new curtain.','Leon is oiling the bell. He can hear every footstep through the piano.'],
- ['Grace gives you the key for one night. “Bring it back in person.”','Leon holds his coat over the doorbell when the late crew comes in.'],
- ['Grace serves coffee on the pavement. No one will sit down.','Leon has put a folding bed where the lessons used to be.'],
- ['Grace puts your name on a mug. The paint comes off on your hand.','Leon is taking the next watch. He has brought the good towel.']
+ ['Grace has moved her father’s bed behind the new curtain.','Hugh is oiling the bell. He can hear every footstep through the piano.'],
+ ['Grace gives you the key for one night. “Bring it back in person.”','Hugh holds his coat over the doorbell when the late crew comes in.'],
+ ['Grace serves coffee on the pavement. No one will sit down.','Hugh has put a folding bed where the lessons used to be.'],
+ ['Grace puts your name on a mug. The paint comes off on your hand.','Hugh is taking the next watch. He has brought the good towel.']
 ]
 export function visit95(p,site){
  if(!p?.done||!['ford94','leon94'].includes(site))return ''
@@ -115,11 +115,11 @@ export function visit95(p,site){
 export function trace95(p,site){
  const i=sites95.indexOf(site)
  if(!p?.open||i<0)return ''
- if(p.decision&&i===7)return name[outcomes95.indexOf(p.decision)]+'   /   '+(p.privateRun?'No names on the plan.':'Ruth signed the survey.')
+ if(p.decision&&i===7)return name[outcomes95.indexOf(p.decision)]+'   /   '+(p.privateRun?'No names on the plan.':'Enid signed the survey.')
  if(p.done&&i===0)return visit95(p,'ford94')+(p.promise==='stairs'?' Meet Grace on the stair.':' The parcel stays sealed.')
  if(p.done&&i===2)return visit95(p,'leon94')
  return [p.west===undefined?prior[p.prior]:p.west?'An apron tied in a hurry.':'Grace has opened on her own.',p.slot<0?'':dishes[p.slot],
   p.west===undefined?'':p.west?'The bell has stopped.':'A towel on the piano bench.',p.cycle<0?'':keys[p.cycle],
-  p.privateRun===undefined?'':p.privateRun?'A plan without a title block.':'Ruth signed in pencil.',
+  p.privateRun===undefined?'':p.privateRun?'A plan without a title block.':'Enid signed in pencil.',
   p.decision?'A handrail joins the two rooms.':'',[waiting[p.prior],'The tin stays warm at the hatch.','A paid receipt. The rack is empty.'][p.side],''][i]||ambient95[i]
 }

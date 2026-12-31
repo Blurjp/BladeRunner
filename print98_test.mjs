@@ -113,7 +113,7 @@ test('Eight active stations and four faces are framed on both sides of the trans
    }
    clear(b)
    if(face){
-    const head=get(['June Ford','Omar Bell',null,'Rosa Ortiz','Mae Clarke'][site]+' / head')
+    const head=get(['June Ford','Omar Bell',null,'Rosa Ortiz','Agnes Clarke'][site]+' / head')
     const where=head.getWorldPosition(new T.Vector3())
     clear(where)
     assert(head.getObjectById(cast(a,where)?.object.id),head.name)
@@ -155,7 +155,7 @@ test('Weather and prior choices leave the right towel, notice and ink after relo
   for(let i=0;i<3;i++)assert.equal(get('Index '+site+' / '+i).visible,i===dial)
  }
  step(.3,{site:4,level:1,height:4.4,side:2})
- const iris=get('Mae Clarke / iris 1')
+ const iris=get('Agnes Clarke / iris 1')
  const original=iris.position.x
  step(4.83,{site:4,level:1,height:4.4,side:2})
  assert(Math.abs(iris.position.x-original)>.01)

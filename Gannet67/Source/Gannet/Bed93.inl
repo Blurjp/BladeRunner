@@ -147,10 +147,10 @@ inline constexpr const TCHAR* Words[]={
     TEXT("The window from the radio booth has gone into the furnace. Arthur salvaged a small triangle from the corner. A wedding ring knocks against his apron. “The booth was next door to the time office. Every time they changed the rota they held it to the light. Think a court would take a window?”"),
     TEXT("Rosa takes your arm to get past the clerk. As soon as you’re through, she walks twice as fast. “I saw a green heron this morning. All neck, then no neck at all.” She cleans the night buses. A little cloth bird is taking shape in her lap. “You can ask about my pay. Let the others decide about theirs.”"),
     TEXT("Kiln Walk · Before the siren"),
-    TEXT("June has written the address of the washhouse on six envelopes. The women who used her flat slept sitting up on the last boat. Arthur Pike is saving the last pane of the night for you. The punch clock spits out a card for four hours of sleep. Your name. You’ve been awake all night. The factory whistle draws breath."),
+    TEXT("Harriet has written the address of the washhouse on six envelopes. The women who used her flat slept sitting up on the last boat. Arthur Pike is saving the last pane of the night for you. The punch clock spits out a card for four hours of sleep. Your name. You’ve been awake all night. The factory whistle draws breath."),
     TEXT("Kiln Walk · Night clock"),
     TEXT("The clock bites a V out of every card."),
-    TEXT("June has written the address of the washhouse on six envelopes. The women who used her flat slept sitting up on the last boat. You told Rosa Ortiz you’d walk her to the first bed. The punch clock spits out a card for four hours of sleep. Your name. You’ve been awake all night. The factory whistle draws breath."),
+    TEXT("Harriet has written the address of the washhouse on six envelopes. The women who used her flat slept sitting up on the last boat. You told Rosa Ortiz you’d walk her to the first bed. The punch clock spits out a card for four hours of sleep. Your name. You’ve been awake all night. The factory whistle draws breath."),
     TEXT("A little girl waves from the window of Six. Her father’s van is outside the washhouse. He has driven the women here for free. Arthur Pike is saving the last pane of the night for you. The punch clock spits out a card for four hours of sleep. Your name. You’ve been awake all night. The factory whistle draws breath."),
     TEXT("A little girl waves from the window of Six. Her father’s van is outside the washhouse. He has driven the women here for free. You told Rosa Ortiz you’d walk her to the first bed. The punch clock spits out a card for four hours of sleep. Your name. You’ve been awake all night. The factory whistle draws breath."),
     TEXT("The clerk has gone. Rosa has filled in the form herself, in capitals, very slowly. “You eat that sandwich?” She cleans the night buses. A little cloth bird is taking shape in her lap. “You can ask about my pay. Let the others decide about theirs.”"),
@@ -163,10 +163,10 @@ inline constexpr const TCHAR* Words[]={
     TEXT("There’s a red seal over the door of Six. Its last occupants are sleeping in the cab of the removal van in pairs. You told Rosa Ortiz you’d walk her to the first bed. The punch clock spits out a card for four hours of sleep. Your name. You’ve been awake all night. The factory whistle draws breath."),
 };
 inline constexpr const TCHAR* BackAtPier[4][2]={
-    {TEXT("June reads a vacancy for a glazier. She gives the number twice, very slowly."),TEXT("Milo is turning six brass washers into red counters for the next shift.")},
-    {TEXT("June offers you a job sweeping the booth. She puts the wages in your hand before you can say anything."),TEXT("Milo will take you across without a pass. “You can start by giving me a hand with the paint.”")},
-    {TEXT("June has started announcing the minutes between shifts as well as the hours."),TEXT("Milo sets his watch four hours fast. He says he wants to know when the women get off work.")},
-    {TEXT("June records two versions of the morning list. In one, the three women have somewhere to go."),TEXT("Milo has mended the sight glass on the launch. Two halves held together with a strip of copper.")},
+    {TEXT("Harriet reads a vacancy for a glazier. She gives the number twice, very slowly."),TEXT("Milo is turning six brass washers into red counters for the next shift.")},
+    {TEXT("Harriet offers you a job sweeping the booth. She puts the wages in your hand before you can say anything."),TEXT("Milo will take you across without a pass. “You can start by giving me a hand with the paint.”")},
+    {TEXT("Harriet has started announcing the minutes between shifts as well as the hours."),TEXT("Milo sets his watch four hours fast. He says he wants to know when the women get off work.")},
+    {TEXT("Harriet records two versions of the morning list. In one, the three women have somewhere to go."),TEXT("Milo has mended the sight glass on the launch. Two halves held together with a strip of copper.")},
 };
 inline constexpr Page Pages[]={
     {Words[10],0,{},0,{},{Words[11],Words[12],Words[13],Words[14],Words[15],Words[16],Words[17],Words[18]},1,0,0,true,true,true,1},

@@ -10,7 +10,7 @@ export const windows93=['CLOCK','SEAM','THUMB']
 export const cycles93=['CLEAR','STEAM','RINSE']
 const names=['SIX WEEKS BACK PAY','ONE BRASS TOKEN','THE BLUE BOOK','TWO HALF PLATES']
 const arrival={
- joint:'June has written the address of the washhouse on six envelopes. The women who used her flat slept sitting up on the last boat.',
+ joint:'Harriet has written the address of the washhouse on six envelopes. The women who used her flat slept sitting up on the last boat.',
  vacant:'A little girl waves from the window of Six. Her father’s van is outside the washhouse. He has driven the women here for free.',
  watch:'Your night as porter ends when the first woman comes for her coat. She leaves half a sandwich in the pocket. “In case you work a double.”',
  sealed:'There’s a red seal over the door of Six. Its last occupants are sleeping in the cab of the removal van in pairs.'
@@ -126,10 +126,10 @@ export function trace93(p,site){
   p.speak===undefined?'':p.speak?'Rosa has the striker.':'You took responsibility.'][i]||ambient93[i]
 }
 const home=[
- ['June reads a vacancy for a glazier. She gives the number twice, very slowly.','Milo is turning six brass washers into red counters for the next shift.'],
- ['June offers you a job sweeping the booth. She puts the wages in your hand before you can say anything.','Milo will take you across without a pass. “You can start by giving me a hand with the paint.”'],
- ['June has started announcing the minutes between shifts as well as the hours.','Milo sets his watch four hours fast. He says he wants to know when the women get off work.'],
- ['June records two versions of the morning list. In one, the three women have somewhere to go.','Milo has mended the sight glass on the launch. Two halves held together with a strip of copper.']
+ ['Harriet reads a vacancy for a glazier. She gives the number twice, very slowly.','Milo is turning six brass washers into red counters for the next shift.'],
+ ['Harriet offers you a job sweeping the booth. She puts the wages in your hand before you can say anything.','Milo will take you across without a pass. “You can start by giving me a hand with the paint.”'],
+ ['Harriet has started announcing the minutes between shifts as well as the hours.','Milo sets his watch four hours fast. He says he wants to know when the women get off work.'],
+ ['Harriet records two versions of the morning list. In one, the three women have somewhere to go.','Milo has mended the sight glass on the launch. Two halves held together with a strip of copper.']
 ]
 export function visit93(p,site){
  if(!p?.done||!['june92','milo92'].includes(site))return ''

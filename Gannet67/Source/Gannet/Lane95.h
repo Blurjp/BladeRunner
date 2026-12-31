@@ -260,7 +260,7 @@ namespace Lane95
             W.Lamp({-31.,133.,195.},I==4?FLinearColor(.71f,.89f,1.f):FLinearColor(1.f,.748f,.51f),489.f,261.f);
             if(I%2==0){
                 const TCHAR* Caption=I==0?TEXT("G. FORD   /   BREAKFAST"):I==2?
-                    TEXT("L. WARD   /   TUNING"):TEXT("R. WARD   /   SURVEY");
+                    TEXT("H. WARD   /   TUNING"):TEXT("E. WARD   /   SURVEY");
                 W.Box(Trim,{-48.,59.,54.},{158.,5.,26.});
                 W.Label(Machines,{-48.,63.,54.},Caption,10.1f,90.);
                 W.Box(Cream,{-68.,28.,93.9},{51.,34.,2.4},FRotator(0.,-8.,0.));

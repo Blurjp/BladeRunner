@@ -31,7 +31,7 @@ namespace Reed94
         {Berth,0,TEXT("Route Four   /   Transfer punch")},
         {Berth,0,TEXT("Turning shed   /   Arthur Pike")},
         {Berth,0,TEXT("Turning shed   /   Stencil press")},
-        {Berth,0,TEXT("Route Four   /   Leon Ward")},
+        {Berth,0,TEXT("Route Four   /   Hugh Ward")},
         {Berth,0,TEXT("Route Four   /   Hydrophone")},
         {Berth,0,TEXT("Reed Island   /   Bird hide")},
         {Berth,0,TEXT("Tidal exchange   /   Grace Ford")},

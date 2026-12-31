@@ -3,7 +3,7 @@
 import {outcomes93,promises93} from './bed93.mjs'
 export const title94='A Rest Between Stops'
 export const sites94=['fare94','shed94','press94','leon94','ear94','hide94','ford94','block94']
-export const stops94=Object.fromEntries(['Route Four · Transfer punch','Turning shed · Arthur Pike','Turning shed · Stencil press','Route Four · Leon Ward','Route Four · Hydrophone','Reed Island · Bird hide','Tidal exchange · Grace Ford','Tidal exchange · Signal box'].map((s,i)=>[sites94[i],[s,231,10.34,0]]))
+export const stops94=Object.fromEntries(['Route Four · Transfer punch','Turning shed · Arthur Pike','Turning shed · Stencil press','Route Four · Hugh Ward','Route Four · Hydrophone','Reed Island · Bird hide','Tidal exchange · Grace Ford','Tidal exchange · Signal box'].map((s,i)=>[sites94[i],[s,231,10.34,0]]))
 export const outcomes94=['public','night','repair','double']
 export const promises94=['lesson','kitchen']
 const names=['A FARE FOR ANYONE','THE CLEANERS’ BUS','A LOCK ON THE GATE','TWO KINDS OF MORNING']
@@ -34,7 +34,7 @@ function* play(p){
   [['paid','Sign your own name as a paying passenger'],['staff','Take a blank staff transfer. Someone will have to vouch for you']])])==='paid'
  const glazier=row(1,'Arthur Pike · A cup turned over','There are two cups on the bench. The good one is upside down, warming on the lid. “Hold the paper here. I can’t get that corner flat with one hand.” Out through the high window, Rosa’s bus is taking on water ballast.',
   [['bench','Hold down the paper. Let Rosa take the first circuit alone']])
- const tuner=row(3,'Leon Ward · The tuning fork','Rosa moves her bag. A man in a good coat opens a velvet case. A tuning fork hums against the rail. “I tune the piano at the island school. Put your teeth on the other end. Saves a fortune on batteries.” The light in the turning shed goes out.',
+ const tuner=row(3,'Hugh Ward · The tuning fork','Rosa moves her bag. A man in a good coat opens a velvet case. A tuning fork hums against the rail. “I tune the piano at the island school. Put your teeth on the other end. Saves a fortune on batteries.” The light in the turning shed goes out.',
   [['seat','Sit with Rosa. Let the print dry without Arthur']])
  p.west=(yield p.last==='marsh'?[tuner,glazier]:[glazier,tuner])==='bench'
  p.kept=p.west===(p.last==='depot')
@@ -46,10 +46,10 @@ function* play(p){
    p.slot=['origin','copies','return'].indexOf(yield [row(2,'Turning shed · Carbon paper',tea+' On the staff copy the word REST is cut out of the stencil. Another word will fit. The press will take one impression before the paper goes to pieces. Count the cuts.',
     [['origin','Origin · One cut'],['copies','Copies · Two cuts'],['return','Return · Three cuts']],true)])
   }else{
-   if(j)p.help=(yield [row(3,'Leon Ward · The tuning fork','Leon has a little tape recorder and a piano tuner’s wrench. Rosa is already on her way to the hide. “My daughter used to put a drawing in the lid of the piano every Wednesday. The lid’s locked now.”',
+   if(j)p.help=(yield [row(3,'Hugh Ward · The tuning fork','Hugh has a little tape recorder and a piano tuner’s wrench. Rosa is already on her way to the hide. “My daughter used to put a drawing in the lid of the piano every Wednesday. The lid’s locked now.”',
     [['tune','Offer to hold a note while he tunes it'],['rent','Pay him his fare. You have to find Rosa']])])==='tune'
    const sound=j?'He puts the fork to your wrist.':'Rosa cups her hand over your ear. When she takes it away the movement of the bus sounds enormous.'
-   p.cycle=['motor','bell','voice'].indexOf(yield [row(4,'Route Four · Listening pipe',sound+' “Listen below the floor,” Leon says. “Somebody still rings the road bell under there.” The pipe saves a count. The bell carries only near the middle of the drowned road. F runs the bus either way.',
+   p.cycle=['motor','bell','voice'].indexOf(yield [row(4,'Route Four · Listening pipe',sound+' “Listen below the floor,” Hugh says. “Somebody still rings the road bell under there.” The pipe saves a count. The bell carries only near the middle of the drowned road. F runs the bus either way.',
     [['motor','Count the axle · One beat'],['bell','Catch the road bell · Two beats'],['voice','Count the shore calls · Three beats']],true)])
   }
  }
@@ -61,8 +61,8 @@ function* play(p){
  const friend=p.help?'There’s a second pair of hands on the wheel. The water drops a whole inch.':'Grace leans her weight on the wheel until the pointer moves.'
  const name=p.privateRun?'She takes the folded list and puts it in the stove.':'The women send Rosa. She signs as an operator and leaves the other lines bare.'
  p.lesson=(yield [row(6,'Grace Ford · Crossing keeper',friend+' '+name+' “They shut the school. Then the new one wanted proof the children lived on a bus route. On paper this bus carries laundry.” At the back of the room a piano is standing on bricks. A little girl is tuning it with a spoon.',
-  [['school','Let Leon finish a lesson. Give up your seat on the first run'],['relief','Get the relief crew home. Leave the piano sharp']])])==='school'
- const music=p.lesson?'Leon plays the same note twice. The girl presses a different key the second time. “That one’s the same,” he says. She is delighted.':'Leon tightens the lid on the salt jar. He puts his wrench on top for whoever comes next.'
+  [['school','Let Hugh finish a lesson. Give up your seat on the first run'],['relief','Get the relief crew home. Leave the piano sharp']])])==='school'
+ const music=p.lesson?'Hugh plays the same note twice. The girl presses a different key the second time. “That one’s the same,” he says. She is delighted.':'Hugh tightens the lid on the salt jar. He puts his wrench on top for whoever comes next.'
  p.join=(yield [row(7,'Signal box · Three contacts',music+' The switch has three contacts. Add the cuts on the stencil to the beats in the pipe. After three, start again at one. A correct signal can certify the road without identifying the pump hands.',
   [['join','Send the combined count to the schools office'],['local','Leave the school line disconnected. Keep the pump circuit live']],true)])==='join'
  const backing=p.stub||!p.privateRun||p.help
@@ -73,7 +73,7 @@ function* play(p){
  choices.push(['night','Reserve the bus for the night crew. The children still need an address'],['repair','Withdraw the timetable for repairs. Keep a maintenance shuttle running'])
  if(extra)choices.push(['double','Trade your own berth for a second circuit. Pay the crew for the extra trip'])
  const proof=!p.join?'No public signal came back.':!backing?'The office asks for one passenger or a witness. Nobody answers.':'A school transfer comes out of the punch, still wet.'
- const late=extra?' Leon finds a second shift in the time between two notes. You can cover it if you stay here tonight.':' The crew and the children need the same six places.'
+ const late=extra?' Hugh finds a second shift in the time between two notes. You can cover it if you stay here tonight.':' The crew and the children need the same six places.'
  p.decision=yield [row(5,'Reed Island · The morning service',proof+late+' Grace gives you the chalk. “This side faces the school. Write it big enough for them to read from there.”',choices)]
  const message={
  public:'Six small coats are drying on the bus. Rosa is walking back to the pump. She has left you her seat.',
@@ -81,8 +81,8 @@ function* play(p){
  repair:'Grace chains the public gate. The next crossing is for maintenance. Your name is on the tools list.',
  double:'The bus comes back for the children. On your pillow at the exchange someone has drawn a green heron wearing a cap.'
  }[p.decision]
- p.promise=yield [row(3,'Leon Ward · Wednesday',message+' Leon opens the piano stool he has been carrying as a tool case. A hundred drawings fall out. In the last one a woman is serving breakfast in a room you know. She has drawn your coat over the back of a chair.',
-  [['lesson','Meet Leon at the piano shop when his daughter gets off work'],['kitchen','Take the drawing to Grace’s breakfast room before it opens']])]
+ p.promise=yield [row(3,'Hugh Ward · Wednesday',message+' Hugh opens the piano stool he has been carrying as a tool case. A hundred drawings fall out. In the last one a woman is serving breakfast in a room you know. She has drawn your coat over the back of a chair.',
+  [['lesson','Meet Hugh at the piano shop when his daughter gets off work'],['kitchen','Take the drawing to Grace’s breakfast room before it opens']])]
 }
 export function reed94(before,log=[]){
  if(!Array.isArray(log)||log.length>10)return null
@@ -111,7 +111,7 @@ export function trace94(p,site){
  if(!p?.open||i<0)return ''
  if(p.decision){
   const a=changes[outcomes94.indexOf(p.decision)]
-  return a[0]+'   /   '+a[i<5?1:2]+(i===3&&p.promise?(p.promise==='lesson'?' Leon will meet you at the piano shop.':' Grace keeps the kitchen key.'):'')
+  return a[0]+'   /   '+a[i<5?1:2]+(i===3&&p.promise?(p.promise==='lesson'?' Hugh will meet you at the piano shop.':' Grace keeps the kitchen key.'):'')
  }
  return [p.stub===undefined?'':p.stub?'A signed fare.':'A blank transfer.',p.west===undefined?'':p.west?'Two cups of hot tea.':'The second cup went cold.',p.slot<0?'':hints[0][p.slot],p.west===undefined?'':p.west?'Rosa took the first ride alone.':'Your teeth still ache.',p.cycle<0?'':hints[1][p.cycle],p.privateRun===undefined?'':p.privateRun?'Only the water levels remain.':'Rosa speaks for the crew.',p.lesson===undefined?'':p.lesson?'One key is in tune.':'A wrench on a salt jar.',p.join===undefined?'':p.join?'The school line is connected.':'The pump circuit is live.'][i]||ambient94[i]
 }

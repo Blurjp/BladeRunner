@@ -476,7 +476,7 @@ namespace Stairs96
                 }
             }
             if(I==1||I==3||I==5){
-                const TCHAR* Tag=I==1?TEXT("R. WARD  /  SURVEY"):I==3?TEXT("J. FORD  /  REPAIRS"):TEXT("O. BELL  /  NIGHT");
+                const TCHAR* Tag=I==1?TEXT("E. WARD  /  SURVEY"):I==3?TEXT("J. FORD  /  REPAIRS"):TEXT("O. BELL  /  NIGHT");
                 W.Box(Brand,{-36.,68.,53.},{173.,7.,31.});
                 W.Label(Set,{-36.,74.,53.},Tag,11.2f,90.);
                 W.Post(Celadon,{111.,31.,101.},18.,17.);
