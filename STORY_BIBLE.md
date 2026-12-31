@@ -74,10 +74,10 @@
 
 ### 2.4 需要在正文补一句的关系
 
-| 问题 | 建议 |
+| 问题 | 处理 |
 | --- | --- |
-| Kit West 叫 Elsie “Mum”（`call97.mjs:51`），Nell 是 Elsie 的女儿（`blue98.mjs:219`），Kit 的场景却只称她 “a girl in oilskins” | 让 Kit 说一次 “my sister” |
-| Lena 死时十九岁，Nell 现在十九岁，没有人提起 | 让 Elsie 或 Omar 点破。这是 V98 现成的情感高点 |
+| Kit West 叫 Elsie “Mum”（`call97.mjs:51`），Nell 是 Elsie 的女儿（`blue98.mjs:219`），Kit 的场景却只称她 “a girl in oilskins” | **已写入 V98**：Kit 在机舱两个分支里都说 “my sister”，并直接写出 Nell 的名字 |
+| Lena 死时十九岁，Nell 现在十九岁，没有人提起 | **已写入 V98**：Elsie 翻工资簿时说 “Come spring she’ll be older than Lena ever was.” |
 | Omar 是不是 Lena 的父亲？同姓、每年做纸冠，但没有写明 | 【提案】是。写一句即可 |
 | Finch、Shaw、Bell、Ward 各有几家互不相干 | 【提案】不解释，只避免在同一章并列 |
 
@@ -140,10 +140,10 @@ T 为游戏现在。
 
 ### 3.4 其他待修
 
-| 问题 | 建议 |
+| 问题 | 处理 |
 | --- | --- |
-| Mara 十六年来一直守线、洗制服（`signature88.mjs:60,62`），却在 V86 当医院夜班员、V87 在公交调度 | 改成下班后每晚去守线 |
-| V80 对 ELI 标签给出两种来历，取决于分支（`needle80.mjs:73–74`） | 不算矛盾：T-30 前后这种标签到处都是。补一句 “There were a lot of those labels” |
+| Mara 十六年来一直守线、洗制服（`signature88.mjs:60,62`），却在 V86 当医院夜班员、V87 在公交调度 | **已写入 V88**：医院夜班，接公交早班，下班后去守线 |
+| V80 对 ELI 标签给出两种来历，取决于分支（`needle80.mjs:73–74`） | 不算矛盾：T-30 前后这种标签到处都是。**已写入 V80**，两个分支都说明母亲在每件外套里绣了这个名字 |
 | 教 Eli 写字的人：V87 是 Mara，V91 是检票员 | 检票员教字母，Mara 教连笔。补半句即可 |
 | V98 蓝杯情节里 Omar 与 June 谁来了一年随路线互换 | 两人互认对方才是坚持的人，可以保留 |
 
@@ -202,14 +202,14 @@ V79–V98 每次再出现 ELI 字样，都应当让玩家比上次多知道一�
 | 章节 | 玩家应当得知 | 现状 |
 | --- | --- | --- |
 | V38–V39 | ELI 是通行证；Eli 被留在站台 | 已写 |
-| V79–V80 | 同名外套不止一件 | 有线索，没有回扣 V38 |
+| V79–V80 | 同名外套不止一件 | 已写，V80 回扣 V38 |
 | V87–V92 | 那一年 Eli 四处寄住，还替别人找住处 | 已写，年份要改 |
 | V96–V97 | 破口与袖子左右相反，证据可能是镜像 | 已写 |
 | V98 | 台阶上有两个孩子 | 已写 |
 | V99【提案】 | 举手的不是玩家 | 未写 |
 | 终章【提案】 | 见到另一个 Eli，决定这个名字归谁 | 未写 |
 
-新玩家多半从 V64 以后开始，没有看过 V38。【提案】在 V79 或 V80 用一句话交代：**“Your mother sewed that name into all of them. It got other people’s children past the gate.”**
+新玩家多半从 V64 以后开始，没有看过 V38，所以 V80 由 Rowan 用一句话交代。玩家说过“Eli 是我的名字”时，她说 “Your mother sewed that name into every coat she made. It got other people's children past the gate.”；否则她只说是 Station Six 的一位裁缝给儿子绣的名字。
 
 ---
 
@@ -223,6 +223,5 @@ V79–V98 每次再出现 ELI 字样，都应当让玩家比上次多知道一�
 
 ## 6. 下一步
 
-1. 补 2.4 的家庭关系和 3.4 的小矛盾。
-2. 在 V79 或 V80 补一句 V38 的答案（见 4.4）。
-3. 按 4.4 写 V99 和终章。
+1. 2.4 还剩一条：Omar 是不是 Lena 的父亲，待作者确认。3.4 还剩谁教 Eli 写字。
+2. 按 4.4 写 V99 和终章。

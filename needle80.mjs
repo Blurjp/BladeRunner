@@ -70,8 +70,8 @@ function* fitting(p){
   "A pocket. Inside, where they couldn't check it. We passed notes. I kept asking her when she'd come and see me.":
   "The last Sunday I turned eleven. There was a dance. I wrote her a note on the back of my ticket."
  const answer=p.name?
-  "I sewed ELI for the boy who brought that note back. I never asked if it was his coat.":
-  "I used the boy in the doorway as a dress stand. ELI was the only label I had. It came off a bag."
+  "I sewed ELI for the boy who brought that note back. I never asked if it was his coat. Your mother sewed that name into every coat she made. It got other people's children past the gate.":
+  "I used the boy in the doorway as a dress stand. ELI was the only label I had. It came off a bag. A dressmaker at Station Six sewed her son's name into every coat she made. It got other people's children past the gate."
  const permit=p.asked||p.guided
  p.permit=permit
  const two=permit?['both','Ask her to let Inez hear the note with you']:['wait','Offer to wait in the hall while she reads it']

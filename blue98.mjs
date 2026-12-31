@@ -211,12 +211,12 @@ export function margin98(p,log=[],site='',wet=false){
     action('askKit','Leave the seat alone. Ask Kit about the last passenger')
    }else if(step<11)note=mark+' Kit points east. “Elsie still has the book. Ask her what a child’s fare bought.”'
    else{
-    note=corrected?'The hatch is clear. A girl in oilskins is kneeling there, counting bolts. “My first paid hour,” she says. “Could you move your foot?”':'A girl in oilskins is already in the engine room. When the inspector comes aboard she sits on the yellow seat and swings her feet.'
+    note=corrected?'The hatch is clear. “Mind my sister,” Kit says. Nell is kneeling there in her oilskins, counting bolts. “My first paid hour,” she tells you. “Could you move your foot?”':'Nell is already in the engine room in her oilskins. “If anyone asks, my sister’s on her way to school,” Kit says. When the inspector comes aboard she sits on the yellow seat and swings her feet.'
     note+=named?(corrected?' Elsie’s locker is empty. Kit has taped her shift bids to the door.':' Kit won’t look at you. “They know who to charge for the fares now.”'):(corrected?' Kit turns his own time card over. Half his hours have gone to her.':' “She can work,” Kit says. “She still can’t put it on a form.”')
    }
   }else if(site==='elsie97'&&step>=9){
    if(step===9){
-    note=mark+' Elsie opens a wage book. “My daughter Nell is nineteen. They stopped taking apprentices. A child’s ticket gets her through the gate for half price.” A voice on the line asks who issued the tickets.'
+    note=mark+' Elsie opens a wage book. “My daughter Nell is nineteen. Come spring she’ll be older than Lena ever was.” She has to look for her place on the page. “They stopped taking apprentices. A child’s ticket gets her through the gate for half price.” A voice on the line asks who issued the tickets.'
     action('spare','Read the fare totals. Keep Elsie off the line')
     action('name','Identify Elsie so the ticket record can be verified')
    }else if(step===10)note=named?'Elsie takes off her headset. “Let her answer the next one herself.”':'Elsie puts you through. “Don’t promise her back pay. I did that once.”'

@@ -34,7 +34,7 @@ function gates(p){
  const gate=line(1,'West gate · The stopped clock',(first?'A child has drawn a hand between two minutes.':p.voice==='listen'?'You recognise the click from the telephone.':'Someone has wiped the brass with a sleeve.')+
   ' The hour hand points straight down. There is a little crescent of salt on the inside of the glass.',wet)
  const phone=line(2,'Mara Finch · Red telephone',(first?'Mara has the receiver tucked under her chin.':p.clock==='dial'?'A bell is ringing under Mara’s chair.':'Mara has gone very still.')+
-  ' “I used to tell her I could hear the sea. Actually it was the fridge here in the office. It took me years to tell the difference.”',red)
+  ' “I’d do my night at the hospital, then the early desk at the depot. Then I’d come and sit with her. I used to tell her I could hear the sea. Actually it was the fridge here in the office. It took me years to tell the difference.”',red)
  return p.clock!==undefined?[phone]:p.voice!==undefined?[gate]:p.last==='carry'?[gate,phone]:[phone,gate]
 }
 function* play(p){
@@ -57,7 +57,7 @@ function* play(p){
  p.slot=['salt','fold','pen'].indexOf(imprint)
  const clue=['Someone came back to stamp a letter in an office the city had abandoned.','You remember making that boat. Lucy taught you to fold a seat for the passenger.','Lucy signed for the letter herself. Twice. Neither signature has a date.'][p.slot]
  const reached=p.west?'Nadine heard the clock first. She has already put her gloves back on.':'Mara heard the line first. She is holding the cord out to her sister.'
- const cost='For sixteen years one sister has gone down on the first tide. The other has kept the line open. A second witness can release them both.'
+ const cost='For sixteen years one sister has gone down on the first tide. The other has come straight from work to hold the line open. A second witness can release them both.'
  p.tell=(yield one(4,'The witness book',clue+' '+reached+' '+cost,[['ask','Ask Nadine what she does on the bottom'],['show','Ask Mara who first asked her to wait']]))==='ask'
  const truth=p.tell?'“I sit on her desk till the air alarm goes. Up here people want to know if I found her. Down there I can tell her about my day.”':'“I made a bet with Lucy. Whoever hung up first had to wash the uniforms. I’ve been washing mine in here for sixteen years.”'
  const solid=p.clock==='glass'&&p.slot===0||p.voice==='listen'&&p.slot===2
