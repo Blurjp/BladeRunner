@@ -1,0 +1,225 @@
+# The Ebb Line · 故事设定集（人物表 / 时间线 / Eli 真相表）
+
+基线：`the-quiet-key` 的 `75bc274`（V98）。游戏正文仍为英文，本文件只供创作和校对使用。
+
+标记：
+
+- **【原文】** 剧本里写明，附出处。
+- **【推算】** 由原文的数字算出。
+- **【提案】** 剧本没有写，是这里建议的定案，等作者确认后才算数。
+
+阅读范围：V79–V98 通读；V67–V78、V55–V61 和 V33–V45 读了主要文本；其余早期章节只按关键词检索。早期人物表因此不完整。行号对应上述基线。
+
+---
+
+## 1. 先看结论
+
+1. **Eli 的年龄有一处硬冲突。** V39 与 V55/V57 两条线索互不相干，却都推出 Eli 现在约 36–37 岁。V90–V91 则让 Eli 在十六年前还够不着柜台，也就是现在二十出头。建议改 V90 的三处文字（见 3.3），不动任何选项 ID。
+2. **“两个 Eli”早有答案。** V38 写明：Eli 的母亲在每一件外套里都绣了 ELI，守卫见名放行，别的孩子靠它过关。所以外套、标签、卡片上的 ELI 都只能证明“有个孩子穿过这件衣服”。V79–V98 一直在问这个问题，却没有用上这个答案。
+3. **还缺三个决定：** 台阶上举手的是谁、母亲后来怎样、另一个孩子是谁。提案见 4.3，需要作者拍板。
+
+---
+
+## 2. 人物表
+
+### 2.1 主角
+
+| 人物 | 身份 | 出处 |
+| --- | --- | --- |
+| **Eli** | 玩家角色，男性。做过公交、剧场和渡轮的活。现约 36–37 岁【推算】 | 全篇；代词 “his wrist” 见 `house57.mjs:224` |
+| **Jo** | Route Four 选了 repair 时，代替 Eli 出现在 V67、V68、V71 | `table67.mjs:13`、`coat68.mjs:18`、`window71.mjs:31` |
+| **Eli 的母亲** | 裁缝，无名。给孩子们的外套绣 ELI，用车票付 Ada 工钱。下落从未交代 | `alterations38.json`、`shift37.json` |
+
+> Jo 出场的存档到了 V79 以后仍会听到 Eli 的童年。【提案】V72 之后统一由 Eli 主述，Jo 只在回访文本中被提到。
+
+### 2.2 与 Eli 童年直接有关的人
+
+| 人物 | 与 Eli 的关系 | 出处 |
+| --- | --- | --- |
+| Ada（Station Six 洗衣房） | 认识幼年的 Eli；先说外套只有 Eli 穿过，后承认撒谎 | V38 |
+| Eve North | 当年车上的女孩，六岁，手套与 Eli 的用红线相连；她请司机剪断了线。儿子 Kit | V38、V39 |
+| Graham Pike | Lantern Court 末班车司机，把 Eli 留在站台 | V39 |
+| Dora Webb | 浴场；给 Eli 梳头，梳断了绿梳子 | V89、V90 |
+| Lucy Shaw | 教 Eli 折带座位的纸船 | V88 |
+| Ruth Finch、Milo Finch | Eli 替两人签名，好让他们不被分开 | V91 |
+| June Ellis | 电台播音员；Eli 把她的地址给了那两个孩子，自己在门外站了一夜 | V91、V92 |
+| Leon Finch、Mara Finch | Eli 在他们那里住过一周，此后每年寄卡片；Mara 教过写字 | V87 |
+| June Ford、Omar Bell | 轮流照看 Eli，双柄蓝杯；其中一人连续一年每早都来 | V98 |
+| Mae Clarke | 游泳老师，见过台阶上的两个孩子 | V98 |
+
+### 2.3 V73–V98 的家庭
+
+| 家庭 | 成员 | 章节 |
+| --- | --- | --- |
+| Archer | Nell（厨师）、弟兄 Kit | V72–V73 |
+| Vega | Miles、父亲 Gabriel | V76–V78 |
+| Mercer | June、Lena 姐妹；已故母亲开过末班车 | V78–V79 |
+| Ward（裁缝） | Inez、女儿 Rowan | V80 |
+| Palmer | Grace、女儿 Anna | V69–V70、V81–V82 |
+| Cole | Daniel、女儿 Marnie | V71、V82–V84 |
+| Vale | Edith；子女 Kit、Nora；Nora 的女儿 Sylvie | V82–V85 |
+| Finch（公交） | Leon、Mara，四月离婚 | V86–V88 |
+| Shaw（打捞） | Nadine、Lucy、**Mara Finch**，三姐妹 | V88 |
+| Brooks | Evelyn、母亲 May（末班电车售票员） | V90 |
+| Finch（放映） | Lionel（失聪）、女儿 Ruth、养子 Milo | V90–V93 |
+| Pike / Ortiz | Arthur、Rosa，旧日伴侣 | V93 |
+| Ward（调琴） | Leon、女儿 Ruth（测量师） | V94–V96 |
+| Ford | Grace、June 姐妹及父亲 | V94–V98 |
+| Shaw / Bell / West | Elsie Shaw；子女 Lena Bell（已故）、Kit West、Nell Shaw。Omar Bell 与 Elsie 轮流照顾病中的 Lena | V96–V98 |
+
+其他单独人物：Alma Price、Iris Bell（V74–V76）；Dot Harlan（V78–V79）；Ruth Bell（V81）；Iris Ward（V51 起的老角色，V83 回归）；Irene Moss（V84、V86）；Ruth Avery（V85）；Edie Lark（V86–V87）；Tomas Reed（V89–V90）；Jonah Bell（V91）。
+
+### 2.4 需要在正文补一句的关系
+
+| 问题 | 建议 |
+| --- | --- |
+| Kit West 叫 Elsie “Mum”（`call97.mjs:51`），Nell 是 Elsie 的女儿（`blue98.mjs:219`），Kit 的场景却只称她 “a girl in oilskins” | 让 Kit 说一次 “my sister” |
+| Lena 死时十九岁，Nell 现在十九岁，没有人提起 | 让 Elsie 或 Omar 点破。这是 V98 现成的情感高点 |
+| Omar 是不是 Lena 的父亲？同姓、每年做纸冠，但没有写明 | 【提案】是。写一句即可 |
+| Finch、Shaw、Bell、Ward 各有几家互不相干 | 【提案】不解释，只避免在同一章并列 |
+
+### 2.5 重名
+
+改显示名不影响存档，选项 ID、地点 ID（如 `kit97`）一律不动。
+
+| 名字 | 重复 | 处理【提案】 |
+| --- | --- | --- |
+| **June** | Mercer、**Ellis**、**Ford** 等 | **最先改。** Ellis 与 Ford 都照看过幼年 Eli，玩家必然混淆。June Ellis → **Harriet Ellis** |
+| **Leon / Ruth** | Leon Finch 与 Leon Ward；Ruth Finch 与 Ruth Ward 等 | Leon Ward → **Hugh Ward**，Ruth Ward → **Enid Ward** |
+| **Mae** | Mae Wells（V73，游泳者）、Mae Clarke（V98，游泳老师） | Mae Clarke → **Agnes Clarke** |
+| Kit、Nell、Lena、Grace、Iris | 相隔较远 | 保留，首次出场带姓 |
+
+Harriet、Hugh、Enid、Agnes 在现有剧本源码中均未出现。
+
+---
+
+## 3. 时间线
+
+T 为游戏现在。
+
+### 3.1 两条独立证据
+
+| 证据 | 算法 | Eli 现在 |
+| --- | --- | --- |
+| V39：手套 “Thirty years ago, Eli”；Eve 当时六岁，V38 的外套合六岁男孩穿 | 6 + 30 | **约 36** |
+| V57：撤离三个月后拍片，Eli “I was nineteen”（`house57.mjs:140`）。Ada 撤离时两岁（`delivery58.mjs:45`），现在二十岁（`inside55.mjs:141`） | 19 + 18 | **约 37** |
+| V56：那场水是 “Seventeen years ago”（`night56.mjs:53`） | 19 + 17 | **约 36** |
+
+因此有**两次灾难**：T-30 的洪水夜和 T-17/18 的撤离。正文目前都只叫 flood 或 evacuation，容易混成一次。
+
+### 3.2 定案时间线
+
+| 时间 | 事件 | 性质 |
+| --- | --- | --- |
+| T-36/37 | Eli 出生 | 推算 |
+| T-30 | 洪水夜。Eve 上车，红线被剪断，Eli 留在 Lantern Court | 原文 V39 |
+| T-30 | 末班电车。Ruth Finch 十六岁；Eli 替她和 Milo 签名，在 June Ellis 门外站了一夜 | 事件为原文 V90–V92，**年份为提案** |
+| T-30 至 T-29 | First Light 的 365 个早晨；June Ford 十六岁，与 Omar 照看 Eli | 事件为原文 V98，年份为提案 |
+| 同期 | 浴场、Leon 家一周、Lucy 教折纸船（Lucy 九岁） | 事件为原文 V87–V89，年份为提案 |
+| 约 T-20 | Lena Bell 去世，十九岁；Kit West 十二岁 | 年龄为原文 V97–V98，年份为提案 |
+| T-19 | Nell Shaw 出生 | 推算 |
+| T-17/18 | 撤离。Beth 十一岁、Ada 两岁；三个月后 Eli 十九岁，参与拍摄假的归家片 | 原文 V55–V58 |
+| T-16 | Low Water Post 失守，Lucy 失踪；Mara 从此守着线路 | 原文 V88 |
+| T-11 | Route Four 最后一版时刻表 | 原文 V94 |
+| T | V64–V98 | |
+
+这样排还顺带解决了 Lucy 的年龄：T-30 时九岁（V89 墨迹），T-16 时二十三岁，正好能在邮局签收信件（V88）。
+
+### 3.3 必须改的文字
+
+| 位置 | 现文 | 建议 |
+| --- | --- | --- |
+| `reel90.mjs:55` | For **sixteen** years she thought I was waving goodbye. | **thirty** |
+| `reel90.mjs:112` | let the children be invisible for **sixteen** years | **thirty** |
+| `reel90.mjs:71` | The youngest passenger is **thirty** now. | **nearly forty** |
+
+改后运行 `node makeReel90.mjs` 重建 `Reel90.inl`，并重建当前离线版。`play/` 下的旧版发布文件保持原样。V88 的 “sixteen years” 不要改。
+
+### 3.4 其他待修
+
+| 问题 | 建议 |
+| --- | --- |
+| Mara 十六年来一直守线、洗制服（`signature88.mjs:60,62`），却在 V86 当医院夜班员、V87 在公交调度 | 改成下班后每晚去守线 |
+| V80 对 ELI 标签给出两种来历，取决于分支（`needle80.mjs:73–74`） | 不算矛盾：T-30 前后这种标签到处都是。补一句 “There were a lot of those labels” |
+| 教 Eli 写字的人：V87 是 Mara，V91 是检票员 | 检票员教字母，Mara 教连笔。补半句即可 |
+| V98 蓝杯情节里 Omar 与 June 谁来了一年随路线互换 | 两人互认对方才是坚持的人，可以保留 |
+
+---
+
+## 4. Eli 真相表
+
+### 4.1 剧本已经写明的
+
+| # | 事实 | 出处 |
+| --- | --- | --- |
+| 1 | 母亲在每件外套里手绣 ELI；洗衣房给每捆第一件盖 Station Six 的章 | V38 `label` |
+| 2 | 守卫认得她的儿子，见到外套就放行；到第三班船，一张床垫上睡了六个孩子 | V38 `asklabel` |
+| 3 | Ada 对检查员说外套只有 Eli 穿过；这是谎话，Eve 也穿过 | V38 `admit` |
+| 4 | Eve 与 Eli 手套相连，两人只有一张儿童票；司机剪线开走 | V39 |
+| 5 | 司机以为 Eli 的母亲就在后面 | V39 `boy` |
+| 6 | 公司给“被留下的孩子”发抚恤金，有人替 Eli 申领，钱又以寄存费的名义流回公司 | V39 |
+| 7 | Eli 十九岁时扶着箱子，帮忙拍了一部假的归家片 | V57 |
+| 8 | Eli 记得别人的事，却常说不准自己的：V79 可认领也可怀疑照片里的手 | `undertow79.mjs:81–85` |
+| 9 | 游泳卡分两半，PRESENT 与 SWIMS UNAIDED，由两个办公室保管；第一张露出 ELI | `blue98.mjs:71,84` |
+| 10 | “There were two of you on the steps. Only one of you raised a hand.” | `blue98.mjs:84` |
+| 11 | 最后一次抵达比第一次离港早十一分钟；抵达册有孩子先上岸，离港册有孩子被算作船员 | `blue98.mjs:314` 起 |
+| 12 | 一人份早餐，付了 365 个早晨 | `blue98.mjs:358` |
+
+### 4.2 哪些证据能证明什么
+
+| 证据 | 能证明 | 不能证明 |
+| --- | --- | --- |
+| 外套上的 ELI、Station Six 章 | 衣服出自母亲之手 | 穿的人是 Eli |
+| 放低三次又收短的袖子 | 至少两个孩子穿过 | 先后以外的身份 |
+| 红手套、六便士车票 | Eve 与 Eli 同在站台 | Eli 之后去了哪里 |
+| V91 的签名、长 L | Eli 本人在场 | |
+| 露出 ELI 的游泳卡 | 有人应了这个名字 | 应的是谁 |
+| 抵达册与离港册 | 各有一个孩子 | 两者是同一个孩子 |
+
+V79–V98 每次再出现 ELI 字样，都应当让玩家比上次多知道一格，而不是重新问一遍“这是不是我”。
+
+### 4.3 提案：台阶上发生了什么
+
+**玩家就是裁缝的亲生儿子。洪水夜之后，另一个穿着 ELI 外套的孩子和他一起站在台阶上。点名叫到 Eli 时，那个孩子举了手，真正的 Eli 没有出声。**
+
+- 那个孩子以 Eli 的名字上了船，被算作船员，对应**离港册**。
+- Eli 留在岸上，没有名字可报，对应**抵达册**，也解释了 June 与 Omar 为什么得私下养他一年。
+- 所以 V98 的两本册子都是真的，记的是两个孩子。玩家选哪一本都没有错，**现有分支和存档无需改动**。
+- 主题由此闭合：母亲用一个名字救别人的孩子，她自己的孩子把这个名字让了出去。Eli 后来替别人签名、送别人回家，都从这里来。
+
+| 待定 | 推荐 | 备选 |
+| --- | --- | --- |
+| Eli 是有意让出名字吗？ | 有意，但六岁的他不懂代价；长大后只记得“我没举手” | 吓住了，没能开口 |
+| 母亲后来怎样？ | 约一年后找到 Eli，早餐因此停在 365。V38 的“每次掉牙”“每年冬天放袖子”也需要她继续在场 | 再没回来；那样要改 V38 |
+| 另一个孩子是谁？ | 先不命名。留作结局人物，现在仍以 Eli 的名字生活 | 已出场人物。Milo 不合适：他与 Eli 同时出现在 V91 |
+| Eli 记得多少？ | 知道母亲和外套的事，但不知道台阶那一幕有第二个孩子 | 全部遗忘；与 V38–V39 冲突 |
+
+### 4.4 揭示顺序
+
+| 章节 | 玩家应当得知 | 现状 |
+| --- | --- | --- |
+| V38–V39 | ELI 是通行证；Eli 被留在站台 | 已写 |
+| V79–V80 | 同名外套不止一件 | 有线索，没有回扣 V38 |
+| V87–V92 | 那一年 Eli 四处寄住，还替别人找住处 | 已写，年份要改 |
+| V96–V97 | 破口与袖子左右相反，证据可能是镜像 | 已写 |
+| V98 | 台阶上有两个孩子 | 已写 |
+| V99【提案】 | 举手的不是玩家 | 未写 |
+| 终章【提案】 | 见到另一个 Eli，决定这个名字归谁 | 未写 |
+
+新玩家多半从 V64 以后开始，没有看过 V38。【提案】在 V79 或 V80 用一句话交代：**“Your mother sewed that name into all of them. It got other people’s children past the gate.”**
+
+---
+
+## 5. 写新章节前的检查
+
+1. 新人物先查 2.5，避免重名。
+2. 出现“多少年前”时，先对 3.2。
+3. 出现 ELI 时，写明它在 4.2 中多证明了什么。
+4. 不要让新角色再说一次“我小时候照顾过你”，2.2 已有十余人。
+5. 选项 ID、顺序和路线索引不变，改源文件后重建原生表。
+
+## 6. 请作者确认
+
+1. 是否按 3.3 把末班电车定为三十年前？
+2. 是否采用 4.3：举手的是另一个孩子，母亲一年后归来？
+3. 是否按 2.5 改四个名字？
