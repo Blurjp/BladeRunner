@@ -54,7 +54,7 @@ namespace Blue98
     struct Run
     {
         int Id=-1;
-        std::string Log,Margin;
+        std::string Log,Margin,Name;
         bool Ready()const{return Id>=0;}
         const Page& Current()const{return Pages[Id];}
         bool Done()const{return Ready()&&!Current().Rooms;}
@@ -154,6 +154,8 @@ namespace Margin98
         return Find(0,"^"+Run.Margin.substr(20,1)+Run.Margin.substr(23));
     }
     inline const Panel* Inspect(const Blue98::Run& Run,int Site,bool Wet=false){
+        // A Name Aboard closes an errand that was never started.
+        if(!Run.Name.empty()&&Run.Margin.empty())return nullptr;
         const auto* StateNow=Read(Run,Wet);
         if(!StateNow)return nullptr;
         if(const auto* Row=StateNow->At(Site))return Row;

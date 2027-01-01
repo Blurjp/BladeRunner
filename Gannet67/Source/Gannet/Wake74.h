@@ -172,7 +172,10 @@ namespace Wake74
         const bool VisitingRill=Baths<Mark;
         const auto Edge=VisitingRill?S.find('.',Baths+1):std::string::npos;
         const bool InMargin=Edge<Mark;
-        if(InMargin&&Edge+1>=Mark)return false;
+        const auto Steps=InMargin?S.find('.',Edge+1):std::string::npos;
+        const bool OnSteps=Steps<Mark;
+        // The steps can follow a margin that was never started.
+        if(OnSteps?Steps+1>=Mark:InMargin&&Edge+1>=Mark)return false;
         if(VisitingRill&&Baths+1>=(InMargin?Edge:Mark))return false;
         if(VisitingSound&&Sound+1>=(VisitingRill?Baths:Mark))return false;
         if(VisitingCourt&&Court+1>=(VisitingSound?Sound:Mark))return false;
@@ -280,8 +283,9 @@ namespace Wake74
         const auto BlueLog=VisitingRill?S.substr(Baths+1,(InMargin?Edge:Mark)-Baths-1):std::string{};
         if(!Blue98::Restore(R.Story.Spindle,BlueLog,R.Story.Rill))return false;
         if(InMargin){
-            R.Story.Rill.Margin=S.substr(Edge+1,Mark-Edge-1);
+            R.Story.Rill.Margin=S.substr(Edge+1,(OnSteps?Steps:Mark)-Edge-1);
             if(!Margin98::Read(R.Story.Rill))return false;
+            if(OnSteps&&!Name99::Restore(R.Story.Rill,S.substr(Steps+1,Mark-Steps-1)))return false;
         }
         R.Trim=S[Mark+2]-'0';
         if(R.Trim<0||R.Trim>2||(S[Mark+3]!='0'&&S[Mark+3]!='1')||
@@ -433,7 +437,8 @@ namespace Wake74
                 if(!R.Story.Meridian.Log.empty())S+="."+R.Story.Meridian.Log;
                 if(!R.Story.Spindle.Log.empty())S+="."+R.Story.Spindle.Log;
                 if(!R.Story.Rill.Log.empty())S+="."+R.Story.Rill.Log;
-                if(!R.Story.Rill.Margin.empty())S+="."+R.Story.Rill.Margin;
+                if(!R.Story.Rill.Margin.empty()||!R.Story.Rill.Name.empty())S+="."+R.Story.Rill.Margin;
+                if(!R.Story.Rill.Name.empty())S+="."+R.Story.Rill.Name;
             }
             S+="/";
             S+=char('0'+R.Story.Tick);S+=char('0'+R.Trim);
@@ -491,7 +496,7 @@ namespace Wake74
            (R.Story.Manifest.Ready()&&Back.Story.Manifest.Id!=R.Story.Manifest.Id)||
            Back.Story.Relief.Log!=R.Story.Relief.Log||
            (R.Story.Relief.Ready()&&Back.Story.Relief.Id!=R.Story.Relief.Id)||
-           Back.Story.Rill.Margin!=R.Story.Rill.Margin||Back.Story.Rill.Log!=R.Story.Rill.Log||
+           Back.Story.Rill.Margin!=R.Story.Rill.Margin||Back.Story.Rill.Name!=R.Story.Rill.Name||Back.Story.Rill.Log!=R.Story.Rill.Log||
            (R.Story.Rill.Ready()&&Back.Story.Rill.Id!=R.Story.Rill.Id)||
            Back.Story.Spindle.Log!=R.Story.Spindle.Log||
            (R.Story.Spindle.Ready()&&Back.Story.Spindle.Id!=R.Story.Spindle.Id)||

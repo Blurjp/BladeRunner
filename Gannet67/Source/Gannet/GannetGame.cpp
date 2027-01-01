@@ -429,8 +429,12 @@ namespace
         const auto& PostCase=Story.Signature;
         const auto& BathCase=Story.Towel;
         if(Story.Rill.Ready()&&!Story.Rill.Done())return RillBase98+Story.Rill.NextSite();
-        if(const auto* Trail=Margin98::Read(Story.Rill)){
+        if(Name99::Started(Story.Rill)){
+            const auto* Steps=Name99::Lead(Story.Rill);
+            if(Steps&&(!Name99::Filed(Story.Rill)||Steps->Site!=Here))return Steps->Site;
+        }else if(const auto* Trail=Margin98::Read(Story.Rill)){
             if(Story.Rill.Margin.size()<29||Trail->Target!=Here)return Trail->Target;
+            if(const auto* Steps=Name99::Lead(Story.Rill))return Steps->Site;
         }
         if(Here==RillBase98+4&&Story.Rill.Done())
             return SoundBase97+(Story.Rill.Current().Promise==2?1:0);
@@ -2512,6 +2516,19 @@ void AGannetVisitor::Tick(float DeltaSeconds)
     if(Tower->Indoors&&!Tower->FilmNotes&&Press(EKeys::N)){
         Ward.cancel();Tower->FilmNotes=true;bOpen=true;bHide=false;Aim();return;
     }
+    // One answer in A Name Aboard. Consecutive beats keep the page open.
+    auto Answer99=[&](int Stop,int& Reading){
+        int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:Press(EKeys::Three)?3:Press(EKeys::Four)?4:0;
+        if(!Pick)return false;
+        Pick-=Name99::Shift(Proof98,Stop,!bMorning);
+        if(!Name99::Choose(Proof98,Stop,Pick))return false;
+        const auto* Lead=Name99::Lead(Proof98);
+        if(Lead&&Lead->Site!=Stop){
+            Reading=-1;bOpen=false;Message=Lead->Hint;Hold=4.;
+        }
+        BusScene();WriteCase();Aim();
+        return true;
+    };
     if(bOpen){
         if(Tower->FilmNotes){
             if(Press(EKeys::N)||Press(EKeys::Tab)||Press(EKeys::E)){
@@ -2540,6 +2557,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             if(bHide)return;
             if(!Local){
                 if(Proof98.Done()){
+                    if(Answer99(RillBase98+Site,Tower->Reading98))return;
                     const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
                     if(Pick&&Margin98::Choose(Proof98,RillBase98+Site,Pick)){
                         if(Proof98.Margin.size()>=15&&Proof98.Margin.size()<=17)Transit87.startEscort98(int(Proof98.Margin.size()));
@@ -2605,6 +2623,7 @@ void AGannetVisitor::Tick(float DeltaSeconds)
             if(bHide)return;
             if(!Local){
                 if(Proof98.Done()){
+                    if(Answer99(SoundBase97+Site,Tower->Reading97))return;
                     const int Pick=Press(EKeys::One)?1:Press(EKeys::Two)?2:0;
                     if(Pick&&Margin98::Choose(Proof98,SoundBase97+Site,Pick,!bMorning)){
                         Tower->Reading97=-1;bOpen=false;
@@ -3427,7 +3446,8 @@ void AGannetVisitor::Tick(float DeltaSeconds)
         if(Go&&Transit87.target>=0){Transit87.cancel();if(Errand.Started())WriteCase();Aim();return;}
         const int Here87=Transit87.station();
         const auto* InquiryHere98=Margin98::Inspect(Proof98,Here87);
-        const bool LeadHere88=InquiryHere98&&InquiryHere98->Options[0].Code?true:RillStop98(Here87)?Proof98.ActiveAt(Here87-RillBase98):
+        const auto* StepsHere99=Name99::Find(Proof98,Here87);
+        const bool LeadHere88=StepsHere99&&StepsHere99->Options[0].Code?true:InquiryHere98&&InquiryHere98->Options[0].Code?true:RillStop98(Here87)?Proof98.ActiveAt(Here87-RillBase98):
             SoundStop97(Here87)?CallSheet97.ActiveAt(Here87-SoundBase97):
             CourtStop96(Here87)?Morning96.ActiveAt(Here87-CourtBase96):
             LaneStop95(Here87)?Dawn95.ActiveAt(Here87-LaneBase95):
@@ -4169,8 +4189,8 @@ void AGannetOverlay::DrawHUD()
     const bool ViewPost88=V->Tower->Reading88>=0||
         (V->Tower->Reading87<0&&V->Tower->Reading85<0&&!V->Tower->Afloat&&!V->Tower->Indoors&&
          (ByPost88||((StreetCase||V->Tower->OnRoute)&&Letter88.Ready())));
-    Put(50,66,ViewRill98?(Proof98.Ready()?TEXT("The Blue Hour"):TEXT("Rill Baths")):
-        ViewSound97?(CallSheet97.Ready()?TEXT("The Wake-Up Call"):TEXT("Spindle Sound")):
+    Put(50,66,ViewRill98?(Name99::Started(Proof98)?TEXT("A Name Aboard"):Proof98.Ready()?TEXT("The Blue Hour"):TEXT("Rill Baths")):
+        ViewSound97?(Name99::Started(Proof98)?TEXT("A Name Aboard"):CallSheet97.Ready()?TEXT("The Wake-Up Call"):TEXT("Spindle Sound")):
         ViewCourt96?(Morning96.Ready()?TEXT("The Morning Answer"):TEXT("Meridian Court")):
         ViewLight95?(Dawn95.Ready()?TEXT("A Place Laid Twice"):TEXT("First Light")):
         ViewReed94?(Island94.Ready()?TEXT("A Rest Between Stops"):TEXT("Route Four")):
@@ -4261,7 +4281,9 @@ void AGannetOverlay::DrawHUD()
                 }
             }else{
                 Flow(A+25,B+213,600,P.Trace[Proof98.NextSite()],Ice);
-                if(const auto* Inquiry=Margin98::Read(Proof98))
+                const auto* Steps99=Name99::Started(Proof98)||Proof98.Margin.size()==29?Name99::Lead(Proof98):nullptr;
+                if(Steps99)Flow(A+25,B+267,600,Steps99->Hint,Ice);
+                else if(const auto* Inquiry=Margin98::Read(Proof98))
                     Flow(A+25,B+267,600,Inquiry->Hint,Ice);
             }
             if(P.Slot>=0)Put(A+25,B+332,FString::Printf(TEXT("Ink     %s"),Blue98::Tap(2,P.Slot)),Gold);
@@ -4271,6 +4293,22 @@ void AGannetOverlay::DrawHUD()
         }
         Flow(A+25,B+414,594,TEXT("Both doors open onto the same corridor. Find the lift at 1186 m, between the two halls. Press E to call it. Step inside and choose 0 or 1."),Ink);
         Put(A+25,B+527,TEXT("N   Close      F5   Save      T   Return to quay"),Gold);
+    }else if(const auto* Page99=V->bOpen&&!V->Tower->FilmNotes&&(Name99::Started(Proof98)||Proof98.Margin.size()==29)?
+            V->Tower->Reading98>=0?Name99::Find(Proof98,RillBase98+V->Tower->Reading98):
+            V->Tower->Reading97>=0?Name99::Find(Proof98,SoundBase97+V->Tower->Reading97):nullptr:nullptr){
+        const float A=W-730,B=H-638;
+        Panel(A,B,698,610);
+        Put(A+25,B+19,Name99::Filed(Proof98)?TEXT("A NAME ABOARD    /    FILED"):TEXT("A NAME ABOARD"),Gold);
+        Put(A+25,B+54,V->Tower->Reading98>=0?Blue98::Stop(V->Tower->Reading98).Name:Call97::Stop(V->Tower->Reading97).Name,Ice,1.12f);
+        float Cursor=B+92;
+        // Each paragraph is one speaker or one pause.
+        TArray<FString> Beats;
+        FString(Page99->Note).ParseIntoArray(Beats,TEXT("\n\n"));
+        for(const FString& Beat:Beats)Cursor=Flow(A+25,Cursor,642,Beat,Ink)+9;
+        Cursor+=5;
+        for(int K=0;K<4;++K)if(Page99->Options[K].Code)
+            Cursor=Flow(A+25,Cursor,642,FString::Printf(TEXT("%d    %s"),K+1,Page99->Options[K].Label),Ice)+5;
+        Put(A+25,B+570,Page99->Options[0].Code?TEXT("Number   Reply      G   Guide      Tab   Leave"):TEXT("G   Guide      Tab   Leave"),Gold);
     }else if(V->bOpen&&V->Tower->Reading98>=0){
         const int Site=V->Tower->Reading98;
         const int Dial98=V->Tower->Angle98;
@@ -4438,6 +4476,12 @@ void AGannetOverlay::DrawHUD()
                     Put(A+25,B+357+47*J,J?TEXT("2"):TEXT("1"),Gold);
                     Flow(A+58,B+357+47*J,599,Clue->Options[J].Label,Ice);
                 }
+            }
+            // Offered early, before any errand in the margin has begun.
+            if(const auto* Early99=Name99::Find(Proof98,SoundBase97+Site);Early99&&Early99->Options[0].Code&&!Name99::Started(Proof98)){
+                const int Skip=Name99::Shift(Proof98,SoundBase97+Site,!bMorning);
+                Put(A+25,B+357+47*Skip,FString::FromInt(Skip+1),Gold);
+                Flow(A+58,B+357+47*Skip,599,FString::Printf(TEXT("A Name Aboard. %s. Any errand you haven’t begun here will close"),Early99->Options[0].Label),Ice);
             }
             if(HasStub)Put(A+25,B+446,TEXT("P   Inspect the stub under the clock"),Ice,.85f);
             if(HasSlip)Put(A+25,B+418,OnSlip?TEXT("NELL SHAW    /    PENCIL ON REVERSE"):TEXT("P   Read the slip above the throttle"),Ice);

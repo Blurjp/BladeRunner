@@ -2778,6 +2778,30 @@ function checkDirect98(){
   ok(!els.panel.hidden&&c.s.contact?.focus===goal,'expected '+goal+' reached '+c.s.contact?.focus)
  }
 
+ // Play from the invitation to the envelope, reloading after each answer.
+ const nameAboard=(entry,end)=>{
+  const names=()=>c.serialize().nameLog
+  key(String(entry));ok(names().length===1,'evidence shown')
+  const spare=end===1?3:end===2?1:end===3?2:3
+  key(String(spare));ok(names().length===2&&els.panel.hidden,'one item handed over')
+  reload();reach87('lane98')
+  for(const pick of ['1','1','1',end===4?'1':'2','1',end%2?'1':'2']){
+   const size=names().length
+   key(pick);ok(names().length===size+1&&!els.panel.hidden&&c.s.contact?.focus==='lane98','steps '+size)
+  }
+  ok(els.copy.textContent.includes('What do we do with it?'),'the last question')
+  reload();reach87('lane98')
+  const choice=['keep','amend','letter','both'][end-1]
+  const open=['keep',...(spare!==2?['amend']:[]),...(spare!==3?['letter']:[]),...(end===4?['both']:[])]
+  key(String(open.indexOf(choice)+1));ok(names()[8]===choice,'verdict '+choice)
+  reach87('june97');key('1')
+  ok(names().length===10&&els.copy.textContent.includes('Not me. Try the baths.'),'second envelope')
+  const kept=c.serialize()
+  ok(c.restore(kept)?.nameLog.length===10&&!c.restore({...kept,nameLog:[...kept.nameLog,'read']}),'filed once')
+  c.go87('mae98');reach87('mae98',false)
+  ok(els.copy.textContent.includes(['two boys','class book','learned to swim','joined'][end-1]),'Agnes afterwards')
+ }
+
  const sight98=i=>{
   const {camera,scene}=c.lens(),r=root98()
   const who=['June Ford','Omar Bell',null,'Rosa Ortiz','Agnes Clarke'][i]
@@ -2874,6 +2898,11 @@ function checkDirect98(){
   delete oldFile.marginLog
   ok(c.restore(oldFile)?.marginLog.length===0,'older files acquire an empty optional case')
   ok(!c.restore({...oldFile,marginLog:['seal']}),'block forged margin')
+  ok(c.restore(oldFile).nameLog.length===0&&!c.restore({...oldFile,nameLog:['open','stand']}),'older files open A Name Aboard unplayed')
+  if(i===1||i===2){
+   ok(els.copy.textContent.includes('A Name Aboard'),'early invitation')
+   nameAboard(2,i%2?2:1);c.resume(c.restore(done));c.stats();reach87(i%2?'omar97':'june97')
+  }
   key('1')
   const first=i%2?'light98':'lane98',last=i%2?'lane98':'light98'
   if(i<2)reach87(first)
@@ -3160,6 +3189,8 @@ function checkDirect98(){
   key('1');c.go87('lane98');reach87('lane98',false)
   ok(root98().getObjectByName('The other handle').visible&&els.copy.textContent.includes('365 MORNINGS'),'pool prop persists')
   key('1')
+  key('g');c.go87(c.case98().promise==='locker'?'june97':'omar97');reach87(c.case98().promise==='locker'?'june97':'omar97',false)
+  nameAboard(1,route+1)
  }
  const second=stage('#rill',saves)
  ok(second.ctl.case98().done&&second.ctl.case98().decision==='hand','resume separate Rill slot')

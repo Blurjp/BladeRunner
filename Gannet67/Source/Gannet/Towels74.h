@@ -7,6 +7,7 @@
 #include "Needle80.h"
 #include "Sounding81.h"
 #include "Blue98.h"
+#include "Name99.h"
 #include <string>
 
 namespace Towels74

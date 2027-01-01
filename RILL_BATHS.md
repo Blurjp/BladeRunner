@@ -63,6 +63,14 @@ In the offline browser game, press L from First Light eastward. Use left and rig
 
 A saved waterfront route now remembers its destination. Previous saves remain stationary until a destination is selected. The native campaign stores a three-character suffix only while guiding. The browser saves an optional guide98 field. Keep a copy before opening new saves on older builds.
 
+## A Name Aboard
+
+V99 continues in the same edition after The Blue Hour is filed. June and Omar show all the evidence together, then Agnes calls the roll again on the bath steps. It opens from the appointment at the end of V98 when the errands in the margin are either untouched or complete. Starting it early closes the untouched errands. Ten choices lead to four endings, and at least two are open on every route. The scene uses the existing lane gate, Spindle Sound and pilot house. Nobody new is modelled.
+
+Edit name99.mjs, then run node makeName99.mjs and node makeBluePreview98.mjs. Choices are saved by position in the native game, so add new ones at the end of each list. Run node --test name99_test.mjs and, from Gannet67, Name99_test.cpp using its header instructions. The native page still needs a check in the editor for text length at 720p.
+
+The browser saves an optional nameLog of up to ten choices. The native case adds one field after the margin. Saves without either open normally. Older builds reject a native case that has the new field, so keep a copy.
+
 ## Save compatibility
 
 Existing V98 browser saves open with this case untouched. Existing six-action saves resume at the first witness. Eight-action saves resume at Kit. Eleven-action saves continue at the loft. Fourteen-action saves continue at the bath entrance. Seventeen-action saves resume at the lane clock. Twenty-one-action saves resume with the first witness. Twenty-four-action saves resume at the saucer. New saves keep up to twenty-nine actions in marginLog. Keep a separate export when returning to an older edition. Earlier versions reject paths longer than their own limit. Unreal appends a validated action path to the Blue98 case or sample. Existing saves without these actions still open. Keep a backup for earlier executables. On the quay or in the baths, use E to inspect, 1 or 2 to choose and Tab to step away. N shows the lead in the bath journal. G continues the investigation. The browser and native save formats remain separate.
