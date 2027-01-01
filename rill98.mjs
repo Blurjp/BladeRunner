@@ -2355,6 +2355,7 @@ function stats(){
  put('fly',!atPort(s)&&!s.pilot);put('garage',!atPort(s)&&!s.pilot)
  label('garage',atPort(s)?'Board':'Fleet')
  label('edition80',rehearsal80?'Sample   /   B then M for main case':'The Ebb Line   /   04')
+ label('title98',finalLog.length?title100:nameLog.length?title99:title98)
  label('chapter',finalLog.length?title100:nameLog.length?title99:baths98.open?title98:sound97.open?title97:morning96.open?title96:dawn95.open?title95:tide94.open?title94:night93.open?title93:keys92.open?title92:shoes91.open?title91:cut90.open?title90:wash.open?title89:mail.open?title88:hill.open?title87:shift.open?title86:trip.open?title85:passenger.open?title84:visitor.open?title83:letter.open?title82:signal.open?soundingTitle81:fitting.open?fittingTitle80:salt.open?title79:tin.open?chimeTitle78:follow.open?'The Return Half':show.open?'The House Light':ws.open?'The Third Weight':status.sunday73&&status.done?'Quiet Hours':status.chapter)
  label('floors',tr.riding?'Riding':side?'Lift':'Directory')
  label('sky',weather[s.sky])
