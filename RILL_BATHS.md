@@ -69,7 +69,9 @@ V99 continues in the same edition after The Blue Hour is filed. June and Omar sh
 
 Edit name99.mjs, then run node makeName99.mjs and node makeBluePreview98.mjs. Choices are saved by position in the native game, so add new ones at the end of each list. Run node --test name99_test.mjs and, from Gannet67, Name99_test.cpp using its header instructions. The native page still needs a check in the editor for text length at 720p.
 
-The browser saves an optional nameLog of up to ten choices. The native case adds one field after the margin. Saves without either open normally. Older builds reject a native case that has the new field, so keep a copy.
+Present is the last chapter. It opens from June once A Name Aboard is filed, crosses on the Kite and ends at the lane gate. All four answers about the name are always open. Edit present100.mjs, then run node makePresent100.mjs and rebuild the preview. Run node --test present100_test.mjs. Name99_test.cpp covers both chapters.
+
+The browser saves optional nameLog and finalLog lists of up to ten choices each. The native case adds one field for each after the margin. Saves without them open normally. Older builds reject a native case that has the new fields, so keep a copy.
 
 ## Save compatibility
 

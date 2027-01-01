@@ -1,5 +1,5 @@
 // From Gannet67, run g++ -std=c++17 -O1 Name99_test.cpp -o name99 && ./name99
-// Plays every route of A Name Aboard through the shipping save format.
+// Plays A Name Aboard and Present through the shipping save format.
 #ifdef NDEBUG
 #error Build this standalone test with assertions enabled
 #endif
@@ -17,7 +17,9 @@ namespace
 {
     std::set<std::string> Notes;
     std::set<char> Verdicts;
-    int Endings=0;
+    int Endings=0,Finales=0;
+    std::set<std::string> Opened;
+    std::set<char> Names;
 
     Wake74::Record Check(const Wake74::Record& R){
         const auto Text=Wake74::Write(R);
@@ -26,6 +28,28 @@ namespace
         assert(Out.Story.Rill.Name==R.Story.Rill.Name&&Out.Story.Rill.Margin==R.Story.Rill.Margin);
         assert(Out.Story.Rill.Log==R.Story.Rill.Log&&Wake74::Write(Out)==Text);
         return Out;
+    }
+    void Finish(const Wake74::Record& R){
+        const auto& Run=R.Story.Rill;
+        const auto* Lead=Present100::Lead(Run);
+        assert(Lead&&*Lead->Note&&*Lead->Hint&&Present100::Find(Run,Lead->Site)==Lead);
+        auto Bad=Run;
+        assert(!Present100::Choose(Bad,Lead->Site+1,1)&&!Present100::Choose(Bad,Lead->Site,5)&&Bad.Last==Run.Last);
+        Check(R);
+        if(Present100::Filed(Run)){
+            ++Finales;Names.insert(Run.Last[7]);
+            assert(!Lead->Options[0].Code&&std::string(Lead->Note).find("366")!=std::string::npos);
+            for(int Site:{76,77,79,88})assert(Present100::Row(Run,Site)&&*Present100::Row(Run,Site)->Note);
+            auto Forged=R;
+            Forged.Story.Rill.Last+="1";assert(Wake74::Write(Forged).empty());
+            Forged=R;Forged.Story.Rill.Name.pop_back();assert(Wake74::Write(Forged).empty());
+            return;
+        }
+        for(int Pick=1;Pick<=4;++Pick)if(Lead->Options[Pick-1].Code){
+            auto Next=R;
+            assert(Present100::Choose(Next.Story.Rill,Lead->Site,Pick)&&Next.Story.Rill.Name==Run.Name);
+            Finish(Next);
+        }
     }
     void Explore(const Wake74::Record& R){
         const auto& Run=R.Story.Rill;
@@ -47,6 +71,8 @@ namespace
             assert(!Lead->Options[0].Code&&std::string(Lead->Note).find("Not me. Try the baths.")!=std::string::npos);
             for(int Site:{77,88,91})assert(Name99::Find(Run,Site)&&*Name99::Find(Run,Site)->Note);
             Check(R);
+            // One finale for each outcome, with and without the margin.
+            if(Opened.insert(Run.Name.substr(8,1)+(Run.Margin.empty()?"N":"M")).second)Finish(R);
             return;
         }
         int Count=0;
@@ -116,7 +142,7 @@ int main(){
         }
     };
     Play(Play,Start);
-    assert(Seen.size()==8&&Verdicts.size()==4);
+    assert(Seen.size()==8&&Verdicts.size()==4&&Names.size()==4&&Opened.size()==8);
 
     // A half-finished errand, an unknown code or a forged answer is refused.
     auto Filed=Start;
@@ -132,5 +158,5 @@ int main(){
     assert(Margin98::Choose(Bad.Story.Rill,Stage->Target,1));
     assert(!Name99::Lead(Bad.Story.Rill));
     Bad.Story.Rill.Name="1";assert(Wake74::Write(Bad).empty());
-    std::cout<<Endings<<" endings, "<<Notes.size()<<" pages\n";
+    std::cout<<Endings<<" endings, "<<Finales<<" finales, "<<Notes.size()<<" pages\n";
 }

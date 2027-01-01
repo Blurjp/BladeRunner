@@ -1,6 +1,6 @@
 # The Ebb Line | The Blue Hour · V98
 
-The baseline is margin-native. Keep Margin98.inl synchronized using node makeMargin98.mjs. A Name Aboard (V99) lives in name99.mjs. Regenerate Name99.inl using node makeName99.mjs and check [STORY_BIBLE.md](STORY_BIBLE.md) before changing canon. Read [RILL_BATHS.md](RILL_BATHS.md) and [OpenCode_Rill_Baths.txt](OpenCode_Rill_Baths.txt). Keep content in English, preserve older saves, choice IDs and route indices, and protect private assets. Regenerate Blue98.inl and the portable preview from source. Run test:blue98, test:city, check:native-story, check:preview, build, check and the native tests. Validate the editor and packaged build separately.
+The baseline is margin-native. Keep Margin98.inl synchronized using node makeMargin98.mjs. A Name Aboard (V99) lives in name99.mjs. The finale, Present, lives in present100.mjs. Regenerate Name99.inl and Present100.inl using node makeName99.mjs and node makePresent100.mjs. Check [STORY_BIBLE.md](STORY_BIBLE.md) before changing canon. Read [RILL_BATHS.md](RILL_BATHS.md) and [OpenCode_Rill_Baths.txt](OpenCode_Rill_Baths.txt). Keep content in English, preserve older saves, choice IDs and route indices, and protect private assets. Regenerate Blue98.inl and the portable preview from source. Run test:blue98, test:city, check:native-story, check:preview, build, check and the native tests. Validate the editor and packaged build separately.
 
 ## Earlier releases
 

@@ -2798,6 +2798,24 @@ function checkDirect98(){
   ok(names().length===10&&els.copy.textContent.includes('Not me. Try the baths.'),'second envelope')
   const kept=c.serialize()
   ok(c.restore(kept)?.nameLog.length===10&&!c.restore({...kept,nameLog:[...kept.nameLog,'read']}),'filed once')
+  const last=()=>c.serialize().finalLog
+  key('1');ok(last().length===1&&els.copy.textContent.includes('first boat Sunday'),'second envelope opened')
+  key(String(1+end%3));ok(last().length===2&&els.panel.hidden,'company chosen')
+  reload();reach87('kit97')
+  for(const pick of [end%2?'1':'2',end<3?'1':'2','1',end%2?'2':'1','1']){
+   const size=last().length
+   key(pick);ok(last().length===size+1,'aboard '+size);reload()
+   if(size<6){reach87('kit97')}
+  }
+  reach87('lane98');ok(els.copy.textContent.includes('What do I write?'),'the line in the book')
+  key(String(end));key(end%2?'1':'2');key('1')
+  ok(last().length===10&&els.copy.textContent.includes('366'),'breakfast after the list')
+  const whole=c.serialize()
+  ok(c.restore(whole)?.finalLog.length===10&&!c.restore({...whole,nameLog:whole.nameLog.slice(0,9)})&&!c.restore({...whole,finalLog:['steps']}),'the last file')
+  c.go87('kit97');reach87('kit97',false)
+  ok(els.copy.textContent.includes(['newspaper','Which?','Window Seat','He paid'][end-1]),'Kit afterwards')
+  const early={...whole};delete early.finalLog
+  c.resume(c.restore(early));c.stats()
   c.go87('mae98');reach87('mae98',false)
   ok(els.copy.textContent.includes(['two boys','class book','learned to swim','joined'][end-1]),'Agnes afterwards')
  }

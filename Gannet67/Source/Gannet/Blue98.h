@@ -54,7 +54,7 @@ namespace Blue98
     struct Run
     {
         int Id=-1;
-        std::string Log,Margin,Name;
+        std::string Log,Margin,Name,Last;
         bool Ready()const{return Id>=0;}
         const Page& Current()const{return Pages[Id];}
         bool Done()const{return Ready()&&!Current().Rooms;}
